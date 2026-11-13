@@ -1,0 +1,192 @@
+package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
+
+import static io.github.piotr_janczukowicz.gitlab.sdk.wikis.WikisFixtures.CONTENT;
+import static io.github.piotr_janczukowicz.gitlab.sdk.wikis.WikisFixtures.bare;
+import static io.github.piotr_janczukowicz.gitlab.sdk.wikis.WikisFixtures.page;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
+import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class WikiPageTest {
+
+    private static final String ID = "my-group/my-project";
+
+    private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
+    private final Wiki wiki = GitLabSdk.of(gitLab).project(ID).wiki();
+
+    @Test
+    void accessors_shouldReturnResponseValues_whenPageIsLoaded() {
+        final GitLabWikiPage response = page("dir/page");
+
+        final WikiPage sut = new WikiPage(wiki, response);
+
+        assertSoftly(softly -> {
+            softly.assertThat(sut.slug()).isEqualTo("dir/page");
+            softly.assertThat(sut.title()).isEqualTo("page");
+            softly.assertThat(sut.content()).contains(CONTENT);
+            softly.assertThat(sut.format()).contains(GitLabWikiFormat.MARKDOWN);
+            softly.assertThat(sut.encoding()).contains("UTF-8");
+            softly.assertThat(sut.wiki()).isSameAs(wiki);
+            softly.assertThat(sut.response()).isSameAs(response);
+        });
+    }
+
+    @Test
+    void accessors_shouldBeEmpty_whenGitLabSentNoValue() {
+        final WikiPage sut = new WikiPage(wiki, bare("home"));
+
+        assertSoftly(softly -> {
+            softly.assertThat(sut.content()).isEmpty();
+            softly.assertThat(sut.format()).isEmpty();
+            softly.assertThat(sut.encoding()).isEmpty();
+        });
+    }
+
+    @Test
+    void constructor_shouldThrowNullPointerException_whenArgumentIsNull() {
+        final Throwable nullWiki = catchThrowable(() -> new WikiPage(null, page("home")));
+        final Throwable nullResponse = catchThrowable(() -> new WikiPage(wiki, null));
+
+        assertSoftly(softly -> {
+            softly.assertThat(nullWiki).isInstanceOf(NullPointerException.class);
+            softly.assertThat(nullResponse).isInstanceOf(NullPointerException.class);
+        });
+    }
+
+    @Test
+    void frontMatter_shouldBeImmutableAndEmpty_whenAbsent() {
+        final WikiPage sut = new WikiPage(wiki, page("home"));
+
+        final Map<String, Object> frontMatter = sut.frontMatter();
+        final Throwable thrown = catchThrowable(() -> frontMatter.put("title", "x"));
+
+        assertSoftly(softly -> {
+            softly.assertThat(frontMatter).isEmpty();
+            softly.assertThat(thrown).isInstanceOf(UnsupportedOperationException.class);
+        });
+    }
+
+    @Test
+    void frontMatter_shouldBeUnmodifiableAtEveryDepth_whenDecoded() {
+        final String json = """
+                {"slug":"home","title":"Home","front_matter":{"title":"Home","draft":null,"meta":{"level":2},"tags":["a"]}}
+                """;
+        final GitLabWikiPage response =
+                GitLabJsonCodecs.defaults().decode(json.getBytes(StandardCharsets.UTF_8), GitLabWikiPage.class);
+        final WikiPage sut = new WikiPage(wiki, response);
+
+        final Map<String, Object> frontMatter = sut.frontMatter();
+
+        assertSoftly(softly -> {
+            softly.assertThat(frontMatter.keySet()).containsExactly("title", "draft", "meta", "tags");
+            softly.assertThat(frontMatter).containsEntry("draft", null);
+            softly.assertThat(frontMatter.get("meta")).isEqualTo(Map.of("level", 2));
+            softly.assertThat(frontMatter.get("tags")).isEqualTo(List.of("a"));
+            softly.assertThat(catchThrowable(() -> frontMatter.remove("title")))
+                    .isInstanceOf(UnsupportedOperationException.class);
+            softly.assertThat(catchThrowable(() -> ((Map<?, ?>) frontMatter.get("meta")).clear()))
+                    .isInstanceOf(UnsupportedOperationException.class);
+            softly.assertThat(catchThrowable(() -> ((List<?>) frontMatter.get("tags")).clear()))
+                    .isInstanceOf(UnsupportedOperationException.class);
+        });
+    }
+
+    @Test
+    void refresh_shouldReturnLoadedPage_whenGitLabHasIt() throws IOException {
+        final GitLabWikiPage reloaded = page("home");
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.of(reloaded));
+
+        final WikiPage result = new WikiPage(wiki, bare("home")).refresh();
+
+        assertSoftly(softly -> {
+            softly.assertThat(result.response()).isSameAs(reloaded);
+            softly.assertThat(result.wiki()).isSameAs(wiki);
+        });
+    }
+
+    @Test
+    void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.empty());
+        final WikiPage sut = new WikiPage(wiki, page("home"));
+
+        final Throwable thrown = catchThrowable(sut::refresh);
+
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("home");
+    }
+
+    @Test
+    void update_shouldSendOnlySetFields_whenSomeAreSet() throws IOException {
+        final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
+                .content("new text")
+                .build();
+        when(gitLab.projectWikis().update(ID, "home", expected)).thenReturn(page("home"));
+
+        final WikiPage result =
+                new WikiPage(wiki, page("home")).update().content("new text").send();
+
+        assertThat(result.slug()).isEqualTo("home");
+        verify(gitLab.projectWikis()).update(ID, "home", expected);
+    }
+
+    @Test
+    void update_shouldSendFormat_whenSet() throws IOException {
+        final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
+                .content("= Title")
+                .format(GitLabWikiFormat.ASCIIDOC)
+                .build();
+        when(gitLab.projectWikis().update(ID, "home", expected)).thenReturn(page("home"));
+
+        new WikiPage(wiki, page("home"))
+                .update()
+                .content("= Title")
+                .format(GitLabWikiFormat.ASCIIDOC)
+                .send();
+
+        verify(gitLab.projectWikis()).update(ID, "home", expected);
+    }
+
+    @Test
+    void update_shouldTargetOldSlugAndReturnNewSlug_whenTitleChanges() throws IOException {
+        final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
+                .title("dir/renamed")
+                .build();
+        when(gitLab.projectWikis().update(ID, "dir/page", expected)).thenReturn(page("dir/renamed"));
+        final WikiPage sut = new WikiPage(wiki, page("dir/page"));
+
+        final WikiPage result = sut.update().title("dir/renamed").send();
+
+        assertSoftly(softly -> {
+            softly.assertThat(result.slug()).isEqualTo("dir/renamed");
+            softly.assertThat(result.wiki()).isSameAs(wiki);
+            softly.assertThat(sut.slug()).isEqualTo("dir/page");
+        });
+        verify(gitLab.projectWikis()).update(ID, "dir/page", expected);
+    }
+
+    @Test
+    void delete_shouldCallCoreWithSlug_whenCalled() throws IOException {
+        new WikiPage(wiki, page("dir/page")).delete();
+
+        verify(gitLab.projectWikis()).delete(ID, "dir/page");
+    }
+}

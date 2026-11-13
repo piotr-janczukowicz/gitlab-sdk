@@ -1,0 +1,167 @@
+package io.github.piotr_janczukowicz.gitlab.sdk.protection;
+
+import static io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectionFixtures.groupBranch;
+import static io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectionFixtures.groupBranchWithCodeOwners;
+import static io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectionFixtures.groupBranchWithForcePush;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupProtectedBranch;
+import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
+import io.github.piotr_janczukowicz.gitlab.sdk.Group;
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.io.IOException;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+
+@UnitTest
+class GroupProtectedBranchTest {
+
+    private static final String ID = "my-group";
+
+    private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
+    private final Group group = GitLabSdk.of(gitLab).group(ID);
+
+    private GroupProtectedBranch sut(final GitLabGroupProtectedBranch response) {
+        return new GroupProtectedBranch(group, response);
+    }
+
+    private void stubUpdate(final String name, final GitLabGroupProtectedBranch answer) throws IOException {
+        when(gitLab.groupLevelProtectedBranches()
+                        .update(eq(ID), eq(name), any(GitLabGroupLevelProtectedBranchesUpdatePayload.class)))
+                .thenReturn(answer);
+    }
+
+    @Test
+    void accessors_shouldReadResponse_whenPopulated() {
+        final GroupProtectedBranch sut = sut(
+                groupBranch("main", GitLabProtectedRefAccessLevel.MAINTAINER, GitLabProtectedRefAccessLevel.DEVELOPER));
+
+        assertSoftly(softly -> {
+            softly.assertThat(sut.name()).isEqualTo("main");
+            softly.assertThat(sut.allowsForcePush()).isTrue();
+            softly.assertThat(sut.requiresCodeOwnerApproval()).isFalse();
+            softly.assertThat(sut.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
+            softly.assertThat(sut.mergeAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
+            softly.assertThat(sut.group().id()).isEqualTo(ID);
+        });
+    }
+
+    @Test
+    void accessors_shouldBeFalse_whenFlagsAreAbsentInResponse() {
+        final GroupProtectedBranch sut = sut(groupBranch("main"));
+
+        assertSoftly(softly -> {
+            softly.assertThat(sut.allowsForcePush()).isFalse();
+            softly.assertThat(sut.requiresCodeOwnerApproval()).isFalse();
+            softly.assertThat(sut.pushAccess()).isEmpty();
+        });
+    }
+
+    @Test
+    void allowForcePush_shouldReturnNewObjectFromAnswer_whenCalled() throws IOException {
+        final GroupProtectedBranch sut = sut(groupBranchWithForcePush("main", false));
+        stubUpdate("main", groupBranchWithForcePush("main", true));
+
+        final GroupProtectedBranch result = sut.allowForcePush(true);
+
+        final ArgumentCaptor<GitLabGroupLevelProtectedBranchesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesUpdatePayload.class);
+        verify(gitLab.groupLevelProtectedBranches()).update(eq(ID), eq("main"), payload.capture());
+        assertSoftly(softly -> {
+            softly.assertThat(payload.getValue().allowForcePush()).isTrue();
+            softly.assertThat(payload.getValue().codeOwnerApprovalRequired()).isNull();
+            softly.assertThat(result).isNotSameAs(sut);
+            softly.assertThat(result.allowsForcePush()).isTrue();
+            softly.assertThat(sut.allowsForcePush()).isFalse();
+        });
+        verify(gitLab.groupLevelProtectedBranches(), never()).get(any(String.class), any(String.class));
+    }
+
+    @Test
+    void requireCodeOwnerApproval_shouldReturnNewObjectFromAnswer_whenCalled() throws IOException {
+        final GroupProtectedBranch sut = sut(groupBranchWithCodeOwners("main", false));
+        stubUpdate("main", groupBranchWithCodeOwners("main", true));
+
+        final GroupProtectedBranch result = sut.requireCodeOwnerApproval(true);
+
+        final ArgumentCaptor<GitLabGroupLevelProtectedBranchesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesUpdatePayload.class);
+        verify(gitLab.groupLevelProtectedBranches()).update(eq(ID), eq("main"), payload.capture());
+        assertSoftly(softly -> {
+            softly.assertThat(payload.getValue().codeOwnerApprovalRequired()).isTrue();
+            softly.assertThat(payload.getValue().allowForcePush()).isNull();
+            softly.assertThat(result.requiresCodeOwnerApproval()).isTrue();
+            softly.assertThat(sut.requiresCodeOwnerApproval()).isFalse();
+        });
+    }
+
+    @Test
+    void unprotect_shouldCallDelete_whenCalled() throws IOException {
+        sut(groupBranch("main")).unprotect();
+
+        verify(gitLab.groupLevelProtectedBranches()).delete(ID, "main");
+    }
+
+    @Test
+    void refresh_shouldReturnLoadedBranch_whenPresent() throws IOException {
+        when(gitLab.groupLevelProtectedBranches().get(ID, "main"))
+                .thenReturn(Optional.of(groupBranchWithForcePush("main", true)));
+
+        final GroupProtectedBranch refreshed = sut(groupBranch("main")).refresh();
+
+        assertThat(refreshed.allowsForcePush()).isTrue();
+    }
+
+    @Test
+    void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
+        when(gitLab.groupLevelProtectedBranches().get(ID, "main")).thenReturn(Optional.empty());
+        final GroupProtectedBranch sut = sut(groupBranch("main"));
+
+        final Throwable thrown = catchThrowable(sut::refresh);
+
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("main");
+    }
+
+    @Test
+    void name_shouldReachCoreUnchanged_whenItContainsSlash() throws IOException {
+        final GroupProtectedBranch sut = sut(groupBranch("release/1.x"));
+        stubUpdate("release/1.x", groupBranch("release/1.x"));
+
+        sut.allowForcePush(true);
+        sut.unprotect();
+
+        verify(gitLab.groupLevelProtectedBranches())
+                .update(eq(ID), eq("release/1.x"), any(GitLabGroupLevelProtectedBranchesUpdatePayload.class));
+        verify(gitLab.groupLevelProtectedBranches()).delete(ID, "release/1.x");
+    }
+
+    @Test
+    void response_shouldReturnRecord_whenCalled() {
+        final GitLabGroupProtectedBranch record = groupBranch("main");
+
+        assertThat(sut(record).response()).isSameAs(record);
+    }
+
+    @Test
+    void constructor_shouldThrowNullPointerException_whenArgumentIsNull() {
+        assertSoftly(softly -> {
+            softly.assertThat(catchThrowable(() -> new GroupProtectedBranch(null, groupBranch("main"))))
+                    .isInstanceOf(NullPointerException.class);
+            softly.assertThat(catchThrowable(() -> new GroupProtectedBranch(group, null)))
+                    .isInstanceOf(NullPointerException.class);
+        });
+    }
+}

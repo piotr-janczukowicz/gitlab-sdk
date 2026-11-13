@@ -1,0 +1,167 @@
+package io.github.piotr_janczukowicz.gitlab.sdk.members;
+
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+
+import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMember;
+import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.sdk.Group;
+import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
+import java.io.IOException;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.Optional;
+
+/**
+ * A member of a {@link Group}, as GitLab returned it. The object is immutable: it keeps the data of the moment it was
+ * loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover. A member
+ * is addressed by the numeric id of its user. A member listed by {@link Group#allMembers()} may hold its membership
+ * only through a parent group: {@link #refresh()} then loads it from the list with inherited members, while
+ * {@link #update()} and {@link #remove()} act on direct memberships only and fail for such a member.
+ */
+public final class GroupMember {
+
+    static {
+        Internals.registerInheritedGroupMemberMarker(member -> new GroupMember(member.group, member.response, true));
+    }
+
+    private final Group group;
+    private final GitLabMember response;
+    private final boolean listedWithInherited;
+
+    /**
+     * Wraps a response. Applications normally get this object from the object that owns it; call the constructor only
+     * to wrap a response that was loaded some other way.
+     *
+     * @param group the group the object belongs to
+     * @param response the response record the object is built from
+     * @throws NullPointerException if an argument is {@code null}
+     */
+    public GroupMember(final Group group, final GitLabMember response) {
+        this(group, response, false);
+    }
+
+    private GroupMember(final Group group, final GitLabMember response, final boolean isListedWithInherited) {
+        this.group = requireNonNull(group, "group");
+        this.response = requireNonNull(response, "response");
+        this.listedWithInherited = isListedWithInherited;
+    }
+
+    /**
+     * Returns the group the member belongs to.
+     *
+     * @return the group
+     */
+    public Group group() {
+        return group;
+    }
+
+    /**
+     * Returns the numeric id of the user.
+     *
+     * @return the user id
+     */
+    public long userId() {
+        return requireNonNull(response.id(), "id");
+    }
+
+    /**
+     * Returns the username of the user.
+     *
+     * @return the username
+     */
+    public String username() {
+        return requireNonNull(response.username(), "username");
+    }
+
+    /**
+     * Returns the access level as the client decoded it. The client maps an access level it does not know to its own
+     * {@code UNRECOGNIZED} constant.
+     *
+     * @return the access level
+     */
+    public GitLabAccessLevel accessLevel() {
+        return requireNonNull(response.accessLevel(), "accessLevel");
+    }
+
+    /**
+     * Returns the date the membership expires.
+     *
+     * @return the date, or empty when the membership does not expire
+     */
+    public Optional<LocalDate> expiresAt() {
+        return Optional.ofNullable(response.expiresAt());
+    }
+
+    /**
+     * Starts a change of the access level or the expiry date (set or cleared). Nothing is sent until
+     * {@link GroupMemberUpdate#send()}. The change acts on the direct membership only: for a user who is a member only
+     * through a parent group (listed by {@code allMembers()}), {@code send()} fails with the client's exception for
+     * GitLab's HTTP 404.
+     *
+     * @return the update builder
+     */
+    public GroupMemberUpdate update() {
+        return new GroupMemberUpdate(this);
+    }
+
+    /**
+     * Removes the member from the group ({@code DELETE /groups/{id}/members/{user_id}}). This acts on the direct
+     * membership only: for a user who is a member only through a parent group (listed by {@code allMembers()}), it
+     * fails with the client's exception for GitLab's HTTP 404.
+     *
+     * @throws IOException if the transport fails
+     */
+    public void remove() throws IOException {
+        gitLab().members().group().delete(group.id(), userId());
+    }
+
+    /**
+     * Loads the member again. This object is not changed. A member built with the public constructor, or returned by
+     * {@code member(userId)}, {@code members()}, {@code addMember(...)} or {@code update().send()}, is loaded as a
+     * direct member ({@code GET /groups/{id}/members/{user_id}}). A member listed by {@code allMembers()} may be
+     * inherited from a parent group, so it is loaded from the list with inherited members ({@code GET
+     * /groups/{id}/members/all/{user_id}}), and the returned member is loaded that way again.
+     *
+     * @return the member as GitLab holds it now
+     * @throws IllegalStateException if the user is no longer a member
+     * @throws IOException if the transport fails
+     */
+    public GroupMember refresh() throws IOException {
+        final Optional<GroupMember> loaded = listedWithInherited
+                ? gitLab().members()
+                        .group()
+                        .getAll(group.id(), userId())
+                        .map(found -> new GroupMember(group, found, true))
+                : group.member(userId());
+        return requirePresent(loaded, "Member " + userId());
+    }
+
+    /**
+     * Returns the time the group member was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the complete response this object was built from.
+     *
+     * @return the response record
+     */
+    public GitLabMember response() {
+        return response;
+    }
+
+    GroupMember apply(final GitLabGroupMembersUpdatePayload payload) throws IOException {
+        return new GroupMember(group, gitLab().members().group().update(group.id(), userId(), payload));
+    }
+
+    private GitLab gitLab() {
+        return Internals.gitlab(group);
+    }
+}
