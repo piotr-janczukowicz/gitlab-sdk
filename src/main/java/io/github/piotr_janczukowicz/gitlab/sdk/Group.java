@@ -54,7 +54,6 @@ import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLDeleteFilterB
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLGetFilter;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLGetFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
-import io.github.piotr_janczukowicz.gitlab.pagination.GitLabPageRequest;
 import io.github.piotr_janczukowicz.gitlab.sdk.approvals.GroupApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.sdk.audit.AuditEvents;
 import io.github.piotr_janczukowicz.gitlab.sdk.badges.GroupBadge;
@@ -359,7 +358,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Project> projects() throws IOException {
-        return sdk.gitLab().groups().listProjects(id, GitLabPageRequest.byPage()).stream()
+        return sdk.gitLab().groups().listProjects(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
                 .flatMap(projectId -> Lookups.find(() -> sdk.project(projectId).fetch()).stream());
     }
@@ -375,7 +374,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Group> subgroups() throws IOException {
-        return sdk.gitLab().groups().listGroup(id, GitLabPageRequest.byPage()).stream()
+        return sdk.gitLab().groups().listGroup(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
                 .flatMap(groupId -> Lookups.find(() -> sdk.group(groupId).fetch()).stream());
     }

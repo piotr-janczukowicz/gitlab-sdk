@@ -28,7 +28,6 @@ import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabGroupMergeRequestsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabGroupMergeRequestsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabGroupMergeRequestsListScope;
-import io.github.piotr_janczukowicz.gitlab.pagination.GitLabPageRequest;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
@@ -126,7 +125,7 @@ class GroupTest {
     @Test
     void projects_shouldMapGroupProjectsLazily() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.groups().listProjects(any(String.class), any(GitLabPageRequest.class)).stream())
+        when(gitLab.groups().listProjects(any(String.class)).stream())
                 .thenReturn(Stream.of(1L, 2L).map(id -> {
                     consumed.incrementAndGet();
                     return listedProject(id);
@@ -145,7 +144,7 @@ class GroupTest {
 
     @Test
     void projects_shouldSkipProject_whenGoneBeforeLoading() throws IOException {
-        when(gitLab.groups().listProjects(any(String.class), any(GitLabPageRequest.class)).stream())
+        when(gitLab.groups().listProjects(any(String.class)).stream())
                 .thenReturn(Stream.of(listedProject(1L), listedProject(2L)));
         when(gitLab.projects().project().get("1")).thenReturn(Optional.empty());
         when(gitLab.projects().project().get("2")).thenReturn(Optional.of(loadedProject(2L, "two")));
@@ -158,7 +157,7 @@ class GroupTest {
     @Test
     void subgroups_shouldLoadDirectChildrenAndSkipGone_whenListed() throws IOException {
         final GitLabGroupDetail child = loadedGroup(8L, "child");
-        when(gitLab.groups().listGroup(any(String.class), any(GitLabPageRequest.class)).stream())
+        when(gitLab.groups().listGroup(any(String.class)).stream())
                 .thenReturn(Stream.of(listedGroup(8L), listedGroup(9L)));
         when(gitLab.groups().get("8")).thenReturn(Optional.of(child));
         when(gitLab.groups().get("9")).thenReturn(Optional.empty());
@@ -171,14 +170,14 @@ class GroupTest {
                     softly.assertThat(g.id()).isEqualTo("8");
                     softly.assertThat(g.response()).isSameAs(child);
                 }));
-        verify(gitLab.groups()).listGroup(eq(ID), any(GitLabPageRequest.class));
-        verify(gitLab.groups(), never()).listDescendantGroups(any(String.class), any(GitLabPageRequest.class));
+        verify(gitLab.groups()).listGroup(eq(ID));
+        verify(gitLab.groups(), never()).listDescendantGroups(any(String.class));
     }
 
     @Test
     void subgroups_shouldLoadLazily_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.groups().listGroup(any(String.class), any(GitLabPageRequest.class)).stream())
+        when(gitLab.groups().listGroup(any(String.class)).stream())
                 .thenReturn(Stream.of(8L, 9L).map(id -> {
                     consumed.incrementAndGet();
                     return listedGroup(id);
