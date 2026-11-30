@@ -8,9 +8,11 @@ only until someone runs `mvn -Psmoke verify` and records the result here.
 
 ## Setup
 
-Use a sandbox project, as the smoke tests of
-[gitlab-rest-client](https://github.com/piotr-janczukowicz/gitlab-rest-client/blob/main/docs/guide/smoke-tests.md) do: a
-project that holds nothing else, whose path contains `smoke`. The tests refuse any other project, and a numeric id.
+The tests need a sandbox project that holds nothing else, and a token for it. Create an empty project, or reuse a
+throwaway one, whose path contains `smoke` (for example `my-group/my-project-smoke`). The tests refuse any other
+project and a numeric id, so they cannot touch a real project. Every object a test creates is named
+`smoke-<runId>-...`, and the tests remove what they create; a project that holds nothing else keeps a failed run from
+mixing with real data.
 
 | Variable | Meaning |
 |---|---|
