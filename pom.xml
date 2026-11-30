@@ -20,7 +20,6 @@
   <properties>
     <gitlab-api-internal.version>19.6.0-SNAPSHOT</gitlab-api-internal.version>
     <common-core.version>8</common-core.version>
-    <skipITs>true</skipITs>
   </properties>
 
   <dependencies>
@@ -42,6 +41,11 @@
       <artifactId>archunit-junit6</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>org.wiremock</groupId>
+      <artifactId>wiremock</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -53,6 +57,18 @@
           <groups>unit</groups>
         </configuration>
       </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <configuration>
+          <groups>integration</groups>
+          <includes>
+            <include>**/*Test.java</include>
+            <include>**/*IT.java</include>
+            <include>**/*ITCase.java</include>
+          </includes>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 
@@ -61,7 +77,6 @@
       <id>smoke</id>
       <properties>
         <jacoco.skip>true</jacoco.skip>
-        <skipITs>false</skipITs>
       </properties>
       <build>
         <plugins>
