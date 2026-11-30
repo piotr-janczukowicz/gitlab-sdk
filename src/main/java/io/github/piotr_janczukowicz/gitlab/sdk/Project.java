@@ -2829,7 +2829,7 @@ public final class Project {
         return requireNonNull(sdk.gitLab().markdownuploads().create(id, form).markdown(), "markdown");
     }
 
-    private Pipeline startTriggered(final String token, final String ref, final Map<String, String> variables)
+    private Pipeline startTriggered(final String token, final String ref, final @Nullable Map<String, String> variables)
             throws IOException {
         requireNotBlank(token, "token");
         requireNotBlank(ref, REF);
