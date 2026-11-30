@@ -24,10 +24,12 @@ import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
 import io.github.piotr_janczukowicz.testsupport.IntegrationTest;
 import java.io.ByteArrayOutputStream;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
@@ -38,6 +40,9 @@ class GroupWireTest {
 
     @RegisterExtension
     static final StubHttpServer HTTP = new StubHttpServer();
+
+    @TempDir
+    static Path temp;
 
     static Stream<WireCall> calls() {
         return Stream.of(
@@ -268,6 +273,7 @@ class GroupWireTest {
                         "Group.avatar(OutputStream)",
                         G + "/avatar",
                         sdk -> group(sdk).avatar(new ByteArrayOutputStream())),
+                get("Group.avatar(Path)", G + "/avatar", sdk -> group(sdk).avatar(temp.resolve("avatar.png"))),
                 get(
                         "Group.ldapLinks()",
                         G + "/ldap_group_links",

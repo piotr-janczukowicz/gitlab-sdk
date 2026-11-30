@@ -37,6 +37,7 @@ class ProjectCoreWireTest {
     static Stream<WireCall> calls() {
         return Stream.of(
                 get("Project.fetch()", P, sdk -> project(sdk).fetch()),
+                get("Project.refresh()", P, sdk -> project(sdk).refresh()),
                 post("Project.archive()", P + "/archive", sdk -> project(sdk).archive()),
                 post(
                         "Project.unarchive()",
