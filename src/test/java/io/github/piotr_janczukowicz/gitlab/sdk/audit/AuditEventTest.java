@@ -12,11 +12,10 @@ import static org.mockito.Mockito.mock;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEventBuilder;
+import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -77,24 +76,18 @@ class AuditEventTest {
     }
 
     @Test
-    void details_shouldBeDeepImmutableCopy_whenNested() {
-        final Map<String, Object> nested = new HashMap<>();
-        nested.put("level", 2);
-        final List<Object> list = new ArrayList<>(List.of("a", Map.of("b", 1)));
-        final Map<String, Object> source = new LinkedHashMap<>();
-        source.put("nested", nested);
-        source.put("list", list);
-        source.put("missing", null);
-        source.put("target_id", 7);
-        final AuditEvent sut = new AuditEvent(
-                events, GitLabAuditEventBuilder.builder().id(5L).details(source).build());
+    void details_shouldBeUnmodifiableAtEveryDepth_whenDecoded() {
+        final String json = """
+                {"id":5,"details":{"nested":{"level":2},"list":["a",{"b":1}],"missing":null,"target_id":7}}
+                """;
+        final GitLabAuditEvent response =
+                GitLabJsonCodecs.defaults().decode(json.getBytes(StandardCharsets.UTF_8), GitLabAuditEvent.class);
+        final AuditEvent sut = new AuditEvent(events, response);
 
         final Map<String, Object> details = sut.details();
-        nested.put("level", 3);
-        list.add("c");
 
         assertSoftly(softly -> {
-            softly.assertThat(details).containsKeys("nested", "list", "missing", "target_id");
+            softly.assertThat(details.keySet()).containsExactly("nested", "list", "missing", "target_id");
             softly.assertThat(details.get("missing")).isNull();
             softly.assertThat(details.get("target_id")).isEqualTo(7);
             softly.assertThat(details.get("nested")).isEqualTo(Map.of("level", 2));

@@ -1,7 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
 
-import static io.github.piotr_janczukowicz.gitlab.sdk.internal.FrozenValues.frozenMap;
 import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
+import static io.github.piotr_janczukowicz.util.MapUtils.orEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
@@ -92,11 +92,11 @@ public final class WikiPage {
      * Returns the front matter of the page: the metadata block at its top, as GitLab parsed it. Nested objects are maps
      * and arrays are lists; a key with a JSON {@code null} keeps a {@code null} value.
      *
-     * @return an immutable copy, nested maps and lists included; empty when GitLab sent none
+     * @return the front matter of the response, unmodifiable at every depth when the response was decoded by the SDK;
+     *     empty when GitLab sent none
      */
     public Map<String, Object> frontMatter() {
-        final Map<String, Object> frontMatter = response.frontMatter();
-        return frontMatter == null ? Map.of() : frozenMap(frontMatter);
+        return orEmpty(response.frontMatter());
     }
 
     /**

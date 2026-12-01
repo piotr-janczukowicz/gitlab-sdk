@@ -1,6 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.audit;
 
-import static io.github.piotr_janczukowicz.gitlab.sdk.internal.FrozenValues.frozenMap;
+import static io.github.piotr_janczukowicz.util.MapUtils.orEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
@@ -83,11 +83,11 @@ public final class AuditEvent {
      * {@code target_details}. Their keys and value types differ between events (a {@code target_id} can be a number or
      * a text), so they are passed on as GitLab sent them.
      *
-     * @return an immutable copy, nested maps and lists included; empty when GitLab sent none
+     * @return the details of the response, unmodifiable at every depth when the response was decoded by the SDK; empty
+     *     when GitLab sent none
      */
     public Map<String, Object> details() {
-        final Map<String, Object> details = response.details();
-        return details == null ? Map.of() : frozenMap(details);
+        return orEmpty(response.details());
     }
 
     /**

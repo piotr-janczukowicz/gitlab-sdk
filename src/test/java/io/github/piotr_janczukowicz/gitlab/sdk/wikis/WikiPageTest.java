@@ -17,12 +17,11 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdateFormat;
 import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -107,26 +106,18 @@ class WikiPageTest {
     }
 
     @Test
-    void frontMatter_shouldBeImmutableCopy_whenPresent() {
-        final Map<String, Object> nested = new HashMap<>();
-        nested.put("level", 2);
-        final List<Object> tags = new ArrayList<>(List.of("a"));
-        final Map<String, Object> source = new LinkedHashMap<>();
-        source.put("title", "Home");
-        source.put("draft", null);
-        source.put("meta", nested);
-        source.put("tags", tags);
-        final WikiPage sut = new WikiPage(
-                wiki,
-                GitLabWikiPageBuilder.builder(page("home")).frontMatter(source).build());
+    void frontMatter_shouldBeUnmodifiableAtEveryDepth_whenDecoded() {
+        final String json = """
+                {"slug":"home","title":"Home","front_matter":{"title":"Home","draft":null,"meta":{"level":2},"tags":["a"]}}
+                """;
+        final GitLabWikiPage response =
+                GitLabJsonCodecs.defaults().decode(json.getBytes(StandardCharsets.UTF_8), GitLabWikiPage.class);
+        final WikiPage sut = new WikiPage(wiki, response);
 
         final Map<String, Object> frontMatter = sut.frontMatter();
-        source.put("later", "x");
-        nested.put("later", "x");
-        tags.add("b");
 
         assertSoftly(softly -> {
-            softly.assertThat(frontMatter).containsOnlyKeys("title", "draft", "meta", "tags");
+            softly.assertThat(frontMatter.keySet()).containsExactly("title", "draft", "meta", "tags");
             softly.assertThat(frontMatter).containsEntry("draft", null);
             softly.assertThat(frontMatter.get("meta")).isEqualTo(Map.of("level", 2));
             softly.assertThat(frontMatter.get("tags")).isEqualTo(List.of("a"));
