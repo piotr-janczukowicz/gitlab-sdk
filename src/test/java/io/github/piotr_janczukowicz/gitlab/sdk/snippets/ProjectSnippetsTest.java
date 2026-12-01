@@ -127,7 +127,7 @@ class ProjectSnippetsTest {
             softly.assertThat(payload.files())
                     .containsExactly(new GitLabProjectProjectSnippetsCreateFile("dir/add.rb", CONTENT));
             softly.assertThat(payload.content()).isNull();
-            softly.assertThat(payload.fileName()).isEqualTo("dir/add.rb");
+            softly.assertThat(payload.fileName()).isNull();
             softly.assertThat(payload.description()).isNull();
         });
         verify(gitLab.projectsnippets(), times(1)).create(eq(ID), any());
@@ -181,7 +181,6 @@ class ProjectSnippetsTest {
                                         .filePath("b.txt")
                                         .content("b")
                                         .build()))
-                        .fileName("a.txt")
                         .build();
         when(gitLab.projectsnippets().create(ID, payload)).thenReturn(projectSnippet(4L));
 

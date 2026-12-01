@@ -67,8 +67,7 @@ public final class PersonalSnippets {
     }
 
     /**
-     * Creates a personal snippet with one file ({@code POST /snippets}), sent as a one-entry {@code files} array. The
-     * core requires a file name, so the path is sent as {@code file_name} too.
+     * Creates a personal snippet with one file ({@code POST /snippets}), sent as a one-entry {@code files} array.
      *
      * @param title the title
      * @param visibility who can see the snippet
@@ -91,7 +90,6 @@ public final class PersonalSnippets {
                 .title(checkedTitle)
                 .visibility(GitLabCodeSnippetsCreateVisibility.of(checkedVisibility.value()))
                 .files(List.of(file))
-                .fileName(checkedPath)
                 .build());
     }
 

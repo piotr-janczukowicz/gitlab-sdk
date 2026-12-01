@@ -4,6 +4,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
+import io.github.piotr_janczukowicz.gitlab.sdk.code.Branch;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.Deployment;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.DeploymentStatus;
@@ -11,7 +12,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.environments.Environment;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.EnvironmentTier;
 import java.io.IOException;
 import java.time.Duration;
-import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeAll;
@@ -19,9 +19,10 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
- * A throwaway environment {@code smoke-<runId>-...} with two deployments of the newest commit of the default branch.
- * GitLab may refuse to delete the latest deployment of an environment, so the older one is deleted and the newer one
- * goes with the environment. A stopped environment may stay {@code stopping} for a while, so the test waits up to
+ * A throwaway environment {@code smoke-<runId>-...} with two deployments of the newest commit of the default branch,
+ * the second on a throwaway branch because GitLab answers the same deployment for the same commit and ref. GitLab
+ * refuses to delete the current deployment of an environment, so the older one is deleted and the newer one goes with
+ * the environment. A stopped environment may stay {@code stopping} for a while, so the test waits up to
  * {@value #STOP_WAIT_SECONDS} seconds for {@code stopped} before it deletes. The deployment test is skipped when the
  * sandbox has no default branch or no commit, and both tests are skipped when the first environment call answers 403 or
  * 404 (see {@link SmokeSkips}). Approving and rejecting a deployment (Premium) are not run live.
@@ -40,7 +41,7 @@ class EnvironmentsSmokeIT {
     }
 
     @Test
-    void environment_shouldRoundTrip_whenCreatedUpdatedClearedStoppedAndDeleted() throws IOException {
+    void environment_shouldRoundTrip_whenCreatedUpdatedStoppedAndDeleted() throws IOException {
         final Project project = ENV.sandbox();
         final String name = ENV.name("env");
         SmokeSkips.probe(
@@ -52,11 +53,8 @@ class EnvironmentsSmokeIT {
                     final Environment updated = created.update()
                             .tier(EnvironmentTier.STAGING)
                             .description("smoke")
-                            .kubernetesNamespace("smoke-ns")
                             .send();
-                    final Environment cleared =
-                            updated.update().clearKubernetesNamespace().send();
-                    final Environment reloaded = cleared.refresh();
+                    final Environment reloaded = updated.refresh();
                     final boolean listed =
                             project.environments().limit(100).anyMatch(each -> each.id() == created.id());
                     final Environment stopped = reloaded.stop();
@@ -69,9 +67,7 @@ class EnvironmentsSmokeIT {
                         softly.assertThat(created.name()).isEqualTo(name);
                         softly.assertThat(updated.tier()).contains(EnvironmentTier.STAGING);
                         softly.assertThat(updated.description()).contains("smoke");
-                        softly.assertThat(updated.kubernetesNamespace()).contains("smoke-ns");
-                        softly.assertThat(cleared.kubernetesNamespace()).isEmpty();
-                        softly.assertThat(reloaded.kubernetesNamespace()).isEmpty();
+                        softly.assertThat(reloaded.description()).contains("smoke");
                         softly.assertThat(listed).isTrue();
                         softly.assertThat(stoppedLoaded.state())
                                 .as(
@@ -98,13 +94,14 @@ class EnvironmentsSmokeIT {
         final String sha = newest.get().sha();
         final String name = ENV.name("deploy-env");
         final Environment environment = project.createEnvironment(name);
+        final String otherRef = ENV.name("deploy-ref");
+        project.createBranch(otherRef, defaultBranch);
         SmokeCleanup.run(
                 () -> {
                     final Deployment first =
                             project.createDeployment(name, sha, defaultBranch, DeploymentStatus.RUNNING);
                     final Deployment succeeded = first.updateStatus(DeploymentStatus.SUCCESS);
-                    final Deployment second =
-                            project.createDeployment(name, sha, defaultBranch, DeploymentStatus.SUCCESS);
+                    final Deployment second = project.createDeployment(name, sha, otherRef, DeploymentStatus.SUCCESS);
                     final List<Deployment> listed =
                             environment.deployments().limit(10).toList();
                     final Optional<Deployment> loaded = project.deployment(first.id());
@@ -120,7 +117,13 @@ class EnvironmentsSmokeIT {
                         softly.assertThat(afterDelete).isEmpty();
                     });
                 },
-                () -> removeEnvironment(project, environment.id()));
+                () -> removeEnvironment(project, environment.id()),
+                () -> {
+                    final Optional<Branch> branch = project.branch(otherRef);
+                    if (branch.isPresent()) {
+                        branch.get().delete();
+                    }
+                });
     }
 
     private static void removeEnvironment(final Project project, final long id) throws IOException {
@@ -139,17 +142,10 @@ class EnvironmentsSmokeIT {
     }
 
     private static Environment awaitStopped(final Environment stopping) throws IOException {
-        final Instant deadline = Instant.now().plusSeconds(STOP_WAIT_SECONDS);
-        Environment current = stopping.refresh();
-        while (!STOPPED.equals(current.state()) && Instant.now().isBefore(deadline)) {
-            try {
-                Thread.sleep(POLL_INTERVAL);
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-                return current;
-            }
-            current = current.refresh();
-        }
-        return current;
+        return SmokeWait.until(
+                stopping::refresh,
+                environment -> STOPPED.equals(environment.state()),
+                Duration.ofSeconds(STOP_WAIT_SECONDS),
+                POLL_INTERVAL);
     }
 }

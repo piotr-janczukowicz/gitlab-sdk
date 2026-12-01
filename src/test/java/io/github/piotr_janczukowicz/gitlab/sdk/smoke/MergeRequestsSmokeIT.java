@@ -31,6 +31,8 @@ import org.junit.jupiter.api.Test;
 class MergeRequestsSmokeIT {
 
     private static final SmokeEnvironment ENV = SmokeEnvironment.fromEnv();
+    private static final Duration DIFF_WAIT = Duration.ofSeconds(60);
+    private static final Duration POLL_INTERVAL = Duration.ofSeconds(2);
 
     @BeforeAll
     static void requireToken() {
@@ -124,7 +126,11 @@ class MergeRequestsSmokeIT {
                             () -> {
                                 final List<GitLabDiff> diffs = SmokeSkips.probe(
                                         "merge request diffs",
-                                        () -> merge.diffs().limit(20).toList());
+                                        () -> SmokeWait.until(
+                                                () -> merge.diffs().limit(20).toList(),
+                                                found -> !found.isEmpty(),
+                                                DIFF_WAIT,
+                                                POLL_INTERVAL));
                                 final List<DiffVersion> versions = SmokeSkips.probe(
                                         "merge request versions",
                                         () -> merge.versions().limit(20).toList());
