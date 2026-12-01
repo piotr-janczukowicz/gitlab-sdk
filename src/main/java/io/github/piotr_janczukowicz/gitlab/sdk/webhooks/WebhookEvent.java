@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.webhooks;
 
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreateTestTrigger;
@@ -110,10 +111,7 @@ public enum WebhookEvent {
     }
 
     static WebhookEvent[] requireEvents(final WebhookEvent... events) {
-        requireNonNull(events, "events");
-        if (events.length == 0) {
-            throw new IllegalArgumentException("At least one event is required");
-        }
+        requireNonEmpty(events, "events");
         for (final WebhookEvent event : events) {
             requireNonNull(event, "event");
         }

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.protection;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -165,8 +166,7 @@ public final class ProtectedBranch {
      * @throws IOException if the transport fails
      */
     public ProtectedBranch refresh() throws IOException {
-        return project.protectedBranch(name())
-                .orElseThrow(() -> new IllegalStateException("Protected branch " + name() + " is gone"));
+        return requirePresent(project.protectedBranch(name()), "Protected branch " + name());
     }
 
     /**

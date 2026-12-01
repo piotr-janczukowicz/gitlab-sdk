@@ -1,7 +1,8 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.internal;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.rejectBlank;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireSizeAtLeast;
 
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesListTreeFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesListTreeFilterBuilder;
@@ -30,8 +31,8 @@ public final class RepositoryRequests {
     public static GitLabProjectRepositoriesListTreeFilter treeFilter(
             final @Nullable String path, final @Nullable String ref, final boolean recursive) {
         return GitLabProjectRepositoriesListTreeFilterBuilder.builder()
-                .path(path == null ? null : requireNotBlank(path, "path"))
-                .ref(ref == null ? null : requireNotBlank(ref, "ref"))
+                .path(rejectBlank(path, "path"))
+                .ref(rejectBlank(ref, "ref"))
                 .recursive(recursive)
                 .build();
     }
@@ -45,11 +46,7 @@ public final class RepositoryRequests {
      * @throws IllegalArgumentException if fewer than two refs are given or one is blank
      */
     public static List<String> mergeBaseRefs(final String... refs) {
-        final List<String> checked = requireNotBlankElements(refs, "refs");
-        if (checked.size() < MIN_MERGE_BASE_REFS) {
-            throw new IllegalArgumentException("refs needs at least two refs");
-        }
-        return checked;
+        return requireSizeAtLeast(requireNotBlankElements(refs, "refs"), MIN_MERGE_BASE_REFS, "refs");
     }
 
     /**

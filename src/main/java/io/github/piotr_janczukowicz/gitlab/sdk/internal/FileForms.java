@@ -4,7 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.http.MultipartFormData;
-import java.util.Base64;
+import io.github.piotr_janczukowicz.util.EncodingUtils;
 
 /** Builds the multipart form the core takes to create or update a repository file. */
 public final class FileForms {
@@ -48,7 +48,7 @@ public final class FileForms {
         return MultipartFormData.builder()
                 .text(BRANCH, requireNotBlank(branch, BRANCH))
                 .text("encoding", "base64")
-                .text(CONTENT, Base64.getEncoder().encodeToString(requireNonNull(content, CONTENT)))
+                .text(CONTENT, EncodingUtils.encodeBase64(requireNonNull(content, CONTENT)))
                 .text("commit_message", requireNotBlank(message, "message"))
                 .build();
     }

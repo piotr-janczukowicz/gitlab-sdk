@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.snippets;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -158,7 +159,7 @@ public final class Snippet {
      */
     public Snippet refresh() throws IOException {
         final long id = id();
-        return snippets.find(id).orElseThrow(() -> new IllegalStateException("Snippet " + id + SnippetValues.IS_GONE));
+        return requirePresent(snippets.find(id), "Snippet " + id);
     }
 
     /**

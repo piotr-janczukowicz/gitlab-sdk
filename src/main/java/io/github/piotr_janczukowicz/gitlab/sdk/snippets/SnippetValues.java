@@ -17,8 +17,6 @@ final class SnippetValues {
     static final String VISIBILITY = "visibility";
     static final String FILE_PATH = "filePath";
     static final String CONTENT = "content";
-    static final String IS_GONE = " is gone";
-
     private static final String PATH = "path";
 
     private SnippetValues() {

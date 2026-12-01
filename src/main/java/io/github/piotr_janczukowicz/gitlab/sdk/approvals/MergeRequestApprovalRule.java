@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.approvals;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -106,9 +107,7 @@ public final class MergeRequestApprovalRule {
      * @throws IOException if the transport fails
      */
     public MergeRequestApprovalRule refresh() throws IOException {
-        return mergeRequest
-                .approvalRule(id())
-                .orElseThrow(() -> new IllegalStateException("Approval rule " + id() + " is gone"));
+        return requirePresent(mergeRequest.approvalRule(id()), "Approval rule " + id());
     }
 
     /**

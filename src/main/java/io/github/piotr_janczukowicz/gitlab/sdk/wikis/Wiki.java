@@ -7,8 +7,8 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -70,7 +70,7 @@ public final class Wiki {
      */
     public Stream<WikiPage> all() throws IOException {
         return gateway.pages().stream()
-                .map(listed -> Lookups.find(() -> find(requireNonNull(listed.slug(), SLUG))))
+                .map(listed -> IoUtils.uncheckedIo(() -> find(requireNonNull(listed.slug(), SLUG))))
                 .flatMap(Optional::stream);
     }
 

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -103,9 +104,7 @@ public final class ProjectUpdate {
         state.requireChange();
         final String updated = String.valueOf(requireNonNull(
                 sdk.gitLab().projects().project().update(id, form.build()).id(), "id"));
-        return sdk.project(updated)
-                .find()
-                .orElseThrow(() -> new IllegalStateException("Project " + updated + " is gone"));
+        return requirePresent(sdk.project(updated).find(), "Project " + updated);
     }
 
     private ProjectUpdate put(final String field, final String value) {

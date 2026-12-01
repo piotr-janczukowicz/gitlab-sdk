@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.variables;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -184,7 +185,7 @@ public final class Variable {
         final Optional<String> scope = targetScope();
         final Optional<Variable> loaded =
                 scope.isPresent() ? project.variable(key(), scope.get()) : project.variable(key());
-        return loaded.orElseThrow(() -> new IllegalStateException("Variable " + key() + " is gone"));
+        return requirePresent(loaded, "Variable " + key());
     }
 
     /**

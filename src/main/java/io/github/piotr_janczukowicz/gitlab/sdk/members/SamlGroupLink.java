@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.members;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLink;
@@ -93,7 +94,7 @@ public final class SamlGroupLink {
         final Optional<String> provider = provider();
         final Optional<SamlGroupLink> loaded =
                 provider.isPresent() ? group.samlLink(name(), provider.get()) : group.samlLink(name());
-        return loaded.orElseThrow(() -> new IllegalStateException("SAML group link " + name() + " is gone"));
+        return requirePresent(loaded, "SAML group link " + name());
     }
 
     /**

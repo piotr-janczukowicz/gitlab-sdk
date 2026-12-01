@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNegative;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
@@ -34,9 +35,10 @@ import io.github.piotr_janczukowicz.gitlab.api.notes.GitLabProjectNotesCreateIss
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.discussions.IssueDiscussion;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
 import io.github.piotr_janczukowicz.gitlab.sdk.reactions.Reaction;
+import io.github.piotr_janczukowicz.util.IoUtils;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
@@ -132,7 +134,7 @@ public final class Issue {
      */
     public List<String> labels() {
         final List<String> labels = response.labels();
-        return labels == null ? List.of() : List.copyOf(labels);
+        return ListUtils.copyNonNull(labels);
     }
 
     /**
@@ -350,7 +352,7 @@ public final class Issue {
      */
     public Stream<IssueLink> links() throws IOException {
         return gitLab().issuelinks().list(project.id(), iid()).stream()
-                .map(listed -> Lookups.find(() -> link(requireNonNull(listed.issueLinkId(), "issueLinkId"))))
+                .map(listed -> IoUtils.uncheckedIo(() -> link(requireNonNull(listed.issueLinkId(), "issueLinkId"))))
                 .flatMap(Optional::stream);
     }
 
@@ -470,7 +472,7 @@ public final class Issue {
      * @throws IOException if the transport fails
      */
     public Issue refresh() throws IOException {
-        return project.issue(iid()).orElseThrow(() -> new IllegalStateException("Issue " + iid() + " is gone"));
+        return requirePresent(project.issue(iid()), "Issue " + iid());
     }
 
     /**
@@ -507,7 +509,7 @@ public final class Issue {
 
     private Stream<MergeRequest> mergeRequests(final List<GitLabMergeRequestBasic> listed) {
         return listed.stream()
-                .map(summary -> Lookups.find(
+                .map(summary -> IoUtils.uncheckedIo(
                         () -> projectOf(summary.projectId()).mergeRequest(requireNonNull(summary.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }

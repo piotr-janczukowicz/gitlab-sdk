@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -9,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.api.labels.GitLabProjectLabel;
 import io.github.piotr_janczukowicz.gitlab.api.labels.GitLabProjectLabelsUpdateByNamePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
+import io.github.piotr_janczukowicz.util.StringUtils;
 import java.io.IOException;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
@@ -124,10 +126,9 @@ public final class Label {
      * @throws IOException if the transport fails
      */
     public Label refresh() throws IOException {
-        return gitLab().labels()
-                .get(project.id(), name())
-                .map(reloaded -> new Label(project, reloaded))
-                .orElseThrow(() -> new IllegalStateException("Label " + name() + " is gone"));
+        return requirePresent(
+                gitLab().labels().get(project.id(), name()).map(reloaded -> new Label(project, reloaded)),
+                "Label " + name());
     }
 
     /**
@@ -151,7 +152,7 @@ public final class Label {
             return String.valueOf(namespace.id());
         }
         final @Nullable String path = namespace.fullPath();
-        return path == null || path.isBlank() ? null : path;
+        return StringUtils.isBlank(path) ? null : path;
     }
 
     private GitLab gitLab() {

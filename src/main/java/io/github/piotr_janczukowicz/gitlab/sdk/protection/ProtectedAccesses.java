@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.protection;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccess;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
@@ -17,10 +18,7 @@ final class ProtectedAccesses {
      * although GitLab sends a level with it, and so is an entry without a level. Never throws.
      */
     static List<Integer> accessValues(final @Nullable List<GitLabProtectedRefAccess> entries) {
-        if (entries == null) {
-            return List.of();
-        }
-        return entries.stream()
+        return ListUtils.orEmpty(entries).stream()
                 .filter(ProtectedAccesses::isPlainRole)
                 .map(GitLabProtectedRefAccess::accessLevel)
                 .filter(Objects::nonNull)

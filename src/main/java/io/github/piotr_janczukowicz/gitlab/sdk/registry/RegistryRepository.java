@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.registry;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -9,7 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabProjectCo
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -147,11 +148,12 @@ public final class RegistryRepository {
      */
     public RegistryRepository refresh() throws IOException {
         final long repositoryId = id();
-        return gitLab().containerregistry()
-                .get(String.valueOf(repositoryId))
-                .map(loaded ->
-                        new RegistryRepository(sdk, owner, projectKey != null ? projectKey : keyOf(loaded), loaded))
-                .orElseThrow(() -> new IllegalStateException("Repository " + repositoryId + " is gone"));
+        return requirePresent(
+                gitLab().containerregistry()
+                        .get(String.valueOf(repositoryId))
+                        .map(loaded -> new RegistryRepository(
+                                sdk, owner, projectKey != null ? projectKey : keyOf(loaded), loaded)),
+                "Repository " + repositoryId);
     }
 
     /**
@@ -168,7 +170,7 @@ public final class RegistryRepository {
     public Stream<RegistryTag> tags() throws IOException {
         final String key = address();
         return gitLab().containerregistry().listTags(key, id()).stream()
-                .map(listed -> Lookups.find(() -> tag(requireNonNull(listed.name(), NAME))))
+                .map(listed -> IoUtils.uncheckedIo(() -> tag(requireNonNull(listed.name(), NAME))))
                 .flatMap(Optional::stream);
     }
 

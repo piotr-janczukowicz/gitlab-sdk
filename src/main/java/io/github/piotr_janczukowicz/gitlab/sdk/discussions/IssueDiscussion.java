@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.discussions;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -152,7 +153,7 @@ public final class IssueDiscussion {
      * @throws IOException if the transport fails
      */
     public IssueDiscussion refresh() throws IOException {
-        return issue.discussion(id()).orElseThrow(() -> new IllegalStateException("Discussion " + id() + " is gone"));
+        return requirePresent(issue.discussion(id()), "Discussion " + id());
     }
 
     /**

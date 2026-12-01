@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.environments;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -12,8 +13,8 @@ import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeployme
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsUpdateStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -171,7 +172,7 @@ public final class Deployment {
      */
     public Stream<MergeRequest> mergeRequests() throws IOException {
         return gitLab().deployments().listMergeRequests(project.id(), id()).stream()
-                .map(listed -> Lookups.find(
+                .map(listed -> IoUtils.uncheckedIo(
                         () -> projectOf(listed.projectId()).mergeRequest(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
@@ -193,7 +194,7 @@ public final class Deployment {
      * @throws IOException if the transport fails
      */
     public Deployment refresh() throws IOException {
-        return project.deployment(id()).orElseThrow(() -> new IllegalStateException("Deployment " + id() + " is gone"));
+        return requirePresent(project.deployment(id()), "Deployment " + id());
     }
 
     /**

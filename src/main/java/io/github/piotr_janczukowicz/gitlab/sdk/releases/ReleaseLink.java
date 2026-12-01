@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.releases;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -123,7 +124,7 @@ public final class ReleaseLink {
      * @throws IOException if the transport fails
      */
     public ReleaseLink refresh() throws IOException {
-        return release.link(id()).orElseThrow(() -> new IllegalStateException("Release link " + id() + " is gone"));
+        return requirePresent(release.link(id()), "Release link " + id());
     }
 
     /**

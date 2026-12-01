@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.ci;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -197,7 +198,7 @@ public final class Pipeline {
      * @throws IOException if the transport fails
      */
     public Pipeline refresh() throws IOException {
-        return project.pipeline(id()).orElseThrow(() -> new IllegalStateException("Pipeline " + id() + " is gone"));
+        return requirePresent(project.pipeline(id()), "Pipeline " + id());
     }
 
     /**

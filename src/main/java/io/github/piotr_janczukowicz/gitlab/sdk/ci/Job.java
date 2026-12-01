@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.ci;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -279,7 +280,7 @@ public final class Job {
      * @throws IOException if the transport fails
      */
     public Job refresh() throws IOException {
-        return project.job(id()).orElseThrow(() -> new IllegalStateException("Job " + id() + " is gone"));
+        return requirePresent(project.job(id()), "Job " + id());
     }
 
     /**

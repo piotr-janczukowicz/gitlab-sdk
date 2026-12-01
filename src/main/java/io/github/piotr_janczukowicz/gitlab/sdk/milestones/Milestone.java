@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.milestones;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -9,9 +10,9 @@ import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectPr
 import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdateStateEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -187,8 +188,8 @@ public final class Milestone {
      */
     public Stream<Issue> issues() throws IOException {
         return gitLab().projectmilestones().listIssues(project.id(), id()).stream()
-                .map(listed ->
-                        Lookups.find(() -> projectOf(listed.projectId()).issue(requireNonNull(listed.iid(), "iid"))))
+                .map(listed -> IoUtils.uncheckedIo(
+                        () -> projectOf(listed.projectId()).issue(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
 
@@ -204,7 +205,7 @@ public final class Milestone {
      */
     public Stream<MergeRequest> mergeRequests() throws IOException {
         return gitLab().projectmilestones().listMergeRequests(project.id(), id()).stream()
-                .map(listed -> Lookups.find(
+                .map(listed -> IoUtils.uncheckedIo(
                         () -> projectOf(listed.projectId()).mergeRequest(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
@@ -226,7 +227,7 @@ public final class Milestone {
      * @throws IOException if the transport fails
      */
     public Milestone refresh() throws IOException {
-        return project.milestone(id()).orElseThrow(() -> new IllegalStateException("Milestone " + id() + " is gone"));
+        return requirePresent(project.milestone(id()), "Milestone " + id());
     }
 
     /**

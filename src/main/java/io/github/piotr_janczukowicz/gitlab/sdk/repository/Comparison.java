@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommit;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiff;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabCompare;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import java.util.Optional;
 
@@ -42,7 +43,7 @@ public final class Comparison {
      */
     public List<GitLabCommit> commits() {
         final List<GitLabCommit> commits = response.commits();
-        return commits == null ? List.of() : List.copyOf(commits);
+        return ListUtils.copyNonNull(commits);
     }
 
     /**
@@ -52,7 +53,7 @@ public final class Comparison {
      */
     public List<GitLabDiff> diffs() {
         final List<GitLabDiff> diffs = response.diffs();
-        return diffs == null ? List.of() : List.copyOf(diffs);
+        return ListUtils.copyNonNull(diffs);
     }
 
     /**

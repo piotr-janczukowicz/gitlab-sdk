@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
@@ -57,7 +58,7 @@ public final class User {
      * @throws IOException if the transport fails
      */
     public User refresh() throws IOException {
-        return sdk.user(id()).orElseThrow(() -> new IllegalStateException("User " + id() + " is gone"));
+        return requirePresent(sdk.user(id()), "User " + id());
     }
 
     /**

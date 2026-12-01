@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.mergerequests;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -110,9 +111,7 @@ public final class DraftNote {
      * @throws IOException if the transport fails
      */
     public DraftNote refresh() throws IOException {
-        return mergeRequest
-                .draftNote(id())
-                .orElseThrow(() -> new IllegalStateException("Draft note " + id() + " is gone"));
+        return requirePresent(mergeRequest.draftNote(id()), "Draft note " + id());
     }
 
     /**

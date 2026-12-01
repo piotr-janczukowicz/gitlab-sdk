@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.api.dependencies.GitLabDependency;
 import io.github.piotr_janczukowicz.gitlab.api.dependencies.GitLabDependencyEntityLicenseEntity;
 import io.github.piotr_janczukowicz.gitlab.api.dependencies.GitLabDependencyEntityVulnerabilityEntity;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import java.util.Optional;
 
@@ -78,7 +79,7 @@ public final class Dependency {
      */
     public List<GitLabDependencyEntityVulnerabilityEntity> vulnerabilities() {
         final List<GitLabDependencyEntityVulnerabilityEntity> value = response.vulnerabilities();
-        return value == null ? List.of() : List.copyOf(value);
+        return ListUtils.copyNonNull(value);
     }
 
     /**
@@ -88,7 +89,7 @@ public final class Dependency {
      */
     public List<GitLabDependencyEntityLicenseEntity> licenses() {
         final List<GitLabDependencyEntityLicenseEntity> value = response.licenses();
-        return value == null ? List.of() : List.copyOf(value);
+        return ListUtils.copyNonNull(value);
     }
 
     /**

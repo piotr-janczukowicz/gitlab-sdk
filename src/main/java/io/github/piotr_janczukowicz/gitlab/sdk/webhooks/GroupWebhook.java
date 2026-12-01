@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.webhooks;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -120,7 +121,7 @@ public final class GroupWebhook {
      * @throws IOException if the transport fails
      */
     public GroupWebhook refresh() throws IOException {
-        return group.webhook(id()).orElseThrow(() -> new IllegalStateException("Webhook " + id() + " is gone"));
+        return requirePresent(group.webhook(id()), "Webhook " + id());
     }
 
     /**

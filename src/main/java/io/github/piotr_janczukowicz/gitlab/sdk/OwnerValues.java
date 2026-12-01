@@ -3,16 +3,13 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerWithUuid;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.runners.Runner;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.util.Optional;
 import java.util.stream.Stream;
 
 /** Values and helpers shared by {@link Project} and {@link Group}. */
 final class OwnerValues {
-
-    /** The end of the message of a lookup that finds the object gone. */
-    static final String IS_GONE = " is gone";
 
     /** The name of a {@code name} argument, for validation messages. */
     static final String NAME = "name";
@@ -33,7 +30,7 @@ final class OwnerValues {
      * @return the loaded runners
      */
     static Stream<Runner> loadRunners(final GitLabSdk sdk, final Stream<GitLabCiRunnerWithUuid> listed) {
-        return listed.map(item -> Lookups.find(() -> sdk.runner(requireNonNull(item.id(), "id"))))
+        return listed.map(item -> IoUtils.uncheckedIo(() -> sdk.runner(requireNonNull(item.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 }

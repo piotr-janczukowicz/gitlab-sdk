@@ -1,9 +1,9 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.FILTER;
-import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.IS_GONE;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.NAME;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadRunners;
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -63,7 +63,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.GroupCreatedDeployToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.GroupDeployToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.TokenRequests;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.GroupLabel;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
@@ -88,6 +87,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.variables.GroupVariable;
 import io.github.piotr_janczukowicz.gitlab.sdk.webhooks.GroupWebhook;
 import io.github.piotr_janczukowicz.gitlab.sdk.webhooks.WebhookEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.wikis.Wiki;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
@@ -150,7 +150,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Group refresh() throws IOException {
-        return find().orElseThrow(() -> new IllegalStateException("Group " + id + IS_GONE));
+        return requirePresent(find(), "Group " + id);
     }
 
     /**
@@ -228,7 +228,7 @@ public final class Group {
                 requireNonNull((response != null ? this : refresh()).response().id(), "id");
         sdk.gitLab().groups().transfer(id, new GitLabGroupGroupsTransferPayload(newParentGroupId));
         final String movedId = String.valueOf(numericId);
-        return sdk.group(movedId).find().orElseThrow(() -> new IllegalStateException("Group " + movedId + IS_GONE));
+        return requirePresent(sdk.group(movedId).find(), "Group " + movedId);
     }
 
     /**
@@ -362,7 +362,8 @@ public final class Group {
     public Stream<Project> projects() throws IOException {
         return sdk.gitLab().groups().listProjects(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
-                .flatMap(projectId -> Lookups.find(() -> sdk.project(projectId).find()).stream());
+                .flatMap(projectId ->
+                        IoUtils.uncheckedIo(() -> sdk.project(projectId).find()).stream());
     }
 
     /**
@@ -378,7 +379,7 @@ public final class Group {
     public Stream<Group> subgroups() throws IOException {
         return sdk.gitLab().groups().listGroup(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
-                .flatMap(groupId -> Lookups.find(() -> sdk.group(groupId).find()).stream());
+                .flatMap(groupId -> IoUtils.uncheckedIo(() -> sdk.group(groupId).find()).stream());
     }
 
     /**

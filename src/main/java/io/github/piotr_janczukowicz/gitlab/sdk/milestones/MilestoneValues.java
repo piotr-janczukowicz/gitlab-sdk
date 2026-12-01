@@ -3,8 +3,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk.milestones;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
+import io.github.piotr_janczukowicz.util.DateTimeUtils;
+import io.github.piotr_janczukowicz.util.StringUtils;
 import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
@@ -16,14 +17,13 @@ final class MilestoneValues {
     }
 
     static Optional<LocalDate> date(final @Nullable String raw, final String name) {
-        if (raw == null || raw.isBlank()) {
+        final String text = StringUtils.stripToNull(raw);
+        if (text == null) {
             return Optional.empty();
         }
-        try {
-            return Optional.of(LocalDate.parse(raw.strip()));
-        } catch (final DateTimeParseException e) {
-            throw new IllegalStateException("GitLab returned a " + name + " that is not an ISO date: " + raw, e);
-        }
+        return Optional.of(DateTimeUtils.parseIsoDate(text)
+                .orElseThrow(() ->
+                        new IllegalStateException("GitLab returned a " + name + " that is not an ISO date: " + raw)));
     }
 
     static String isoDate(final @Nullable LocalDate date, final String name) {

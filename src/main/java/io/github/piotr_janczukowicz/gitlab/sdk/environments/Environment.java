@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.environments;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -208,8 +209,7 @@ public final class Environment {
      * @throws IOException if the transport fails
      */
     public Environment refresh() throws IOException {
-        return project.environment(id())
-                .orElseThrow(() -> new IllegalStateException("Environment " + id() + " is gone"));
+        return requirePresent(project.environment(id()), "Environment " + id());
     }
 
     /**

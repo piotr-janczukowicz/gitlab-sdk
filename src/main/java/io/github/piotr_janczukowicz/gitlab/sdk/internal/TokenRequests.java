@@ -1,6 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.internal;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 
 import io.github.piotr_janczukowicz.gitlab.sdk.tokens.AccessTokenScope;
 import java.util.Collection;
@@ -22,10 +22,6 @@ public final class TokenRequests {
      * @throws IllegalArgumentException if no scope is given
      */
     public static List<AccessTokenScope> requireScopes(final Collection<AccessTokenScope> scopes) {
-        final List<AccessTokenScope> copy = List.copyOf(requireNonNull(scopes, "scopes"));
-        if (copy.isEmpty()) {
-            throw new IllegalArgumentException("At least one scope is required");
-        }
-        return copy;
+        return List.copyOf(requireNonEmpty(scopes, "scopes"));
     }
 }

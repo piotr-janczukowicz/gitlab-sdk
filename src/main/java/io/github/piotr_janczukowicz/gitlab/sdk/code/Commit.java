@@ -1,5 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.code;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.rejectBlank;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -19,8 +21,8 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommitDetail;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiff;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -175,8 +177,8 @@ public final class Commit {
     public Stream<CommitStatus> statuses(final @Nullable String ref, final @Nullable String name, final boolean all)
             throws IOException {
         final GitLabProjectCommitsListStatusesFilter filter = GitLabProjectCommitsListStatusesFilterBuilder.builder()
-                .ref(ref == null ? null : requireNotBlank(ref, "ref"))
-                .name(name == null ? null : requireNotBlank(name, "name"))
+                .ref(rejectBlank(ref, "ref"))
+                .name(rejectBlank(name, "name"))
                 .all(all ? Boolean.TRUE : null)
                 .build();
         return gitLab().commits().listStatuses(project.id(), sha(), filter).stream()
@@ -287,7 +289,7 @@ public final class Commit {
      */
     public Stream<MergeRequest> mergeRequests() throws IOException {
         return gitLab().commits().listMergeRequests(project.id(), sha()).stream()
-                .map(listed -> Lookups.find(() -> project.mergeRequest(requireNonNull(listed.iid(), "iid"))))
+                .map(listed -> IoUtils.uncheckedIo(() -> project.mergeRequest(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
 
@@ -325,8 +327,7 @@ public final class Commit {
 
     private Commit reload(final GitLabCommit created) throws IOException {
         final String createdSha = requireNonNull(created.id(), "id");
-        return project.commit(createdSha)
-                .orElseThrow(() -> new IllegalStateException("Commit " + createdSha + " is gone"));
+        return requirePresent(project.commit(createdSha), "Commit " + createdSha);
     }
 
     private GitLab gitLab() {

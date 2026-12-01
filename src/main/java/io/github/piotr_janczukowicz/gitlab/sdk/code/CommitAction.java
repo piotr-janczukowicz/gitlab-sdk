@@ -4,7 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.http.MultipartFormData;
-import java.util.Base64;
+import io.github.piotr_janczukowicz.util.EncodingUtils;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -77,6 +77,6 @@ final class CommitAction {
     }
 
     private static String encoded(final byte[] content) {
-        return Base64.getEncoder().encodeToString(requireNonNull(content, CONTENT));
+        return EncodingUtils.encodeBase64(requireNonNull(content, CONTENT));
     }
 }

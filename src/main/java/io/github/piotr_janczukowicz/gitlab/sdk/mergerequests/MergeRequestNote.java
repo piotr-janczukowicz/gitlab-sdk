@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.mergerequests;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -142,11 +143,12 @@ public final class MergeRequestNote {
      * @throws IOException if the transport fails
      */
     public MergeRequestNote refresh() throws IOException {
-        return gitLab().notes()
-                .project()
-                .getRequestsNotes(mergeRequest.project().id(), mergeRequest.iid(), id())
-                .map(loaded -> new MergeRequestNote(mergeRequest, loaded))
-                .orElseThrow(() -> new IllegalStateException("Note " + id() + " is gone"));
+        return requirePresent(
+                gitLab().notes()
+                        .project()
+                        .getRequestsNotes(mergeRequest.project().id(), mergeRequest.iid(), id())
+                        .map(loaded -> new MergeRequestNote(mergeRequest, loaded)),
+                "Note " + id());
     }
 
     /**

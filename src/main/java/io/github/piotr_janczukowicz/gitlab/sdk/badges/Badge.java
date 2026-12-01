@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.badges;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -121,7 +122,7 @@ public final class Badge {
      * @throws IOException if the transport fails
      */
     public Badge refresh() throws IOException {
-        return project.badge(id()).orElseThrow(() -> new IllegalStateException("Badge " + id() + " is gone"));
+        return requirePresent(project.badge(id()), "Badge " + id());
     }
 
     /**

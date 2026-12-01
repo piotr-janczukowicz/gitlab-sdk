@@ -1,9 +1,9 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.FILTER;
-import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.IS_GONE;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.NAME;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadRunners;
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
@@ -128,7 +128,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.environments.DeploymentStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.Environment;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.FileForms;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.RepositoryRequests;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.TokenRequests;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
@@ -163,6 +162,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.webhooks.Webhook;
 import io.github.piotr_janczukowicz.gitlab.sdk.webhooks.WebhookEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.wikis.Wiki;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
@@ -237,7 +237,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Project refresh() throws IOException {
-        return find().orElseThrow(() -> new IllegalStateException("Project " + id + IS_GONE));
+        return requirePresent(find(), "Project " + id);
     }
 
     /**
@@ -348,7 +348,7 @@ public final class Project {
     public Stream<Project> forks() throws IOException {
         return sdk.gitLab().projectforks().list(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
-                .flatMap(forkId -> Lookups.find(() -> sdk.project(forkId).find()).stream());
+                .flatMap(forkId -> IoUtils.uncheckedIo(() -> sdk.project(forkId).find()).stream());
     }
 
     /**
@@ -782,7 +782,7 @@ public final class Project {
      */
     public Stream<MergeRequest> mergeRequests(final GitLabProjectMergeRequestsListFilter filter) throws IOException {
         return sdk.gitLab().mergerequests().project().list(id, filter).stream()
-                .map(listed -> Lookups.find(() -> mergeRequest(requireNonNull(listed.iid(), "iid"))))
+                .map(listed -> IoUtils.uncheckedIo(() -> mergeRequest(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
 
@@ -883,7 +883,7 @@ public final class Project {
     public Pipeline createPipeline(final GitLabProjectPipelinesCreatePayload payload) throws IOException {
         final long created =
                 requireNonNull(sdk.gitLab().pipelines().create(id, payload).id(), "id");
-        return pipeline(created).orElseThrow(() -> new IllegalStateException("Pipeline " + created + " is gone"));
+        return requirePresent(pipeline(created), "Pipeline " + created);
     }
 
     /**
@@ -1119,7 +1119,7 @@ public final class Project {
     public RepositoryFile createFile(final String path, final String content, final String message, final String branch)
             throws IOException {
         sdk.gitLab().repositoryfiles().create(id, path, FileForms.of(branch, content, message));
-        return file(path, branch).orElseThrow(() -> new IllegalStateException("File " + path + IS_GONE));
+        return requirePresent(file(path, branch), "File " + path);
     }
 
     /**
@@ -1141,7 +1141,7 @@ public final class Project {
     public RepositoryFile createFile(final String path, final byte[] content, final String message, final String branch)
             throws IOException {
         sdk.gitLab().repositoryfiles().create(id, path, FileForms.of(branch, content, message));
-        return file(path, branch).orElseThrow(() -> new IllegalStateException("File " + path + IS_GONE));
+        return requirePresent(file(path, branch), "File " + path);
     }
 
     /**
@@ -1197,7 +1197,7 @@ public final class Project {
      */
     public Stream<Commit> commits() throws IOException {
         return sdk.gitLab().commits().list(id).stream()
-                .map(listed -> Lookups.find(() -> commit(requireNonNull(listed.id(), "id"))))
+                .map(listed -> IoUtils.uncheckedIo(() -> commit(requireNonNull(listed.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 
@@ -1215,7 +1215,7 @@ public final class Project {
      */
     public Stream<Commit> commits(final GitLabProjectCommitsListFilter filter) throws IOException {
         return sdk.gitLab().commits().list(id, requireNonNull(filter, FILTER)).stream()
-                .map(listed -> Lookups.find(() -> commit(requireNonNull(listed.id(), "id"))))
+                .map(listed -> IoUtils.uncheckedIo(() -> commit(requireNonNull(listed.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 
@@ -1525,7 +1525,7 @@ public final class Project {
      */
     public DeployKey enableDeployKey(final long keyId) throws IOException {
         sdk.gitLab().deploykeys().project().enable(id, keyId);
-        return deployKey(keyId).orElseThrow(() -> new IllegalStateException("Deploy key " + keyId + IS_GONE));
+        return requirePresent(deployKey(keyId), "Deploy key " + keyId);
     }
 
     /**
@@ -2919,16 +2919,16 @@ public final class Project {
 
     private Project loadById(final @Nullable Long newId) throws IOException {
         final String loadId = String.valueOf(requireNonNull(newId, "id"));
-        return sdk.project(loadId).find().orElseThrow(() -> new IllegalStateException("Project " + loadId + IS_GONE));
+        return requirePresent(sdk.project(loadId).find(), "Project " + loadId);
     }
 
     private Stream<Pipeline> loadPipelines(final Stream<GitLabCiPipelineBasic> listed) {
-        return listed.map(item -> Lookups.find(() -> pipeline(requireNonNull(item.id(), "id"))))
+        return listed.map(item -> IoUtils.uncheckedIo(() -> pipeline(requireNonNull(item.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 
     private Stream<Deployment> loadDeployments(final Stream<GitLabDeployment> listed) {
-        return listed.map(item -> Lookups.find(() -> deployment(requireNonNull(item.id(), "id"))))
+        return listed.map(item -> IoUtils.uncheckedIo(() -> deployment(requireNonNull(item.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 
@@ -2937,7 +2937,7 @@ public final class Project {
     }
 
     private Optional<PipelineSchedule> loadSchedule(final GitLabCiPipelineSchedule listed) {
-        return Lookups.find(() -> pipelineSchedule(requireNonNull(listed.id(), "id")));
+        return IoUtils.uncheckedIo(() -> pipelineSchedule(requireNonNull(listed.id(), "id")));
     }
 
     private Member createMember(final @Nullable Long userId, final @Nullable String username, final AccessLevel level)

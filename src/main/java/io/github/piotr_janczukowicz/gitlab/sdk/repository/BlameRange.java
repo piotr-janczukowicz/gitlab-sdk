@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabBlameRange;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabBlameRangeCommit;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 
 /**
@@ -40,7 +41,7 @@ public final class BlameRange {
      */
     public List<String> lines() {
         final List<String> lines = response.lines();
-        return lines == null ? List.of() : List.copyOf(lines);
+        return ListUtils.copyNonNull(lines);
     }
 
     /**

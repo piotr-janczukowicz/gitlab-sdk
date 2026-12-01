@@ -2,13 +2,11 @@ package io.github.piotr_janczukowicz.gitlab.sdk.deploy;
 
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployToken;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenWithToken;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 
 /** Values and conversions shared by the classes of the deploy package. */
 final class DeployValues {
-
-    /** The end of the message of a {@code refresh()} that finds the object gone. */
-    static final String IS_GONE = " is gone";
 
     private DeployValues() {
         throw new UnsupportedOperationException("Utility class");
@@ -19,8 +17,7 @@ final class DeployValues {
     }
 
     static List<String> scopeNames(final GitLabDeployToken response) {
-        final List<String> names = response.scopes();
-        return names == null ? List.of() : List.copyOf(names);
+        return ListUtils.copyNonNull(response.scopes());
     }
 
     static GitLabDeployToken withoutSecret(final GitLabDeployTokenWithToken created) {

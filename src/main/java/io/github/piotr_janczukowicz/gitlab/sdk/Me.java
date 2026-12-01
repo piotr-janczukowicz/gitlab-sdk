@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -44,7 +45,7 @@ public final class Me {
      */
     public User profile() throws IOException {
         final long id = sdk.currentUserId();
-        return sdk.user(id).orElseThrow(() -> new IllegalStateException("User " + id + " is gone"));
+        return requirePresent(sdk.user(id), "User " + id);
     }
 
     /**

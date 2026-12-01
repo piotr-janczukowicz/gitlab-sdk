@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.protection;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -93,8 +94,7 @@ public final class ProtectedTag {
      * @throws IOException if the transport fails
      */
     public ProtectedTag refresh() throws IOException {
-        return project.protectedTag(name())
-                .orElseThrow(() -> new IllegalStateException("Protected tag " + name() + " is gone"));
+        return requirePresent(project.protectedTag(name()), "Protected tag " + name());
     }
 
     /**

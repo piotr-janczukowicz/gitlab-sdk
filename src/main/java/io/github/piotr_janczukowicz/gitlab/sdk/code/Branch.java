@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.code;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -113,7 +114,7 @@ public final class Branch {
      * @throws IOException if the transport fails
      */
     public Branch refresh() throws IOException {
-        return project.branch(name()).orElseThrow(() -> new IllegalStateException("Branch " + name() + " is gone"));
+        return requirePresent(project.branch(name()), "Branch " + name());
     }
 
     /**

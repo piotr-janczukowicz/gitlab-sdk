@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.reactions;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAwardEmoji;
@@ -124,10 +125,8 @@ public final class Reaction {
      * @throws IOException if the transport fails
      */
     public Reaction refresh() throws IOException {
-        return target.loader()
-                .load(id())
-                .map(loaded -> new Reaction(target, loaded))
-                .orElseThrow(() -> new IllegalStateException("Reaction " + id() + " is gone"));
+        return requirePresent(
+                target.loader().load(id()).map(loaded -> new Reaction(target, loaded)), "Reaction " + id());
     }
 
     /**

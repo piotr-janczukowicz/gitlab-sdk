@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.registry;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabContainerRegistryTagDetails;
@@ -85,7 +86,7 @@ public final class RegistryTag {
      */
     public RegistryTag refresh() throws IOException {
         final String tagName = name();
-        return repository.tag(tagName).orElseThrow(() -> new IllegalStateException("Tag " + tagName + " is gone"));
+        return requirePresent(repository.tag(tagName), "Tag " + tagName);
     }
 
     /**

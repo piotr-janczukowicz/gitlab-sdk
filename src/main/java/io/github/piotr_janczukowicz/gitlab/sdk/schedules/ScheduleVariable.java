@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.schedules;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
@@ -108,7 +109,7 @@ public final class ScheduleVariable {
      * @throws IOException if the transport fails
      */
     public ScheduleVariable refresh() throws IOException {
-        return schedule.variable(key()).orElseThrow(() -> new IllegalStateException("Variable " + key() + " is gone"));
+        return requirePresent(schedule.variable(key()), "Variable " + key());
     }
 
     /**

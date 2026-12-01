@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -63,6 +64,6 @@ public final class GroupDraft {
     public Group send() throws IOException {
         final String created = String.valueOf(
                 requireNonNull(sdk.gitLab().groups().create(form.build()).id(), "id"));
-        return sdk.group(created).find().orElseThrow(() -> new IllegalStateException("Group " + created + " is gone"));
+        return requirePresent(sdk.group(created).find(), "Group " + created);
     }
 }

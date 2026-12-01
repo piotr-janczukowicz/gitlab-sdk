@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.runners;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -176,7 +177,7 @@ public final class Runner {
      */
     public Runner refresh() throws IOException {
         final long runnerId = id();
-        return sdk.runner(runnerId).orElseThrow(() -> new IllegalStateException("Runner " + runnerId + " is gone"));
+        return requirePresent(sdk.runner(runnerId), "Runner " + runnerId);
     }
 
     /**

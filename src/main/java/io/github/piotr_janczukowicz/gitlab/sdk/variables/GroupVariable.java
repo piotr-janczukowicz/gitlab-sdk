@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.variables;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -164,7 +165,7 @@ public final class GroupVariable {
      * @throws IOException if the transport fails
      */
     public GroupVariable refresh() throws IOException {
-        return group.variable(key()).orElseThrow(() -> new IllegalStateException("Variable " + key() + " is gone"));
+        return requirePresent(group.variable(key()), "Variable " + key());
     }
 
     /**

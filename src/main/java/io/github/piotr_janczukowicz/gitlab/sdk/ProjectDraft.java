@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -100,8 +101,6 @@ public final class ProjectDraft {
     public Project send() throws IOException {
         final String created = String.valueOf(requireNonNull(
                 sdk.gitLab().projects().project().create(form.build()).id(), "id"));
-        return sdk.project(created)
-                .find()
-                .orElseThrow(() -> new IllegalStateException("Project " + created + " is gone"));
+        return requirePresent(sdk.project(created).find(), "Project " + created);
     }
 }

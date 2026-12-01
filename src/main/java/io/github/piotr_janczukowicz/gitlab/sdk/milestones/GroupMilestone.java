@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.milestones;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -9,9 +10,9 @@ import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupM
 import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesUpdateStateEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -177,7 +178,7 @@ public final class GroupMilestone {
      */
     public Stream<Issue> issues() throws IOException {
         return gitLab().groupmilestones().listIssues(group.id(), id()).stream()
-                .flatMap(listed -> Lookups.find(() -> loadIssue(listed.projectId(), listed.iid())).stream());
+                .flatMap(listed -> IoUtils.uncheckedIo(() -> loadIssue(listed.projectId(), listed.iid())).stream());
     }
 
     /**
@@ -193,7 +194,8 @@ public final class GroupMilestone {
      */
     public Stream<MergeRequest> mergeRequests() throws IOException {
         return gitLab().groupmilestones().listMergeRequests(group.id(), id()).stream()
-                .flatMap(listed -> Lookups.find(() -> loadMergeRequest(listed.projectId(), listed.iid())).stream());
+                .flatMap(listed ->
+                        IoUtils.uncheckedIo(() -> loadMergeRequest(listed.projectId(), listed.iid())).stream());
     }
 
     /**
@@ -213,8 +215,7 @@ public final class GroupMilestone {
      * @throws IOException if the transport fails
      */
     public GroupMilestone refresh() throws IOException {
-        return group.milestone(id())
-                .orElseThrow(() -> new IllegalStateException("Group milestone " + id() + " is gone"));
+        return requirePresent(group.milestone(id()), "Group milestone " + id());
     }
 
     /**

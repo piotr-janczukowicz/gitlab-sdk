@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestApprovalState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestApprovalStateRule;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 
 /**
@@ -55,7 +56,7 @@ public final class ApprovalState {
      */
     public List<GitLabMergeRequestApprovalStateRule> rules() {
         final List<GitLabMergeRequestApprovalStateRule> rules = response.rules();
-        return rules == null ? List.of() : List.copyOf(rules);
+        return ListUtils.copyNonNull(rules);
     }
 
     /**

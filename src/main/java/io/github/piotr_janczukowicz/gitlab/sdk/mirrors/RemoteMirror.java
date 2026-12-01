@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.mirrors;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -208,8 +209,7 @@ public final class RemoteMirror {
      * @throws IOException if the transport fails
      */
     public RemoteMirror refresh() throws IOException {
-        return project.remoteMirror(id())
-                .orElseThrow(() -> new IllegalStateException("Remote mirror " + id() + " is gone"));
+        return requirePresent(project.remoteMirror(id()), "Remote mirror " + id());
     }
 
     /**

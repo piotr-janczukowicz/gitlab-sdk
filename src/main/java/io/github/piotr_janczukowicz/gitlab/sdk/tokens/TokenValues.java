@@ -5,22 +5,19 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenResourceType;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import java.util.Optional;
 
 /** Values and conversions shared by the classes of the tokens package. */
 final class TokenValues {
 
-    /** The end of the message of a {@code refresh()} that finds the object gone. */
-    static final String IS_GONE = " is gone";
-
     private TokenValues() {
         throw new UnsupportedOperationException("Utility class");
     }
 
     static List<String> scopeNames(final GitLabResourceAccessToken response) {
-        final List<String> names = response.scopes();
-        return names == null ? List.of() : List.copyOf(names);
+        return ListUtils.copyNonNull(response.scopes());
     }
 
     static List<AccessTokenScope> scopes(final GitLabResourceAccessToken response) {

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.members;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -145,7 +146,7 @@ public final class GroupMember {
                         .getAll(group.id(), userId())
                         .map(found -> new GroupMember(group, found, true))
                 : group.member(userId());
-        return loaded.orElseThrow(() -> new IllegalStateException("Member " + userId() + " is gone"));
+        return requirePresent(loaded, "Member " + userId());
     }
 
     /**

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.mirrors;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -170,7 +171,7 @@ public final class PullMirror {
      * @throws IOException if the transport fails
      */
     public PullMirror refresh() throws IOException {
-        return project.pullMirror().orElseThrow(() -> new IllegalStateException("The pull mirror is gone"));
+        return requirePresent(project.pullMirror(), "The pull mirror");
     }
 
     /**

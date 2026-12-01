@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
 
 import static io.github.piotr_janczukowicz.gitlab.sdk.internal.FrozenValues.frozenMap;
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
@@ -117,7 +118,7 @@ public final class WikiPage {
      */
     public WikiPage refresh() throws IOException {
         final String slug = slug();
-        return wiki.find(slug).orElseThrow(() -> new IllegalStateException("Wiki page " + slug + " is gone"));
+        return requirePresent(wiki.find(slug), "Wiki page " + slug);
     }
 
     /**

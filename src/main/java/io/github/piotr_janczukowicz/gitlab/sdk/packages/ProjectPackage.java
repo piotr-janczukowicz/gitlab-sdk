@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.packages;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -169,10 +170,11 @@ public final class ProjectPackage {
     public ProjectPackage refresh() throws IOException {
         final long packageId = id();
         final String key = address();
-        return gitLab().packages()
-                .get(key, packageId)
-                .map(loaded -> new ProjectPackage(sdk, owner, projectKey, loaded))
-                .orElseThrow(() -> new IllegalStateException("Package " + packageId + " is gone"));
+        return requirePresent(
+                gitLab().packages()
+                        .get(key, packageId)
+                        .map(loaded -> new ProjectPackage(sdk, owner, projectKey, loaded)),
+                "Package " + packageId);
     }
 
     /**

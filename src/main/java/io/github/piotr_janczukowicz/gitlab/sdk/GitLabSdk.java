@@ -20,11 +20,11 @@ import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersListFilterBuilde
 import io.github.piotr_janczukowicz.gitlab.client.GitLabCaller;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabClient;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
 import io.github.piotr_janczukowicz.gitlab.sdk.runners.Runner;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.PersonalSnippets;
+import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -366,8 +366,8 @@ public final class GitLabSdk {
      * @return the merge requests
      */
     Stream<MergeRequest> loadMergeRequests(final Stream<GitLabMergeRequestBasic> listed) {
-        return listed.map(summary ->
-                        Lookups.find(() -> project(String.valueOf(requireNonNull(summary.projectId(), "projectId")))
+        return listed.map(summary -> IoUtils.uncheckedIo(
+                        () -> project(String.valueOf(requireNonNull(summary.projectId(), "projectId")))
                                 .mergeRequest(requireNonNull(summary.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
@@ -380,7 +380,8 @@ public final class GitLabSdk {
      */
     Stream<Project> loadedProjects(final Stream<GitLabProjectWithAccess> listed) {
         return listed.map(item -> String.valueOf(requireNonNull(item.id(), "id")))
-                .flatMap(projectId -> Lookups.find(() -> project(projectId).find()).stream());
+                .flatMap(projectId ->
+                        IoUtils.uncheckedIo(() -> project(projectId).find()).stream());
     }
 
     /**
@@ -391,7 +392,7 @@ public final class GitLabSdk {
      */
     Stream<Group> loadedGroups(final Stream<GitLabGroup> listed) {
         return listed.map(item -> String.valueOf(requireNonNull(item.id(), "id")))
-                .flatMap(groupId -> Lookups.find(() -> group(groupId).find()).stream());
+                .flatMap(groupId -> IoUtils.uncheckedIo(() -> group(groupId).find()).stream());
     }
 
     /**
@@ -402,7 +403,7 @@ public final class GitLabSdk {
      */
     Stream<User> loadedUsers(final Stream<GitLabUserBasic> listed) {
         return listed.map(item -> requireNonNull(item.id(), "id"))
-                .flatMap(userId -> Lookups.find(() -> user(userId)).stream());
+                .flatMap(userId -> IoUtils.uncheckedIo(() -> user(userId)).stream());
     }
 
     /**

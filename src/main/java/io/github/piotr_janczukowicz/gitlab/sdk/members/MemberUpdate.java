@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import io.github.piotr_janczukowicz.json.OptionalNull;
+import io.github.piotr_janczukowicz.util.DateTimeUtils;
 import java.io.IOException;
 import java.time.LocalDate;
 
@@ -52,7 +53,7 @@ public final class MemberUpdate {
      * @throws NullPointerException if {@code date} is {@code null}
      */
     public MemberUpdate expiresAt(final LocalDate date) {
-        payload.expiresAt(OptionalNull.of(MemberValues.startOfDayUtc(date)));
+        payload.expiresAt(OptionalNull.of(DateTimeUtils.startOfDayUtc(date)));
         return changed();
     }
 

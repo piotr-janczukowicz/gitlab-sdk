@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.schedules;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -126,8 +127,7 @@ public final class PipelineTrigger {
      * @throws IOException if the transport fails
      */
     public PipelineTrigger refresh() throws IOException {
-        return project.pipelineTrigger(id())
-                .orElseThrow(() -> new IllegalStateException("Pipeline trigger " + id() + " is gone"));
+        return requirePresent(project.pipelineTrigger(id()), "Pipeline trigger " + id());
     }
 
     /**

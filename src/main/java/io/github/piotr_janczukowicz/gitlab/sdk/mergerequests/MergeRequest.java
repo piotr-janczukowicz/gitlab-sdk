@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.mergerequests;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNegative;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
@@ -44,10 +45,11 @@ import io.github.piotr_janczukowicz.gitlab.sdk.ci.Pipeline;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
 import io.github.piotr_janczukowicz.gitlab.sdk.discussions.MergeRequestDiscussion;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.TimeStats;
 import io.github.piotr_janczukowicz.gitlab.sdk.reactions.Reaction;
+import io.github.piotr_janczukowicz.util.IoUtils;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
@@ -163,7 +165,7 @@ public final class MergeRequest {
      */
     public List<String> labels() {
         final List<String> labels = response.labels();
-        return labels == null ? List.of() : List.copyOf(labels);
+        return ListUtils.copyNonNull(labels);
     }
 
     /**
@@ -500,8 +502,8 @@ public final class MergeRequest {
      */
     public Stream<Pipeline> pipelines() throws IOException {
         return gitLab().mergerequests().project().listPipelines(project.id(), iid()).stream()
-                .map(listed ->
-                        Lookups.find(() -> projectOf(listed.projectId()).pipeline(requireNonNull(listed.id(), "id"))))
+                .map(listed -> IoUtils.uncheckedIo(
+                        () -> projectOf(listed.projectId()).pipeline(requireNonNull(listed.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 
@@ -517,7 +519,7 @@ public final class MergeRequest {
      */
     public Stream<Commit> commits() throws IOException {
         return gitLab().mergerequests().project().listCommits(project.id(), iid()).stream()
-                .map(listed -> Lookups.find(() -> project.commit(requireNonNull(listed.id(), "id"))))
+                .map(listed -> IoUtils.uncheckedIo(() -> project.commit(requireNonNull(listed.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 
@@ -594,9 +596,7 @@ public final class MergeRequest {
                         GitLabProjectMergeRequestsCreatePipelinePayloadBuilder.builder()
                                 .build());
         final long pipelineId = requireNonNull(created.id(), "id");
-        return projectOf(created.projectId())
-                .pipeline(pipelineId)
-                .orElseThrow(() -> new IllegalStateException("Pipeline " + pipelineId + " is gone"));
+        return requirePresent(projectOf(created.projectId()).pipeline(pipelineId), "Pipeline " + pipelineId);
     }
 
     /**
@@ -684,8 +684,8 @@ public final class MergeRequest {
         return gitLab().mergerequests().project().listClosesIssues(project.id(), iid()).stream()
                 .filter(GitLabIssueBasic.class::isInstance)
                 .map(GitLabIssueBasic.class::cast)
-                .map(listed ->
-                        Lookups.find(() -> projectOf(listed.projectId()).issue(requireNonNull(listed.iid(), "iid"))))
+                .map(listed -> IoUtils.uncheckedIo(
+                        () -> projectOf(listed.projectId()).issue(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
 
@@ -897,8 +897,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public MergeRequest refresh() throws IOException {
-        return project.mergeRequest(iid())
-                .orElseThrow(() -> new IllegalStateException("Merge request " + iid() + " is gone"));
+        return requirePresent(project.mergeRequest(iid()), "Merge request " + iid());
     }
 
     /**

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.tokens;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -190,8 +191,7 @@ public final class GroupAccessToken {
      * @throws IOException if the transport fails
      */
     public GroupAccessToken refresh() throws IOException {
-        return group.accessToken(id())
-                .orElseThrow(() -> new IllegalStateException("Access token " + id() + TokenValues.IS_GONE));
+        return requirePresent(group.accessToken(id()), "Access token " + id());
     }
 
     /**

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.deploy;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -105,8 +106,7 @@ public final class DeployKey {
      * @throws IOException if the transport fails
      */
     public DeployKey refresh() throws IOException {
-        return project.deployKey(id())
-                .orElseThrow(() -> new IllegalStateException("Deploy key " + id() + DeployValues.IS_GONE));
+        return requirePresent(project.deployKey(id()), "Deploy key " + id());
     }
 
     /**

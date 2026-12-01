@@ -10,7 +10,9 @@ import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccess
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenResourceType;
+import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.lang.reflect.Constructor;
 import org.junit.jupiter.api.Test;
@@ -68,5 +70,27 @@ class TokenValuesTest {
         final String text = TokenValues.describe("CreatedAccessToken", created(8L, "ci"));
 
         assertThat(text).isEqualTo("CreatedAccessToken[id=8, name=ci, token=<redacted>]");
+    }
+
+    @Test
+    void level_shouldBeEmpty_whenAccessLevelIsUnrecognized() {
+        final GitLabResourceAccessToken response = GitLabResourceAccessTokenBuilder.builder()
+                .id(8L)
+                .name("ci")
+                .accessLevel(GitLabResourceAccessTokenAccessLevel.UNRECOGNIZED)
+                .build();
+
+        assertThat(TokenValues.level(response)).isEmpty();
+    }
+
+    @Test
+    void level_shouldReturnTheLevel_whenAccessLevelIsKnown() {
+        final GitLabResourceAccessToken response = GitLabResourceAccessTokenBuilder.builder()
+                .id(8L)
+                .name("ci")
+                .accessLevel(GitLabResourceAccessTokenAccessLevel.DEVELOPER)
+                .build();
+
+        assertThat(TokenValues.level(response)).contains(AccessLevel.DEVELOPER);
     }
 }

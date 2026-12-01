@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.code;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -13,16 +14,12 @@ import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.RepositoryRequests;
 import io.github.piotr_janczukowicz.gitlab.sdk.repository.BlameRange;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
+import io.github.piotr_janczukowicz.util.EncodingUtils;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.charset.CharacterCodingException;
-import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.Base64;
 import java.util.Optional;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
@@ -38,7 +35,6 @@ public final class RepositoryFile {
     private static final String BASE64 = "base64";
     private static final String TEXT = "text";
     private static final String FILE = "File ";
-    private static final Pattern LINE_BREAKS = Pattern.compile("[\\r\\n]");
 
     private final Project project;
     private final String ref;
@@ -112,10 +108,11 @@ public final class RepositoryFile {
         }
         final String encoding = response.encoding();
         if (encoding == null || BASE64.equals(encoding)) {
+            final String message = FILE + path() + " has content that is not valid base64";
             try {
-                return Base64.getDecoder().decode(LINE_BREAKS.matcher(content).replaceAll(""));
+                return EncodingUtils.decodeWrappedBase64(content, message);
             } catch (final IllegalArgumentException e) {
-                throw new IllegalStateException(FILE + path() + " has content that is not valid base64", e);
+                throw new IllegalStateException(message, e);
             }
         }
         if (TEXT.equals(encoding)) {
@@ -131,16 +128,8 @@ public final class RepositoryFile {
      * @throws IllegalStateException if the content is not valid UTF-8, or as for {@link #bytes()}
      */
     public String text() {
-        try {
-            return StandardCharsets.UTF_8
-                    .newDecoder()
-                    .onMalformedInput(CodingErrorAction.REPORT)
-                    .onUnmappableCharacter(CodingErrorAction.REPORT)
-                    .decode(ByteBuffer.wrap(bytes()))
-                    .toString();
-        } catch (final CharacterCodingException e) {
-            throw new IllegalStateException(FILE + path() + " is not valid UTF-8 text", e);
-        }
+        return EncodingUtils.decodeUtf8Strict(bytes())
+                .orElseThrow(() -> new IllegalStateException(FILE + path() + " is not valid UTF-8 text"));
     }
 
     /**
@@ -159,7 +148,7 @@ public final class RepositoryFile {
     public RepositoryFile update(final String content, final String message) throws IOException {
         final MultipartFormData form = FileForms.of(ref, content, message);
         gitLab().repositoryfiles().update(project.id(), path(), form);
-        return project.file(path(), ref).orElseThrow(() -> new IllegalStateException(FILE + path() + " is gone"));
+        return requirePresent(project.file(path(), ref), FILE + path());
     }
 
     /**
@@ -178,7 +167,7 @@ public final class RepositoryFile {
     public RepositoryFile update(final byte[] content, final String message) throws IOException {
         final MultipartFormData form = FileForms.of(ref, content, message);
         gitLab().repositoryfiles().update(project.id(), path(), form);
-        return project.file(path(), ref).orElseThrow(() -> new IllegalStateException(FILE + path() + " is gone"));
+        return requirePresent(project.file(path(), ref), FILE + path());
     }
 
     /**

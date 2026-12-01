@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -138,11 +139,12 @@ public final class Note {
      * @throws IOException if the transport fails
      */
     public Note refresh() throws IOException {
-        return gitLab().notes()
-                .project()
-                .getIssuesNotes(issue.project().id(), issue.iid(), id())
-                .map(loaded -> new Note(issue, loaded))
-                .orElseThrow(() -> new IllegalStateException("Note " + id() + " is gone"));
+        return requirePresent(
+                gitLab().notes()
+                        .project()
+                        .getIssuesNotes(issue.project().id(), issue.iid(), id())
+                        .map(loaded -> new Note(issue, loaded)),
+                "Note " + id());
     }
 
     /**

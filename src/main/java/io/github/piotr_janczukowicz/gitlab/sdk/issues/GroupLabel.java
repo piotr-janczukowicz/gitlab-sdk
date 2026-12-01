@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -125,7 +126,7 @@ public final class GroupLabel {
      * @throws IOException if the transport fails
      */
     public GroupLabel refresh() throws IOException {
-        return group.label(name()).orElseThrow(() -> new IllegalStateException("Group label " + name() + " is gone"));
+        return requirePresent(group.label(name()), "Group label " + name());
     }
 
     /**
