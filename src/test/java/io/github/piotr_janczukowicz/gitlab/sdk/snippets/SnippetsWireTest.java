@@ -49,13 +49,13 @@ class SnippetsWireTest {
                                         .fileName("a.rb")
                                         .build())),
                 get(
-                        "PersonalSnippet.content()",
+                        "PersonalSnippet.fetchContent()",
                         PS + "/raw",
-                        sdk -> personalOf(sdk).content()),
+                        sdk -> personalOf(sdk).fetchContent()),
                 get(
-                        "PersonalSnippet.fileContent(ref, path)",
+                        "PersonalSnippet.fetchFileContent(path, ref)",
                         PS + "/files/main/a.rb/raw",
-                        sdk -> personalOf(sdk).fileContent("main", "a.rb")),
+                        sdk -> personalOf(sdk).fetchFileContent("a.rb", "main")),
                 get("PersonalSnippet.refresh()", PS, sdk -> personalOf(sdk).refresh()),
                 delete("PersonalSnippet.delete()", PS, sdk -> personalOf(sdk).delete()),
                 put(
@@ -87,11 +87,11 @@ class SnippetsWireTest {
                                         .content("puts 1")
                                         .fileName("a.rb")
                                         .build())),
-                get("Snippet.content()", S + "/raw", sdk -> projectOf(sdk).content()),
+                get("Snippet.fetchContent()", S + "/raw", sdk -> projectOf(sdk).fetchContent()),
                 get(
-                        "Snippet.fileContent(ref, path)",
+                        "Snippet.fetchFileContent(path, ref)",
                         S + "/files/main/a.rb/raw",
-                        sdk -> projectOf(sdk).fileContent("main", "a.rb")),
+                        sdk -> projectOf(sdk).fetchFileContent("a.rb", "main")),
                 get("Snippet.refresh()", S, sdk -> projectOf(sdk).refresh()),
                 delete("Snippet.delete()", S, sdk -> projectOf(sdk).delete()),
                 put(

@@ -16,21 +16,21 @@ import org.junit.jupiter.api.Test;
 class VariableTypeTest {
 
     @Test
-    void from_shouldMapWireValues_whenDocumented() {
-        assertThat(VariableType.from("env_var")).isEqualTo(VariableType.ENV_VAR);
-        assertThat(VariableType.from("file")).isEqualTo(VariableType.FILE);
+    void of_shouldMapWireValues_whenDocumented() {
+        assertThat(VariableType.of("env_var")).isEqualTo(VariableType.ENV_VAR);
+        assertThat(VariableType.of("file")).isEqualTo(VariableType.FILE);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenUnknown() {
-        assertThatThrownBy(() -> VariableType.from("other"))
+    void of_shouldThrowIllegalArgumentException_whenUnknown() {
+        assertThatThrownBy(() -> VariableType.of("other"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("other");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenNull() {
-        assertThatThrownBy(() -> VariableType.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenNull() {
+        assertThatThrownBy(() -> VariableType.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test

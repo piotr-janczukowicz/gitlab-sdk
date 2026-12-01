@@ -62,7 +62,7 @@ class FileContentEncodingTest {
         when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(file(PATH, TEXT.getBytes(StandardCharsets.UTF_8))));
 
-        final RepositoryFile result = project.createFile(PATH, "dev", TEXT, "Add it");
+        final RepositoryFile result = project.createFile(PATH, TEXT, "Add it", "dev");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
         verify(gitLab.repositoryfiles()).create(eq(ID), eq(PATH), form.capture());

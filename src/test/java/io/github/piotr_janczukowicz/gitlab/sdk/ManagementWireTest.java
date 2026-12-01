@@ -31,9 +31,7 @@ class ManagementWireTest {
                 post(
                         "ProjectDraft.send()",
                         "/projects",
-                        sdk -> sdk.createProject("name")
-                                .description("description")
-                                .send()),
+                        sdk -> sdk.newProject("name").description("description").send()),
                 put(
                         "ProjectUpdate.send()",
                         "/projects/42",
@@ -44,7 +42,7 @@ class ManagementWireTest {
                 post(
                         "GroupDraft.send()",
                         "/groups",
-                        sdk -> sdk.createGroup("name", "path")
+                        sdk -> sdk.newGroup("name", "path")
                                 .description("description")
                                 .send()),
                 put(

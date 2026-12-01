@@ -71,7 +71,7 @@ class GroupSharingTest {
     void transfer_shouldNotFetchFirst_whenGroupIsAlreadyLoaded() throws IOException {
         when(gitLab.groups().get(ID)).thenReturn(Optional.of(loadedGroup(7L, "my-group")));
         when(gitLab.groups().get("7")).thenReturn(Optional.of(loadedGroup(7L, "new-parent/my-group")));
-        final Group loaded = sut.fetch().orElseThrow();
+        final Group loaded = sut.find().orElseThrow();
 
         final Group moved = loaded.transfer(5L);
 

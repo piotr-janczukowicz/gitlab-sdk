@@ -124,7 +124,7 @@ class MergeRequestUpdateTest {
         mergeRequest
                 .update()
                 .squash(true)
-                .removeSourceBranch(true)
+                .removeSourceBranchOnMerge(true)
                 .discussionLocked(true)
                 .allowCollaboration(false)
                 .send();

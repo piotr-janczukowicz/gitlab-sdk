@@ -84,7 +84,7 @@ class EnvironmentsSmokeIT {
     @Test
     void deployment_shouldRoundTrip_whenCreatedUpdatedListedAndDeleted() throws IOException {
         final Project project = ENV.sandbox();
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         assumeTrue(defaultBranch != null, "the sandbox has no default branch (empty repository)");
         SmokeSkips.probe(
                 "the environments of the sandbox",

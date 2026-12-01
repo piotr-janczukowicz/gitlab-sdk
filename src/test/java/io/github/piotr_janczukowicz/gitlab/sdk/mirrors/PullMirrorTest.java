@@ -64,8 +64,8 @@ class PullMirrorTest {
             softly.assertThat(sut.lastUpdateAt()).contains(UPDATED);
             softly.assertThat(sut.lastUpdateStartedAt()).contains(UPDATED.minusSeconds(5));
             softly.assertThat(sut.lastSuccessfulUpdateAt()).contains(UPDATED);
-            softly.assertThat(sut.mirrorTriggerBuilds()).isTrue();
-            softly.assertThat(sut.onlyMirrorProtectedBranches()).isTrue();
+            softly.assertThat(sut.triggersBuilds()).isTrue();
+            softly.assertThat(sut.mirrorsOnlyProtectedBranches()).isTrue();
             softly.assertThat(sut.mirrorOverwritesDivergedBranches()).isTrue();
             softly.assertThat(sut.mirrorBranchRegex()).contains("^release/");
         });
@@ -81,8 +81,8 @@ class PullMirrorTest {
             softly.assertThat(sut.updateStatus()).isEmpty();
             softly.assertThat(sut.lastError()).isEmpty();
             softly.assertThat(sut.lastUpdateAt()).isEmpty();
-            softly.assertThat(sut.mirrorTriggerBuilds()).isFalse();
-            softly.assertThat(sut.onlyMirrorProtectedBranches()).isFalse();
+            softly.assertThat(sut.triggersBuilds()).isFalse();
+            softly.assertThat(sut.mirrorsOnlyProtectedBranches()).isFalse();
             softly.assertThat(sut.mirrorOverwritesDivergedBranches()).isFalse();
             softly.assertThat(sut.mirrorBranchRegex()).isEmpty();
         });

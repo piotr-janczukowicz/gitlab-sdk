@@ -22,7 +22,6 @@ import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetails;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsRunnerType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
-import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.time.Instant;
@@ -79,36 +78,36 @@ class RunnerTest {
             softly.assertThat(sut.isOnline()).isFalse();
             softly.assertThat(sut.version()).isEmpty();
             softly.assertThat(sut.contactedAt()).isEmpty();
-            softly.assertThat(sut.tagList()).isEmpty();
+            softly.assertThat(sut.tags()).isEmpty();
         });
     }
 
     @Test
-    void tagList_shouldKeepOrder_whenListGiven() {
+    void tags_shouldKeepOrder_whenListGiven() {
         final Runner sut = wrap(GitLabCiRunnerDetailsBuilder.builder(runner(7))
                 .tagList(List.of("z", "a", "m"))
                 .build());
 
-        assertThat(sut.tagList()).containsExactly("z", "a", "m");
+        assertThat(sut.tags()).containsExactly("z", "a", "m");
     }
 
     @Test
-    void tagList_shouldBeEmpty_whenListIsEmpty() {
+    void tags_shouldBeEmpty_whenListIsEmpty() {
         final Runner sut = wrap(GitLabCiRunnerDetailsBuilder.builder(runner(7))
                 .tagList(List.of())
                 .build());
 
-        assertThat(sut.tagList()).isEmpty();
+        assertThat(sut.tags()).isEmpty();
     }
 
     @Test
-    void tagList_shouldBeEmpty_whenNull() {
-        assertThat(wrap(runner(7)).tagList()).isEmpty();
+    void tags_shouldBeEmpty_whenNull() {
+        assertThat(wrap(runner(7)).tags()).isEmpty();
     }
 
     @Test
-    void tagList_shouldBeImmutable_whenRead() {
-        final List<String> tags = wrap(fullRunner(7)).tagList();
+    void tags_shouldBeImmutable_whenRead() {
+        final List<String> tags = wrap(fullRunner(7)).tags();
 
         final Throwable thrown = catchThrowable(() -> tags.add("x"));
 
@@ -166,26 +165,6 @@ class RunnerTest {
 
         verify(gitLab.runners().instance()).deleteById(7L);
         verifyNoInteractions(gitLab.runners().project());
-    }
-
-    @Test
-    void disable_shouldCallProjectDelete_whenProjectGiven() throws IOException {
-        final Project project = sdk.project("my-group/demo");
-
-        wrap(runner(7)).disable(project);
-
-        verify(gitLab.runners().project()).delete("my-group/demo", 7L);
-        verifyNoInteractions(gitLab.runners().instance());
-    }
-
-    @Test
-    void disable_shouldThrowNullPointerException_whenProjectIsNull() {
-        final Runner sut = wrap(runner(7));
-
-        final Throwable thrown = catchThrowable(() -> sut.disable(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab);
     }
 
     @Test

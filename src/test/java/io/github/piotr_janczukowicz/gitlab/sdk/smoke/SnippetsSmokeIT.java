@@ -59,10 +59,10 @@ class SnippetsSmokeIT {
         SmokeCleanup.run(
                 () -> {
                     final Optional<Snippet> found = snippets.find(created.id());
-                    final String content = created.content();
+                    final String content = created.fetchContent();
                     final String fileContent = fileContentOnMain(created, "dir/second.rb");
                     final Snippet updated = created.update()
-                            .addFile("third.txt", "third")
+                            .createFile("third.txt", "third")
                             .moveFile("first.txt", "moved/first.txt")
                             .deleteFile("dir/second.rb")
                             .send();
@@ -112,7 +112,7 @@ class SnippetsSmokeIT {
      */
     private static @Nullable String fileContentOnMain(final Snippet snippet, final String path) throws IOException {
         try {
-            return snippet.fileContent("main", path);
+            return snippet.fetchFileContent(path, "main");
         } catch (final GitLabNotFoundException e) {
             return null;
         }

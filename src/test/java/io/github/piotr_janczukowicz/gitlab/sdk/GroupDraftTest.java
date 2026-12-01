@@ -45,7 +45,7 @@ class GroupDraftTest {
         final GitLabGroupDetail loaded = loadedGroup(9L, "team");
         when(gitLab.groups().get("9")).thenReturn(Optional.of(loaded));
 
-        final Group created = sdk.createGroup("Team", "team").send();
+        final Group created = sdk.newGroup("Team", "team").send();
 
         assertSoftly(softly -> {
             softly.assertThat(created.id()).isEqualTo("9");
@@ -57,7 +57,7 @@ class GroupDraftTest {
     void send_shouldSendNameAndPathOnly_whenNothingElseIsSet() throws IOException {
         coreAnswers();
 
-        sdk.createGroup("Zespół", "team").send();
+        sdk.newGroup("Zespół", "team").send();
 
         assertThat(sentBody())
                 .contains("name=\"name\"")
@@ -73,7 +73,7 @@ class GroupDraftTest {
     void send_shouldSendParentId_whenSet() throws IOException {
         coreAnswers();
 
-        sdk.createGroup("Team", "team")
+        sdk.newGroup("Team", "team")
                 .parentId(5L)
                 .description("d")
                 .visibility(Visibility.PRIVATE)
@@ -93,21 +93,21 @@ class GroupDraftTest {
         when(gitLab.groups().get("9")).thenReturn(Optional.empty());
 
         final Throwable thrown =
-                catchThrowable(() -> sdk.createGroup("Team", "team").send());
+                catchThrowable(() -> sdk.newGroup("Team", "team").send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("9");
     }
 
     @Test
-    void createGroup_shouldThrowIllegalArgumentException_whenPathIsBlank() {
-        final Throwable thrown = catchThrowable(() -> sdk.createGroup("Team", " "));
+    void newGroup_shouldThrowIllegalArgumentException_whenPathIsBlank() {
+        final Throwable thrown = catchThrowable(() -> sdk.newGroup("Team", " "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
-    void createGroup_shouldThrowNullPointerException_whenNameIsNull() {
-        final Throwable thrown = catchThrowable(() -> sdk.createGroup(null, "team"));
+    void newGroup_shouldThrowNullPointerException_whenNameIsNull() {
+        final Throwable thrown = catchThrowable(() -> sdk.newGroup(null, "team"));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

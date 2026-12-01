@@ -16,26 +16,26 @@ import org.junit.jupiter.api.Test;
 class SnippetVisibilityTest {
 
     @Test
-    void from_shouldMapWireValues_whenDocumented() {
-        assertThat(SnippetVisibility.from("private")).isEqualTo(SnippetVisibility.PRIVATE);
-        assertThat(SnippetVisibility.from("internal")).isEqualTo(SnippetVisibility.INTERNAL);
-        assertThat(SnippetVisibility.from("public")).isEqualTo(SnippetVisibility.PUBLIC);
+    void of_shouldMapWireValues_whenDocumented() {
+        assertThat(SnippetVisibility.of("private")).isEqualTo(SnippetVisibility.PRIVATE);
+        assertThat(SnippetVisibility.of("internal")).isEqualTo(SnippetVisibility.INTERNAL);
+        assertThat(SnippetVisibility.of("public")).isEqualTo(SnippetVisibility.PUBLIC);
     }
 
     @Test
     void visibility_shouldThrowIllegalArgumentException_whenUnknown() {
-        assertThatThrownBy(() -> SnippetVisibility.from("secret"))
+        assertThatThrownBy(() -> SnippetVisibility.of("secret"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("secret");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> SnippetVisibility.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> SnippetVisibility.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test
-    void from_shouldMapEveryCoreVisibility_whenLoopingFourCoreEnums() {
+    void of_shouldMapEveryCoreVisibility_whenLoopingFourCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectProjectSnippetsCreateVisibility each :
                 GitLabProjectProjectSnippetsCreateVisibility.values()) {
@@ -53,7 +53,7 @@ class SnippetVisibilityTest {
         }
 
         for (final String wireValue : wireValues) {
-            assertThat(SnippetVisibility.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(SnippetVisibility.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(wireValues).hasSize(4 * SnippetVisibility.values().length);
     }

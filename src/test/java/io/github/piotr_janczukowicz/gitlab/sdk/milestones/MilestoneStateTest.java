@@ -14,33 +14,33 @@ import org.junit.jupiter.api.Test;
 class MilestoneStateTest {
 
     @Test
-    void from_shouldMapWireValues_whenActiveOrClosed() {
-        assertThat(MilestoneState.from("active")).isEqualTo(MilestoneState.ACTIVE);
-        assertThat(MilestoneState.from("closed")).isEqualTo(MilestoneState.CLOSED);
+    void of_shouldMapWireValues_whenActiveOrClosed() {
+        assertThat(MilestoneState.of("active")).isEqualTo(MilestoneState.ACTIVE);
+        assertThat(MilestoneState.of("closed")).isEqualTo(MilestoneState.CLOSED);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> MilestoneState.from("opened"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> MilestoneState.of("opened"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("opened");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> MilestoneState.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> MilestoneState.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test
     void value_shouldRoundTripThroughFrom_whenEveryConstant() {
         for (final MilestoneState each : MilestoneState.values()) {
-            assertThat(MilestoneState.from(each.value())).isEqualTo(each);
+            assertThat(MilestoneState.of(each.value())).isEqualTo(each);
         }
-        assertThat(MilestoneState.from("active").value()).isEqualTo("active");
+        assertThat(MilestoneState.of("active").value()).isEqualTo("active");
     }
 
     @Test
-    void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
+    void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectProjectMilestonesListState each : GitLabProjectProjectMilestonesListState.values()) {
             if (!"all".equals(each.value())) {
@@ -54,7 +54,7 @@ class MilestoneStateTest {
         }
 
         for (final String wireValue : wireValues) {
-            assertThat(MilestoneState.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(MilestoneState.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(wireValues).hasSize(2 * MilestoneState.values().length);
     }

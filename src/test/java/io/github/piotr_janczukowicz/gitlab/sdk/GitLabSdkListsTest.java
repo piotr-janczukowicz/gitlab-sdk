@@ -20,8 +20,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccess;
@@ -130,36 +128,6 @@ class GitLabSdkListsTest {
         final Throwable thrown = catchThrowable(() -> sut.projects(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-    }
-
-    @Test
-    void userProjects_shouldListByUserIdAndLoadEach_whenListed() throws IOException {
-        final GitLabInstanceProjectsListFilter filter =
-                GitLabInstanceProjectsListFilterBuilder.builder().owned(true).build();
-        when(gitLab.projects().instance().list("7", filter).stream()).thenReturn(Stream.of(listedProject(3L)));
-        when(gitLab.projects().project().get("3")).thenReturn(Optional.of(loadedProject(3L, "three")));
-
-        final List<Project> projects = sut.userProjects(7L, filter).toList();
-
-        assertThat(projects).extracting(Project::id).containsExactly("3");
-    }
-
-    @Test
-    void userProjects_shouldThrowNullPointerException_whenFilterIsNull() {
-        final Throwable thrown = catchThrowable(() -> sut.userProjects(7L, null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class);
-    }
-
-    @Test
-    void starredProjects_shouldListByUserIdAndLoadEach_whenListed() throws IOException {
-        when(gitLab.projects().instance().listUsersStarredProjects("7").stream())
-                .thenReturn(Stream.of(listedProject(4L)));
-        when(gitLab.projects().project().get("4")).thenReturn(Optional.of(loadedProject(4L, "four")));
-
-        final List<Project> projects = sut.starredProjects(7L).toList();
-
-        assertThat(projects).extracting(Project::id).containsExactly("4");
     }
 
     @Test

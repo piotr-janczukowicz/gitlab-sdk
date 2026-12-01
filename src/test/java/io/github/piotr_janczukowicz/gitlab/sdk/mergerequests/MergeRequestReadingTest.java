@@ -88,33 +88,33 @@ class MergeRequestReadingTest {
     }
 
     @Test
-    void versions_shouldWrapEachVersion_whenTheMergeRequestHasVersions() throws IOException {
+    void diffVersions_shouldWrapEachVersion_whenTheMergeRequestHasVersions() throws IOException {
         when(gitLab.mergerequests().project().listVersions(ID, IID).stream())
                 .thenReturn(Stream.of(
                         GitLabMergeRequestDiffBuilder.builder().id(1L).build(),
                         GitLabMergeRequestDiffBuilder.builder().id(2L).build()));
 
-        final List<DiffVersion> versions = sut.versions().toList();
+        final List<DiffVersion> versions = sut.diffVersions().toList();
 
         assertThat(versions).extracting(DiffVersion::id).containsExactly(1L, 2L);
     }
 
     @Test
-    void version_shouldWrapTheFullVersion_whenGitLabHasIt() throws IOException {
+    void diffVersion_shouldWrapTheFullVersion_whenGitLabHasIt() throws IOException {
         when(gitLab.mergerequests().project().getVersion(ID, IID, 3L))
                 .thenReturn(Optional.of(
                         GitLabMergeRequestDiffFullBuilder.builder().id(3L).build()));
 
-        final Optional<MergeRequestDiff> found = sut.version(3L);
+        final Optional<DiffVersionDetail> found = sut.diffVersion(3L);
 
         assertThat(found).hasValueSatisfying(version -> assertThat(version.id()).isEqualTo(3L));
     }
 
     @Test
-    void version_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
+    void diffVersion_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
         when(gitLab.mergerequests().project().getVersion(ID, IID, 3L)).thenReturn(Optional.empty());
 
-        final Optional<MergeRequestDiff> found = sut.version(3L);
+        final Optional<DiffVersionDetail> found = sut.diffVersion(3L);
 
         assertThat(found).isEmpty();
     }

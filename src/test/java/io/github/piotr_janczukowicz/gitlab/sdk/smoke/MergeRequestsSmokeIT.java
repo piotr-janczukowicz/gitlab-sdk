@@ -42,12 +42,12 @@ class MergeRequestsSmokeIT {
     @Test
     void mergeRequest_shouldRoundTrip_whenCreatedCommentedUpdatedClosedAndReopened() throws IOException {
         final Project project = ENV.sandbox();
-        final String target = project.fetch().orElseThrow().response().defaultBranch();
+        final String target = project.find().orElseThrow().response().defaultBranch();
         final String source = ENV.name("mr");
         project.createBranch(source, target);
         SmokeCleanup.run(
                 () -> {
-                    project.createFile(ENV.name("mr") + ".txt", source, "smoke", "smoke: change for a merge request");
+                    project.createFile(ENV.name("mr") + ".txt", "smoke", "smoke: change for a merge request", source);
                     final MergeRequest merge =
                             project.createMergeRequest(GitLabProjectMergeRequestsCreatePayloadBuilder.builder()
                                     .title(ENV.name("merge-request"))
@@ -109,13 +109,13 @@ class MergeRequestsSmokeIT {
     @Test
     void mergeRequest_shouldReadDiffsTrackTimeAndRebase_whenItHasAChange() throws IOException {
         final Project project = ENV.sandbox();
-        final String target = project.fetch().orElseThrow().response().defaultBranch();
+        final String target = project.find().orElseThrow().response().defaultBranch();
         final String source = ENV.name("mr-parity");
         project.createBranch(source, target);
         SmokeCleanup.run(
                 () -> {
                     project.createFile(
-                            ENV.name("mr-parity") + ".txt", source, "smoke", "smoke: change for a merge request");
+                            ENV.name("mr-parity") + ".txt", "smoke", "smoke: change for a merge request", source);
                     final MergeRequest merge =
                             project.createMergeRequest(GitLabProjectMergeRequestsCreatePayloadBuilder.builder()
                                     .title(ENV.name("merge-request-parity"))
@@ -133,7 +133,7 @@ class MergeRequestsSmokeIT {
                                                 POLL_INTERVAL));
                                 final List<DiffVersion> versions = SmokeSkips.probe(
                                         "merge request versions",
-                                        () -> merge.versions().limit(20).toList());
+                                        () -> merge.diffVersions().limit(20).toList());
                                 final List<GitLabUserBasic> participants =
                                         merge.participants().limit(20).toList();
                                 final TimeStats estimated = merge.estimateTime(Duration.ofHours(1));

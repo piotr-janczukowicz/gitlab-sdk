@@ -47,7 +47,7 @@ class RunnerJsonTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(1L);
-            softly.assertThat(sut.tagList()).containsExactly("a", "b");
+            softly.assertThat(sut.tags()).containsExactly("a", "b");
             softly.assertThat(sut.type()).contains(RunnerType.PROJECT_TYPE);
             softly.assertThat(sut.isPaused()).isFalse();
             softly.assertThat(sut.isOnline()).isTrue();
@@ -60,8 +60,8 @@ class RunnerJsonTest {
     }
 
     @Test
-    void tagList_shouldBeEmpty_whenRealShapedJsonHasEmptyArray() {
-        assertThat(decode("[]").tagList()).isEmpty();
+    void tags_shouldBeEmpty_whenRealShapedJsonHasEmptyArray() {
+        assertThat(decode("[]").tags()).isEmpty();
     }
 
     @Test

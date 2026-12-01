@@ -45,7 +45,7 @@ class ProjectDraftTest {
         final GitLabProjectWithAccessAndCatalog loaded = loadedProject(42L, "demo");
         when(gitLab.projects().project().get("42")).thenReturn(Optional.of(loaded));
 
-        final Project created = sdk.createProject("demo").send();
+        final Project created = sdk.newProject("demo").send();
 
         assertSoftly(softly -> {
             softly.assertThat(created.id()).isEqualTo("42");
@@ -57,7 +57,7 @@ class ProjectDraftTest {
     void send_shouldSendEverySetField_whenAllAreSet() throws IOException {
         coreAnswers();
 
-        sdk.createProject("zażółć")
+        sdk.newProject("zażółć")
                 .path("demo")
                 .namespaceId(7L)
                 .description("opis")
@@ -82,7 +82,7 @@ class ProjectDraftTest {
     void send_shouldSendOnlyName_whenNothingElseIsSet() throws IOException {
         coreAnswers();
 
-        sdk.createProject("demo").send();
+        sdk.newProject("demo").send();
 
         assertThat(sentBody())
                 .contains("name=\"name\"")
@@ -96,35 +96,35 @@ class ProjectDraftTest {
         coreAnswers();
         when(gitLab.projects().project().get("42")).thenReturn(Optional.empty());
 
-        final Throwable thrown = catchThrowable(() -> sdk.createProject("demo").send());
+        final Throwable thrown = catchThrowable(() -> sdk.newProject("demo").send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("42");
     }
 
     @Test
-    void createProject_shouldThrowIllegalArgumentException_whenNameIsBlank() {
-        final Throwable thrown = catchThrowable(() -> sdk.createProject(" "));
+    void newProject_shouldThrowIllegalArgumentException_whenNameIsBlank() {
+        final Throwable thrown = catchThrowable(() -> sdk.newProject(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
-    void createProject_shouldThrowNullPointerException_whenNameIsNull() {
-        final Throwable thrown = catchThrowable(() -> sdk.createProject(null));
+    void newProject_shouldThrowNullPointerException_whenNameIsNull() {
+        final Throwable thrown = catchThrowable(() -> sdk.newProject(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }
 
     @Test
     void path_shouldThrowIllegalArgumentException_whenBlank() {
-        final Throwable thrown = catchThrowable(() -> sdk.createProject("demo").path(" "));
+        final Throwable thrown = catchThrowable(() -> sdk.newProject("demo").path(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void visibility_shouldThrowNullPointerException_whenNull() {
-        final Throwable thrown = catchThrowable(() -> sdk.createProject("demo").visibility(null));
+        final Throwable thrown = catchThrowable(() -> sdk.newProject("demo").visibility(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

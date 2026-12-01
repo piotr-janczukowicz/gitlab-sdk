@@ -45,7 +45,7 @@ class CodeWireTest {
                 put("Branch.unprotect()", B + "/unprotect", sdk -> branchOf(sdk).unprotect()),
                 delete("Branch.delete()", B, sdk -> branchOf(sdk).delete()),
                 get("Branch.refresh()", B, sdk -> branchOf(sdk).refresh()),
-                get("Commit.diff()", C + "/diff", sdk -> commitOf(sdk).diff()),
+                get("Commit.diffs()", C + "/diff", sdk -> commitOf(sdk).diffs()),
                 post(
                         "Commit.cherryPick(branch)",
                         C + "/cherry_pick",
@@ -60,14 +60,14 @@ class CodeWireTest {
                         C + "/statuses",
                         sdk -> commitOf(sdk).statuses("main", "build", true)),
                 post(
-                        "Commit.addStatus(state)",
+                        "Commit.createStatus(state)",
                         "/projects/42/statuses/abc123",
-                        sdk -> commitOf(sdk).addStatus(CommitStatusState.SUCCESS)),
+                        sdk -> commitOf(sdk).createStatus(CommitStatusState.SUCCESS)),
                 post(
-                        "Commit.addStatus(payload)",
+                        "Commit.createStatus(payload)",
                         "/projects/42/statuses/abc123",
                         sdk -> commitOf(sdk)
-                                .addStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
+                                .createStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
                                         .state(GitLabProjectCommitsCreateState.of("success"))
                                         .build())),
                 get("Commit.comments()", C + "/comments", sdk -> commitOf(sdk).comments()),
@@ -89,8 +89,8 @@ class CodeWireTest {
                         "CommitDraft.send()",
                         R + "/commits",
                         sdk -> sdk.project("42")
-                                .createCommit("main", "message")
-                                .create("a.txt", "text")
+                                .newCommit("main", "message")
+                                .createFile("a.txt", "text")
                                 .send()),
                 put(
                         "RepositoryFile.update(String, message)",
@@ -107,10 +107,13 @@ class CodeWireTest {
                         F + "/blame",
                         sdk -> fileOf(sdk).blame(1, 2)),
                 get(
-                        "RepositoryFile.raw(OutputStream)",
+                        "RepositoryFile.download(OutputStream)",
                         F + "/raw",
-                        sdk -> fileOf(sdk).raw(new ByteArrayOutputStream())),
-                get("RepositoryFile.raw(Path)", F + "/raw", sdk -> fileOf(sdk).raw(temp.resolve("raw-file.bin"))),
+                        sdk -> fileOf(sdk).download(new ByteArrayOutputStream())),
+                get(
+                        "RepositoryFile.download(Path)",
+                        F + "/raw",
+                        sdk -> fileOf(sdk).download(temp.resolve("raw-file.bin"))),
                 get("Tag.commit()", R + "/commits/abc123", sdk -> tagOf(sdk).commit()),
                 get(
                         "Tag.release()",

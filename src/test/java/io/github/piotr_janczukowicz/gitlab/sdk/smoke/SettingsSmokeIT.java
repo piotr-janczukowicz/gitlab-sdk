@@ -138,11 +138,11 @@ class SettingsSmokeIT {
     }
 
     @Test
-    void avatar_shouldBeDownloadedOrAbsent_whenProjectIsReadable() throws IOException {
+    void downloadAvatar_shouldBeDownloadedOrAbsent_whenProjectIsReadable() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
 
         final long written =
-                SmokeSkips.probe("the project avatar", () -> ENV.sandbox().avatar(out));
+                SmokeSkips.probe("the project avatar", () -> ENV.sandbox().downloadAvatar(out));
 
         assertThat(out.size()).isEqualTo(written);
     }

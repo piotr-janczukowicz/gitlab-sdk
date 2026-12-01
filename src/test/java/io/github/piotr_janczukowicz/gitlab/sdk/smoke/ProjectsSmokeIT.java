@@ -25,10 +25,10 @@ class ProjectsSmokeIT {
     }
 
     @Test
-    void fetch_shouldReturnTheSandbox_whenTokenHasAccess() throws IOException {
+    void find_shouldReturnTheSandbox_whenTokenHasAccess() throws IOException {
         final Project handle = ENV.sandbox();
 
-        final Optional<Project> loaded = handle.fetch();
+        final Optional<Project> loaded = handle.find();
         final Project refreshed = loaded.orElseThrow().refresh();
 
         assertSoftly(softly -> {
@@ -39,8 +39,8 @@ class ProjectsSmokeIT {
     }
 
     @Test
-    void fetch_shouldReturnEmpty_whenProjectDoesNotExist() throws IOException {
-        final Optional<Project> missing = ENV.sdk().project(ENV.name("missing")).fetch();
+    void find_shouldReturnEmpty_whenProjectDoesNotExist() throws IOException {
+        final Optional<Project> missing = ENV.sdk().project(ENV.name("missing")).find();
 
         assertThat(missing).isEmpty();
     }
@@ -48,7 +48,7 @@ class ProjectsSmokeIT {
     @Test
     void group_shouldLoadNamespaceAndListProjects_whenSandboxLivesInAGroup() throws IOException {
         final String namespace = ENV.namespace().orElseThrow();
-        final Optional<Group> group = ENV.sdk().group(namespace).fetch();
+        final Optional<Group> group = ENV.sdk().group(namespace).find();
         assumeTrue(group.isPresent(), namespace + " is a user namespace, not a group");
         final Group loaded = group.orElseThrow();
 

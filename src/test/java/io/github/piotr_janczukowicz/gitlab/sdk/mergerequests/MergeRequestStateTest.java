@@ -16,13 +16,13 @@ class MergeRequestStateTest {
     @Test
     void value_shouldRoundTripThroughFrom_whenEveryConstant() {
         for (final MergeRequestState each : MergeRequestState.values()) {
-            assertThat(MergeRequestState.from(each.value())).isEqualTo(each);
+            assertThat(MergeRequestState.of(each.value())).isEqualTo(each);
         }
-        assertThat(MergeRequestState.from("merged").value()).isEqualTo("merged");
+        assertThat(MergeRequestState.of("merged").value()).isEqualTo("merged");
     }
 
     @Test
-    void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
+    void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectMergeRequestsListState each : GitLabProjectMergeRequestsListState.values()) {
             if (!"all".equals(each.value())) {
@@ -36,7 +36,7 @@ class MergeRequestStateTest {
         }
 
         for (final String wireValue : wireValues) {
-            assertThat(MergeRequestState.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(MergeRequestState.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(wireValues).hasSize(2 * MergeRequestState.values().length);
     }
@@ -51,14 +51,14 @@ class MergeRequestStateTest {
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> MergeRequestState.from("unknown-value"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> MergeRequestState.of("unknown-value"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown-value");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> MergeRequestState.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> MergeRequestState.of(null)).isInstanceOf(NullPointerException.class);
     }
 }

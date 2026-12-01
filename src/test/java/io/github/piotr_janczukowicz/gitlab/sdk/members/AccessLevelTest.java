@@ -11,22 +11,22 @@ import org.junit.jupiter.api.Test;
 class AccessLevelTest {
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenUnknownValue() {
-        final Throwable thrown = catchThrowable(() -> AccessLevel.from(35));
+    void of_shouldThrowIllegalArgumentException_whenUnknownValue() {
+        final Throwable thrown = catchThrowable(() -> AccessLevel.of(35));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("35");
     }
 
     @Test
-    void from_shouldMapEveryValue_whenValueIsOfALevel() {
+    void of_shouldMapEveryValue_whenValueIsOfALevel() {
         for (final AccessLevel level : AccessLevel.values()) {
-            assertThat(AccessLevel.from(level.value())).isSameAs(level);
+            assertThat(AccessLevel.of(level.value())).isSameAs(level);
         }
     }
 
     @Test
-    void from_shouldReturnMinimalAccess_whenValueIsFive() {
-        assertThat(AccessLevel.from(5)).isSameAs(AccessLevel.MINIMAL_ACCESS);
+    void of_shouldReturnMinimalAccess_whenValueIsFive() {
+        assertThat(AccessLevel.of(5)).isSameAs(AccessLevel.MINIMAL_ACCESS);
     }
 
     @Test

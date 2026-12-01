@@ -137,6 +137,24 @@ class ProjectRepositoryTest {
     }
 
     @Test
+    void compare_shouldSendNotStraight_whenCalledWithTwoRefs() throws IOException {
+        final GitLabCompare response = GitLabCompareBuilder.builder().build();
+        when(gitLab.repositories()
+                        .getCompare(
+                                ID,
+                                GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
+                                        .fromValue("main")
+                                        .to("feature")
+                                        .straight(false)
+                                        .build()))
+                .thenReturn(response);
+
+        final Comparison result = sut.compare("main", "feature");
+
+        assertThat(result.response()).isSameAs(response);
+    }
+
+    @Test
     void compare_shouldSendStraight_whenStraight() throws IOException {
         final GitLabCompare response = GitLabCompareBuilder.builder().build();
         when(gitLab.repositories()

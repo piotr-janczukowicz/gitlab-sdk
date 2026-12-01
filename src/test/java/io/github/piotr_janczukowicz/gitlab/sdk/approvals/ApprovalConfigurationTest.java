@@ -47,12 +47,12 @@ class ApprovalConfigurationTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.project().id()).isEqualTo(ID);
-            softly.assertThat(sut.resetApprovalsOnPush()).isTrue();
-            softly.assertThat(sut.selectiveCodeOwnerRemovals()).isTrue();
-            softly.assertThat(sut.disableOverridingApproversPerMergeRequest()).isTrue();
-            softly.assertThat(sut.mergeRequestsAuthorApproval()).isTrue();
-            softly.assertThat(sut.mergeRequestsDisableCommittersApproval()).isTrue();
-            softly.assertThat(sut.requireReauthenticationToApprove()).isTrue();
+            softly.assertThat(sut.resetsApprovalsOnPush()).isTrue();
+            softly.assertThat(sut.usesSelectiveCodeOwnerRemovals()).isTrue();
+            softly.assertThat(sut.disablesOverridingApproversPerMergeRequest()).isTrue();
+            softly.assertThat(sut.allowsAuthorApproval()).isTrue();
+            softly.assertThat(sut.disablesCommittersApproval()).isTrue();
+            softly.assertThat(sut.requiresReauthenticationToApprove()).isTrue();
         });
     }
 
@@ -76,7 +76,7 @@ class ApprovalConfigurationTest {
             softly.assertThat(payload.requireReauthenticationToApprove()).isNull();
             softly.assertThat(payload.approvalsBeforeMerge()).isNull();
             softly.assertThat(payload.requirePasswordToApprove()).isNull();
-            softly.assertThat(result.resetApprovalsOnPush()).isTrue();
+            softly.assertThat(result.resetsApprovalsOnPush()).isTrue();
         });
     }
 
@@ -124,7 +124,7 @@ class ApprovalConfigurationTest {
 
         final ApprovalConfiguration refreshed = sut(settings()).refresh();
 
-        assertThat(refreshed.selectiveCodeOwnerRemovals()).isTrue();
+        assertThat(refreshed.usesSelectiveCodeOwnerRemovals()).isTrue();
     }
 
     @Test

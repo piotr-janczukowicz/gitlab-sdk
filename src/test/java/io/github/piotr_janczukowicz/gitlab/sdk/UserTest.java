@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.ProjectsFixtures.loadedProject;
 import static io.github.piotr_janczukowicz.gitlab.sdk.ProjectsFixtures.profile;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
@@ -10,11 +11,16 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserAssociationsCount;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserProfile;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -89,6 +95,43 @@ class UserTest {
 
         assertThat(user.associationsCount()).isEmpty();
         verify(gitLab.users()).getAssociationsCount(5L);
+    }
+
+    @Test
+    void projects_shouldListByUserIdAndLoadEach_whenListed() throws IOException {
+        final GitLabInstanceProjectsListFilter filter =
+                GitLabInstanceProjectsListFilterBuilder.builder().owned(true).build();
+        when(gitLab.projects().instance().list("7", filter).stream())
+                .thenReturn(Stream.of(
+                        GitLabProjectWithAccessBuilder.builder().id(3L).build()));
+        when(gitLab.projects().project().get("3")).thenReturn(Optional.of(loadedProject(3L, "three")));
+        final User user = new User(sdk, profile(7L, "tanuki"));
+
+        final List<Project> projects = user.projects(filter).toList();
+
+        assertThat(projects).extracting(Project::id).containsExactly("3");
+    }
+
+    @Test
+    void projects_shouldThrowNullPointerException_whenFilterIsNull() {
+        final User user = new User(sdk, profile(7L, "tanuki"));
+
+        final Throwable thrown = catchThrowable(() -> user.projects(null));
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class);
+    }
+
+    @Test
+    void starredProjects_shouldListByUserIdAndLoadEach_whenListed() throws IOException {
+        when(gitLab.projects().instance().listUsersStarredProjects("7").stream())
+                .thenReturn(Stream.of(
+                        GitLabProjectWithAccessBuilder.builder().id(4L).build()));
+        when(gitLab.projects().project().get("4")).thenReturn(Optional.of(loadedProject(4L, "four")));
+        final User user = new User(sdk, profile(7L, "tanuki"));
+
+        final List<Project> projects = user.starredProjects().toList();
+
+        assertThat(projects).extracting(Project::id).containsExactly("4");
     }
 
     @Test

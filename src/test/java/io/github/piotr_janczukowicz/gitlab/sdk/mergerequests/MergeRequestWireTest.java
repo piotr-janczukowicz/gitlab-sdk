@@ -168,13 +168,13 @@ class MergeRequestWireTest {
                         M + "/diffs",
                         sdk -> mergeRequestOf(sdk).diffs(GitLabProjectMergeRequestsListDiffsFilter.empty())),
                 get(
-                        "MergeRequest.versions()",
+                        "MergeRequest.diffVersions()",
                         M + "/versions",
-                        sdk -> mergeRequestOf(sdk).versions()),
+                        sdk -> mergeRequestOf(sdk).diffVersions()),
                 get(
-                        "MergeRequest.version(versionId)",
+                        "MergeRequest.diffVersion(versionId)",
                         M + "/versions/9",
-                        sdk -> mergeRequestOf(sdk).version(9)),
+                        sdk -> mergeRequestOf(sdk).diffVersion(9)),
                 get(
                         "MergeRequest.participants()",
                         M + "/participants",

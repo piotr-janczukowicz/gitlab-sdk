@@ -61,13 +61,13 @@ class GroupPushRulesTest {
             softly.assertThat(sut.authorEmailRegex()).contains("@example\\.test$");
             softly.assertThat(sut.fileNameRegex()).contains("\\.exe$");
             softly.assertThat(sut.maxFileSize()).contains(5L);
-            softly.assertThat(sut.denyDeleteTag()).isTrue();
-            softly.assertThat(sut.memberCheck()).isTrue();
-            softly.assertThat(sut.preventSecrets()).isTrue();
-            softly.assertThat(sut.commitCommitterCheck()).isTrue();
-            softly.assertThat(sut.commitCommitterNameCheck()).isTrue();
-            softly.assertThat(sut.rejectUnsignedCommits()).isTrue();
-            softly.assertThat(sut.rejectNonDcoCommits()).isTrue();
+            softly.assertThat(sut.deniesTagDeletion()).isTrue();
+            softly.assertThat(sut.checksMembers()).isTrue();
+            softly.assertThat(sut.preventsSecrets()).isTrue();
+            softly.assertThat(sut.checksCommitter()).isTrue();
+            softly.assertThat(sut.checksCommitterName()).isTrue();
+            softly.assertThat(sut.rejectsUnsignedCommits()).isTrue();
+            softly.assertThat(sut.rejectsNonDcoCommits()).isTrue();
         });
     }
 
@@ -83,13 +83,13 @@ class GroupPushRulesTest {
             softly.assertThat(sut.authorEmailRegex()).isEmpty();
             softly.assertThat(sut.fileNameRegex()).isEmpty();
             softly.assertThat(sut.maxFileSize()).isEmpty();
-            softly.assertThat(sut.denyDeleteTag()).isFalse();
-            softly.assertThat(sut.memberCheck()).isFalse();
-            softly.assertThat(sut.preventSecrets()).isFalse();
-            softly.assertThat(sut.commitCommitterCheck()).isFalse();
-            softly.assertThat(sut.commitCommitterNameCheck()).isFalse();
-            softly.assertThat(sut.rejectUnsignedCommits()).isFalse();
-            softly.assertThat(sut.rejectNonDcoCommits()).isFalse();
+            softly.assertThat(sut.deniesTagDeletion()).isFalse();
+            softly.assertThat(sut.checksMembers()).isFalse();
+            softly.assertThat(sut.preventsSecrets()).isFalse();
+            softly.assertThat(sut.checksCommitter()).isFalse();
+            softly.assertThat(sut.checksCommitterName()).isFalse();
+            softly.assertThat(sut.rejectsUnsignedCommits()).isFalse();
+            softly.assertThat(sut.rejectsNonDcoCommits()).isFalse();
         });
     }
 

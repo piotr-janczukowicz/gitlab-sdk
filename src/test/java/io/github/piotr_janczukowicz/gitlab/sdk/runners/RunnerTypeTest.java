@@ -14,22 +14,22 @@ import org.junit.jupiter.api.Test;
 class RunnerTypeTest {
 
     @Test
-    void from_shouldMapWireValues_whenDocumented() {
-        assertThat(RunnerType.from("instance_type")).isEqualTo(RunnerType.INSTANCE_TYPE);
-        assertThat(RunnerType.from("group_type")).isEqualTo(RunnerType.GROUP_TYPE);
-        assertThat(RunnerType.from("project_type")).isEqualTo(RunnerType.PROJECT_TYPE);
+    void of_shouldMapWireValues_whenDocumented() {
+        assertThat(RunnerType.of("instance_type")).isEqualTo(RunnerType.INSTANCE_TYPE);
+        assertThat(RunnerType.of("group_type")).isEqualTo(RunnerType.GROUP_TYPE);
+        assertThat(RunnerType.of("project_type")).isEqualTo(RunnerType.PROJECT_TYPE);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> RunnerType.from("unrecognized"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> RunnerType.of("unrecognized"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unrecognized");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> RunnerType.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> RunnerType.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test

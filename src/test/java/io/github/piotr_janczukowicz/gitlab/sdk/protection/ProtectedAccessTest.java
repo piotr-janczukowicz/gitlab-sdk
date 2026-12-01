@@ -19,13 +19,13 @@ class ProtectedAccessTest {
 
     @ParameterizedTest
     @CsvSource({"NO_ACCESS,0", "DEVELOPER,30", "MAINTAINER,40", "ADMINISTRATOR,60"})
-    void from_shouldReturnLevel_whenNumberIsKnown(final ProtectedAccess level, final int value) {
-        assertThat(ProtectedAccess.from(value)).isEqualTo(level);
+    void of_shouldReturnLevel_whenNumberIsKnown(final ProtectedAccess level, final int value) {
+        assertThat(ProtectedAccess.of(value)).isEqualTo(level);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenNumberIsUnknown() {
-        final Throwable thrown = catchThrowable(() -> ProtectedAccess.from(20));
+    void of_shouldThrowIllegalArgumentException_whenNumberIsUnknown() {
+        final Throwable thrown = catchThrowable(() -> ProtectedAccess.of(20));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("20");
     }

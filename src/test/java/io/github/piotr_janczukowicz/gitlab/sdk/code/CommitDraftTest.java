@@ -33,7 +33,7 @@ class CommitDraftTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final CommitDraft sut = project.createCommit("feature", "Change things");
+    private final CommitDraft sut = project.newCommit("feature", "Change things");
 
     private static String bodyOf(final MultipartFormData form) {
         return form.body().mapBytes(bytes -> new String(bytes, StandardCharsets.UTF_8), () -> "");
@@ -49,12 +49,12 @@ class CommitDraftTest {
         when(gitLab.commits().createCommits(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(created);
 
-        final Commit result = sut.create("a.txt", "hello")
-                .create("b.bin", new byte[] {0, -1, 10, 13})
-                .update("c.txt", "new")
-                .update("d.bin", new byte[] {1, 2})
-                .delete("e.txt")
-                .move("f.txt", "g.txt")
+        final Commit result = sut.createFile("a.txt", "hello")
+                .createFile("b.bin", new byte[] {0, -1, 10, 13})
+                .updateFile("c.txt", "new")
+                .updateFile("d.bin", new byte[] {1, 2})
+                .deleteFile("e.txt")
+                .moveFile("f.txt", "g.txt")
                 .send();
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
@@ -103,7 +103,7 @@ class CommitDraftTest {
     void send_shouldCreateANewCommitEachTime_whenCalledTwice() throws IOException {
         when(gitLab.commits().createCommits(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(commit("abc123", "Change things"));
-        sut.delete("a.txt");
+        sut.deleteFile("a.txt");
 
         sut.send();
         sut.send();
@@ -119,9 +119,9 @@ class CommitDraftTest {
         when(gitLab.commits().createCommits(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(commit("abc123", "Change things"));
 
-        sut.create("a.txt", "hello")
-                .update("b.bin", new byte[] {1, 2})
-                .move("c.txt", "d.txt")
+        sut.createFile("a.txt", "hello")
+                .updateFile("b.bin", new byte[] {1, 2})
+                .moveFile("c.txt", "d.txt")
                 .send();
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
@@ -165,17 +165,17 @@ class CommitDraftTest {
         when(gitLab.commits().createCommits(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(GitLabCommitDetailBuilder.builder().build());
 
-        final Throwable thrown = catchThrowable(() -> sut.delete("a.txt").send());
+        final Throwable thrown = catchThrowable(() -> sut.deleteFile("a.txt").send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("id");
     }
 
     @Test
     void create_shouldThrowNullPointerException_whenContentIsNull() {
-        final Throwable text = catchThrowable(() -> sut.create("a.txt", (String) null));
-        final Throwable bytes = catchThrowable(() -> sut.create("a.txt", (byte[]) null));
-        final Throwable updateText = catchThrowable(() -> sut.update("a.txt", (String) null));
-        final Throwable updateBytes = catchThrowable(() -> sut.update("a.txt", (byte[]) null));
+        final Throwable text = catchThrowable(() -> sut.createFile("a.txt", (String) null));
+        final Throwable bytes = catchThrowable(() -> sut.createFile("a.txt", (byte[]) null));
+        final Throwable updateText = catchThrowable(() -> sut.updateFile("a.txt", (String) null));
+        final Throwable updateBytes = catchThrowable(() -> sut.updateFile("a.txt", (byte[]) null));
 
         assertSoftly(softly -> {
             softly.assertThat(text).isInstanceOf(NullPointerException.class);
@@ -187,7 +187,7 @@ class CommitDraftTest {
 
     @Test
     void send_shouldRefuseDraft_whenOnlyInvalidActionsWereTried() throws IOException {
-        catchThrowable(() -> sut.create("a.txt", (String) null));
+        catchThrowable(() -> sut.createFile("a.txt", (String) null));
 
         final Throwable thrown = catchThrowable(sut::send);
 
@@ -197,9 +197,9 @@ class CommitDraftTest {
 
     @Test
     void actions_shouldThrowIllegalArgumentException_whenPathIsBlank() {
-        final Throwable create = catchThrowable(() -> sut.create(" ", "x"));
-        final Throwable delete = catchThrowable(() -> sut.delete(" "));
-        final Throwable move = catchThrowable(() -> sut.move(" ", "b"));
+        final Throwable create = catchThrowable(() -> sut.createFile(" ", "x"));
+        final Throwable delete = catchThrowable(() -> sut.deleteFile(" "));
+        final Throwable move = catchThrowable(() -> sut.moveFile(" ", "b"));
 
         assertSoftly(softly -> {
             softly.assertThat(create).isInstanceOf(IllegalArgumentException.class);
@@ -209,11 +209,11 @@ class CommitDraftTest {
     }
 
     @Test
-    void createCommit_shouldThrowBeforeAnyRequest_whenBranchOrMessageIsInvalid() throws IOException {
-        final Throwable nullBranch = catchThrowable(() -> project.createCommit(null, "m"));
-        final Throwable blankBranch = catchThrowable(() -> project.createCommit(" ", "m"));
-        final Throwable nullMessage = catchThrowable(() -> project.createCommit("b", null));
-        final Throwable blankMessage = catchThrowable(() -> project.createCommit("b", " "));
+    void newCommit_shouldThrowBeforeAnyRequest_whenBranchOrMessageIsInvalid() throws IOException {
+        final Throwable nullBranch = catchThrowable(() -> project.newCommit(null, "m"));
+        final Throwable blankBranch = catchThrowable(() -> project.newCommit(" ", "m"));
+        final Throwable nullMessage = catchThrowable(() -> project.newCommit("b", null));
+        final Throwable blankMessage = catchThrowable(() -> project.newCommit("b", " "));
 
         assertSoftly(softly -> {
             softly.assertThat(nullBranch).isInstanceOf(NullPointerException.class);

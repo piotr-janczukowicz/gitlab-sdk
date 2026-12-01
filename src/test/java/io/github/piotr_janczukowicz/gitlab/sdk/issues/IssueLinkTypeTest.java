@@ -13,15 +13,15 @@ class IssueLinkTypeTest {
     @Test
     void value_shouldRoundTripThroughFrom_whenEveryConstant() {
         for (final IssueLinkType each : IssueLinkType.values()) {
-            assertThat(IssueLinkType.from(each.value())).isEqualTo(each);
+            assertThat(IssueLinkType.of(each.value())).isEqualTo(each);
         }
         assertThat(IssueLinkType.IS_BLOCKED_BY.value()).isEqualTo("is_blocked_by");
     }
 
     @Test
-    void from_shouldMapEveryCoreValue_whenLoopingCoreEnum() {
+    void of_shouldMapEveryCoreValue_whenLoopingCoreEnum() {
         for (final GitLabProjectIssueLinksCreateLinkType each : GitLabProjectIssueLinksCreateLinkType.values()) {
-            assertThat(IssueLinkType.from(each.value()).value()).isEqualTo(each.value());
+            assertThat(IssueLinkType.of(each.value()).value()).isEqualTo(each.value());
         }
         assertThat(GitLabProjectIssueLinksCreateLinkType.values()).hasSize(IssueLinkType.values().length);
     }
@@ -35,14 +35,14 @@ class IssueLinkTypeTest {
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> IssueLinkType.from("unknown-value"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> IssueLinkType.of("unknown-value"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown-value");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> IssueLinkType.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> IssueLinkType.of(null)).isInstanceOf(NullPointerException.class);
     }
 }

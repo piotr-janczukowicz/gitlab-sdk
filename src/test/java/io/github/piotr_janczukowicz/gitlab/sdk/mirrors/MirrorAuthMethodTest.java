@@ -30,20 +30,20 @@ class MirrorAuthMethodTest {
     }
 
     @Test
-    void from_shouldReturnMethod_whenNameIsKnown() {
-        assertThat(MirrorAuthMethod.from("ssh_public_key")).isEqualTo(MirrorAuthMethod.SSH_PUBLIC_KEY);
+    void of_shouldReturnMethod_whenNameIsKnown() {
+        assertThat(MirrorAuthMethod.of("ssh_public_key")).isEqualTo(MirrorAuthMethod.SSH_PUBLIC_KEY);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenNameIsUnknown() {
-        final Throwable thrown = catchThrowable(() -> MirrorAuthMethod.from("token"));
+    void of_shouldThrowIllegalArgumentException_whenNameIsUnknown() {
+        final Throwable thrown = catchThrowable(() -> MirrorAuthMethod.of("token"));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("token");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenNameIsNull() {
-        final Throwable thrown = catchThrowable(() -> MirrorAuthMethod.from(null));
+    void of_shouldThrowNullPointerException_whenNameIsNull() {
+        final Throwable thrown = catchThrowable(() -> MirrorAuthMethod.of(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

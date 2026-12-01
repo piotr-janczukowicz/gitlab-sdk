@@ -17,13 +17,13 @@ class VisibilityTest {
     @Test
     void value_shouldRoundTripThroughFrom_whenEveryConstant() {
         for (final Visibility each : Visibility.values()) {
-            assertThat(Visibility.from(each.value())).isEqualTo(each);
+            assertThat(Visibility.of(each.value())).isEqualTo(each);
         }
-        assertThat(Visibility.from("private").value()).isEqualTo("private");
+        assertThat(Visibility.of("private").value()).isEqualTo("private");
     }
 
     @Test
-    void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
+    void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectProjectsListVisibility each : GitLabProjectProjectsListVisibility.values()) {
             if (!"all".equals(each.value())) {
@@ -43,7 +43,7 @@ class VisibilityTest {
         }
 
         for (final String wireValue : wireValues) {
-            assertThat(Visibility.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(Visibility.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(wireValues).hasSize(3 * Visibility.values().length);
     }
@@ -60,14 +60,14 @@ class VisibilityTest {
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> Visibility.from("unknown-value"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> Visibility.of("unknown-value"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown-value");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> Visibility.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> Visibility.of(null)).isInstanceOf(NullPointerException.class);
     }
 }

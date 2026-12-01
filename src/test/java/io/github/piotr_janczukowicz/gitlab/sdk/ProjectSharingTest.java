@@ -81,12 +81,12 @@ class ProjectSharingTest {
     }
 
     @Test
-    void sharedGroups_shouldListInvitedGroups_whenListed() throws IOException {
+    void invitedGroups_shouldListInvitedGroups_whenListed() throws IOException {
         final GitLabPublicGroupDetails group =
                 GitLabPublicGroupDetailsBuilder.builder().id(9L).fullPath("a/b").build();
         when(gitLab.projects().project().listInvitedGroups(ID).stream()).thenReturn(Stream.of(group));
 
-        final List<GitLabPublicGroupDetails> groups = sut.sharedGroups().toList();
+        final List<GitLabPublicGroupDetails> groups = sut.invitedGroups().toList();
 
         assertThat(groups).singleElement().isSameAs(group);
     }

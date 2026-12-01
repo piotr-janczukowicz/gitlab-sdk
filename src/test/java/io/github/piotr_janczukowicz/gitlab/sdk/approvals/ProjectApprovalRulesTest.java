@@ -150,7 +150,7 @@ class ProjectApprovalRulesTest {
         assertSoftly(softly -> {
             softly.assertThat(result).isPresent();
             softly.assertThat(result.orElseThrow().project().id()).isEqualTo(PROJECT_ID);
-            softly.assertThat(result.orElseThrow().resetApprovalsOnPush()).isTrue();
+            softly.assertThat(result.orElseThrow().resetsApprovalsOnPush()).isTrue();
         });
     }
 
@@ -179,14 +179,13 @@ class ProjectApprovalRulesTest {
                 project.approvalConfiguration().orElseThrow();
 
         assertSoftly(softly -> {
-            softly.assertThat(configuration.resetApprovalsOnPush()).isFalse();
-            softly.assertThat(configuration.selectiveCodeOwnerRemovals()).isFalse();
-            softly.assertThat(configuration.disableOverridingApproversPerMergeRequest())
+            softly.assertThat(configuration.resetsApprovalsOnPush()).isFalse();
+            softly.assertThat(configuration.usesSelectiveCodeOwnerRemovals()).isFalse();
+            softly.assertThat(configuration.disablesOverridingApproversPerMergeRequest())
                     .isFalse();
-            softly.assertThat(configuration.mergeRequestsAuthorApproval()).isFalse();
-            softly.assertThat(configuration.mergeRequestsDisableCommittersApproval())
-                    .isFalse();
-            softly.assertThat(configuration.requireReauthenticationToApprove()).isFalse();
+            softly.assertThat(configuration.allowsAuthorApproval()).isFalse();
+            softly.assertThat(configuration.disablesCommittersApproval()).isFalse();
+            softly.assertThat(configuration.requiresReauthenticationToApprove()).isFalse();
         });
     }
 }

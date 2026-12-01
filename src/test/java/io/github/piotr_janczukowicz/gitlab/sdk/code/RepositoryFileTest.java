@@ -301,7 +301,7 @@ class RepositoryFileTest {
         when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(reloaded));
 
-        final RepositoryFile result = project.createFile(PATH, "dev", "text", "Add it");
+        final RepositoryFile result = project.createFile(PATH, "text", "Add it", "dev");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
         verify(gitLab.repositoryfiles()).create(eq(ID), eq(PATH), form.capture());
@@ -324,7 +324,7 @@ class RepositoryFileTest {
         when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.empty());
 
-        final Throwable thrown = catchThrowable(() -> project.createFile(PATH, "dev", "", "Add it"));
+        final Throwable thrown = catchThrowable(() -> project.createFile(PATH, "", "Add it", "dev"));
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining(PATH);
     }
@@ -337,7 +337,7 @@ class RepositoryFileTest {
         when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(reloaded));
 
-        final RepositoryFile result = project.createFile(PATH, "dev", new byte[] {0, -1, 10, 13}, "Add it");
+        final RepositoryFile result = project.createFile(PATH, new byte[] {0, -1, 10, 13}, "Add it", "dev");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
         verify(gitLab.repositoryfiles()).create(eq(ID), eq(PATH), form.capture());
@@ -358,7 +358,7 @@ class RepositoryFileTest {
         when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(file(PATH, new byte[0])));
 
-        project.createFile(PATH, "dev", new byte[0], "Add it");
+        project.createFile(PATH, new byte[0], "Add it", "dev");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
         verify(gitLab.repositoryfiles()).create(eq(ID), eq(PATH), form.capture());
@@ -367,7 +367,7 @@ class RepositoryFileTest {
 
     @Test
     void createFile_shouldThrowNullPointerException_whenBytesAreNull() {
-        final Throwable thrown = catchThrowable(() -> project.createFile(PATH, "dev", (byte[]) null, "m"));
+        final Throwable thrown = catchThrowable(() -> project.createFile(PATH, (byte[]) null, "m", "dev"));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }
@@ -392,7 +392,7 @@ class RepositoryFileTest {
         when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.empty());
 
-        final Throwable thrown = catchThrowable(() -> project.createFile(PATH, "dev", new byte[] {1}, "m"));
+        final Throwable thrown = catchThrowable(() -> project.createFile(PATH, new byte[] {1}, "m", "dev"));
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining(PATH);
     }

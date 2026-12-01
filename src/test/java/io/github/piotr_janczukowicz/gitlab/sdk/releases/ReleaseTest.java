@@ -183,7 +183,7 @@ class ReleaseTest {
     }
 
     @Test
-    void addLink_shouldSendNameAndUrl_whenNoType() throws IOException {
+    void createLink_shouldSendNameAndUrl_whenNoType() throws IOException {
         final GitLabReleaseLink created = link(9, "bin", "other");
         final GitLabProjectReleaseLinksCreatePayload payload = GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
                 .name("bin")
@@ -191,7 +191,7 @@ class ReleaseTest {
                 .build();
         when(gitLab.releaselinks().create(ID, TAG, payload)).thenReturn(created);
 
-        final ReleaseLink result = sut.addLink("bin", "https://dl.example/bin");
+        final ReleaseLink result = sut.createLink("bin", "https://dl.example/bin");
 
         assertSoftly(softly -> {
             softly.assertThat(result.response()).isSameAs(created);
@@ -200,7 +200,7 @@ class ReleaseTest {
     }
 
     @Test
-    void addLink_shouldSendNameUrlAndType_whenPayloadGiven() throws IOException {
+    void createLink_shouldSendNameUrlAndType_whenPayloadGiven() throws IOException {
         final GitLabReleaseLink created = link(9, "bin", "package");
         final GitLabProjectReleaseLinksCreatePayload payload = GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
                 .name("bin")
@@ -209,26 +209,27 @@ class ReleaseTest {
                 .build();
         when(gitLab.releaselinks().create(ID, TAG, payload)).thenReturn(created);
 
-        final ReleaseLink result = sut.addLink(payload);
+        final ReleaseLink result = sut.createLink(payload);
 
         assertThat(result.response()).isSameAs(created);
     }
 
     @Test
-    void addLink_shouldThrowIllegalArgumentException_whenNameOrUrlIsBlank() {
+    void createLink_shouldThrowIllegalArgumentException_whenNameOrUrlIsBlank() {
         assertSoftly(softly -> {
-            softly.assertThatThrownBy(() -> sut.addLink(" ", "https://x")).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThatThrownBy(() -> sut.addLink("n", "")).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThatThrownBy(() -> sut.createLink(" ", "https://x"))
+                    .isInstanceOf(IllegalArgumentException.class);
+            softly.assertThatThrownBy(() -> sut.createLink("n", "")).isInstanceOf(IllegalArgumentException.class);
         });
         verifyNoInteractions(gitLab.releaselinks());
     }
 
     @Test
-    void addLink_shouldThrowNullPointerException_whenArgumentIsNull() {
+    void createLink_shouldThrowNullPointerException_whenArgumentIsNull() {
         assertSoftly(softly -> {
-            softly.assertThatThrownBy(() -> sut.addLink(null, "https://x")).isInstanceOf(NullPointerException.class);
-            softly.assertThatThrownBy(() -> sut.addLink("n", null)).isInstanceOf(NullPointerException.class);
-            softly.assertThatThrownBy(() -> sut.addLink((GitLabProjectReleaseLinksCreatePayload) null))
+            softly.assertThatThrownBy(() -> sut.createLink(null, "https://x")).isInstanceOf(NullPointerException.class);
+            softly.assertThatThrownBy(() -> sut.createLink("n", null)).isInstanceOf(NullPointerException.class);
+            softly.assertThatThrownBy(() -> sut.createLink((GitLabProjectReleaseLinksCreatePayload) null))
                     .isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab.releaselinks());

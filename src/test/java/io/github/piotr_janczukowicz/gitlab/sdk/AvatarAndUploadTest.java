@@ -36,51 +36,51 @@ class AvatarAndUploadTest {
     Path directory;
 
     @Test
-    void avatar_shouldReturnTheByteCount_whenProjectAvatarIsWrittenToAStream() throws IOException {
+    void downloadAvatar_shouldReturnTheByteCount_whenProjectAvatarIsWrittenToAStream() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         when(gitLab.projects().project().getAvatar(PROJECT_ID, out)).thenReturn(1234L);
 
-        final long written = project.avatar(out);
+        final long written = project.downloadAvatar(out);
 
         assertThat(written).isEqualTo(1234L);
     }
 
     @Test
-    void avatar_shouldReturnTheTargetPath_whenProjectAvatarIsWrittenToAFile() throws IOException {
+    void downloadAvatar_shouldReturnTheTargetPath_whenProjectAvatarIsWrittenToAFile() throws IOException {
         final Path target = directory.resolve("avatar.png");
         when(gitLab.projects().project().getAvatar(PROJECT_ID, target)).thenReturn(target);
 
-        final Path written = project.avatar(target);
+        final Path written = project.downloadAvatar(target);
 
         assertThat(written).isEqualTo(target);
     }
 
     @Test
-    void avatar_shouldReturnTheByteCount_whenGroupAvatarIsWrittenToAStream() throws IOException {
+    void downloadAvatar_shouldReturnTheByteCount_whenGroupAvatarIsWrittenToAStream() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         when(gitLab.groups().getAvatar(GROUP_ID, out)).thenReturn(77L);
 
-        final long written = group.avatar(out);
+        final long written = group.downloadAvatar(out);
 
         assertThat(written).isEqualTo(77L);
     }
 
     @Test
-    void avatar_shouldReturnTheTargetPath_whenGroupAvatarIsWrittenToAFile() throws IOException {
+    void downloadAvatar_shouldReturnTheTargetPath_whenGroupAvatarIsWrittenToAFile() throws IOException {
         final Path target = directory.resolve("group.png");
         when(gitLab.groups().getAvatar(GROUP_ID, target)).thenReturn(target);
 
-        final Path written = group.avatar(target);
+        final Path written = group.downloadAvatar(target);
 
         assertThat(written).isEqualTo(target);
     }
 
     @Test
-    void avatar_shouldThrowNullPointerException_whenTargetIsNull() {
-        final Throwable projectStream = catchThrowable(() -> project.avatar((java.io.OutputStream) null));
-        final Throwable projectPath = catchThrowable(() -> project.avatar((Path) null));
-        final Throwable groupStream = catchThrowable(() -> group.avatar((java.io.OutputStream) null));
-        final Throwable groupPath = catchThrowable(() -> group.avatar((Path) null));
+    void downloadAvatar_shouldThrowNullPointerException_whenTargetIsNull() {
+        final Throwable projectStream = catchThrowable(() -> project.downloadAvatar((java.io.OutputStream) null));
+        final Throwable projectPath = catchThrowable(() -> project.downloadAvatar((Path) null));
+        final Throwable groupStream = catchThrowable(() -> group.downloadAvatar((java.io.OutputStream) null));
+        final Throwable groupPath = catchThrowable(() -> group.downloadAvatar((Path) null));
 
         assertSoftly(softly -> {
             softly.assertThat(projectStream).isInstanceOf(NullPointerException.class);
@@ -92,7 +92,7 @@ class AvatarAndUploadTest {
     }
 
     @Test
-    void upload_shouldSendTheFileAsMultipartAndReturnTheMarkdown_whenFileExists() throws IOException {
+    void uploadFile_shouldSendTheFileAsMultipartAndReturnTheMarkdown_whenFileExists() throws IOException {
         final Path file = directory.resolve("diagram.txt");
         Files.writeString(file, "hello upload", StandardCharsets.UTF_8);
         when(gitLab.markdownuploads()
@@ -103,7 +103,7 @@ class AvatarAndUploadTest {
                         .markdown("![diagram](/uploads/abc/diagram.txt)")
                         .build());
 
-        final String markdown = project.upload(file);
+        final String markdown = project.uploadFile(file);
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
         verify(gitLab.markdownuploads()).create(org.mockito.ArgumentMatchers.eq(PROJECT_ID), form.capture());
@@ -117,18 +117,18 @@ class AvatarAndUploadTest {
     }
 
     @Test
-    void upload_shouldThrowIoExceptionBeforeTheRequest_whenFileDoesNotExist() {
+    void uploadFile_shouldThrowIoExceptionBeforeTheRequest_whenFileDoesNotExist() {
         final Path missing = directory.resolve("missing.txt");
 
-        final Throwable thrown = catchThrowable(() -> project.upload(missing));
+        final Throwable thrown = catchThrowable(() -> project.uploadFile(missing));
 
         assertThat(thrown).isInstanceOf(IOException.class);
         verifyNoInteractions(gitLab);
     }
 
     @Test
-    void upload_shouldThrowNullPointerException_whenFileIsNull() {
-        final Throwable thrown = catchThrowable(() -> project.upload(null));
+    void uploadFile_shouldThrowNullPointerException_whenFileIsNull() {
+        final Throwable thrown = catchThrowable(() -> project.uploadFile(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
         verifyNoInteractions(gitLab);

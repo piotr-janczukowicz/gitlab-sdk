@@ -24,7 +24,7 @@ class DeployTokenScopeTest {
             softly.assertThat(GitLabGroupDeployTokensCreateScope.valueOf(scope.name())
                             .value())
                     .isEqualTo(scope.value());
-            softly.assertThat(DeployTokenScope.from(scope.value())).isSameAs(scope);
+            softly.assertThat(DeployTokenScope.of(scope.value())).isSameAs(scope);
         });
     }
 
@@ -36,15 +36,15 @@ class DeployTokenScopeTest {
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenUnknown() {
-        final Throwable thrown = catchThrowable(() -> DeployTokenScope.from("read_everything"));
+    void of_shouldThrowIllegalArgumentException_whenUnknown() {
+        final Throwable thrown = catchThrowable(() -> DeployTokenScope.of("read_everything"));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("read_everything");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenNull() {
-        final Throwable thrown = catchThrowable(() -> DeployTokenScope.from(null));
+    void of_shouldThrowNullPointerException_whenNull() {
+        final Throwable thrown = catchThrowable(() -> DeployTokenScope.of(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

@@ -13,24 +13,24 @@ import org.junit.jupiter.api.Test;
 class EnvironmentTierTest {
 
     @Test
-    void from_shouldMapWireValues_whenDocumented() {
-        assertThat(EnvironmentTier.from("production")).isEqualTo(EnvironmentTier.PRODUCTION);
-        assertThat(EnvironmentTier.from("staging")).isEqualTo(EnvironmentTier.STAGING);
-        assertThat(EnvironmentTier.from("testing")).isEqualTo(EnvironmentTier.TESTING);
-        assertThat(EnvironmentTier.from("development")).isEqualTo(EnvironmentTier.DEVELOPMENT);
-        assertThat(EnvironmentTier.from("other")).isEqualTo(EnvironmentTier.OTHER);
+    void of_shouldMapWireValues_whenDocumented() {
+        assertThat(EnvironmentTier.of("production")).isEqualTo(EnvironmentTier.PRODUCTION);
+        assertThat(EnvironmentTier.of("staging")).isEqualTo(EnvironmentTier.STAGING);
+        assertThat(EnvironmentTier.of("testing")).isEqualTo(EnvironmentTier.TESTING);
+        assertThat(EnvironmentTier.of("development")).isEqualTo(EnvironmentTier.DEVELOPMENT);
+        assertThat(EnvironmentTier.of("other")).isEqualTo(EnvironmentTier.OTHER);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> EnvironmentTier.from("qa"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> EnvironmentTier.of("qa"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("qa");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> EnvironmentTier.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> EnvironmentTier.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test

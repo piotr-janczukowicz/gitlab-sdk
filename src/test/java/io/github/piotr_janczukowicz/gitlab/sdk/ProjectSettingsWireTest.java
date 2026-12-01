@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.delete;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
@@ -228,6 +229,10 @@ class ProjectSettingsWireTest {
                         "Project.enableRunner(runnerId)",
                         P + "/runners",
                         sdk -> project(sdk).enableRunner(9)),
+                delete(
+                        "Project.disableRunner(runnerId)",
+                        P + "/runners/9",
+                        sdk -> project(sdk).disableRunner(9)),
                 post(
                         "Project.resetRunnerRegistrationToken()",
                         P + "/runners/reset_registration_token",
@@ -255,13 +260,13 @@ class ProjectSettingsWireTest {
                         P + "/badges/9",
                         sdk -> project(sdk).badge(9)),
                 post(
-                        "Project.addBadge(linkUrl, imageUrl)",
+                        "Project.createBadge(linkUrl, imageUrl)",
                         P + "/badges",
-                        sdk -> project(sdk).addBadge("https://example.com/l", "https://example.com/i.svg")),
+                        sdk -> project(sdk).createBadge("https://example.com/l", "https://example.com/i.svg")),
                 post(
-                        "Project.addBadge(linkUrl, imageUrl, name)",
+                        "Project.createBadge(linkUrl, imageUrl, name)",
                         P + "/badges",
-                        sdk -> project(sdk).addBadge("https://example.com/l", "https://example.com/i.svg", "name")),
+                        sdk -> project(sdk).createBadge("https://example.com/l", "https://example.com/i.svg", "name")),
                 get(
                         "Project.previewBadge(linkUrl, imageUrl)",
                         P + "/badges/render",
@@ -319,9 +324,9 @@ class ProjectSettingsWireTest {
                         P + "/mirror/pull",
                         sdk -> project(sdk).pullMirror()),
                 put(
-                        "Project.configurePullMirror(url)",
+                        "Project.updatePullMirror(url)",
                         P + "/mirror/pull",
-                        sdk -> project(sdk).configurePullMirror("https://example.com/repo.git")),
+                        sdk -> project(sdk).updatePullMirror("https://example.com/repo.git")),
                 get(
                         "Project.approvalRules()",
                         P + "/approval_rules",
@@ -343,14 +348,17 @@ class ProjectSettingsWireTest {
                         P + "/approvals",
                         sdk -> project(sdk).approvalConfiguration()),
                 get(
-                        "Project.avatar(OutputStream)",
+                        "Project.downloadAvatar(OutputStream)",
                         P + "/avatar",
-                        sdk -> project(sdk).avatar(new ByteArrayOutputStream())),
-                get("Project.avatar(Path)", P + "/avatar", sdk -> project(sdk).avatar(temp.resolve("avatar.png"))),
+                        sdk -> project(sdk).downloadAvatar(new ByteArrayOutputStream())),
+                get(
+                        "Project.downloadAvatar(Path)",
+                        P + "/avatar",
+                        sdk -> project(sdk).downloadAvatar(temp.resolve("avatar.png"))),
                 post(
-                        "Project.upload(file)",
+                        "Project.uploadFile(file)",
                         P + "/uploads",
-                        sdk -> project(sdk).upload(Files.writeString(temp.resolve("upload.txt"), "content"))));
+                        sdk -> project(sdk).uploadFile(Files.writeString(temp.resolve("upload.txt"), "content"))));
     }
 
     @ParameterizedTest(name = "{0}")

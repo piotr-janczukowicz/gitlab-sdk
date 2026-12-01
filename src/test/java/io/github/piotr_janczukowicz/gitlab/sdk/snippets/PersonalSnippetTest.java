@@ -111,35 +111,35 @@ class PersonalSnippetTest {
     }
 
     @Test
-    void content_shouldReturnCoreText() throws IOException {
+    void fetchContent_shouldReturnCoreText() throws IOException {
         when(gitLab.codesnippets().getRaw(42L)).thenReturn(CONTENT);
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
-        final String result = sut.content();
+        final String result = sut.fetchContent();
 
         assertThat(result).isEqualTo(CONTENT);
         verify(gitLab.codesnippets(), times(1)).getRaw(42L);
     }
 
     @Test
-    void fileContent_shouldPassRefAndPathUnchanged_whenPathHasSlash() throws IOException {
+    void fetchFileContent_shouldPassRefAndPathUnchanged_whenPathHasSlash() throws IOException {
         when(gitLab.codesnippets().getFilesRaw("42", "feature/x", "dir/add.rb")).thenReturn(CONTENT);
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
-        final String result = sut.fileContent("feature/x", "dir/add.rb");
+        final String result = sut.fetchFileContent("dir/add.rb", "feature/x");
 
         assertThat(result).isEqualTo(CONTENT);
         verify(gitLab.codesnippets(), times(1)).getFilesRaw("42", "feature/x", "dir/add.rb");
     }
 
     @Test
-    void fileContent_shouldRejectBlankArguments_withoutCoreCall() throws IOException {
+    void fetchFileContent_shouldRejectBlankArguments_withoutCoreCall() throws IOException {
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(() -> sut.fileContent(" ", "add.rb")))
+            softly.assertThat(catchThrowable(() -> sut.fetchFileContent("add.rb", " ")))
                     .isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(catchThrowable(() -> sut.fileContent("main", " ")))
+            softly.assertThat(catchThrowable(() -> sut.fetchFileContent(" ", "main")))
                     .isInstanceOf(IllegalArgumentException.class);
         });
         verify(gitLab.codesnippets(), never()).getFilesRaw(anyString(), anyString(), anyString());
@@ -190,7 +190,7 @@ class PersonalSnippetTest {
     void toString_shouldNotContainContent_whenObjectPrinted() throws IOException {
         when(gitLab.codesnippets().getRaw(42L)).thenReturn(CONTENT);
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
-        sut.content();
+        sut.fetchContent();
 
         final String printed = sut + " " + sut.files() + " " + snippets;
 

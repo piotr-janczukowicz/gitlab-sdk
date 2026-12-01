@@ -41,14 +41,14 @@ class ReleasesWireTest {
                         R + "/assets/links/9",
                         sdk -> releaseOf(sdk).link(9)),
                 post(
-                        "Release.addLink(name, url)",
+                        "Release.createLink(name, url)",
                         R + "/assets/links",
-                        sdk -> releaseOf(sdk).addLink("name", "https://example.com/file")),
+                        sdk -> releaseOf(sdk).createLink("name", "https://example.com/file")),
                 post(
-                        "Release.addLink(payload)",
+                        "Release.createLink(payload)",
                         R + "/assets/links",
                         sdk -> releaseOf(sdk)
-                                .addLink(GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
+                                .createLink(GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
                                         .name("name")
                                         .url("https://example.com/file")
                                         .build())),

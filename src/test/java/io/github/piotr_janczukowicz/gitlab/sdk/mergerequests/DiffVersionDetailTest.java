@@ -17,7 +17,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
-class MergeRequestDiffTest {
+class DiffVersionDetailTest {
 
     @Test
     void accessors_shouldReturnResponseValues_whenTheVersionIsLoaded() {
@@ -35,7 +35,7 @@ class MergeRequestDiffTest {
                 .diffs(List.of(diff))
                 .build();
 
-        final MergeRequestDiff sut = new MergeRequestDiff(response);
+        final DiffVersionDetail sut = new DiffVersionDetail(response);
 
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(4L);
@@ -52,8 +52,8 @@ class MergeRequestDiffTest {
 
     @Test
     void accessors_shouldBeEmpty_whenGitLabDoesNotSayAnything() {
-        final MergeRequestDiff sut =
-                new MergeRequestDiff(GitLabMergeRequestDiffFullBuilder.builder().build());
+        final DiffVersionDetail sut = new DiffVersionDetail(
+                GitLabMergeRequestDiffFullBuilder.builder().build());
 
         assertSoftly(softly -> {
             softly.assertThat(sut.headCommitSha()).isEmpty();
@@ -72,7 +72,7 @@ class MergeRequestDiffTest {
                 new ArrayList<>(List.of(GitLabDiffBuilder.builder().build()));
         final List<GitLabCommit> commits =
                 new ArrayList<>(List.of(GitLabCommitBuilder.builder().build()));
-        final MergeRequestDiff sut = new MergeRequestDiff(GitLabMergeRequestDiffFullBuilder.builder()
+        final DiffVersionDetail sut = new DiffVersionDetail(GitLabMergeRequestDiffFullBuilder.builder()
                 .diffs(diffs)
                 .commits(commits)
                 .build());
@@ -92,8 +92,8 @@ class MergeRequestDiffTest {
 
     @Test
     void id_shouldThrowNullPointerException_whenGitLabReturnsNoId() {
-        final MergeRequestDiff sut =
-                new MergeRequestDiff(GitLabMergeRequestDiffFullBuilder.builder().build());
+        final DiffVersionDetail sut = new DiffVersionDetail(
+                GitLabMergeRequestDiffFullBuilder.builder().build());
 
         final Throwable thrown = catchThrowable(sut::id);
 
@@ -102,7 +102,7 @@ class MergeRequestDiffTest {
 
     @Test
     void constructor_shouldThrowNullPointerException_whenResponseIsNull() {
-        final Throwable thrown = catchThrowable(() -> new MergeRequestDiff(null));
+        final Throwable thrown = catchThrowable(() -> new DiffVersionDetail(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("response");
     }

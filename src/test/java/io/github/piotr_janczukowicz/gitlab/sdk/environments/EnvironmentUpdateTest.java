@@ -112,7 +112,7 @@ class EnvironmentUpdateTest {
 
     @Test
     void clearClusterAgent_shouldSendJsonNull_whenCalled() throws IOException {
-        final GitLabProjectEnvironmentsUpdatePayload payload = send(EnvironmentUpdate::clearClusterAgent);
+        final GitLabProjectEnvironmentsUpdatePayload payload = send(EnvironmentUpdate::clearClusterAgentId);
 
         assertSoftly(softly -> {
             softly.assertThat(payload.clusterAgentId()).isEqualTo(OptionalNull.ofNull());
@@ -162,7 +162,7 @@ class EnvironmentUpdateTest {
     @Test
     void clusterAgentId_shouldWin_whenCalledAfterClear() throws IOException {
         final GitLabProjectEnvironmentsUpdatePayload payload =
-                send(u -> u.clearClusterAgent().clusterAgentId(9L));
+                send(u -> u.clearClusterAgentId().clusterAgentId(9L));
 
         assertThat(payload.clusterAgentId()).isEqualTo(OptionalNull.of(9L));
     }
@@ -170,7 +170,7 @@ class EnvironmentUpdateTest {
     @Test
     void clearClusterAgent_shouldWin_whenCalledAfterSet() throws IOException {
         final GitLabProjectEnvironmentsUpdatePayload payload =
-                send(u -> u.clusterAgentId(9L).clearClusterAgent());
+                send(u -> u.clusterAgentId(9L).clearClusterAgentId());
 
         assertThat(payload.clusterAgentId()).isEqualTo(OptionalNull.ofNull());
     }

@@ -79,7 +79,7 @@ class ProjectListsTest {
     }
 
     @Test
-    void groups_shouldBeLazyAndSingleUse_whenNotConsumed() throws IOException {
+    void ancestorGroups_shouldBeLazyAndSingleUse_whenNotConsumed() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
         when(gitLab.projects().project().listGroups(ID).stream())
                 .thenReturn(Stream.of(1L, 2L).map(id -> {
@@ -87,7 +87,7 @@ class ProjectListsTest {
                     return GitLabPublicGroupDetailsBuilder.builder().id(id).build();
                 }));
 
-        final Stream<GitLabPublicGroupDetails> groups = sut.groups();
+        final Stream<GitLabPublicGroupDetails> groups = sut.ancestorGroups();
         final int beforeConsuming = consumed.get();
         final List<GitLabPublicGroupDetails> first = groups.limit(1).toList();
         final Throwable thrown = catchThrowable(groups::toList);
@@ -123,12 +123,12 @@ class ProjectListsTest {
     }
 
     @Test
-    void groups_shouldListAncestorGroups_whenListed() throws IOException {
+    void ancestorGroups_shouldListAncestorGroups_whenListed() throws IOException {
         final GitLabPublicGroupDetails group =
                 GitLabPublicGroupDetailsBuilder.builder().id(9L).build();
         when(gitLab.projects().project().listGroups(ID).stream()).thenReturn(Stream.of(group));
 
-        final List<GitLabPublicGroupDetails> groups = sut.groups().toList();
+        final List<GitLabPublicGroupDetails> groups = sut.ancestorGroups().toList();
 
         assertThat(groups).singleElement().isSameAs(group);
     }
@@ -220,8 +220,8 @@ class ProjectListsTest {
     }
 
     @Test
-    void housekeeping_shouldSendNoTask_whenCalledWithoutOne() throws IOException {
-        sut.housekeeping();
+    void startHousekeeping_shouldSendNoTask_whenCalledWithoutOne() throws IOException {
+        sut.startHousekeeping();
 
         final ArgumentCaptor<GitLabProjectProjectsHousekeepingPayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProjectsHousekeepingPayload.class);
@@ -230,8 +230,8 @@ class ProjectListsTest {
     }
 
     @Test
-    void housekeeping_shouldSendTask_whenTaskIsGiven() throws IOException {
-        sut.housekeeping(GitLabProjectProjectsHousekeepingTask.PRUNE);
+    void startHousekeeping_shouldSendTask_whenTaskIsGiven() throws IOException {
+        sut.startHousekeeping(GitLabProjectProjectsHousekeepingTask.PRUNE);
 
         final ArgumentCaptor<GitLabProjectProjectsHousekeepingPayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProjectsHousekeepingPayload.class);

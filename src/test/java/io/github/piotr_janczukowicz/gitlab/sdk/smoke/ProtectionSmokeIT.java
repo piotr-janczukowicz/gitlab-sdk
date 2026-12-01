@@ -33,7 +33,7 @@ class ProtectionSmokeIT {
     void protectedBranch_shouldRoundTrip_whenProtectedUpdatedAndUnprotected() throws IOException {
         final Project project = ENV.sandbox();
         final String name = "smoke-" + ENV.runId() + "/protected";
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         assumeTrue(defaultBranch != null, "the sandbox has no default branch (empty repository)");
         project.createBranch(name, defaultBranch);
         SmokeCleanup.run(

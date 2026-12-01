@@ -80,11 +80,11 @@ class GroupBadgesTest {
     }
 
     @Test
-    void addBadge_shouldSendLinkAndImageOnly_whenNoNameIsGiven() throws IOException {
+    void createBadge_shouldSendLinkAndImageOnly_whenNoNameIsGiven() throws IOException {
         when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupGroupBadgesCreatePayload.class)))
                 .thenReturn(badge(5L));
 
-        final GroupBadge result = group.addBadge(LINK, IMAGE);
+        final GroupBadge result = group.createBadge(LINK, IMAGE);
 
         final GitLabGroupGroupBadgesCreatePayload payload = sentCreate();
         assertSoftly(softly -> {
@@ -96,20 +96,20 @@ class GroupBadgesTest {
     }
 
     @Test
-    void addBadge_shouldSendName_whenNameIsGiven() throws IOException {
+    void createBadge_shouldSendName_whenNameIsGiven() throws IOException {
         when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupGroupBadgesCreatePayload.class)))
                 .thenReturn(namedBadge(5L, "ci"));
 
-        group.addBadge(LINK, IMAGE, "ci");
+        group.createBadge(LINK, IMAGE, "ci");
 
         assertThat(sentCreate().name()).isEqualTo("ci");
     }
 
     @Test
-    void addBadge_shouldThrowIllegalArgumentException_whenArgumentIsBlank() {
-        final Throwable blankLink = catchThrowable(() -> group.addBadge(" ", IMAGE));
-        final Throwable blankImage = catchThrowable(() -> group.addBadge(LINK, " "));
-        final Throwable blankName = catchThrowable(() -> group.addBadge(LINK, IMAGE, " "));
+    void createBadge_shouldThrowIllegalArgumentException_whenArgumentIsBlank() {
+        final Throwable blankLink = catchThrowable(() -> group.createBadge(" ", IMAGE));
+        final Throwable blankImage = catchThrowable(() -> group.createBadge(LINK, " "));
+        final Throwable blankName = catchThrowable(() -> group.createBadge(LINK, IMAGE, " "));
 
         assertSoftly(softly -> {
             softly.assertThat(blankLink).isInstanceOf(IllegalArgumentException.class);
@@ -120,9 +120,9 @@ class GroupBadgesTest {
     }
 
     @Test
-    void addBadge_shouldThrowNullPointerException_whenArgumentIsNull() {
-        final Throwable nullLink = catchThrowable(() -> group.addBadge(null, IMAGE));
-        final Throwable nullImage = catchThrowable(() -> group.addBadge(LINK, null));
+    void createBadge_shouldThrowNullPointerException_whenArgumentIsNull() {
+        final Throwable nullLink = catchThrowable(() -> group.createBadge(null, IMAGE));
+        final Throwable nullImage = catchThrowable(() -> group.createBadge(LINK, null));
 
         assertSoftly(softly -> {
             softly.assertThat(nullLink).isInstanceOf(NullPointerException.class);

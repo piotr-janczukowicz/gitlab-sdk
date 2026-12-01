@@ -153,6 +153,14 @@ class ProjectRunnersTest {
     }
 
     @Test
+    void disableRunner_shouldDeleteTheProjectRunner_whenCalled() throws IOException {
+        project.disableRunner(5L);
+
+        verify(gitLab.runners().project()).delete(ID, 5L);
+        verifyNoInteractions(gitLab.runners().instance());
+    }
+
+    @Test
     void resetRunnerRegistrationToken_shouldReturnRedactedToken_whenCalled() throws IOException {
         when(gitLab.runners().project().resetRegistrationToken(ID)).thenReturn(resetResult());
 

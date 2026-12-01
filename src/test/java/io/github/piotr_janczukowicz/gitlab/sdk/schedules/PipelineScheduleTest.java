@@ -185,10 +185,10 @@ class PipelineScheduleTest {
     }
 
     @Test
-    void addVariable_shouldSendKeyValueAndType_whenTypeGiven() throws IOException {
+    void createVariable_shouldSendKeyValueAndType_whenTypeGiven() throws IOException {
         when(gitLab.pipelineschedules().createVariable(eq(ID), eq(7L), any())).thenReturn(variable("K", SECRET));
 
-        final ScheduleVariable result = sut(schedule(7)).addVariable("K", SECRET, VariableType.FILE);
+        final ScheduleVariable result = sut(schedule(7)).createVariable("K", SECRET, VariableType.FILE);
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesCreateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesCreateVariablePayload.class);
@@ -203,10 +203,10 @@ class PipelineScheduleTest {
     }
 
     @Test
-    void addVariable_shouldSendNoType_whenTypeOmitted() throws IOException {
+    void createVariable_shouldSendNoType_whenTypeOmitted() throws IOException {
         when(gitLab.pipelineschedules().createVariable(eq(ID), eq(7L), any())).thenReturn(variable("K", ""));
 
-        sut(schedule(7)).addVariable("K", "");
+        sut(schedule(7)).createVariable("K", "");
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesCreateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesCreateVariablePayload.class);
@@ -218,13 +218,13 @@ class PipelineScheduleTest {
     }
 
     @Test
-    void addVariable_shouldThrowBeforeCoreCall_whenArgumentIsBlankOrNull() {
+    void createVariable_shouldThrowBeforeCoreCall_whenArgumentIsBlankOrNull() {
         final PipelineSchedule sut = sut(schedule(7));
 
-        final Throwable blank = catchThrowable(() -> sut.addVariable(" ", "v"));
-        final Throwable nullKey = catchThrowable(() -> sut.addVariable(null, "v"));
-        final Throwable nullValue = catchThrowable(() -> sut.addVariable("K", null));
-        final Throwable nullType = catchThrowable(() -> sut.addVariable("K", "v", null));
+        final Throwable blank = catchThrowable(() -> sut.createVariable(" ", "v"));
+        final Throwable nullKey = catchThrowable(() -> sut.createVariable(null, "v"));
+        final Throwable nullValue = catchThrowable(() -> sut.createVariable("K", null));
+        final Throwable nullType = catchThrowable(() -> sut.createVariable("K", "v", null));
 
         assertSoftly(softly -> {
             softly.assertThat(blank).isInstanceOf(IllegalArgumentException.class);

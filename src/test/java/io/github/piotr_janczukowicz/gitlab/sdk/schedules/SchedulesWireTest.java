@@ -44,13 +44,13 @@ class SchedulesWireTest {
                         S + "/play",
                         sdk -> scheduleOf(sdk).play()),
                 post(
-                        "PipelineSchedule.addVariable(key, value)",
+                        "PipelineSchedule.createVariable(key, value)",
                         S + "/variables",
-                        sdk -> scheduleOf(sdk).addVariable("KEY", "value")),
+                        sdk -> scheduleOf(sdk).createVariable("KEY", "value")),
                 post(
-                        "PipelineSchedule.addVariable(key, value, type)",
+                        "PipelineSchedule.createVariable(key, value, type)",
                         S + "/variables",
-                        sdk -> scheduleOf(sdk).addVariable("KEY", "value", VariableType.ENV_VAR)),
+                        sdk -> scheduleOf(sdk).createVariable("KEY", "value", VariableType.ENV_VAR)),
                 get(
                         "PipelineSchedule.variable(key)",
                         S + "/variables/KEY",

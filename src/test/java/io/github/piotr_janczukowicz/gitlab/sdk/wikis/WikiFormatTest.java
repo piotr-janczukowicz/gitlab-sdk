@@ -16,27 +16,27 @@ import org.junit.jupiter.api.Test;
 class WikiFormatTest {
 
     @Test
-    void from_shouldMapWireValues_whenDocumented() {
-        assertThat(WikiFormat.from("markdown")).isEqualTo(WikiFormat.MARKDOWN);
-        assertThat(WikiFormat.from("rdoc")).isEqualTo(WikiFormat.RDOC);
-        assertThat(WikiFormat.from("asciidoc")).isEqualTo(WikiFormat.ASCIIDOC);
-        assertThat(WikiFormat.from("org")).isEqualTo(WikiFormat.ORG);
+    void of_shouldMapWireValues_whenDocumented() {
+        assertThat(WikiFormat.of("markdown")).isEqualTo(WikiFormat.MARKDOWN);
+        assertThat(WikiFormat.of("rdoc")).isEqualTo(WikiFormat.RDOC);
+        assertThat(WikiFormat.of("asciidoc")).isEqualTo(WikiFormat.ASCIIDOC);
+        assertThat(WikiFormat.of("org")).isEqualTo(WikiFormat.ORG);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> WikiFormat.from("textile"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> WikiFormat.of("textile"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("textile");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> WikiFormat.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> WikiFormat.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test
-    void from_shouldMapEveryCoreFormat_whenLoopingFourCoreEnums() {
+    void of_shouldMapEveryCoreFormat_whenLoopingFourCoreEnums() {
         final List<String> wireValues = List.of(
                         GitLabProjectProjectWikisCreateFormat.values(),
                         GitLabProjectProjectWikisUpdateFormat.values(),
@@ -48,7 +48,7 @@ class WikiFormatTest {
                 .toList();
 
         for (final String wireValue : wireValues) {
-            assertThat(WikiFormat.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(WikiFormat.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(wireValues).hasSize(4 * WikiFormat.values().length);
     }

@@ -63,12 +63,10 @@ class AccountSmokeIT {
     void userLists_shouldFindTheSignedInUser_whenQueriedByUsername() throws IOException {
         final User me = ENV.sdk().me().profile();
 
-        final List<Project> personal = ENV.sdk()
-                .userProjects(me.id(), GitLabInstanceProjectsListFilter.empty())
+        final List<Project> personal = me.projects(GitLabInstanceProjectsListFilter.empty())
                 .limit(LIMIT)
                 .toList();
-        final List<Project> starred =
-                ENV.sdk().starredProjects(me.id()).limit(LIMIT).toList();
+        final List<Project> starred = me.starredProjects().limit(LIMIT).toList();
         final Optional<User> byName = ENV.sdk().userByUsername(me.username());
 
         assertSoftly(softly -> {
@@ -86,9 +84,9 @@ class AccountSmokeIT {
 
         final List<GitLabUserBasic> users = sandbox.users().limit(LIMIT).toList();
         final List<GitLabPublicGroupDetails> ancestors =
-                sandbox.groups().limit(LIMIT).toList();
+                sandbox.ancestorGroups().limit(LIMIT).toList();
         final List<GitLabPublicGroupDetails> invited =
-                sandbox.sharedGroups().limit(LIMIT).toList();
+                sandbox.invitedGroups().limit(LIMIT).toList();
         final List<GitLabEvent> events = sandbox.events().limit(LIMIT).toList();
         final Map<String, Double> languages = sandbox.languages();
 

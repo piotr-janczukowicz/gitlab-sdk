@@ -16,13 +16,13 @@ class IssueStateTest {
     @Test
     void value_shouldRoundTripThroughFrom_whenEveryConstant() {
         for (final IssueState each : IssueState.values()) {
-            assertThat(IssueState.from(each.value())).isEqualTo(each);
+            assertThat(IssueState.of(each.value())).isEqualTo(each);
         }
-        assertThat(IssueState.from("opened").value()).isEqualTo("opened");
+        assertThat(IssueState.of("opened").value()).isEqualTo("opened");
     }
 
     @Test
-    void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
+    void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectIssuesListState each : GitLabProjectIssuesListState.values()) {
             if (!"all".equals(each.value())) {
@@ -36,7 +36,7 @@ class IssueStateTest {
         }
 
         for (final String wireValue : wireValues) {
-            assertThat(IssueState.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(IssueState.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(wireValues).hasSize(2 * IssueState.values().length);
     }
@@ -51,14 +51,14 @@ class IssueStateTest {
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> IssueState.from("unknown-value"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> IssueState.of("unknown-value"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown-value");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> IssueState.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> IssueState.of(null)).isInstanceOf(NullPointerException.class);
     }
 }

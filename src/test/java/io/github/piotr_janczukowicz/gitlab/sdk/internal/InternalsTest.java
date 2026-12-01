@@ -95,13 +95,13 @@ class InternalsTest {
     }
 
     @Test
-    void registerAllMembersAccess_shouldKeepTheFirstAccess_whenAnotherOneIsRegisteredLater() {
+    void registerInheritedMemberMarker_shouldKeepTheFirstAccess_whenAnotherOneIsRegisteredLater() {
         final Project project = GitLabSdk.of(mock(GitLab.class)).project("my-group/my-project");
         final Member member = new Member(project, MEMBER);
         final Member sentinel = new Member(project, MEMBER);
 
-        Internals.registerAllMembersAccess(ignored -> sentinel);
-        final Member result = Internals.fromAllMembers(member);
+        Internals.registerInheritedMemberMarker(ignored -> sentinel);
+        final Member result = Internals.markInherited(member);
 
         assertSoftly(softly -> {
             softly.assertThat(result).isNotSameAs(sentinel);
@@ -116,8 +116,8 @@ class InternalsTest {
         final GroupMember member = new GroupMember(group, MEMBER);
         final GroupMember sentinel = new GroupMember(group, MEMBER);
 
-        Internals.registerAllGroupMembersAccess(ignored -> sentinel);
-        final GroupMember result = Internals.fromAllGroupMembers(member);
+        Internals.registerInheritedGroupMemberMarker(ignored -> sentinel);
+        final GroupMember result = Internals.markInherited(member);
 
         assertSoftly(softly -> {
             softly.assertThat(result).isNotSameAs(sentinel);

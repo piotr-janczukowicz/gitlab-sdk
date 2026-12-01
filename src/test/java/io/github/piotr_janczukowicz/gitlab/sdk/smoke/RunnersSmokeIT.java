@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Reads only, and skipped when the sandbox project has no runner. This is the first live check of the core's patched
- * runner types: {@code tagList()} must come back as a JSON array and {@code type()} must map. Registering, updating,
+ * runner types: {@code tags()} must come back as a JSON array and {@code type()} must map. Registering, updating,
  * enabling, disabling and deleting a runner and resetting a token are not run live, because they would change the
  * runners of the instance or invalidate a token. Each listed runner is loaded again through {@code GET /runners/{id}},
  * and the managers and jobs of a runner have their own permissions: a 403 or a 404 on those reads skips the test (see
@@ -46,12 +46,12 @@ class RunnersSmokeIT {
         assertSoftly(softly -> {
             softly.assertThat(loaded).map(Runner::id).contains(first.id());
             softly.assertThat(refreshed.id()).isEqualTo(first.id());
-            softly.assertThat(first.tagList()).doesNotContainNull();
+            softly.assertThat(first.tags()).doesNotContainNull();
             softly.assertThat(first.type()).isPresent();
             softly.assertThat(first.typeName())
                     .hasValueSatisfying(name -> softly.assertThat(name).isNotBlank());
             softly.assertThat(first.status()).isNotBlank();
-            softly.assertThat(loaded).map(Runner::tagList).contains(first.tagList());
+            softly.assertThat(loaded).map(Runner::tags).contains(first.tags());
         });
     }
 

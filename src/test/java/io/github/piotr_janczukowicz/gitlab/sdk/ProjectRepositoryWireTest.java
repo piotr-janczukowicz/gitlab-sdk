@@ -44,25 +44,25 @@ class ProjectRepositoryWireTest {
                         P + "/jobs/artifacts/main/download",
                         sdk -> project(sdk).downloadArtifacts("main", "build", new ByteArrayOutputStream())),
                 get(
-                        "Project.rawFile(path, ref, OutputStream)",
+                        "Project.downloadFile(path, ref, OutputStream)",
                         P + "/repository/files/README.md/raw",
-                        sdk -> project(sdk).rawFile("README.md", "main", new ByteArrayOutputStream())),
+                        sdk -> project(sdk).downloadFile("README.md", "main", new ByteArrayOutputStream())),
                 get(
-                        "Project.rawFile(path, ref, Path)",
+                        "Project.downloadFile(path, ref, Path)",
                         P + "/repository/files/README.md/raw",
-                        sdk -> project(sdk).rawFile("README.md", "main", temp.resolve("raw-path.bin"))),
+                        sdk -> project(sdk).downloadFile("README.md", "main", temp.resolve("raw-path.bin"))),
                 get(
                         "Project.file(path, ref)",
                         P + "/repository/files/README.md",
                         sdk -> project(sdk).file("README.md", "main")),
                 post(
-                        "Project.createFile(path, branch, String, message)",
+                        "Project.createFile(path, String, message, branch)",
                         P + "/repository/files/README.md",
-                        sdk -> project(sdk).createFile("README.md", "main", "text", "message")),
+                        sdk -> project(sdk).createFile("README.md", "text", "message", "main")),
                 post(
-                        "Project.createFile(path, branch, bytes, message)",
+                        "Project.createFile(path, bytes, message, branch)",
                         P + "/repository/files/README.md",
-                        sdk -> project(sdk).createFile("README.md", "main", new byte[] {1, 2}, "message")),
+                        sdk -> project(sdk).createFile("README.md", new byte[] {1, 2}, "message", "main")),
                 get(
                         "Project.branches()",
                         P + "/repository/branches",

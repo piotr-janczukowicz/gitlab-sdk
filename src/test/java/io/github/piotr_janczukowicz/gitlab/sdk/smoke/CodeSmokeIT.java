@@ -37,13 +37,13 @@ class CodeSmokeIT {
     @Test
     void file_shouldRoundTripUtf8Text_whenCreatedUpdatedReadAndDeletedOnABranch() throws IOException {
         final Project project = ENV.sandbox();
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         final String branchName = ENV.name("files");
         final String path = ENV.name("file") + ".txt";
         project.createBranch(branchName, defaultBranch);
         SmokeCleanup.run(
                 () -> {
-                    final RepositoryFile created = project.createFile(path, branchName, NON_ASCII, "smoke: create");
+                    final RepositoryFile created = project.createFile(path, NON_ASCII, "smoke: create", branchName);
                     final RepositoryFile updated = created.update(NON_ASCII + " 2", "smoke: update");
                     final Optional<RepositoryFile> read = project.file(path, branchName);
                     final Optional<RepositoryFile> missing = project.file(ENV.name("missing") + ".txt", branchName);
@@ -70,7 +70,7 @@ class CodeSmokeIT {
     @Test
     void branch_shouldRoundTrip_whenCreatedProtectedUnprotectedAndDeleted() throws IOException {
         final Project project = ENV.sandbox();
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         final Branch created = project.createBranch(ENV.name("branch"), defaultBranch);
         SmokeCleanup.run(
                 () -> {
@@ -114,7 +114,7 @@ class CodeSmokeIT {
     @Test
     void commit_shouldCreateStatusAndComment_whenAMultiFileCommitIsMadeOnABranch() throws IOException {
         final Project project = ENV.sandbox();
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         final String branchName = ENV.name("commit");
         final String textPath = ENV.name("commit-text") + ".txt";
         final String binaryPath = ENV.name("commit-bin") + ".bin";
@@ -123,14 +123,14 @@ class CodeSmokeIT {
         project.createBranch(branchName, defaultBranch);
         SmokeCleanup.run(
                 () -> {
-                    final Commit created = project.createCommit(branchName, "smoke: multi-file commit")
-                            .create(textPath, NON_ASCII)
-                            .create(binaryPath, binary)
+                    final Commit created = project.newCommit(branchName, "smoke: multi-file commit")
+                            .createFile(textPath, NON_ASCII)
+                            .createFile(binaryPath, binary)
                             .send();
-                    final Commit changed = project.createCommit(branchName, "smoke: change files")
-                            .update(textPath, NON_ASCII + " 2")
-                            .move(textPath, movedPath)
-                            .delete(binaryPath)
+                    final Commit changed = project.newCommit(branchName, "smoke: change files")
+                            .updateFile(textPath, NON_ASCII + " 2")
+                            .moveFile(textPath, movedPath)
+                            .deleteFile(binaryPath)
                             .send();
                     final Optional<RepositoryFile> moved = project.file(movedPath, branchName);
                     final Optional<RepositoryFile> deleted = project.file(binaryPath, branchName);
@@ -156,7 +156,7 @@ class CodeSmokeIT {
                     final String statusName = ENV.name("status");
                     final CommitStatus status = SmokeSkips.probe(
                             "commit statuses",
-                            () -> changed.addStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
+                            () -> changed.createStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
                                     .state(GitLabProjectCommitsCreateState.SUCCESS)
                                     .name(statusName)
                                     .ref(branchName)
@@ -182,7 +182,7 @@ class CodeSmokeIT {
     @Test
     void repository_shouldReadTreeCompareAndBlame_whenABranchHasOneNewFile() throws IOException {
         final Project project = ENV.sandbox();
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         final String branchName = ENV.name("repo");
         final String path = ENV.name("repo-file") + ".txt";
         final List<TreeEntry> rootTree =
@@ -190,7 +190,7 @@ class CodeSmokeIT {
         project.createBranch(branchName, defaultBranch);
         SmokeCleanup.run(
                 () -> {
-                    project.createFile(path, branchName, "one\ntwo\n", "smoke: repository");
+                    project.createFile(path, "one\ntwo\n", "smoke: repository", branchName);
                     final List<TreeEntry> recursive =
                             project.tree(null, branchName, true).toList();
                     final Comparison comparison = project.compare(defaultBranch, branchName, true);

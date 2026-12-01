@@ -31,7 +31,7 @@ class TagsAndReleasesSmokeIT {
     void tagAndRelease_shouldRoundTrip_whenCreatedUpdatedAndDeleted() throws IOException {
         final Project project = ENV.sandbox();
         final String name = ENV.name("tag");
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         assumeTrue(defaultBranch != null, "the sandbox has no default branch (empty repository)");
         final io.github.piotr_janczukowicz.gitlab.sdk.code.Tag created = project.createTag(name, defaultBranch);
         SmokeCleanup.run(
@@ -41,7 +41,8 @@ class TagsAndReleasesSmokeIT {
                     final Release release = project.createRelease(name);
                     final Release named =
                             release.update().name(ENV.name("release")).send();
-                    final ReleaseLink link = release.addLink("smoke link", "https://example.com/smoke-" + ENV.runId());
+                    final ReleaseLink link =
+                            release.createLink("smoke link", "https://example.com/smoke-" + ENV.runId());
                     final List<ReleaseLink> links = release.links().limit(20).toList();
                     final Optional<Release> viaTag = created.release();
                     link.delete();

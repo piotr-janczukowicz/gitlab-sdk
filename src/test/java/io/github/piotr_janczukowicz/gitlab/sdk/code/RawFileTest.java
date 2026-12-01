@@ -33,13 +33,13 @@ class RawFileTest {
     private final Project project = GitLabSdk.of(gitLab).project(ID);
 
     @Test
-    void rawFile_shouldStreamToTheStreamAtTheRef_whenGivenAStream() throws IOException {
+    void downloadFile_shouldStreamToTheStreamAtTheRef_whenGivenAStream() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         when(gitLab.repositoryfiles()
                         .getRaw(eq(ID), eq(PATH), any(GitLabProjectRepositoryFilesGetRawFilter.class), eq(out)))
                 .thenReturn(12L);
 
-        final long written = project.rawFile(PATH, "release/1.x", out);
+        final long written = project.downloadFile(PATH, "release/1.x", out);
 
         final ArgumentCaptor<GitLabProjectRepositoryFilesGetRawFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectRepositoryFilesGetRawFilter.class);
@@ -51,13 +51,13 @@ class RawFileTest {
     }
 
     @Test
-    void rawFile_shouldReturnTheTarget_whenGivenAPath() throws IOException {
+    void downloadFile_shouldReturnTheTarget_whenGivenAPath() throws IOException {
         final Path target = Path.of("out", "a.bin");
         when(gitLab.repositoryfiles()
                         .getRaw(eq(ID), eq(PATH), any(GitLabProjectRepositoryFilesGetRawFilter.class), eq(target)))
                 .thenReturn(target);
 
-        final Path written = project.rawFile(PATH, "main", target);
+        final Path written = project.downloadFile(PATH, "main", target);
 
         final ArgumentCaptor<GitLabProjectRepositoryFilesGetRawFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectRepositoryFilesGetRawFilter.class);
@@ -69,11 +69,12 @@ class RawFileTest {
     }
 
     @Test
-    void rawFile_shouldRefuseBeforeAnyRequest_whenArgumentsAreBad() {
-        final Throwable blankPath = catchThrowable(() -> project.rawFile(" ", "main", new ByteArrayOutputStream()));
-        final Throwable blankRef = catchThrowable(() -> project.rawFile(PATH, "", new ByteArrayOutputStream()));
-        final Throwable nullOut = catchThrowable(() -> project.rawFile(PATH, "main", (java.io.OutputStream) null));
-        final Throwable nullPath = catchThrowable(() -> project.rawFile(PATH, "main", (Path) null));
+    void downloadFile_shouldRefuseBeforeAnyRequest_whenArgumentsAreBad() {
+        final Throwable blankPath =
+                catchThrowable(() -> project.downloadFile(" ", "main", new ByteArrayOutputStream()));
+        final Throwable blankRef = catchThrowable(() -> project.downloadFile(PATH, "", new ByteArrayOutputStream()));
+        final Throwable nullOut = catchThrowable(() -> project.downloadFile(PATH, "main", (java.io.OutputStream) null));
+        final Throwable nullPath = catchThrowable(() -> project.downloadFile(PATH, "main", (Path) null));
 
         assertSoftly(softly -> {
             softly.assertThat(blankPath).isInstanceOf(IllegalArgumentException.class);
@@ -85,7 +86,7 @@ class RawFileTest {
     }
 
     @Test
-    void raw_shouldStreamThisFileAtItsRef_whenCalledOnAFile() throws IOException {
+    void download_shouldStreamThisFileAtItsRef_whenCalledOnAFile() throws IOException {
         final RepositoryFile sut = new RepositoryFile(project, "dev", file("src/App.java", new byte[] {1}));
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         when(gitLab.repositoryfiles()
@@ -96,7 +97,7 @@ class RawFileTest {
                                 eq(out)))
                 .thenReturn(1L);
 
-        final long written = sut.raw(out);
+        final long written = sut.download(out);
 
         final ArgumentCaptor<GitLabProjectRepositoryFilesGetRawFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectRepositoryFilesGetRawFilter.class);
@@ -108,7 +109,7 @@ class RawFileTest {
     }
 
     @Test
-    void raw_shouldWriteThePath_whenGivenATarget() throws IOException {
+    void download_shouldWriteThePath_whenGivenATarget() throws IOException {
         final RepositoryFile sut = new RepositoryFile(project, "dev", file("src/App.java", new byte[] {1}));
         final Path target = Path.of("out", "App.java");
         when(gitLab.repositoryfiles()
@@ -119,7 +120,7 @@ class RawFileTest {
                                 eq(target)))
                 .thenReturn(target);
 
-        final Path written = sut.raw(target);
+        final Path written = sut.download(target);
 
         assertThat(written).isSameAs(target);
     }

@@ -83,7 +83,7 @@ class SnippetUpdateTest {
 
         snippet.update()
                 .deleteFile("old.rb")
-                .addFile("dir/new.rb", CONTENT)
+                .createFile("dir/new.rb", CONTENT)
                 .updateFile("add.rb", "changed")
                 .moveFile("a.rb", "b.rb")
                 .send();
@@ -140,12 +140,13 @@ class SnippetUpdateTest {
     }
 
     @Test
-    void addFile_shouldRejectNullContent_withoutCoreCall() throws IOException {
+    void createFile_shouldRejectNullContent_withoutCoreCall() throws IOException {
         final SnippetUpdate sut = snippet.update();
 
         assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(() -> sut.addFile("a.rb", null))).isInstanceOf(NullPointerException.class);
-            softly.assertThat(catchThrowable(() -> sut.addFile(" ", CONTENT)))
+            softly.assertThat(catchThrowable(() -> sut.createFile("a.rb", null)))
+                    .isInstanceOf(NullPointerException.class);
+            softly.assertThat(catchThrowable(() -> sut.createFile(" ", CONTENT)))
                     .isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(catchThrowable(() -> sut.updateFile("a.rb", null)))
                     .isInstanceOf(NullPointerException.class);
@@ -162,7 +163,7 @@ class SnippetUpdateTest {
 
     @Test
     void toString_shouldNotContainContent_whenObjectPrinted() {
-        final SnippetUpdate sut = snippet.update().addFile("a.rb", CONTENT).description("secret description");
+        final SnippetUpdate sut = snippet.update().createFile("a.rb", CONTENT).description("secret description");
 
         final String printed = sut.toString();
 

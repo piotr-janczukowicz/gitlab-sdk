@@ -46,7 +46,7 @@ class GroupWireTest {
 
     static Stream<WireCall> calls() {
         return Stream.of(
-                get("Group.fetch()", G, sdk -> group(sdk).fetch()),
+                get("Group.find()", G, sdk -> group(sdk).find()),
                 get("Group.refresh()", G, sdk -> group(sdk).refresh()),
                 post("Group.archive()", G + "/archive", sdk -> group(sdk).archive()),
                 post("Group.unarchive()", G + "/unarchive", sdk -> group(sdk).unarchive()),
@@ -89,9 +89,9 @@ class GroupWireTest {
                         G + "/descendant_groups",
                         sdk -> group(sdk).descendantGroups()),
                 get(
-                        "Group.invitedToGroups()",
+                        "Group.invitingGroups()",
                         G + "/groups/shared",
-                        sdk -> group(sdk).invitedToGroups()),
+                        sdk -> group(sdk).invitingGroups()),
                 get(
                         "Group.invitedGroups()",
                         G + "/invited_groups",
@@ -218,13 +218,13 @@ class GroupWireTest {
                 get("Group.badges()", G + "/badges", sdk -> group(sdk).badges()),
                 get("Group.badge(badgeId)", G + "/badges/9", sdk -> group(sdk).badge(9)),
                 post(
-                        "Group.addBadge(linkUrl, imageUrl)",
+                        "Group.createBadge(linkUrl, imageUrl)",
                         G + "/badges",
-                        sdk -> group(sdk).addBadge("https://example.com/l", "https://example.com/i.svg")),
+                        sdk -> group(sdk).createBadge("https://example.com/l", "https://example.com/i.svg")),
                 post(
-                        "Group.addBadge(linkUrl, imageUrl, name)",
+                        "Group.createBadge(linkUrl, imageUrl, name)",
                         G + "/badges",
-                        sdk -> group(sdk).addBadge("https://example.com/l", "https://example.com/i.svg", "name")),
+                        sdk -> group(sdk).createBadge("https://example.com/l", "https://example.com/i.svg", "name")),
                 get(
                         "Group.previewBadge(linkUrl, imageUrl)",
                         G + "/badges/render",
@@ -271,10 +271,13 @@ class GroupWireTest {
                         G + "/approval_rules",
                         sdk -> group(sdk).createApprovalRule("rule", 1, List.of(1L), List.of(2L))),
                 get(
-                        "Group.avatar(OutputStream)",
+                        "Group.downloadAvatar(OutputStream)",
                         G + "/avatar",
-                        sdk -> group(sdk).avatar(new ByteArrayOutputStream())),
-                get("Group.avatar(Path)", G + "/avatar", sdk -> group(sdk).avatar(temp.resolve("avatar.png"))),
+                        sdk -> group(sdk).downloadAvatar(new ByteArrayOutputStream())),
+                get(
+                        "Group.downloadAvatar(Path)",
+                        G + "/avatar",
+                        sdk -> group(sdk).downloadAvatar(temp.resolve("avatar.png"))),
                 get(
                         "Group.ldapLinks()",
                         G + "/ldap_group_links",

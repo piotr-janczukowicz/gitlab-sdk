@@ -15,13 +15,13 @@ class JobStatusTest {
     @Test
     void value_shouldRoundTripThroughFrom_whenEveryConstant() {
         for (final JobStatus each : JobStatus.values()) {
-            assertThat(JobStatus.from(each.value())).isEqualTo(each);
+            assertThat(JobStatus.of(each.value())).isEqualTo(each);
         }
-        assertThat(JobStatus.from("waiting_for_resource").value()).isEqualTo("waiting_for_resource");
+        assertThat(JobStatus.of("waiting_for_resource").value()).isEqualTo("waiting_for_resource");
     }
 
     @Test
-    void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
+    void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> values = new ArrayList<>();
         for (final GitLabProjectJobsListJobsScope each : GitLabProjectJobsListJobsScope.values()) {
             if (!"all".equals(each.value())) {
@@ -30,7 +30,7 @@ class JobStatusTest {
         }
 
         for (final String wireValue : values) {
-            assertThat(JobStatus.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(JobStatus.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(values).hasSize(1 * JobStatus.values().length);
     }
@@ -44,14 +44,14 @@ class JobStatusTest {
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> JobStatus.from("unknown-value"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> JobStatus.of("unknown-value"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown-value");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> JobStatus.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> JobStatus.of(null)).isInstanceOf(NullPointerException.class);
     }
 }

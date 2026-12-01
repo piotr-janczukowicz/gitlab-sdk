@@ -42,10 +42,14 @@ class GitLabSdkWireTest {
                         "/projects",
                         sdk -> sdk.projects(GitLabProjectProjectsListFilter.empty())),
                 get(
-                        "GitLabSdk.userProjects(userId, filter)",
+                        "User.projects(filter)",
                         "/users/9/projects",
-                        sdk -> sdk.userProjects(9, GitLabInstanceProjectsListFilter.empty())),
-                get("GitLabSdk.starredProjects(userId)", "/users/9/starred_projects", sdk -> sdk.starredProjects(9)),
+                        sdk -> new User(sdk, ProjectsFixtures.profile(9L, "tanuki"))
+                                .projects(GitLabInstanceProjectsListFilter.empty())),
+                get(
+                        "User.starredProjects()",
+                        "/users/9/starred_projects",
+                        sdk -> new User(sdk, ProjectsFixtures.profile(9L, "tanuki")).starredProjects()),
                 get("GitLabSdk.groups()", "/groups", sdk -> sdk.groups()),
                 get("GitLabSdk.groups(filter)", "/groups", sdk -> sdk.groups(GitLabGroupGroupsListFilter.empty())),
                 get("GitLabSdk.users()", "/users", sdk -> sdk.users()),

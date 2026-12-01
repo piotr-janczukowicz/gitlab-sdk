@@ -63,8 +63,8 @@ class RemoteMirrorTest {
             softly.assertThat(sut.lastUpdateStartedAt()).contains(UPDATED.minusSeconds(5));
             softly.assertThat(sut.lastSuccessfulUpdateAt()).contains(UPDATED);
             softly.assertThat(sut.lastError()).contains("none yet");
-            softly.assertThat(sut.onlyProtectedBranches()).isTrue();
-            softly.assertThat(sut.keepDivergentRefs()).isTrue();
+            softly.assertThat(sut.mirrorsOnlyProtectedBranches()).isTrue();
+            softly.assertThat(sut.keepsDivergentRefs()).isTrue();
             softly.assertThat(sut.authMethod()).contains("password");
             softly.assertThat(sut.hostKeyFingerprints()).containsExactly("SHA256:abc", "SHA256:def");
             softly.assertThat(sut.mirrorBranchRegex()).contains("^release/");
@@ -82,8 +82,8 @@ class RemoteMirrorTest {
             softly.assertThat(sut.lastUpdateStartedAt()).isEmpty();
             softly.assertThat(sut.lastSuccessfulUpdateAt()).isEmpty();
             softly.assertThat(sut.lastError()).isEmpty();
-            softly.assertThat(sut.onlyProtectedBranches()).isFalse();
-            softly.assertThat(sut.keepDivergentRefs()).isFalse();
+            softly.assertThat(sut.mirrorsOnlyProtectedBranches()).isFalse();
+            softly.assertThat(sut.keepsDivergentRefs()).isFalse();
             softly.assertThat(sut.authMethod()).isEmpty();
             softly.assertThat(sut.hostKeyFingerprints()).isEmpty();
             softly.assertThat(sut.mirrorBranchRegex()).isEmpty();

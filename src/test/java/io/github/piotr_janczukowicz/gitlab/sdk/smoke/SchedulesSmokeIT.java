@@ -33,7 +33,7 @@ class SchedulesSmokeIT {
     @Test
     void schedule_shouldRoundTrip_whenCreatedUpdatedAndGivenAVariable() throws IOException {
         final Project project = ENV.sandbox();
-        final String defaultBranch = project.fetch().orElseThrow().response().defaultBranch();
+        final String defaultBranch = project.find().orElseThrow().response().defaultBranch();
         assumeTrue(defaultBranch != null, "the sandbox has no default branch (empty repository)");
         final String description = ENV.name("schedule");
         final String key = "SMOKE_" + ENV.runId().toUpperCase(Locale.ROOT);
@@ -49,7 +49,7 @@ class SchedulesSmokeIT {
                             .cronTimezone("UTC")
                             .active(false)
                             .send();
-                    final ScheduleVariable variable = updated.addVariable(key, secret);
+                    final ScheduleVariable variable = updated.createVariable(key, secret);
                     final ScheduleVariable changed =
                             variable.update().value(secret + "-2").send();
                     final Optional<ScheduleVariable> loaded = updated.variable(key);

@@ -48,21 +48,21 @@ class CommitTest {
     }
 
     @Test
-    void diff_shouldListChangedFiles_whenGitLabReturnsThem() throws IOException {
+    void diffs_shouldListChangedFiles_whenGitLabReturnsThem() throws IOException {
         final GitLabDiff first = diff("a.txt");
         final GitLabDiff second = diff("b.txt");
         when(gitLab.commits().listDiff(ID, SHA).stream()).thenReturn(Stream.of(first, second));
 
-        final List<GitLabDiff> result = sut.diff().toList();
+        final List<GitLabDiff> result = sut.diffs().toList();
 
         assertThat(result).containsExactly(first, second);
     }
 
     @Test
-    void diff_shouldReturnEmptyStream_whenCommitChangesNothing() throws IOException {
+    void diffs_shouldReturnEmptyStream_whenCommitChangesNothing() throws IOException {
         when(gitLab.commits().listDiff(ID, SHA).stream()).thenReturn(Stream.empty());
 
-        final List<GitLabDiff> result = sut.diff().toList();
+        final List<GitLabDiff> result = sut.diffs().toList();
 
         assertThat(result).isEmpty();
     }

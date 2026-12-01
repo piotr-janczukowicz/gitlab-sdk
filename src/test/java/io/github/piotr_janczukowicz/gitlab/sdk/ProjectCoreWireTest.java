@@ -36,7 +36,7 @@ class ProjectCoreWireTest {
 
     static Stream<WireCall> calls() {
         return Stream.of(
-                get("Project.fetch()", P, sdk -> project(sdk).fetch()),
+                get("Project.find()", P, sdk -> project(sdk).find()),
                 get("Project.refresh()", P, sdk -> project(sdk).refresh()),
                 post("Project.archive()", P + "/archive", sdk -> project(sdk).archive()),
                 post(
@@ -66,11 +66,14 @@ class ProjectCoreWireTest {
                         P + "/share/9",
                         sdk -> project(sdk).unshare(9)),
                 get(
-                        "Project.sharedGroups()",
+                        "Project.invitedGroups()",
                         P + "/invited_groups",
-                        sdk -> project(sdk).sharedGroups()),
+                        sdk -> project(sdk).invitedGroups()),
                 get("Project.users()", P + "/users", sdk -> project(sdk).users()),
-                get("Project.groups()", P + "/groups", sdk -> project(sdk).groups()),
+                get(
+                        "Project.ancestorGroups()",
+                        P + "/groups",
+                        sdk -> project(sdk).ancestorGroups()),
                 get("Project.events()", P + "/events", sdk -> project(sdk).events()),
                 get(
                         "Project.events(filter)",
@@ -80,13 +83,13 @@ class ProjectCoreWireTest {
                 post("Project.unstar()", P + "/unstar", sdk -> project(sdk).unstar()),
                 get("Project.languages()", P + "/languages", sdk -> project(sdk).languages()),
                 post(
-                        "Project.housekeeping()",
+                        "Project.startHousekeeping()",
                         P + "/housekeeping",
-                        sdk -> project(sdk).housekeeping()),
+                        sdk -> project(sdk).startHousekeeping()),
                 post(
-                        "Project.housekeeping(task)",
+                        "Project.startHousekeeping(task)",
                         P + "/housekeeping",
-                        sdk -> project(sdk).housekeeping(GitLabProjectProjectsHousekeepingTask.of("prune"))),
+                        sdk -> project(sdk).startHousekeeping(GitLabProjectProjectsHousekeepingTask.of("prune"))),
                 get(
                         "Project.templates(type)",
                         P + "/templates/issues",

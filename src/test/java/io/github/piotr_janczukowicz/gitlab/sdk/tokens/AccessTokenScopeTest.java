@@ -40,20 +40,20 @@ class AccessTokenScopeTest {
     }
 
     @Test
-    void from_shouldReturnScope_whenNameIsKnown() {
-        assertThat(AccessTokenScope.from("read_repository")).isEqualTo(AccessTokenScope.READ_REPOSITORY);
+    void of_shouldReturnScope_whenNameIsKnown() {
+        assertThat(AccessTokenScope.of("read_repository")).isEqualTo(AccessTokenScope.READ_REPOSITORY);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenNameIsUnknown() {
-        final Throwable thrown = catchThrowable(() -> AccessTokenScope.from("nope"));
+    void of_shouldThrowIllegalArgumentException_whenNameIsUnknown() {
+        final Throwable thrown = catchThrowable(() -> AccessTokenScope.of("nope"));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("nope");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenNameIsNull() {
-        final Throwable thrown = catchThrowable(() -> AccessTokenScope.from(null));
+    void of_shouldThrowNullPointerException_whenNameIsNull() {
+        final Throwable thrown = catchThrowable(() -> AccessTokenScope.of(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

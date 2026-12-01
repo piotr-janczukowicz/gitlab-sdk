@@ -14,26 +14,26 @@ import org.junit.jupiter.api.Test;
 class DeploymentStatusTest {
 
     @Test
-    void from_shouldMapWireValues_whenDocumented() {
-        assertThat(DeploymentStatus.from("created")).isEqualTo(DeploymentStatus.CREATED);
-        assertThat(DeploymentStatus.from("running")).isEqualTo(DeploymentStatus.RUNNING);
-        assertThat(DeploymentStatus.from("success")).isEqualTo(DeploymentStatus.SUCCESS);
-        assertThat(DeploymentStatus.from("failed")).isEqualTo(DeploymentStatus.FAILED);
-        assertThat(DeploymentStatus.from("canceled")).isEqualTo(DeploymentStatus.CANCELED);
-        assertThat(DeploymentStatus.from("skipped")).isEqualTo(DeploymentStatus.SKIPPED);
-        assertThat(DeploymentStatus.from("blocked")).isEqualTo(DeploymentStatus.BLOCKED);
+    void of_shouldMapWireValues_whenDocumented() {
+        assertThat(DeploymentStatus.of("created")).isEqualTo(DeploymentStatus.CREATED);
+        assertThat(DeploymentStatus.of("running")).isEqualTo(DeploymentStatus.RUNNING);
+        assertThat(DeploymentStatus.of("success")).isEqualTo(DeploymentStatus.SUCCESS);
+        assertThat(DeploymentStatus.of("failed")).isEqualTo(DeploymentStatus.FAILED);
+        assertThat(DeploymentStatus.of("canceled")).isEqualTo(DeploymentStatus.CANCELED);
+        assertThat(DeploymentStatus.of("skipped")).isEqualTo(DeploymentStatus.SKIPPED);
+        assertThat(DeploymentStatus.of("blocked")).isEqualTo(DeploymentStatus.BLOCKED);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> DeploymentStatus.from("paused"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> DeploymentStatus.of("paused"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("paused");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> DeploymentStatus.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> DeploymentStatus.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test

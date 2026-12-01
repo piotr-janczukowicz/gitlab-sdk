@@ -28,10 +28,6 @@ class RunnersWireTest {
         return Stream.of(
                 get("Runner.refresh()", R, sdk -> runnerOf(sdk).refresh()),
                 delete("Runner.delete()", R, sdk -> runnerOf(sdk).delete()),
-                delete(
-                        "Runner.disable(project)",
-                        "/projects/42/runners/9",
-                        sdk -> runnerOf(sdk).disable(sdk.project("42"))),
                 get("Runner.managers()", R + "/managers", sdk -> runnerOf(sdk).managers()),
                 get("Runner.jobs()", R + "/jobs", sdk -> runnerOf(sdk).jobs()),
                 post(

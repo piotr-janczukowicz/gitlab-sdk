@@ -124,13 +124,13 @@ class CommitMetadataTest {
     }
 
     @Test
-    void addStatus_shouldSendStateOnly_whenStateIsGiven() throws IOException {
+    void createStatus_shouldSendStateOnly_whenStateIsGiven() throws IOException {
         final GitLabProjectCommitsCreatePayload payload = GitLabProjectCommitsCreatePayloadBuilder.builder()
                 .state(GitLabProjectCommitsCreateState.RUNNING)
                 .build();
         when(gitLab.commits().create(ID, SHA, payload)).thenReturn(commitStatus(9L, "running", "default"));
 
-        final CommitStatus result = sut.addStatus(CommitStatusState.RUNNING);
+        final CommitStatus result = sut.createStatus(CommitStatusState.RUNNING);
 
         assertSoftly(softly -> {
             softly.assertThat(result.id()).contains(9L);
@@ -140,15 +140,15 @@ class CommitMetadataTest {
     }
 
     @Test
-    void addStatus_shouldThrowNullPointerException_whenStateIsNull() throws IOException {
-        final Throwable thrown = catchThrowable(() -> sut.addStatus((CommitStatusState) null));
+    void createStatus_shouldThrowNullPointerException_whenStateIsNull() throws IOException {
+        final Throwable thrown = catchThrowable(() -> sut.createStatus((CommitStatusState) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
         verify(gitLab.commits(), never()).create(any(), any(), any());
     }
 
     @Test
-    void addStatus_shouldSendPayloadUnchanged_whenPayloadIsGiven() throws IOException {
+    void createStatus_shouldSendPayloadUnchanged_whenPayloadIsGiven() throws IOException {
         final GitLabProjectCommitsCreatePayload payload = GitLabProjectCommitsCreatePayloadBuilder.builder()
                 .state(GitLabProjectCommitsCreateState.SUCCESS)
                 .name("coverage")
@@ -157,14 +157,14 @@ class CommitMetadataTest {
                 .build();
         when(gitLab.commits().create(ID, SHA, payload)).thenReturn(commitStatus(3L, "success", "coverage"));
 
-        final CommitStatus result = sut.addStatus(payload);
+        final CommitStatus result = sut.createStatus(payload);
 
         assertThat(result.name()).contains("coverage");
     }
 
     @Test
-    void addStatus_shouldThrowNullPointerException_whenPayloadIsNull() throws IOException {
-        final Throwable thrown = catchThrowable(() -> sut.addStatus((GitLabProjectCommitsCreatePayload) null));
+    void createStatus_shouldThrowNullPointerException_whenPayloadIsNull() throws IOException {
+        final Throwable thrown = catchThrowable(() -> sut.createStatus((GitLabProjectCommitsCreatePayload) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
         verify(gitLab.commits(), never()).create(any(), any(), any());

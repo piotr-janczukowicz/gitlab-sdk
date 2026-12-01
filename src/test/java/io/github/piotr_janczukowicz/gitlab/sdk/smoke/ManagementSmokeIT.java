@@ -28,10 +28,10 @@ class ManagementSmokeIT {
     @Test
     void project_shouldRoundTrip_whenCreatedInTheNamespaceOfTheSandboxUpdatedAndDeleted() throws IOException {
         final long namespaceId =
-                ENV.sandbox().fetch().orElseThrow().response().namespace().id();
+                ENV.sandbox().find().orElseThrow().response().namespace().id();
         final String name = ENV.name("project");
         final Project created = ENV.sdk()
-                .createProject(name)
+                .newProject(name)
                 .namespaceId(namespaceId)
                 .description("created by a smoke test")
                 .visibility(Visibility.PRIVATE)
@@ -42,9 +42,9 @@ class ManagementSmokeIT {
                             .description("changed by a smoke test")
                             .send();
                     final Optional<Project> reloaded =
-                            ENV.sdk().project(created.id()).fetch();
+                            ENV.sdk().project(created.id()).find();
                     final long forks = created.forks().limit(5).count();
-                    final long shared = created.sharedGroups().limit(5).count();
+                    final long shared = created.invitedGroups().limit(5).count();
 
                     assertSoftly(softly -> {
                         softly.assertThat(created.response().path()).isEqualTo(name);
@@ -63,7 +63,7 @@ class ManagementSmokeIT {
         final Project sandbox = ENV.sandbox();
 
         final long forks = sandbox.forks().limit(5).count();
-        final long shared = sandbox.sharedGroups().limit(5).count();
+        final long shared = sandbox.invitedGroups().limit(5).count();
 
         assertSoftly(softly -> {
             softly.assertThat(forks).isGreaterThanOrEqualTo(0);

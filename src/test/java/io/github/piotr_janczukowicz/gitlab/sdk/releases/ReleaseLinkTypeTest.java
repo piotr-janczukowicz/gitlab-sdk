@@ -19,11 +19,11 @@ class ReleaseLinkTypeTest {
                 GitLabProjectReleaseLinksCreateLinkType.valueOf(type.name()).value();
 
         assertThat(type.value()).isEqualTo(wire);
-        assertThat(ReleaseLinkType.from(wire)).isEqualTo(type);
+        assertThat(ReleaseLinkType.of(wire)).isEqualTo(type);
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> ReleaseLinkType.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> ReleaseLinkType.of(null)).isInstanceOf(NullPointerException.class);
     }
 }

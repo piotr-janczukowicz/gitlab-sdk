@@ -78,7 +78,7 @@ class PersonalSnippetUpdateTest {
         when(gitLab.codesnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
 
         snippet.update()
-                .addFile("dir/new.rb", CONTENT)
+                .createFile("dir/new.rb", CONTENT)
                 .moveFile("a.rb", "b.rb")
                 .updateFile("add.rb", "changed")
                 .deleteFile("old.rb")
@@ -134,11 +134,12 @@ class PersonalSnippetUpdateTest {
     }
 
     @Test
-    void addFile_shouldRejectNullContent_withoutCoreCall() throws IOException {
+    void createFile_shouldRejectNullContent_withoutCoreCall() throws IOException {
         final PersonalSnippetUpdate sut = snippet.update();
 
         assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(() -> sut.addFile("a.rb", null))).isInstanceOf(NullPointerException.class);
+            softly.assertThat(catchThrowable(() -> sut.createFile("a.rb", null)))
+                    .isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(() -> sut.updateFile("a.rb", null)))
                     .isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(() -> sut.deleteFile(" "))).isInstanceOf(IllegalArgumentException.class);

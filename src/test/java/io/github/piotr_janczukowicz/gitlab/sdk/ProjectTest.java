@@ -27,11 +27,11 @@ class ProjectTest {
     private final Project sut = GitLabSdk.of(gitLab).project(ID);
 
     @Test
-    void fetch_shouldReturnLoadedProject_whenGitLabHasIt() throws IOException {
+    void find_shouldReturnLoadedProject_whenGitLabHasIt() throws IOException {
         final GitLabProjectWithAccessAndCatalog response = loadedProject(42L, "my-project");
         when(gitLab.projects().project().get(ID)).thenReturn(Optional.of(response));
 
-        final Optional<Project> loaded = sut.fetch();
+        final Optional<Project> loaded = sut.find();
 
         assertSoftly(softly -> {
             softly.assertThat(loaded).isPresent();
@@ -41,10 +41,10 @@ class ProjectTest {
     }
 
     @Test
-    void fetch_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
+    void find_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
         when(gitLab.projects().project().get(ID)).thenReturn(Optional.empty());
 
-        final Optional<Project> loaded = sut.fetch();
+        final Optional<Project> loaded = sut.find();
 
         assertThat(loaded).isEmpty();
     }

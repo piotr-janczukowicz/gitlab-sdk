@@ -48,11 +48,11 @@ class GroupListsTest {
     }
 
     @Test
-    void invitedToGroups_shouldLoadEachListedGroup_whenListed() throws IOException {
+    void invitingGroups_shouldLoadEachListedGroup_whenListed() throws IOException {
         when(gitLab.groups().listShared(ID).stream()).thenReturn(Stream.of(listedGroup(3L)));
         when(gitLab.groups().get("3")).thenReturn(Optional.of(loadedGroup(3L, "three")));
 
-        final List<Group> groups = sut.invitedToGroups().toList();
+        final List<Group> groups = sut.invitingGroups().toList();
 
         assertThat(groups)
                 .singleElement()

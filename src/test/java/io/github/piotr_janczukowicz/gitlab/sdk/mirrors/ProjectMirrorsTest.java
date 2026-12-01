@@ -192,7 +192,7 @@ class ProjectMirrorsTest {
         when(gitLab.pullmirroring().update(eq(ID), any(GitLabProjectPullMirroringUpdatePayload.class)))
                 .thenReturn(fullPull(9L));
 
-        final PullMirror result = project.configurePullMirror(URL);
+        final PullMirror result = project.updatePullMirror(URL);
 
         final ArgumentCaptor<GitLabProjectPullMirroringUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPullMirroringUpdatePayload.class);
@@ -209,8 +209,8 @@ class ProjectMirrorsTest {
 
     @Test
     void configurePullMirror_shouldThrowOnBadArguments_whenNullOrBlank() {
-        final Throwable blank = catchThrowable(() -> project.configurePullMirror(" "));
-        final Throwable nullUrl = catchThrowable(() -> project.configurePullMirror(null));
+        final Throwable blank = catchThrowable(() -> project.updatePullMirror(" "));
+        final Throwable nullUrl = catchThrowable(() -> project.updatePullMirror(null));
 
         assertSoftly(softly -> {
             softly.assertThat(blank).isInstanceOf(IllegalArgumentException.class);

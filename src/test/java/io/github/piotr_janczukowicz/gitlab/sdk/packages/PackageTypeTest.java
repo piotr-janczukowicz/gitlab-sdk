@@ -13,22 +13,22 @@ import org.junit.jupiter.api.Test;
 class PackageTypeTest {
 
     @Test
-    void from_shouldMapWireValues_whenDocumented() {
-        assertThat(PackageType.from("npm")).isEqualTo(PackageType.NPM);
-        assertThat(PackageType.from("terraform_module")).isEqualTo(PackageType.TERRAFORM_MODULE);
-        assertThat(PackageType.from("ml_model")).isEqualTo(PackageType.ML_MODEL);
+    void of_shouldMapWireValues_whenDocumented() {
+        assertThat(PackageType.of("npm")).isEqualTo(PackageType.NPM);
+        assertThat(PackageType.of("terraform_module")).isEqualTo(PackageType.TERRAFORM_MODULE);
+        assertThat(PackageType.of("ml_model")).isEqualTo(PackageType.ML_MODEL);
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> PackageType.from("unknown"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> PackageType.of("unknown"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> PackageType.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> PackageType.of(null)).isInstanceOf(NullPointerException.class);
     }
 
     @Test

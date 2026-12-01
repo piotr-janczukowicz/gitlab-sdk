@@ -41,7 +41,7 @@ class ApprovalStateTest {
         final ApprovalState sut = new ApprovalState(mergeRequest, response);
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.approvalRulesOverwritten()).isTrue();
+            softly.assertThat(sut.areApprovalRulesOverwritten()).isTrue();
             softly.assertThat(sut.rules()).containsExactly(rule);
             softly.assertThat(sut.mergeRequest()).isSameAs(mergeRequest);
             softly.assertThat(sut.response()).isSameAs(response);
@@ -54,7 +54,7 @@ class ApprovalStateTest {
                 mergeRequest, GitLabMergeRequestApprovalStateBuilder.builder().build());
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.approvalRulesOverwritten()).isFalse();
+            softly.assertThat(sut.areApprovalRulesOverwritten()).isFalse();
             softly.assertThat(sut.rules()).isEmpty();
         });
     }

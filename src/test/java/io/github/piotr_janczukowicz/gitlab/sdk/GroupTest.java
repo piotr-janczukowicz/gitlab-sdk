@@ -57,11 +57,11 @@ class GroupTest {
     }
 
     @Test
-    void fetch_shouldReturnLoadedGroup_whenGitLabHasIt() throws IOException {
+    void find_shouldReturnLoadedGroup_whenGitLabHasIt() throws IOException {
         final GitLabGroupDetail response = loadedGroup(7L, "my-group");
         when(gitLab.groups().get(ID)).thenReturn(Optional.of(response));
 
-        final Optional<Group> loaded = sut.fetch();
+        final Optional<Group> loaded = sut.find();
 
         assertSoftly(softly -> {
             softly.assertThat(loaded).isPresent();
@@ -71,10 +71,10 @@ class GroupTest {
     }
 
     @Test
-    void fetch_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
+    void find_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
         when(gitLab.groups().get(ID)).thenReturn(Optional.empty());
 
-        assertThat(sut.fetch()).isEmpty();
+        assertThat(sut.find()).isEmpty();
     }
 
     @Test

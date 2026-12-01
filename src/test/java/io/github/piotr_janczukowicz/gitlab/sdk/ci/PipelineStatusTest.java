@@ -15,13 +15,13 @@ class PipelineStatusTest {
     @Test
     void value_shouldRoundTripThroughFrom_whenEveryConstant() {
         for (final PipelineStatus each : PipelineStatus.values()) {
-            assertThat(PipelineStatus.from(each.value())).isEqualTo(each);
+            assertThat(PipelineStatus.of(each.value())).isEqualTo(each);
         }
-        assertThat(PipelineStatus.from("waiting_for_resource").value()).isEqualTo("waiting_for_resource");
+        assertThat(PipelineStatus.of("waiting_for_resource").value()).isEqualTo("waiting_for_resource");
     }
 
     @Test
-    void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
+    void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectPipelinesListProjectStatus each : GitLabProjectPipelinesListProjectStatus.values()) {
             if (!"all".equals(each.value())) {
@@ -30,7 +30,7 @@ class PipelineStatusTest {
         }
 
         for (final String wireValue : wireValues) {
-            assertThat(PipelineStatus.from(wireValue).value()).isEqualTo(wireValue);
+            assertThat(PipelineStatus.of(wireValue).value()).isEqualTo(wireValue);
         }
         assertThat(wireValues).hasSize(1 * PipelineStatus.values().length);
     }
@@ -45,14 +45,14 @@ class PipelineStatusTest {
     }
 
     @Test
-    void from_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        assertThatThrownBy(() -> PipelineStatus.from("unknown-value"))
+    void of_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
+        assertThatThrownBy(() -> PipelineStatus.of("unknown-value"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("unknown-value");
     }
 
     @Test
-    void from_shouldThrowNullPointerException_whenValueIsNull() {
-        assertThatThrownBy(() -> PipelineStatus.from(null)).isInstanceOf(NullPointerException.class);
+    void of_shouldThrowNullPointerException_whenValueIsNull() {
+        assertThatThrownBy(() -> PipelineStatus.of(null)).isInstanceOf(NullPointerException.class);
     }
 }
