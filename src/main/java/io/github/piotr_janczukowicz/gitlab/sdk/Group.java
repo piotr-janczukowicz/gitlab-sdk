@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.FILTER;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.NAME;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadRunners;
-import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;

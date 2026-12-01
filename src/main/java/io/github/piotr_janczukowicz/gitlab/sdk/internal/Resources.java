@@ -5,9 +5,9 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import java.util.Optional;
 
 /** Refuses a reload of an object that GitLab no longer has. */
-public final class Gone {
+public final class Resources {
 
-    private Gone() {
+    private Resources() {
         throw new UnsupportedOperationException("Utility class");
     }
 
