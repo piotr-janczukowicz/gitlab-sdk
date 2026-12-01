@@ -1,11 +1,10 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.internal;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
 
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesListTreeFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesListTreeFilterBuilder;
-import java.util.Arrays;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
@@ -46,8 +45,7 @@ public final class RepositoryRequests {
      * @throws IllegalArgumentException if fewer than two refs are given or one is blank
      */
     public static List<String> mergeBaseRefs(final String... refs) {
-        final List<String> checked =
-                Arguments.requireNotBlankElements(Arrays.asList(requireNonNull(refs, "refs")), "refs");
+        final List<String> checked = requireNotBlankElements(refs, "refs");
         if (checked.size() < MIN_MERGE_BASE_REFS) {
             throw new IllegalArgumentException("refs needs at least two refs");
         }

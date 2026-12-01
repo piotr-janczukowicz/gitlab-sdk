@@ -2,9 +2,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk.mirrors;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
 
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Arguments;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.util.List;
@@ -99,7 +99,7 @@ public final class RemoteMirrorUpdate {
      * @throws IllegalArgumentException if a key is blank
      */
     public RemoteMirrorUpdate hostKeys(final List<String> hostKeys) {
-        payload.hostKeys(Arguments.requireNotBlankElements(hostKeys, "hostKeys"));
+        payload.hostKeys(requireNotBlankElements(hostKeys, "hostKeys"));
         return changed();
     }
 

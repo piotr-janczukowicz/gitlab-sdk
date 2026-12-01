@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNegative;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -32,7 +33,6 @@ import io.github.piotr_janczukowicz.gitlab.api.notes.GitLabProjectNotesCreateIss
 import io.github.piotr_janczukowicz.gitlab.api.notes.GitLabProjectNotesCreateIssuesNotesPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.discussions.IssueDiscussion;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Arguments;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
@@ -297,7 +297,7 @@ public final class Issue {
      */
     public TimeStats estimateTime(final Duration estimate) throws IOException {
         final GitLabProjectIssuesTimeEstimatePayload payload = GitLabProjectIssuesTimeEstimatePayloadBuilder.builder()
-                .duration(Arguments.seconds(estimate, "estimate"))
+                .duration(requireNonNegative(estimate, "estimate").toSeconds() + "s")
                 .build();
         return new TimeStats(gitLab().issues().project().timeEstimate(project.id(), iid(), payload));
     }
@@ -324,7 +324,7 @@ public final class Issue {
      */
     public TimeStats addSpentTime(final Duration spent) throws IOException {
         final GitLabProjectIssuesAddSpentTimePayload payload = GitLabProjectIssuesAddSpentTimePayloadBuilder.builder()
-                .duration(Arguments.seconds(spent, "spent"))
+                .duration(requireNonNegative(spent, "spent").toSeconds() + "s")
                 .build();
         return new TimeStats(gitLab().issues().project().addSpentTime(project.id(), iid(), payload));
     }

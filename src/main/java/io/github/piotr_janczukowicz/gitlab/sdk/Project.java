@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.NAME;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadRunners;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
 
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreatePayloadBuilder;
@@ -125,7 +126,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.Deployment;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.DeploymentStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.Environment;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Arguments;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.FileForms;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
@@ -2806,7 +2806,7 @@ public final class Project {
             builder.groupIds(List.copyOf(groupIds));
         }
         if (!requireNonNull(usernames, "usernames").isEmpty()) {
-            builder.usernames(Arguments.requireNotBlankElements(usernames, "usernames"));
+            builder.usernames(requireNotBlankElements(usernames, "usernames"));
         }
         return new ProjectApprovalRule(this, sdk.gitLab().projects().project().createApprovalRule(id, builder.build()));
     }

@@ -2,9 +2,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk.approvals;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
 
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Arguments;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.util.List;
@@ -92,7 +92,7 @@ public final class MergeRequestApprovalRuleUpdate {
      * @throws IllegalArgumentException if a name is blank
      */
     public MergeRequestApprovalRuleUpdate usernames(final List<String> usernames) {
-        payload.usernames(Arguments.requireNotBlankElements(usernames, "usernames"));
+        payload.usernames(requireNotBlankElements(usernames, "usernames"));
         return changed();
     }
 

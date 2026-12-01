@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.mergerequests;
 
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNegative;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -42,7 +43,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.approvals.MergeRequestApprovalRul
 import io.github.piotr_janczukowicz.gitlab.sdk.ci.Pipeline;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
 import io.github.piotr_janczukowicz.gitlab.sdk.discussions.MergeRequestDiscussion;
-import io.github.piotr_janczukowicz.gitlab.sdk.internal.Arguments;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Lookups;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
@@ -832,7 +832,7 @@ public final class MergeRequest {
     public TimeStats estimateTime(final Duration estimate) throws IOException {
         final GitLabProjectMergeRequestsTimeEstimatePayload payload =
                 GitLabProjectMergeRequestsTimeEstimatePayloadBuilder.builder()
-                        .duration(Arguments.seconds(estimate, "estimate"))
+                        .duration(requireNonNegative(estimate, "estimate").toSeconds() + "s")
                         .build();
         return new TimeStats(gitLab().mergerequests().project().timeEstimate(project.id(), iid(), payload));
     }
@@ -862,7 +862,7 @@ public final class MergeRequest {
     public TimeStats addSpentTime(final Duration spent) throws IOException {
         final GitLabProjectMergeRequestsAddSpentTimePayload payload =
                 GitLabProjectMergeRequestsAddSpentTimePayloadBuilder.builder()
-                        .duration(Arguments.seconds(spent, "spent"))
+                        .duration(requireNonNegative(spent, "spent").toSeconds() + "s")
                         .build();
         return new TimeStats(gitLab().mergerequests().project().addSpentTime(project.id(), iid(), payload));
     }
