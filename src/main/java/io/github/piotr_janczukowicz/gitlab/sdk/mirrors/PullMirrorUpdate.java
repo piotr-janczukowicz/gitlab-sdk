@@ -128,6 +128,7 @@ public final class PullMirrorUpdate {
      *
      * @return the mirror as GitLab returned it after the update
      * @throws IllegalStateException if nothing was set
+     * @throws IllegalArgumentException if both the protected-branches-only flag and a branch regex were set
      * @throws IOException if the transport fails
      */
     public PullMirror send() throws IOException {

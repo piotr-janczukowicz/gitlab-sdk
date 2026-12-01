@@ -21,7 +21,7 @@ class IssueLinkTypeTest {
     @Test
     void from_shouldMapEveryCoreValue_whenLoopingCoreEnum() {
         for (final GitLabProjectIssueLinksCreateLinkType each : GitLabProjectIssueLinksCreateLinkType.values()) {
-            assertThat(IssueLinkType.from(each.wireValue()).value()).isEqualTo(each.wireValue());
+            assertThat(IssueLinkType.from(each.value()).value()).isEqualTo(each.value());
         }
         assertThat(GitLabProjectIssueLinksCreateLinkType.values()).hasSize(IssueLinkType.values().length);
     }
@@ -29,8 +29,7 @@ class IssueLinkTypeTest {
     @Test
     void value_shouldBeKnownToTheCoreEnum_whenEveryConstantIsMapped() {
         for (final IssueLinkType each : IssueLinkType.values()) {
-            assertThat(GitLabProjectIssueLinksCreateLinkType.fromWire(each.value())
-                            .wireValue())
+            assertThat(GitLabProjectIssueLinksCreateLinkType.of(each.value()).value())
                     .isEqualTo(each.value());
         }
     }

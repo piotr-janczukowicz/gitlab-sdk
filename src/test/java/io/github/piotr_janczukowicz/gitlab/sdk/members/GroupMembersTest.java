@@ -17,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDetailBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsShareGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsSharePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -71,7 +72,7 @@ class GroupMembersTest {
     }
 
     @Test
-    void addMember_shouldSendUserIdAsString_andLevelValue() throws IOException {
+    void addMember_shouldSendUserIdAndLevelValue() throws IOException {
         when(gitLab.members().group().create(eq(ID), any(GitLabGroupMembersCreatePayload.class)))
                 .thenReturn(member(5L, "ann", 30));
 
@@ -81,7 +82,7 @@ class GroupMembersTest {
                 ArgumentCaptor.forClass(GitLabGroupMembersCreatePayload.class);
         verify(gitLab.members().group()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().userId()).isEqualTo("5");
+            softly.assertThat(payload.getValue().userId()).isEqualTo(GitLabGroupMembersCreateUserId.of(5L));
             softly.assertThat(payload.getValue().accessLevel()).isEqualTo(30);
             softly.assertThat(payload.getValue().username()).isNull();
             softly.assertThat(result.userId()).isEqualTo(5L);

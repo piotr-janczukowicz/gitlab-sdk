@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipeline;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiff;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateRequestsDiscussionsPayload;
@@ -681,6 +682,8 @@ public final class MergeRequest {
      */
     public Stream<Issue> closesIssues() throws IOException {
         return gitLab().mergerequests().project().listClosesIssues(project.id(), iid()).stream()
+                .filter(GitLabIssueBasic.class::isInstance)
+                .map(GitLabIssueBasic.class::cast)
                 .map(listed ->
                         Lookups.find(() -> projectOf(listed.projectId()).issue(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);

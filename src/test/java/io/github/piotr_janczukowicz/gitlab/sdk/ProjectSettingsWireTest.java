@@ -272,6 +272,7 @@ class ProjectSettingsWireTest {
                         P + "/push_rule",
                         sdk -> project(sdk)
                                 .createPushRules(GitLabProjectProjectPushRulesCreatePayloadBuilder.builder()
+                                        .denyDeleteTag(true)
                                         .build())),
                 get(
                         "Project.accessTokens()",

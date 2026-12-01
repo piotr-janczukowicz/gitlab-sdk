@@ -5,7 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensRotatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensRotatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessToken;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;

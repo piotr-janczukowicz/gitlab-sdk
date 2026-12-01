@@ -99,10 +99,9 @@ public final class GroupMember {
      * Returns the date the membership expires.
      *
      * @return the date, or empty when the membership does not expire
-     * @throws IllegalStateException if GitLab returns a value that is not an ISO date
      */
     public Optional<LocalDate> expiresAt() {
-        return MemberValues.expiresAt(response.expiresAt());
+        return Optional.ofNullable(response.expiresAt());
     }
 
     /**

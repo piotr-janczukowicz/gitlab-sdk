@@ -44,11 +44,11 @@ public enum WebhookEvent {
     }
 
     GitLabProjectProjectWebhooksCreateTestTrigger projectTrigger() {
-        return GitLabProjectProjectWebhooksCreateTestTrigger.fromWire(trigger);
+        return GitLabProjectProjectWebhooksCreateTestTrigger.of(trigger);
     }
 
     GitLabGroupGroupWebhooksCreateTestTrigger groupTrigger() {
-        return GitLabGroupGroupWebhooksCreateTestTrigger.fromWire(trigger);
+        return GitLabGroupGroupWebhooksCreateTestTrigger.of(trigger);
     }
 
     boolean isOn(final GitLabProjectHook hook) {

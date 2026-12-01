@@ -41,7 +41,7 @@ class DependenciesSmokeIT {
         final Dependency first = listed.get(0);
         final Optional<GitLabProjectDependenciesListPackageManager> manager = first.packageManager()
                 .flatMap(name -> Arrays.stream(GitLabProjectDependenciesListPackageManager.values())
-                        .filter(each -> each.wireValue().equals(name))
+                        .filter(each -> each.value().equals(name))
                         .findFirst());
         final Optional<List<Dependency>> filtered = manager.isPresent()
                 ? Optional.of(project.dependencies().all(manager.get()).limit(5).toList())

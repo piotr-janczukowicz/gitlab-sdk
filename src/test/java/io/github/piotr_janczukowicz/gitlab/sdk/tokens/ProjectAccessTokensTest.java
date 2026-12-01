@@ -17,7 +17,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateScopes;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -111,8 +111,8 @@ class ProjectAccessTokensTest {
             softly.assertThat(payload.name()).isEqualTo("ci");
             softly.assertThat(payload.scopes())
                     .containsExactly(
-                            GitLabProjectAccessTokensCreateScopes.API,
-                            GitLabProjectAccessTokensCreateScopes.READ_REPOSITORY);
+                            GitLabProjectAccessTokensCreateScope.API,
+                            GitLabProjectAccessTokensCreateScope.READ_REPOSITORY);
             softly.assertThat(payload.expiresAt()).isEqualTo(LocalDate.of(2026, 12, 31));
             softly.assertThat(payload.accessLevel()).isEqualTo(GitLabProjectAccessTokensCreateAccessLevel.DEVELOPER);
             softly.assertThat(result.token()).isEqualTo(SECRET);
@@ -161,14 +161,11 @@ class ProjectAccessTokensTest {
     }
 
     @Test
-    void createAccessToken_shouldRefuseBeforeTheRequest_whenLevelCannotBeDecodedFromTheAnswer() {
-        final Throwable planner = catchThrowable(
-                () -> project.createAccessToken("ci", List.of(AccessTokenScope.API), null, AccessLevel.PLANNER));
+    void createAccessToken_shouldRefuseBeforeTheRequest_whenLevelIsNotOneATokenCanHave() {
         final Throwable minimal = catchThrowable(
                 () -> project.createAccessToken("ci", List.of(AccessTokenScope.API), null, AccessLevel.MINIMAL_ACCESS));
 
         assertSoftly(softly -> {
-            softly.assertThat(planner).isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(minimal).isInstanceOf(IllegalArgumentException.class);
         });
         verifyNoInteractions(gitLab);

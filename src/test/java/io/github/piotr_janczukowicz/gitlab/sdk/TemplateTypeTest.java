@@ -14,21 +14,21 @@ class TemplateTypeTest {
     @Test
     void toListType_shouldReturnMatchingCoreConstant_whenEveryConstantIsMapped() {
         for (final TemplateType each : TemplateType.values()) {
-            assertThat(each.toListType().wireValue()).isEqualTo(each.value());
+            assertThat(each.toListType().value()).isEqualTo(each.value());
         }
     }
 
     @Test
     void toGetType_shouldReturnMatchingCoreConstant_whenEveryConstantIsMapped() {
         for (final TemplateType each : TemplateType.values()) {
-            assertThat(each.toGetType().wireValue()).isEqualTo(each.value());
+            assertThat(each.toGetType().value()).isEqualTo(each.value());
         }
     }
 
     @Test
     void values_shouldCoverEveryCoreListType_whenCoreEnumIsListed() {
         final String[] core = Arrays.stream(GitLabProjectProjectTemplatesListType.values())
-                .map(GitLabProjectProjectTemplatesListType::wireValue)
+                .map(GitLabProjectProjectTemplatesListType::value)
                 .toArray(String[]::new);
 
         final String[] sdk =
@@ -40,7 +40,7 @@ class TemplateTypeTest {
     @Test
     void values_shouldCoverEveryCoreGetType_whenCoreEnumIsListed() {
         final String[] core = Arrays.stream(GitLabProjectProjectTemplatesGetType.values())
-                .map(GitLabProjectProjectTemplatesGetType::wireValue)
+                .map(GitLabProjectProjectTemplatesGetType::value)
                 .toArray(String[]::new);
 
         final String[] sdk =

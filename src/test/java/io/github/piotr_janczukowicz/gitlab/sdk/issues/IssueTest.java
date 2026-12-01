@@ -27,6 +27,8 @@ import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateTargetIssueIid;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateTargetProjectId;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesAddSpentTimePayload;
@@ -396,8 +398,10 @@ class IssueTest {
                 ArgumentCaptor.forClass(GitLabProjectIssueLinksCreatePayload.class);
         verify(gitLab.issuelinks()).create(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().targetProjectId()).isEqualTo("99");
-            softly.assertThat(payload.getValue().targetIssueIid()).isEqualTo("3");
+            softly.assertThat(payload.getValue().targetProjectId())
+                    .isEqualTo(GitLabProjectIssueLinksCreateTargetProjectId.of("99"));
+            softly.assertThat(payload.getValue().targetIssueIid())
+                    .isEqualTo(GitLabProjectIssueLinksCreateTargetIssueIid.of(3L));
             softly.assertThat(payload.getValue().linkType()).isEqualTo(GitLabProjectIssueLinksCreateLinkType.BLOCKS);
             softly.assertThat(result.response()).isSameAs(created);
             softly.assertThat(result.issue()).isSameAs(sut);

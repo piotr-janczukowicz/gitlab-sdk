@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabMirrorHostKey;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirror;
+import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorUpdateStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -80,7 +81,7 @@ public final class RemoteMirror {
      * @return the status, or empty when the response has none
      */
     public Optional<String> updateStatus() {
-        return Optional.ofNullable(response.updateStatus());
+        return Optional.ofNullable(response.updateStatus()).map(GitLabRemoteMirrorUpdateStatus::value);
     }
 
     /**

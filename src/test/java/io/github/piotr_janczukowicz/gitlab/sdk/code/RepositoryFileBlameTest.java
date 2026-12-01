@@ -12,6 +12,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabBlameRange;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabBlameRangeBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesListBlameFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.repository.BlameRange;
@@ -40,7 +41,8 @@ class RepositoryFileBlameTest {
 
     @Test
     void blame_shouldBlameWholeFile_whenFileHasLines() throws IOException {
-        when(gitLab.repositoryfiles().listBlame(ID, PATH, "main", 1, 3)).thenReturn(List.of(range("a", "b", "c")));
+        when(gitLab.repositoryfiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 1, 3)))
+                .thenReturn(List.of(range("a", "b", "c")));
 
         final List<BlameRange> result = fileOf("a\nb\nc\n").blame().toList();
 
@@ -60,12 +62,14 @@ class RepositoryFileBlameTest {
 
     @Test
     void blame_shouldSendGivenRange_whenRangeIsGiven() throws IOException {
-        when(gitLab.repositoryfiles().listBlame(ID, PATH, "main", 2, 4)).thenReturn(List.of(range("b")));
+        when(gitLab.repositoryfiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 2, 4)))
+                .thenReturn(List.of(range("b")));
 
         final List<BlameRange> result = fileOf("a\nb\n").blame(2, 4).toList();
 
         assertThat(result).hasSize(1);
-        verify(gitLab.repositoryfiles()).listBlame(ID, PATH, "main", 2, 4);
+        verify(gitLab.repositoryfiles())
+                .listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 2, 4));
     }
 
     @Test

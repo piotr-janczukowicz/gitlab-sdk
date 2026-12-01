@@ -21,7 +21,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.deploykeys.GitLabProjectDeployKeysCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreateScopes;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -219,8 +219,8 @@ class ProjectDeployTest {
             softly.assertThat(payload.name()).isEqualTo("ci");
             softly.assertThat(payload.scopes())
                     .containsExactly(
-                            GitLabProjectDeployTokensCreateScopes.READ_REPOSITORY,
-                            GitLabProjectDeployTokensCreateScopes.WRITE_REGISTRY);
+                            GitLabProjectDeployTokensCreateScope.READ_REPOSITORY,
+                            GitLabProjectDeployTokensCreateScope.WRITE_REGISTRY);
             softly.assertThat(payload.expiresAt()).isNull();
             softly.assertThat(payload.username()).isNull();
         });

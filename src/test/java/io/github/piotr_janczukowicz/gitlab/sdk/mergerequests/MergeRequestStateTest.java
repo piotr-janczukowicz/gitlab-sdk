@@ -25,13 +25,13 @@ class MergeRequestStateTest {
     void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectMergeRequestsListState each : GitLabProjectMergeRequestsListState.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
         for (final GitLabGroupMergeRequestsListState each : GitLabGroupMergeRequestsListState.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
 
@@ -45,10 +45,8 @@ class MergeRequestStateTest {
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final MergeRequestState each : MergeRequestState.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectMergeRequestsListState.fromWire(value).wireValue())
-                    .isEqualTo(value);
-            assertThat(GitLabGroupMergeRequestsListState.fromWire(value).wireValue())
-                    .isEqualTo(value);
+            assertThat(GitLabProjectMergeRequestsListState.of(value).value()).isEqualTo(value);
+            assertThat(GitLabGroupMergeRequestsListState.of(value).value()).isEqualTo(value);
         }
     }
 

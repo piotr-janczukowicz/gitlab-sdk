@@ -48,8 +48,7 @@ final class ProjectSnippetGateway {
                                 .visibility(
                                         visibility == null
                                                 ? null
-                                                : GitLabProjectProjectSnippetsUpdateVisibility.fromWire(
-                                                        visibility.value()))
+                                                : GitLabProjectProjectSnippetsUpdateVisibility.of(visibility.value()))
                                 .files(
                                         files.isEmpty()
                                                 ? null
@@ -73,7 +72,7 @@ final class ProjectSnippetGateway {
 
     private static GitLabProjectProjectSnippetsUpdateFile file(final SnippetValues.FileChange change) {
         return new GitLabProjectProjectSnippetsUpdateFile(
-                GitLabProjectProjectSnippetsUpdateFileAction.fromWire(change.action()),
+                GitLabProjectProjectSnippetsUpdateFileAction.of(change.action()),
                 change.content(),
                 change.path(),
                 change.previousPath());

@@ -131,7 +131,7 @@ class ProjectDeploymentsTest {
             softly.assertThat(payload.getValue().environment()).isEqualTo("production");
             softly.assertThat(payload.getValue().sha()).isEqualTo("abc123");
             softly.assertThat(payload.getValue().ref()).isEqualTo("main");
-            softly.assertThat(payload.getValue().tag()).isNull();
+            softly.assertThat(payload.getValue().tag()).isFalse();
             softly.assertThat(payload.getValue().status()).isEqualTo(GitLabProjectDeploymentsCreateStatus.RUNNING);
             softly.assertThat(result.status()).isEqualTo(DeploymentStatus.RUNNING);
         });

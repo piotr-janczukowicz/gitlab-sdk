@@ -13,15 +13,14 @@ class CommitStatusStateTest {
     @Test
     void value_shouldBeKnownToCoreEnum_whenEveryConstantIsMapped() {
         for (final CommitStatusState each : CommitStatusState.values()) {
-            assertThat(GitLabProjectCommitsCreateState.fromWire(each.value()).wireValue())
-                    .isEqualTo(each.value());
+            assertThat(GitLabProjectCommitsCreateState.of(each.value()).value()).isEqualTo(each.value());
         }
     }
 
     @Test
     void values_shouldCoverEveryCoreState_whenCoreEnumIsListed() {
         final String[] core = Arrays.stream(GitLabProjectCommitsCreateState.values())
-                .map(GitLabProjectCommitsCreateState::wireValue)
+                .map(GitLabProjectCommitsCreateState::value)
                 .toArray(String[]::new);
 
         final String[] sdk = Arrays.stream(CommitStatusState.values())
@@ -34,7 +33,7 @@ class CommitStatusStateTest {
     @Test
     void toCore_shouldReturnMatchingCoreConstant_whenEveryConstantIsMapped() {
         for (final CommitStatusState each : CommitStatusState.values()) {
-            assertThat(each.toCore().wireValue()).isEqualTo(each.value());
+            assertThat(each.toCore().value()).isEqualTo(each.value());
         }
     }
 }

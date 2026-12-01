@@ -63,22 +63,9 @@ class MemberTest {
     }
 
     @Test
-    void expiresAt_shouldBeEmpty_whenBlank() {
-        assertThat(sut(memberExpiring(5L, "ann", " ")).expiresAt()).isEmpty();
-    }
-
-    @Test
     void expiresAt_shouldParseDate_whenPresent() {
-        assertThat(sut(memberExpiring(5L, "ann", "2027-03-01")).expiresAt()).contains(LocalDate.of(2027, 3, 1));
-    }
-
-    @Test
-    void expiresAt_shouldThrowIllegalStateException_whenUnparsable() {
-        final Member sut = sut(memberExpiring(5L, "ann", "next week"));
-
-        final Throwable thrown = catchThrowable(sut::expiresAt);
-
-        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("next week");
+        assertThat(sut(memberExpiring(5L, "ann", LocalDate.of(2027, 3, 1))).expiresAt())
+                .contains(LocalDate.of(2027, 3, 1));
     }
 
     @Test

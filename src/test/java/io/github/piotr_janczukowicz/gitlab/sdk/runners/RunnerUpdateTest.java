@@ -43,6 +43,29 @@ class RunnerUpdateTest {
     }
 
     @Test
+    void send_shouldSendActive_whenOnlyActiveSet() throws IOException {
+        stubUpdate();
+
+        runner.update().active(true).send();
+
+        final GitLabInstanceRunnersUpdatePayload sent = payload();
+        assertSoftly(softly -> {
+            softly.assertThat(sent.active()).isTrue();
+            softly.assertThat(sent.paused()).isNull();
+        });
+    }
+
+    @Test
+    void send_shouldThrowIllegalArgumentException_whenActiveAndPausedSet() {
+        final RunnerUpdate sut = runner.update().active(true).paused(false);
+
+        final Throwable thrown = catchThrowable(sut::send);
+
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
+        verifyNoInteractions(gitLab.runners());
+    }
+
+    @Test
     void send_shouldThrowIllegalStateException_whenNothingSet() {
         final RunnerUpdate sut = runner.update();
 
@@ -80,7 +103,6 @@ class RunnerUpdateTest {
         runner.update()
                 .description("d")
                 .paused(false)
-                .active(true)
                 .tags(List.of("a", "b"))
                 .runUntagged(true)
                 .locked(false)
@@ -92,7 +114,6 @@ class RunnerUpdateTest {
         assertSoftly(softly -> {
             softly.assertThat(sent.description()).isEqualTo("d");
             softly.assertThat(sent.paused()).isFalse();
-            softly.assertThat(sent.active()).isTrue();
             softly.assertThat(sent.tagList()).containsExactly("a", "b");
             softly.assertThat(sent.runUntagged()).isTrue();
             softly.assertThat(sent.locked()).isFalse();

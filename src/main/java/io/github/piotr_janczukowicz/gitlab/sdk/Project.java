@@ -9,7 +9,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateScopes;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabProjectBranchesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabProjectBranchesCreatePayloadBuilder;
@@ -29,7 +29,7 @@ import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeployme
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreateScopes;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsListFilter;
@@ -38,12 +38,14 @@ import io.github.piotr_janczukowicz.gitlab.api.events.GitLabProjectEventsListFil
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsGetArtifactsDownloadFilter;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsListJobsFilter;
 import io.github.piotr_janczukowicz.gitlab.api.labels.GitLabProjectLabelsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.labels.GitLabProjectLabelsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.labels.GitLabProjectLabelsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsGetFilter;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsGetFilterBuilder;
@@ -58,6 +60,7 @@ import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPi
 import io.github.piotr_janczukowicz.gitlab.api.pipelinetriggers.GitLabProjectPipelineTriggersCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.pipelinetriggers.GitLabProjectPipelineTriggersCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesGetRenderFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectProjectForksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectProjectForksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesCreatePayload;
@@ -93,6 +96,8 @@ import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemote
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetChangelogFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetCompareFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetMergeBaseFilter;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetRawFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabProjectRunnersCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabProjectRunnersListFilter;
@@ -371,7 +376,7 @@ public final class Project {
             throw new IllegalArgumentException("A project cannot be shared with access level " + level);
         }
         final GitLabProjectProjectsSharePayload payload = new GitLabProjectProjectsSharePayload(
-                groupId, GitLabProjectProjectsShareGroupAccess.fromWire(level.value()), null, null);
+                groupId, GitLabProjectProjectsShareGroupAccess.of(level.value()), null, null);
         return new ProjectGroupLink(this, sdk.gitLab().projects().project().share(id, payload));
     }
 
@@ -595,7 +600,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Member addMember(final long userId, final AccessLevel level) throws IOException {
-        return createMember(String.valueOf(userId), null, level);
+        return createMember(userId, null, level);
     }
 
     /**
@@ -986,7 +991,14 @@ public final class Project {
     public Path downloadArtifacts(final String ref, final String jobName, final Path target) throws IOException {
         requireNotBlank(ref, "ref");
         requireNotBlank(jobName, "jobName");
-        return sdk.gitLab().jobs().project().getArtifactsDownload(id, ref, jobName, requireNonNull(target, "target"));
+        return sdk.gitLab()
+                .jobs()
+                .project()
+                .getArtifactsDownload(
+                        id,
+                        ref,
+                        GitLabProjectJobsGetArtifactsDownloadFilter.of(jobName),
+                        requireNonNull(target, "target"));
     }
 
     /**
@@ -1006,7 +1018,11 @@ public final class Project {
     public long downloadArtifacts(final String ref, final String jobName, final OutputStream out) throws IOException {
         requireNotBlank(ref, "ref");
         requireNotBlank(jobName, "jobName");
-        return sdk.gitLab().jobs().project().getArtifactsDownload(id, ref, jobName, requireNonNull(out, "out"));
+        return sdk.gitLab()
+                .jobs()
+                .project()
+                .getArtifactsDownload(
+                        id, ref, GitLabProjectJobsGetArtifactsDownloadFilter.of(jobName), requireNonNull(out, "out"));
     }
 
     /**
@@ -1079,7 +1095,10 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<RepositoryFile> file(final String path, final String ref) throws IOException {
-        return sdk.gitLab().repositoryfiles().get(id, path, ref).map(loaded -> new RepositoryFile(this, ref, loaded));
+        return sdk.gitLab()
+                .repositoryfiles()
+                .get(id, path, GitLabProjectRepositoryFilesGetFilter.of(ref))
+                .map(loaded -> new RepositoryFile(this, ref, loaded));
     }
 
     /**
@@ -1278,9 +1297,9 @@ public final class Project {
                 .repositories()
                 .getCompare(
                         id,
-                        requireNotBlank(from, "from"),
-                        requireNotBlank(to, "to"),
                         GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
+                                .fromValue(requireNotBlank(from, "from"))
+                                .to(requireNotBlank(to, "to"))
                                 .straight(straight)
                                 .build()));
     }
@@ -1316,7 +1335,9 @@ public final class Project {
         final List<String> checked = RepositoryRequests.mergeBaseRefs(refs);
         final GitLabCommit found;
         try {
-            found = sdk.gitLab().repositories().getMergeBase(id, checked);
+            found = sdk.gitLab()
+                    .repositories()
+                    .getMergeBase(id, GitLabProjectRepositoriesGetMergeBaseFilter.of(checked));
         } catch (final GitLabNotFoundException e) {
             return Optional.empty();
         }
@@ -1349,28 +1370,26 @@ public final class Project {
         return requireNonNull(
                 sdk.gitLab()
                         .repositories()
-                        .getChangelog(id, requireNotBlank(version, "version"))
+                        .getChangelog(
+                                id, GitLabProjectRepositoriesGetChangelogFilter.of(requireNotBlank(version, "version")))
                         .notes(),
                 "notes");
     }
 
     /**
      * Generates the changelog notes of a version without committing them ({@code GET
-     * /projects/{id}/repository/changelog}), with the range, trailer and configuration of a filter.
+     * /projects/{id}/repository/changelog}), with the version, range, trailer and configuration of a filter.
      *
-     * @param version the version, in semantic versioning format, with or without a {@code v} prefix
-     * @param filter the core's filter (from, to, date, trailer, config file)
+     * @param filter the core's filter (version, from, to, date, trailer, config file)
      * @return the notes in Markdown
-     * @throws NullPointerException if an argument is {@code null}
-     * @throws IllegalArgumentException if {@code version} is blank
+     * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the transport fails
      */
-    public String changelog(final String version, final GitLabProjectRepositoriesGetChangelogFilter filter)
-            throws IOException {
+    public String changelog(final GitLabProjectRepositoriesGetChangelogFilter filter) throws IOException {
         return requireNonNull(
                 sdk.gitLab()
                         .repositories()
-                        .getChangelog(id, requireNotBlank(version, "version"), requireNonNull(filter, FILTER))
+                        .getChangelog(id, requireNonNull(filter, FILTER))
                         .notes(),
                 "notes");
     }
@@ -1535,7 +1554,7 @@ public final class Project {
         final GitLabProjectDeployTokensCreatePayload payload = GitLabProjectDeployTokensCreatePayloadBuilder.builder()
                 .name(name)
                 .scopes(Stream.of(scopes)
-                        .map(scope -> GitLabProjectDeployTokensCreateScopes.valueOf(
+                        .map(scope -> GitLabProjectDeployTokensCreateScope.valueOf(
                                 requireNonNull(scope, "scope").name()))
                         .toList())
                 .build();
@@ -1603,9 +1622,9 @@ public final class Project {
         final GitLabProjectProtectedBranchesCreatePayloadBuilder builder =
                 GitLabProjectProtectedBranchesCreatePayloadBuilder.builder()
                         .name(name)
-                        .pushAccessLevel(GitLabProjectProtectedBranchesCreatePushAccessLevel.fromWire(
+                        .pushAccessLevel(GitLabProjectProtectedBranchesCreatePushAccessLevel.of(
                                 requireNonNull(push, "push").value()))
-                        .mergeAccessLevel(GitLabProjectProtectedBranchesCreateMergeAccessLevel.fromWire(
+                        .mergeAccessLevel(GitLabProjectProtectedBranchesCreateMergeAccessLevel.of(
                                 requireNonNull(merge, "merge").value()));
         return new ProtectedBranch(this, sdk.gitLab().protectedbranches().create(id, builder.build()));
     }
@@ -1652,7 +1671,7 @@ public final class Project {
         final GitLabProjectProtectedTagsCreatePayloadBuilder builder =
                 GitLabProjectProtectedTagsCreatePayloadBuilder.builder()
                         .name(name)
-                        .createAccessLevel(GitLabProjectProtectedTagsCreateAccessLevel.fromWire(
+                        .createAccessLevel(GitLabProjectProtectedTagsCreateAccessLevel.of(
                                 requireNonNull(create, "create").value()));
         return new ProtectedTag(this, sdk.gitLab().protectedtags().create(id, builder.build()));
     }
@@ -2467,7 +2486,7 @@ public final class Project {
     public GitLabBasicBadgeDetails previewBadge(final String linkUrl, final String imageUrl) throws IOException {
         final String link = requireNotBlank(linkUrl, "linkUrl");
         final String image = requireNotBlank(imageUrl, "imageUrl");
-        return sdk.gitLab().projectbadges().getRender(id, link, image);
+        return sdk.gitLab().projectbadges().getRender(id, GitLabProjectProjectBadgesGetRenderFilter.of(link, image));
     }
 
     /**
@@ -2507,8 +2526,8 @@ public final class Project {
 
     /**
      * Lists the access tokens of the project ({@code GET /projects/{id}/access_tokens}). The core's call returns the
-     * whole list in one request, so the stream is a view of that list. A token with the Planner or the Security Manager
-     * role cannot be decoded by the core's response type; that is a known gap of the core, not checked live.
+     * whole list in one request, so the stream is a view of that list. The access level of a token with a role the core
+     * does not know is empty.
      *
      * @return the access tokens
      * @throws IOException if the request fails
@@ -2547,9 +2566,7 @@ public final class Project {
 
     /**
      * Creates an access token ({@code POST /projects/{id}/access_tokens}). The secret of the token is in the answer
-     * only; GitLab never returns it again. The role must be one of {@code GUEST}, {@code REPORTER}, {@code DEVELOPER},
-     * {@code MAINTAINER} or {@code OWNER}: the core's response type has no value for the other roles, so the answer of
-     * such a creation could not be decoded and the secret would be lost, and the SDK refuses them before the request.
+     * only; GitLab never returns it again.
      *
      * @param name the name of the token
      * @param scopes what the token may be used for
@@ -2557,7 +2574,8 @@ public final class Project {
      * @param level the role of the token in the project
      * @return the new token with its secret
      * @throws NullPointerException if {@code name}, {@code scopes}, a scope or {@code level} is {@code null}
-     * @throws IllegalArgumentException if {@code name} is blank, no scope is given, or the role is not supported
+     * @throws IllegalArgumentException if {@code name} is blank, no scope is given, or the role is not one a token can
+     *     have
      * @throws IOException if the transport fails
      */
     public CreatedAccessToken createAccessToken(
@@ -2570,10 +2588,10 @@ public final class Project {
                 GitLabProjectAccessTokensCreatePayloadBuilder.builder()
                         .name(requireNotBlank(name, NAME))
                         .scopes(TokenRequests.requireScopes(scopes).stream()
-                                .map(scope -> GitLabProjectAccessTokensCreateScopes.valueOf(scope.name()))
+                                .map(scope -> GitLabProjectAccessTokensCreateScope.valueOf(scope.name()))
                                 .toList())
-                        .accessLevel(GitLabProjectAccessTokensCreateAccessLevel.fromWire(
-                                TokenRequests.requireTokenLevel(level).value()))
+                        .accessLevel(GitLabProjectAccessTokensCreateAccessLevel.of(
+                                requireNonNull(level, "level").value()))
                         .expiresAt(expiresAt);
         return new CreatedAccessToken(
                 this, sdk.gitLab().accesstokens().project().create(id, payload.build()));
@@ -2894,10 +2912,10 @@ public final class Project {
         return Lookups.find(() -> pipelineSchedule(requireNonNull(listed.id(), "id")));
     }
 
-    private Member createMember(final @Nullable String userId, final @Nullable String username, final AccessLevel level)
+    private Member createMember(final @Nullable Long userId, final @Nullable String username, final AccessLevel level)
             throws IOException {
         final GitLabProjectMembersCreatePayload payload = GitLabProjectMembersCreatePayloadBuilder.builder()
-                .userId(userId)
+                .userId(userId == null ? null : GitLabProjectMembersCreateUserId.of(userId.longValue()))
                 .username(username)
                 .accessLevel(requireNonNull(level, "level").value())
                 .build();

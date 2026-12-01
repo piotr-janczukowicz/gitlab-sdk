@@ -11,8 +11,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabReleaseLink;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabReleaseLinkBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;

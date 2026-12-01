@@ -43,13 +43,13 @@ class MilestoneStateTest {
     void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectProjectMilestonesListState each : GitLabProjectProjectMilestonesListState.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
         for (final GitLabGroupGroupMilestonesListState each : GitLabGroupGroupMilestonesListState.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
 
@@ -63,10 +63,9 @@ class MilestoneStateTest {
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final MilestoneState each : MilestoneState.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectProjectMilestonesListState.fromWire(value).wireValue())
+            assertThat(GitLabProjectProjectMilestonesListState.of(value).value())
                     .isEqualTo(value);
-            assertThat(GitLabGroupGroupMilestonesListState.fromWire(value).wireValue())
-                    .isEqualTo(value);
+            assertThat(GitLabGroupGroupMilestonesListState.of(value).value()).isEqualTo(value);
         }
     }
 }

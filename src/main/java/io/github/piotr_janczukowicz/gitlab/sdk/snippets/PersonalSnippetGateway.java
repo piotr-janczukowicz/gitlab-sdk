@@ -9,7 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUp
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippetBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabSnippet;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippet;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -51,7 +51,7 @@ final class PersonalSnippetGateway {
                                 .visibility(
                                         visibility == null
                                                 ? null
-                                                : GitLabCodeSnippetsUpdateVisibility.fromWire(visibility.value()))
+                                                : GitLabCodeSnippetsUpdateVisibility.of(visibility.value()))
                                 .files(
                                         files.isEmpty()
                                                 ? null
@@ -97,7 +97,7 @@ final class PersonalSnippetGateway {
 
     private static GitLabCodeSnippetsUpdateFile file(final SnippetValues.FileChange change) {
         return new GitLabCodeSnippetsUpdateFile(
-                GitLabCodeSnippetsUpdateFileAction.fromWire(change.action()),
+                GitLabCodeSnippetsUpdateFileAction.of(change.action()),
                 change.content(),
                 change.path(),
                 change.previousPath());

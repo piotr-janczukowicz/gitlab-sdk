@@ -47,7 +47,7 @@ final class ProjectWikiGateway implements WikiGateway {
                                 .format(
                                         format == null
                                                 ? null
-                                                : GitLabProjectProjectWikisCreateFormat.fromWire(format.value()))
+                                                : GitLabProjectProjectWikisCreateFormat.of(format.value()))
                                 .build());
     }
 
@@ -63,7 +63,7 @@ final class ProjectWikiGateway implements WikiGateway {
                                 .format(
                                         format == null
                                                 ? null
-                                                : GitLabProjectProjectWikisUpdateFormat.fromWire(format.value()))
+                                                : GitLabProjectProjectWikisUpdateFormat.of(format.value()))
                                 .build());
     }
 

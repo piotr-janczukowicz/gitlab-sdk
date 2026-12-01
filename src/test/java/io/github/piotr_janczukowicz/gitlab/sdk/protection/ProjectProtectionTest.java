@@ -329,7 +329,7 @@ class ProjectProtectionTest {
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().pushAccessLevel())
                     .isEqualTo(GitLabGroupGroupLevelProtectedBranchesCreatePushAccessLevel.ADMINISTRATOR);
-            softly.assertThat(payload.getValue().mergeAccessLevel().wireValue()).isEqualTo(40);
+            softly.assertThat(payload.getValue().mergeAccessLevel().value()).isEqualTo(40);
             softly.assertThat(result.pushAccess()).containsExactly(ProtectedAccess.ADMINISTRATOR);
         });
     }

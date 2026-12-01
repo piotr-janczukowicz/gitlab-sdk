@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.releases;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabReleaseLink;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
 import java.util.Optional;

@@ -133,6 +133,9 @@ class MergeRequestDiscussionsTest {
     void startDiscussion_shouldSendPosition_whenPayloadGiven() throws IOException {
         final GitLabProjectDiscussionsCreateRequestsDiscussionsPosition position =
                 GitLabProjectDiscussionsCreateRequestsDiscussionsPositionBuilder.builder()
+                        .baseSha("base")
+                        .startSha("start")
+                        .headSha("head")
                         .positionType(GitLabProjectDiscussionsCreateRequestsDiscussionsPositionType.TEXT)
                         .newPath("a.txt")
                         .newLine(3)

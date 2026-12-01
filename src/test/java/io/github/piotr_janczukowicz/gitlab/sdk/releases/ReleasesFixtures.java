@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.releases;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelease;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabReleaseLink;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabReleaseLinkBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkBuilder;
 
 /** Builds the core records for the tests of the release objects. */
 final class ReleasesFixtures {

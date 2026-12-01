@@ -20,6 +20,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetailsBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesGetRenderFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -135,7 +136,8 @@ class GroupBadgesTest {
         final GitLabBasicBadgeDetails rendered = GitLabBasicBadgeDetailsBuilder.builder()
                 .renderedLinkUrl("https://example.test/rendered")
                 .build();
-        when(gitLab.groupbadges().getRender(ID, LINK, IMAGE)).thenReturn(rendered);
+        when(gitLab.groupbadges().getRender(ID, GitLabGroupGroupBadgesGetRenderFilter.of(LINK, IMAGE)))
+                .thenReturn(rendered);
 
         assertThat(group.previewBadge(LINK, IMAGE)).isSameAs(rendered);
     }

@@ -20,6 +20,6 @@ public enum CommitLineType {
     }
 
     GitLabProjectCommitsCreateCommentLineType toCore() {
-        return GitLabProjectCommitsCreateCommentLineType.fromWire(value());
+        return GitLabProjectCommitsCreateCommentLineType.of(value());
     }
 }

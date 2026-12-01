@@ -82,7 +82,7 @@ class MemberUpdateTest {
         verify(gitLab.members().project()).update(eq(PROJECT_ID), eq(5L), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().expiresAt()).isEqualTo(OptionalNull.of(START_OF_DAY));
-            softly.assertThat(payload.getValue().accessLevel()).isNull();
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(30);
         });
     }
 

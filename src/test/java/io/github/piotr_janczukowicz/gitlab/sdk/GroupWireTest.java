@@ -235,6 +235,7 @@ class GroupWireTest {
                         G + "/push_rule",
                         sdk -> group(sdk)
                                 .createPushRules(GitLabGroupGroupPushRulesCreatePayloadBuilder.builder()
+                                        .denyDeleteTag(true)
                                         .build())),
                 get(
                         "Group.accessTokens()",

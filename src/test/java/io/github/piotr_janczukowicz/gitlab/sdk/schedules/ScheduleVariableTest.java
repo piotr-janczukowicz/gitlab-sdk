@@ -82,10 +82,10 @@ class ScheduleVariableTest {
         for (final VariableType type : VariableType.values()) {
             assertSoftly(softly -> {
                 softly.assertThat(GitLabProjectPipelineSchedulesCreateVariableType.valueOf(type.name())
-                                .wireValue())
+                                .value())
                         .isEqualTo(type.value());
                 softly.assertThat(GitLabProjectPipelineSchedulesUpdateVariableType.valueOf(type.name())
-                                .wireValue())
+                                .value())
                         .isEqualTo(type.value());
             });
         }

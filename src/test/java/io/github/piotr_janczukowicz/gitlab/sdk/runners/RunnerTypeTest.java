@@ -35,11 +35,11 @@ class RunnerTypeTest {
     @Test
     void value_shouldMatchCoreWireValue_whenEveryTypeIsMapped() {
         for (final RunnerType type : RunnerType.values()) {
-            assertThat(GitLabCiRunnerDetailsRunnerType.valueOf(type.name()).wireValue())
+            assertThat(GitLabCiRunnerDetailsRunnerType.valueOf(type.name()).value())
                     .isEqualTo(type.value());
-            assertThat(GitLabCiRunnerWithUuidRunnerType.valueOf(type.name()).wireValue())
+            assertThat(GitLabCiRunnerWithUuidRunnerType.valueOf(type.name()).value())
                     .isEqualTo(type.value());
-            assertThat(GitLabCiRunnerType.valueOf(type.name()).wireValue()).isEqualTo(type.value());
+            assertThat(GitLabCiRunnerType.valueOf(type.name()).value()).isEqualTo(type.value());
         }
     }
 

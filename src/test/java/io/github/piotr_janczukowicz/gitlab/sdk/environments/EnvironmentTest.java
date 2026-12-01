@@ -143,7 +143,6 @@ class EnvironmentTest {
 
     @Test
     void delete_shouldCallCore_whenCalled() throws IOException {
-        when(gitLab.environments().delete(ID, ENV_ID)).thenReturn(Optional.of(response));
 
         sut.delete();
 

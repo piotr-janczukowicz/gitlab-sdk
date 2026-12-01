@@ -91,7 +91,7 @@ public final class Runner {
      * @return the raw name, or empty when GitLab sent none
      */
     public Optional<String> typeName() {
-        return Optional.ofNullable(response.runnerType()).map(GitLabCiRunnerDetailsRunnerType::wireValue);
+        return Optional.ofNullable(response.runnerType()).map(GitLabCiRunnerDetailsRunnerType::value);
     }
 
     /**

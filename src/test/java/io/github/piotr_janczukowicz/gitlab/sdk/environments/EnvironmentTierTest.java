@@ -36,9 +36,9 @@ class EnvironmentTierTest {
     @Test
     void value_shouldMatchCoreWireValue_whenEveryTierIsMapped() {
         for (final EnvironmentTier tier : EnvironmentTier.values()) {
-            assertThat(GitLabProjectEnvironmentsCreateTier.valueOf(tier.name()).wireValue())
+            assertThat(GitLabProjectEnvironmentsCreateTier.valueOf(tier.name()).value())
                     .isEqualTo(tier.value());
-            assertThat(GitLabProjectEnvironmentsUpdateTier.valueOf(tier.name()).wireValue())
+            assertThat(GitLabProjectEnvironmentsUpdateTier.valueOf(tier.name()).value())
                     .isEqualTo(tier.value());
         }
     }

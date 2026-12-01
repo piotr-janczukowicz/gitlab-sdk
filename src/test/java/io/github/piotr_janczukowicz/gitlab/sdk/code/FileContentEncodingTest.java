@@ -12,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
@@ -58,7 +59,7 @@ class FileContentEncodingTest {
     void createFile_shouldSendUtf8Bytes_whenContentIsNonAscii() throws IOException {
         when(gitLab.repositoryfiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(createdFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, "dev"))
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(file(PATH, TEXT.getBytes(StandardCharsets.UTF_8))));
 
         final RepositoryFile result = project.createFile(PATH, "dev", TEXT, "Add it");
@@ -74,7 +75,7 @@ class FileContentEncodingTest {
         final RepositoryFile sut = new RepositoryFile(project, "dev", file(PATH, new byte[0]));
         when(gitLab.repositoryfiles().update(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(updatedFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, "dev"))
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(file(PATH, TEXT.getBytes(StandardCharsets.UTF_8))));
 
         final RepositoryFile result = sut.update(TEXT, "Change it");

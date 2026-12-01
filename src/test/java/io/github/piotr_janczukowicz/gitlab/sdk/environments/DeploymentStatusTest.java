@@ -49,14 +49,14 @@ class DeploymentStatusTest {
     @Test
     void value_shouldMatchCoreWireValue_whenEveryStatusIsMapped() {
         for (final DeploymentStatus status : DeploymentStatus.values()) {
-            assertThat(GitLabProjectDeploymentsListStatus.valueOf(status.name()).wireValue())
+            assertThat(GitLabProjectDeploymentsListStatus.valueOf(status.name()).value())
                     .isEqualTo(status.value());
             if (status.isSettable()) {
                 assertThat(GitLabProjectDeploymentsCreateStatus.valueOf(status.name())
-                                .wireValue())
+                                .value())
                         .isEqualTo(status.value());
                 assertThat(GitLabProjectDeploymentsUpdateStatus.valueOf(status.name())
-                                .wireValue())
+                                .value())
                         .isEqualTo(status.value());
             }
         }

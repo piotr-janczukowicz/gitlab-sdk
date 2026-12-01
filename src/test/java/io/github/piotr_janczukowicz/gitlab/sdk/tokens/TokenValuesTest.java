@@ -6,11 +6,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessToken;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenResourceType;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithToken;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenResourceType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.lang.reflect.Constructor;
 import org.junit.jupiter.api.Test;

@@ -127,6 +127,7 @@ public final class RunnerUpdate {
      *
      * @return the runner as GitLab returned it after the update
      * @throws IllegalStateException if nothing was set
+     * @throws IllegalArgumentException if both {@code active} and {@code paused} were set
      * @throws IOException if the transport fails
      */
     public Runner send() throws IOException {

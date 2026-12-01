@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -22,6 +23,7 @@ import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabContributorBui
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetChangelogFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetChangelogFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetCompareFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetMergeBaseFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesListTreeFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabTreeObject;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabTreeObjectBuilder;
@@ -122,9 +124,9 @@ class ProjectRepositoryTest {
         when(gitLab.repositories()
                         .getCompare(
                                 ID,
-                                "main",
-                                "feature",
                                 GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
+                                        .fromValue("main")
+                                        .to("feature")
                                         .straight(false)
                                         .build()))
                 .thenReturn(response);
@@ -140,9 +142,9 @@ class ProjectRepositoryTest {
         when(gitLab.repositories()
                         .getCompare(
                                 ID,
-                                "main",
-                                "feature",
                                 GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
+                                        .fromValue("main")
+                                        .to("feature")
                                         .straight(true)
                                         .build()))
                 .thenReturn(response);
@@ -181,7 +183,9 @@ class ProjectRepositoryTest {
         final GitLabCommit listed = GitLabCommitBuilder.builder().id(SHA).build();
         final GitLabCommitDetail loaded =
                 GitLabCommitDetailBuilder.builder().id(SHA).build();
-        when(gitLab.repositories().getMergeBase(ID, List.of("main", "feature"))).thenReturn(listed);
+        when(gitLab.repositories()
+                        .getMergeBase(ID, GitLabProjectRepositoriesGetMergeBaseFilter.of(List.of("main", "feature"))))
+                .thenReturn(listed);
         when(gitLab.commits().get(ID, SHA)).thenReturn(Optional.of(loaded));
 
         final Optional<Commit> result = sut.mergeBase("main", "feature");
@@ -191,7 +195,8 @@ class ProjectRepositoryTest {
 
     @Test
     void mergeBase_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.repositories().getMergeBase(ID, List.of("a", "b"))).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.repositories().getMergeBase(ID, GitLabProjectRepositoriesGetMergeBaseFilter.of(List.of("a", "b"))))
+                .thenThrow(mock(GitLabNotFoundException.class));
 
         final Optional<Commit> result = sut.mergeBase("a", "b");
 
@@ -200,7 +205,7 @@ class ProjectRepositoryTest {
 
     @Test
     void mergeBase_shouldReturnEmpty_whenCommitIsGoneAfterLookup() throws IOException {
-        when(gitLab.repositories().getMergeBase(ID, List.of("a", "b")))
+        when(gitLab.repositories().getMergeBase(ID, GitLabProjectRepositoriesGetMergeBaseFilter.of(List.of("a", "b"))))
                 .thenReturn(GitLabCommitBuilder.builder().id(SHA).build());
         when(gitLab.commits().get(ID, SHA)).thenReturn(Optional.empty());
 
@@ -212,7 +217,8 @@ class ProjectRepositoryTest {
     @Test
     void mergeBase_shouldPassOtherExceptionsThrough_whenGitLabRefuses() throws IOException {
         final GitLabForbiddenException refused = mock(GitLabForbiddenException.class);
-        when(gitLab.repositories().getMergeBase(ID, List.of("a", "b"))).thenThrow(refused);
+        when(gitLab.repositories().getMergeBase(ID, GitLabProjectRepositoriesGetMergeBaseFilter.of(List.of("a", "b"))))
+                .thenThrow(refused);
 
         final Throwable thrown = catchThrowable(() -> sut.mergeBase("a", "b"));
 
@@ -226,7 +232,8 @@ class ProjectRepositoryTest {
             softly.assertThatThrownBy(() -> sut.mergeBase("main", " ")).isInstanceOf(IllegalArgumentException.class);
             softly.assertThatThrownBy(() -> sut.mergeBase((String[]) null)).isInstanceOf(NullPointerException.class);
         });
-        verify(gitLab.repositories(), never()).getMergeBase(ID, List.of("main"));
+        verify(gitLab.repositories(), never())
+                .getMergeBase(ID, GitLabProjectRepositoriesGetMergeBaseFilter.of(List.of("main")));
     }
 
     @Test
@@ -238,7 +245,7 @@ class ProjectRepositoryTest {
 
     @Test
     void changelog_shouldReturnNotes_whenVersionGiven() throws IOException {
-        when(gitLab.repositories().getChangelog(ID, "1.2.0"))
+        when(gitLab.repositories().getChangelog(ID, GitLabProjectRepositoriesGetChangelogFilter.of("1.2.0")))
                 .thenReturn(GitLabChangelogBuilder.builder().notes("## 1.2.0").build());
 
         final String notes = sut.changelog("1.2.0");
@@ -250,19 +257,20 @@ class ProjectRepositoryTest {
     void changelog_shouldPassFilter_whenFilterGiven() throws IOException {
         final GitLabProjectRepositoriesGetChangelogFilter filter =
                 GitLabProjectRepositoriesGetChangelogFilterBuilder.builder()
+                        .version("1.2.0")
                         .fromValue("v1.1.0")
                         .build();
-        when(gitLab.repositories().getChangelog(ID, "1.2.0", filter))
+        when(gitLab.repositories().getChangelog(ID, filter))
                 .thenReturn(GitLabChangelogBuilder.builder().notes("x").build());
 
-        final String notes = sut.changelog("1.2.0", filter);
+        final String notes = sut.changelog(filter);
 
         assertThat(notes).isEqualTo("x");
     }
 
     @Test
     void changelog_shouldThrow_whenGitLabReturnsNoNotes() throws IOException {
-        when(gitLab.repositories().getChangelog(ID, "1.2.0"))
+        when(gitLab.repositories().getChangelog(ID, GitLabProjectRepositoriesGetChangelogFilter.of("1.2.0")))
                 .thenReturn(GitLabChangelogBuilder.builder().build());
 
         assertThatThrownBy(() -> sut.changelog("1.2.0")).isInstanceOf(NullPointerException.class);
@@ -270,20 +278,16 @@ class ProjectRepositoryTest {
 
     @Test
     void changelog_shouldRefuseVersion_whenBlankOrNull() throws IOException {
-        final GitLabProjectRepositoriesGetChangelogFilter filter =
-                GitLabProjectRepositoriesGetChangelogFilterBuilder.builder().build();
-
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> sut.changelog(" ")).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThatThrownBy(() -> sut.changelog(null)).isInstanceOf(NullPointerException.class);
-            softly.assertThatThrownBy(() -> sut.changelog(" ", filter)).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThatThrownBy(() -> sut.changelog(null, filter)).isInstanceOf(NullPointerException.class);
+            softly.assertThatThrownBy(() -> sut.changelog((String) null)).isInstanceOf(NullPointerException.class);
         });
-        verify(gitLab.repositories(), never()).getChangelog(ID, " ");
+        verify(gitLab.repositories(), never()).getChangelog(any(), any());
     }
 
     @Test
     void changelog_shouldRefuseNullFilter_whenFilterIsNull() {
-        assertThatThrownBy(() -> sut.changelog("1.2.0", null)).isInstanceOf(NullPointerException.class);
+        assertThatThrownBy(() -> sut.changelog((GitLabProjectRepositoriesGetChangelogFilter) null))
+                .isInstanceOf(NullPointerException.class);
     }
 }

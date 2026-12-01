@@ -1,13 +1,13 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.tokens;
 
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessToken;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenResourceType;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithToken;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenResourceType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenResourceType;
 import java.time.Instant;
 import java.util.List;
 

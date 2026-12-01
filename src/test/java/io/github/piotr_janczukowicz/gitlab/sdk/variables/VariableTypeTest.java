@@ -43,16 +43,16 @@ class VariableTypeTest {
     void values_shouldExistInEveryCoreVariableTypeEnum_whenCoreEnumsAreChecked() {
         for (final VariableType type : VariableType.values()) {
             assertThat(GitLabProjectProjectLevelVariablesUpdateVariableType.valueOf(type.name())
-                            .wireValue())
+                            .value())
                     .isEqualTo(type.value());
             assertThat(GitLabGroupGroupLevelVariablesUpdateVariableType.valueOf(type.name())
-                            .wireValue())
+                            .value())
                     .isEqualTo(type.value());
             assertThat(GitLabProjectPipelineSchedulesCreateVariableType.valueOf(type.name())
-                            .wireValue())
+                            .value())
                     .isEqualTo(type.value());
             assertThat(GitLabProjectPipelineSchedulesUpdateVariableType.valueOf(type.name())
-                            .wireValue())
+                            .value())
                     .isEqualTo(type.value());
         }
     }

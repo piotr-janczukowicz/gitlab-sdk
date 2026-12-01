@@ -25,13 +25,13 @@ class IssueStateTest {
     void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectIssuesListState each : GitLabProjectIssuesListState.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
         for (final GitLabGroupIssuesListState each : GitLabGroupIssuesListState.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
 
@@ -45,8 +45,8 @@ class IssueStateTest {
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final IssueState each : IssueState.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectIssuesListState.fromWire(value).wireValue()).isEqualTo(value);
-            assertThat(GitLabGroupIssuesListState.fromWire(value).wireValue()).isEqualTo(value);
+            assertThat(GitLabProjectIssuesListState.of(value).value()).isEqualTo(value);
+            assertThat(GitLabGroupIssuesListState.of(value).value()).isEqualTo(value);
         }
     }
 

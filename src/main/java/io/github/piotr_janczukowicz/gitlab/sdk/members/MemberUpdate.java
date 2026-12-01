@@ -17,6 +17,7 @@ public final class MemberUpdate {
     private final Member member;
     private final GitLabProjectMembersUpdatePayloadBuilder payload = GitLabProjectMembersUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
+    private boolean levelSet;
 
     /**
      * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
@@ -38,6 +39,7 @@ public final class MemberUpdate {
      */
     public MemberUpdate accessLevel(final AccessLevel level) {
         payload.accessLevel(requireNonNull(level, "level").value());
+        levelSet = true;
         return changed();
     }
 
@@ -68,7 +70,7 @@ public final class MemberUpdate {
 
     /**
      * Sends the changes ({@code PUT /projects/{id}/members/{user_id}}). The member this update was made from is not
-     * changed.
+     * changed. Without a call of {@code accessLevel}, the member keeps the access level it has.
      *
      * @return the member as GitLab returned it after the update
      * @throws IllegalStateException if nothing was set
@@ -76,6 +78,9 @@ public final class MemberUpdate {
      */
     public Member send() throws IOException {
         state.requireChange();
+        if (!levelSet) {
+            payload.accessLevel(member.accessLevel().value());
+        }
         return member.apply(payload.build());
     }
 

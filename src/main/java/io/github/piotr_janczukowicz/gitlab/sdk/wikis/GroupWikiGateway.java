@@ -44,10 +44,7 @@ final class GroupWikiGateway implements WikiGateway {
                         GitLabGroupGroupWikisCreatePayloadBuilder.builder()
                                 .title(title)
                                 .content(content)
-                                .format(
-                                        format == null
-                                                ? null
-                                                : GitLabGroupGroupWikisCreateFormat.fromWire(format.value()))
+                                .format(format == null ? null : GitLabGroupGroupWikisCreateFormat.of(format.value()))
                                 .build());
     }
 
@@ -60,10 +57,7 @@ final class GroupWikiGateway implements WikiGateway {
                         GitLabGroupGroupWikisUpdatePayloadBuilder.builder()
                                 .title(changes.title())
                                 .content(changes.content())
-                                .format(
-                                        format == null
-                                                ? null
-                                                : GitLabGroupGroupWikisUpdateFormat.fromWire(format.value()))
+                                .format(format == null ? null : GitLabGroupGroupWikisUpdateFormat.of(format.value()))
                                 .build());
     }
 

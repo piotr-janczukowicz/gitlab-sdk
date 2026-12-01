@@ -16,6 +16,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsGetArtifactsDownloadFilter;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsListJobsFilter;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsListJobsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsListJobsScope;
@@ -238,7 +239,10 @@ class ProjectCiTest {
     @Test
     void downloadArtifacts_shouldSendRefAndJobName_whenTargetGiven() throws IOException {
         final Path target = Path.of("artifacts.zip");
-        when(gitLab.jobs().project().getArtifactsDownload(ID, "main", "build", target))
+        when(gitLab.jobs()
+                        .project()
+                        .getArtifactsDownload(
+                                ID, "main", GitLabProjectJobsGetArtifactsDownloadFilter.of("build"), target))
                 .thenReturn(target);
 
         final Path result = sut.downloadArtifacts("main", "build", target);
@@ -249,7 +253,10 @@ class ProjectCiTest {
     @Test
     void downloadArtifacts_shouldPassRefWithSlashUnchanged_whenRefIsABranchPath() throws IOException {
         final OutputStream out = new ByteArrayOutputStream();
-        when(gitLab.jobs().project().getArtifactsDownload(ID, "feature/x", "build job", out))
+        when(gitLab.jobs()
+                        .project()
+                        .getArtifactsDownload(
+                                ID, "feature/x", GitLabProjectJobsGetArtifactsDownloadFilter.of("build job"), out))
                 .thenReturn(7L);
 
         final long written = sut.downloadArtifacts("feature/x", "build job", out);

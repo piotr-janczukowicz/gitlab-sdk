@@ -17,7 +17,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreateScopes;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -88,8 +88,8 @@ class GroupDeployTest {
             softly.assertThat(payload.getValue().name()).isEqualTo("ci");
             softly.assertThat(payload.getValue().scopes())
                     .containsExactly(
-                            GitLabGroupDeployTokensCreateScopes.READ_REPOSITORY,
-                            GitLabGroupDeployTokensCreateScopes.WRITE_REGISTRY);
+                            GitLabGroupDeployTokensCreateScope.READ_REPOSITORY,
+                            GitLabGroupDeployTokensCreateScope.WRITE_REGISTRY);
         });
     }
 

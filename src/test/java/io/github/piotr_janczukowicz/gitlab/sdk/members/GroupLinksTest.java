@@ -18,7 +18,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksCreateGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksDeleteFilter;
+import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksDeleteFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLCreateAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLDeleteFilter;
@@ -82,9 +82,9 @@ class GroupLinksTest {
             softly.assertThat(payload.getValue().provider()).isEqualTo("ldapmain");
             softly.assertThat(payload.getValue().cn()).isEqualTo("devs");
             softly.assertThat(payload.getValue().filter()).isNull();
-            softly.assertThat(payload.getValue().groupAccess().wireValue()).isEqualTo(level.value());
+            softly.assertThat(payload.getValue().groupAccess().value()).isEqualTo(level.value());
             softly.assertThat(payload.getValue().groupAccess())
-                    .isEqualTo(GitLabGroupLDAPGroupLinksCreateGroupAccess.fromWire(level.value()));
+                    .isEqualTo(GitLabGroupLDAPGroupLinksCreateGroupAccess.of(level.value()));
             softly.assertThat(result.accessLevel()).isEqualTo(level);
         });
     }
@@ -110,7 +110,13 @@ class GroupLinksTest {
     void deleteLdapLink_shouldUseTheProviderAndCnForm_whenCalled() throws IOException {
         group.deleteLdapLink("ldapmain", "devs");
 
-        verify(gitLab.ldapgrouplinks()).delete(ID, "ldapmain", new GitLabGroupLDAPGroupLinksDeleteFilter("devs", null));
+        verify(gitLab.ldapgrouplinks())
+                .delete(
+                        ID,
+                        GitLabGroupLDAPGroupLinksDeleteFilterBuilder.builder()
+                                .provider("ldapmain")
+                                .cn("devs")
+                                .build());
     }
 
     @Test
@@ -118,7 +124,12 @@ class GroupLinksTest {
         group.deleteLdapFilterLink("ldapmain", "(memberOf=cn=ops)");
 
         verify(gitLab.ldapgrouplinks())
-                .delete(ID, "ldapmain", new GitLabGroupLDAPGroupLinksDeleteFilter(null, "(memberOf=cn=ops)"));
+                .delete(
+                        ID,
+                        GitLabGroupLDAPGroupLinksDeleteFilterBuilder.builder()
+                                .provider("ldapmain")
+                                .filter("(memberOf=cn=ops)")
+                                .build());
     }
 
     @Test
@@ -143,7 +154,7 @@ class GroupLinksTest {
 
     @Test
     void samlLinks_shouldWrapEveryLink_whenGitLabListsTwo() throws IOException {
-        when(gitLab.saml().list(ID)).thenReturn(List.of(saml("a", 30), saml("b", 40)));
+        when(gitLab.saml().listLinks(ID)).thenReturn(List.of(saml("a", 30), saml("b", 40)));
 
         final List<SamlGroupLink> links = group.samlLinks().toList();
 
@@ -191,7 +202,7 @@ class GroupLinksTest {
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().samlGroupName()).isEqualTo("eng");
             softly.assertThat(payload.getValue().accessLevel())
-                    .isEqualTo(GitLabGroupSAMLCreateAccessLevel.fromWire(level.value()));
+                    .isEqualTo(GitLabGroupSAMLCreateAccessLevel.of(level.value()));
             softly.assertThat(payload.getValue().provider()).isNull();
             softly.assertThat(result.accessLevel()).isEqualTo(level);
         });

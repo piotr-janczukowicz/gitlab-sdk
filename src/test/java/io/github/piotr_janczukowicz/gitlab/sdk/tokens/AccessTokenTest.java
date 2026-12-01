@@ -19,7 +19,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensRotatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessToken;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;

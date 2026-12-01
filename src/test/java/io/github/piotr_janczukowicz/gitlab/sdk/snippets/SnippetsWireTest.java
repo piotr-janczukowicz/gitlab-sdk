@@ -44,7 +44,9 @@ class SnippetsWireTest {
                         sdk -> sdk.snippets()
                                 .create(GitLabCodeSnippetsCreatePayloadBuilder.builder()
                                         .title("title")
-                                        .visibility(GitLabCodeSnippetsCreateVisibility.fromWire("private"))
+                                        .visibility(GitLabCodeSnippetsCreateVisibility.of("private"))
+                                        .content("puts 1")
+                                        .fileName("a.rb")
                                         .build())),
                 get(
                         "PersonalSnippet.content()",
@@ -81,7 +83,9 @@ class SnippetsWireTest {
                                 .snippets()
                                 .create(GitLabProjectProjectSnippetsCreatePayloadBuilder.builder()
                                         .title("title")
-                                        .visibility(GitLabProjectProjectSnippetsCreateVisibility.fromWire("private"))
+                                        .visibility(GitLabProjectProjectSnippetsCreateVisibility.of("private"))
+                                        .content("puts 1")
+                                        .fileName("a.rb")
                                         .build())),
                 get("Snippet.content()", S + "/raw", sdk -> projectOf(sdk).content()),
                 get(

@@ -11,7 +11,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLinkBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksDeleteFilter;
+import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksDeleteFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -87,7 +87,12 @@ class LdapGroupLinkTest {
         sut(byCn()).delete();
 
         verify(gitLab.ldapgrouplinks())
-                .delete(ID, "ldapmain", new GitLabGroupLDAPGroupLinksDeleteFilter("developers", null));
+                .delete(
+                        ID,
+                        GitLabGroupLDAPGroupLinksDeleteFilterBuilder.builder()
+                                .provider("ldapmain")
+                                .cn("developers")
+                                .build());
     }
 
     @Test
@@ -95,7 +100,12 @@ class LdapGroupLinkTest {
         sut(byFilter()).delete();
 
         verify(gitLab.ldapgrouplinks())
-                .delete(ID, "ldapmain", new GitLabGroupLDAPGroupLinksDeleteFilter(null, "(memberOf=cn=ops)"));
+                .delete(
+                        ID,
+                        GitLabGroupLDAPGroupLinksDeleteFilterBuilder.builder()
+                                .provider("ldapmain")
+                                .filter("(memberOf=cn=ops)")
+                                .build());
     }
 
     @Test

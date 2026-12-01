@@ -29,7 +29,7 @@ class DependenciesWireTest {
                         "/projects/42/dependencies",
                         sdk -> sdk.project("42")
                                 .dependencies()
-                                .all(GitLabProjectDependenciesListPackageManager.fromWire("npm"))));
+                                .all(GitLabProjectDependenciesListPackageManager.of("npm"))));
     }
 
     @ParameterizedTest(name = "{0}")

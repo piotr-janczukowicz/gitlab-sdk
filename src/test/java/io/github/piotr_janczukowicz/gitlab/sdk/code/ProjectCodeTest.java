@@ -16,6 +16,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabBranch;
 import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabProjectBranchesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommitDetail;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetResponse;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -38,7 +39,8 @@ class ProjectCodeTest {
     @Test
     void file_shouldReturnLoadedFile_whenGitLabHasIt() throws IOException {
         final GitLabProjectRepositoryFilesGetResponse response = file("src/App.java", new byte[] {1});
-        when(gitLab.repositoryfiles().get(ID, "src/App.java", "main")).thenReturn(Optional.of(response));
+        when(gitLab.repositoryfiles().get(ID, "src/App.java", GitLabProjectRepositoryFilesGetFilter.of("main")))
+                .thenReturn(Optional.of(response));
 
         final Optional<RepositoryFile> found = sut.file("src/App.java", "main");
 
@@ -52,7 +54,8 @@ class ProjectCodeTest {
 
     @Test
     void file_shouldReturnEmpty_whenMissing() throws IOException {
-        when(gitLab.repositoryfiles().get(ID, "nope.txt", "main")).thenReturn(Optional.empty());
+        when(gitLab.repositoryfiles().get(ID, "nope.txt", GitLabProjectRepositoryFilesGetFilter.of("main")))
+                .thenReturn(Optional.empty());
 
         final Optional<RepositoryFile> found = sut.file("nope.txt", "main");
 
@@ -62,7 +65,8 @@ class ProjectCodeTest {
     @Test
     void file_shouldPassNumericProjectIdUnchanged_whenProjectIsNumeric() throws IOException {
         final GitLab other = mock(GitLab.class, RETURNS_DEEP_STUBS);
-        when(other.repositoryfiles().get("42", "a.txt", "dev")).thenReturn(Optional.of(file("a.txt", new byte[0])));
+        when(other.repositoryfiles().get("42", "a.txt", GitLabProjectRepositoryFilesGetFilter.of("dev")))
+                .thenReturn(Optional.of(file("a.txt", new byte[0])));
 
         final Optional<RepositoryFile> found = GitLabSdk.of(other).project("42").file("a.txt", "dev");
 

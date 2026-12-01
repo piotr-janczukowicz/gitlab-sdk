@@ -4,8 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreateScopes;
-import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreateScopes;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreateScope;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabProjectDeployTokensCreateScope;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -18,11 +18,11 @@ class DeployTokenScopeTest {
     @EnumSource(DeployTokenScope.class)
     void value_shouldMatchTheCoreConstantOfTheSameName_whenAnyScope(final DeployTokenScope scope) {
         assertSoftly(softly -> {
-            softly.assertThat(GitLabProjectDeployTokensCreateScopes.valueOf(scope.name())
-                            .wireValue())
+            softly.assertThat(GitLabProjectDeployTokensCreateScope.valueOf(scope.name())
+                            .value())
                     .isEqualTo(scope.value());
-            softly.assertThat(GitLabGroupDeployTokensCreateScopes.valueOf(scope.name())
-                            .wireValue())
+            softly.assertThat(GitLabGroupDeployTokensCreateScope.valueOf(scope.name())
+                            .value())
                     .isEqualTo(scope.value());
             softly.assertThat(DeployTokenScope.from(scope.value())).isSameAs(scope);
         });
@@ -31,8 +31,8 @@ class DeployTokenScopeTest {
     @Test
     void values_shouldMirrorTheCoreValues_whenCounted() {
         assertThat(DeployTokenScope.values())
-                .hasSize(GitLabProjectDeployTokensCreateScopes.values().length)
-                .hasSize(GitLabGroupDeployTokensCreateScopes.values().length);
+                .hasSize(GitLabProjectDeployTokensCreateScope.values().length)
+                .hasSize(GitLabGroupDeployTokensCreateScope.values().length);
     }
 
     @Test

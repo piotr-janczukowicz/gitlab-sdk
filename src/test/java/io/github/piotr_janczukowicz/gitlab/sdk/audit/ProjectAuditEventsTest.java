@@ -87,7 +87,7 @@ class ProjectAuditEventsTest {
             softly.assertThat(request.getValue()).isInstanceOfSatisfying(GitLabKeysetRequest.class, keyset -> {
                 softly.assertThat(keyset.orderBy()).isEqualTo("id");
                 softly.assertThat(keyset.sort()).isEqualTo("desc");
-                softly.assertThat(keyset.perPage()).isNull();
+                softly.assertThat(keyset.perPage()).isEmpty();
             });
             softly.assertThat(filter.getValue().createdAfter()).isNull();
             softly.assertThat(filter.getValue().createdBefore()).isNull();

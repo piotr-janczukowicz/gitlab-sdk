@@ -4,7 +4,9 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesDeleteFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetResponse;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesListBlameFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.FileForms;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -189,7 +191,11 @@ public final class RepositoryFile {
      * @throws IOException if the transport fails
      */
     public void delete(final String message) throws IOException {
-        gitLab().repositoryfiles().delete(project.id(), path(), ref, requireNotBlank(message, "message"));
+        gitLab().repositoryfiles()
+                .delete(
+                        project.id(),
+                        path(),
+                        GitLabProjectRepositoryFilesDeleteFilter.of(ref, requireNotBlank(message, "message")));
     }
 
     /**
@@ -226,7 +232,10 @@ public final class RepositoryFile {
         if (start < 1 || end < start) {
             throw new IllegalArgumentException("The range must start at 1 or later and not end before it starts");
         }
-        return gitLab().repositoryfiles().listBlame(project.id(), path(), ref, start, end).stream()
+        return gitLab()
+                .repositoryfiles()
+                .listBlame(project.id(), path(), GitLabProjectRepositoryFilesListBlameFilter.of(ref, start, end))
+                .stream()
                 .map(BlameRange::new);
     }
 

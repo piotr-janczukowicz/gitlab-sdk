@@ -80,7 +80,7 @@ class GroupWebhookTest {
                 .createTest(
                         ID,
                         7L,
-                        GitLabGroupGroupWebhooksCreateTestTrigger.fromWire(
+                        GitLabGroupGroupWebhooksCreateTestTrigger.of(
                                 event.name().toLowerCase(Locale.ROOT) + "_events"));
     }
 

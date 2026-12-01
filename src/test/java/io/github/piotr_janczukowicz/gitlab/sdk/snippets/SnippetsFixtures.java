@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.snippets;
 
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippetBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabSnippet;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabSnippetBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippet;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippetBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;

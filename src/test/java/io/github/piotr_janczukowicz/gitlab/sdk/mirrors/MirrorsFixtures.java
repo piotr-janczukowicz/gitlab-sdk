@@ -5,6 +5,7 @@ import io.github.piotr_janczukowicz.gitlab.api.pullmirroring.GitLabPullMirrorBui
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabMirrorHostKeyBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirror;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorUpdateStatus;
 import java.time.Instant;
 import java.util.List;
 
@@ -32,7 +33,7 @@ final class MirrorsFixtures {
                 .id(id)
                 .url(URL_WITH_CREDENTIALS)
                 .enabled(true)
-                .updateStatus("finished")
+                .updateStatus(GitLabRemoteMirrorUpdateStatus.FINISHED)
                 .lastUpdateAt(UPDATED)
                 .lastUpdateStartedAt(UPDATED.minusSeconds(5))
                 .lastSuccessfulUpdateAt(UPDATED)

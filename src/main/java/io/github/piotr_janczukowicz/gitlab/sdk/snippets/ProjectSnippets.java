@@ -67,6 +67,7 @@ public final class ProjectSnippets {
 
     /**
      * Creates a snippet with one file ({@code POST /projects/{id}/snippets}), sent as a one-entry {@code files} array.
+     * The core requires a file name, so the path is sent as {@code file_name} too.
      *
      * @param title the title
      * @param visibility who can see the snippet
@@ -82,12 +83,14 @@ public final class ProjectSnippets {
             throws IOException {
         final String checkedTitle = requireNotBlank(title, SnippetValues.TITLE);
         final SnippetVisibility checkedVisibility = requireNonNull(visibility, SnippetValues.VISIBILITY);
-        final GitLabProjectProjectSnippetsCreateFile file = new GitLabProjectProjectSnippetsCreateFile(
-                requireNotBlank(filePath, SnippetValues.FILE_PATH), requireNonNull(content, SnippetValues.CONTENT));
+        final String checkedPath = requireNotBlank(filePath, SnippetValues.FILE_PATH);
+        final GitLabProjectProjectSnippetsCreateFile file =
+                new GitLabProjectProjectSnippetsCreateFile(checkedPath, requireNonNull(content, SnippetValues.CONTENT));
         return create(GitLabProjectProjectSnippetsCreatePayloadBuilder.builder()
                 .title(checkedTitle)
-                .visibility(GitLabProjectProjectSnippetsCreateVisibility.fromWire(checkedVisibility.value()))
+                .visibility(GitLabProjectProjectSnippetsCreateVisibility.of(checkedVisibility.value()))
                 .files(List.of(file))
+                .fileName(checkedPath)
                 .build());
     }
 

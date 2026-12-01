@@ -15,6 +15,8 @@ import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkBuilder
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateTargetIssueIid;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateTargetProjectId;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabRelatedIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesAddSpentTimePayload;
@@ -383,9 +385,10 @@ public final class Issue {
     public IssueLink linkTo(final Issue target, final IssueLinkType type) throws IOException {
         final Issue linked = requireNonNull(target, "target");
         final GitLabProjectIssueLinksCreatePayload payload = GitLabProjectIssueLinksCreatePayloadBuilder.builder()
-                .targetProjectId(linked.project().id())
-                .targetIssueIid(String.valueOf(linked.iid()))
-                .linkType(GitLabProjectIssueLinksCreateLinkType.fromWire(
+                .targetProjectId(GitLabProjectIssueLinksCreateTargetProjectId.of(
+                        linked.project().id()))
+                .targetIssueIid(GitLabProjectIssueLinksCreateTargetIssueIid.of(linked.iid()))
+                .linkType(GitLabProjectIssueLinksCreateLinkType.of(
                         requireNonNull(type, "type").value()))
                 .build();
         final GitLabIssueLink created = gitLab().issuelinks().create(project.id(), iid(), payload);

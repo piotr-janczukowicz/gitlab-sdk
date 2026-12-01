@@ -22,25 +22,24 @@ class JobStatusTest {
 
     @Test
     void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
-        final List<String> wireValues = new ArrayList<>();
+        final List<String> values = new ArrayList<>();
         for (final GitLabProjectJobsListJobsScope each : GitLabProjectJobsListJobsScope.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                values.add(each.value());
             }
         }
 
-        for (final String wireValue : wireValues) {
+        for (final String wireValue : values) {
             assertThat(JobStatus.from(wireValue).value()).isEqualTo(wireValue);
         }
-        assertThat(wireValues).hasSize(1 * JobStatus.values().length);
+        assertThat(values).hasSize(1 * JobStatus.values().length);
     }
 
     @Test
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final JobStatus each : JobStatus.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectJobsListJobsScope.fromWire(value).wireValue())
-                    .isEqualTo(value);
+            assertThat(GitLabProjectJobsListJobsScope.of(value).value()).isEqualTo(value);
         }
     }
 

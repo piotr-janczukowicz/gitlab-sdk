@@ -86,7 +86,7 @@ class ProjectCoreWireTest {
                 post(
                         "Project.housekeeping(task)",
                         P + "/housekeeping",
-                        sdk -> project(sdk).housekeeping(GitLabProjectProjectsHousekeepingTask.fromWire("prune"))),
+                        sdk -> project(sdk).housekeeping(GitLabProjectProjectsHousekeepingTask.of("prune"))),
                 get(
                         "Project.templates(type)",
                         P + "/templates/issues",

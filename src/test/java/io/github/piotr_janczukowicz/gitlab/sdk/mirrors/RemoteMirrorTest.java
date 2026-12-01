@@ -125,7 +125,6 @@ class RemoteMirrorTest {
                 .authMethod(MirrorAuthMethod.SSH_PUBLIC_KEY)
                 .keepDivergentRefs(true)
                 .onlyProtectedBranches(true)
-                .mirrorBranchRegex("^main$")
                 .hostKeys(List.of("host-key-one", "host-key-two"))
                 .send();
 
@@ -135,7 +134,6 @@ class RemoteMirrorTest {
             softly.assertThat(payload.authMethod()).isEqualTo("ssh_public_key");
             softly.assertThat(payload.keepDivergentRefs()).isTrue();
             softly.assertThat(payload.onlyProtectedBranches()).isTrue();
-            softly.assertThat(payload.mirrorBranchRegex()).isEqualTo("^main$");
             softly.assertThat(payload.hostKeys()).containsExactly("host-key-one", "host-key-two");
         });
     }

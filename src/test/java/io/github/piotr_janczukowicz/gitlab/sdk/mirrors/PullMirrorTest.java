@@ -126,7 +126,6 @@ class PullMirrorTest {
                 .authUser("mirror-user")
                 .authPassword(PASSWORD)
                 .mirrorTriggerBuilds(true)
-                .onlyMirrorProtectedBranches(true)
                 .mirrorOverwritesDivergedBranches(true)
                 .mirrorBranchRegex("^main$")
                 .send();
@@ -138,7 +137,6 @@ class PullMirrorTest {
             softly.assertThat(payload.authUser()).isEqualTo("mirror-user");
             softly.assertThat(payload.authPassword()).isEqualTo(PASSWORD);
             softly.assertThat(payload.mirrorTriggerBuilds()).isTrue();
-            softly.assertThat(payload.onlyMirrorProtectedBranches()).isTrue();
             softly.assertThat(payload.mirrorOverwritesDivergedBranches()).isTrue();
             softly.assertThat(payload.mirrorBranchRegex()).isEqualTo("^main$");
         });
@@ -149,6 +147,30 @@ class PullMirrorTest {
         final PullMirrorUpdate update = sut(pull(9L)).update().authPassword(PASSWORD);
 
         assertThat(update.toString()).doesNotContain(PASSWORD);
+    }
+
+    @Test
+    void send_shouldSendProtectedBranchesOnly_whenFlagSet() throws IOException {
+        stubUpdate();
+
+        sut(pull(9L)).update().onlyMirrorProtectedBranches(true).send();
+
+        final GitLabProjectPullMirroringUpdatePayload payload = sentUpdate();
+        assertSoftly(softly -> {
+            softly.assertThat(payload.onlyMirrorProtectedBranches()).isTrue();
+            softly.assertThat(payload.mirrorBranchRegex()).isNull();
+        });
+    }
+
+    @Test
+    void send_shouldThrowIllegalArgumentException_whenFlagAndRegexSet() {
+        final PullMirrorUpdate update =
+                sut(pull(9L)).update().onlyMirrorProtectedBranches(true).mirrorBranchRegex("^main$");
+
+        final Throwable thrown = catchThrowable(update::send);
+
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
+        verifyNoInteractions(gitLab);
     }
 
     @Test

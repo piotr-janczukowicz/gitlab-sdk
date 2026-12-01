@@ -116,9 +116,9 @@ class ProjectRepositoryWireTest {
                         P + "/repository/changelog",
                         sdk -> project(sdk).changelog("1.0.0")),
                 get(
-                        "Project.changelog(version, filter)",
+                        "Project.changelog(filter)",
                         P + "/repository/changelog",
-                        sdk -> project(sdk).changelog("1.0.0", GitLabProjectRepositoriesGetChangelogFilter.empty())),
+                        sdk -> project(sdk).changelog(GitLabProjectRepositoriesGetChangelogFilter.of("1.0.0"))),
                 get(
                         "Project.protectedBranches()",
                         P + "/protected_branches",

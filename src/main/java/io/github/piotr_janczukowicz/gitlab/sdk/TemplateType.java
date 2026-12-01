@@ -32,10 +32,10 @@ public enum TemplateType {
     }
 
     GitLabProjectProjectTemplatesListType toListType() {
-        return GitLabProjectProjectTemplatesListType.fromWire(value());
+        return GitLabProjectProjectTemplatesListType.of(value());
     }
 
     GitLabProjectProjectTemplatesGetType toGetType() {
-        return GitLabProjectProjectTemplatesGetType.fromWire(value());
+        return GitLabProjectProjectTemplatesGetType.of(value());
     }
 }

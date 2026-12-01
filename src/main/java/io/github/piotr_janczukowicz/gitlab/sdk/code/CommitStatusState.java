@@ -31,6 +31,6 @@ public enum CommitStatusState {
     }
 
     GitLabProjectCommitsCreateState toCore() {
-        return GitLabProjectCommitsCreateState.fromWire(value());
+        return GitLabProjectCommitsCreateState.of(value());
     }
 }

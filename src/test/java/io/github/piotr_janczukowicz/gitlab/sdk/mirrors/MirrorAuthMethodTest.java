@@ -18,7 +18,7 @@ class MirrorAuthMethodTest {
     void value_shouldMatchTheCoreEnum_whenMethodIsKnown(final MirrorAuthMethod method) {
         assertThat(method.value())
                 .isEqualTo(GitLabProjectRemoteMirrorsCreateAuthMethod.valueOf(method.name())
-                        .wireValue());
+                        .value());
     }
 
     @Test

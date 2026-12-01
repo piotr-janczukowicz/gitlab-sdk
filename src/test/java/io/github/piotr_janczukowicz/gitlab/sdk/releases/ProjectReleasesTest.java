@@ -12,6 +12,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelease;
+import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesCreateMilestoneIds;
 import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesListFilter;
@@ -157,7 +158,7 @@ class ProjectReleasesTest {
         final GitLabProjectReleasesCreatePayload payload = GitLabProjectReleasesCreatePayloadBuilder.builder()
                 .tagName("v1")
                 .name("One")
-                .milestoneIds("3")
+                .milestoneIds(GitLabProjectReleasesCreateMilestoneIds.of(3L))
                 .build();
         when(gitLab.releases().create(ID, payload)).thenReturn(created);
 

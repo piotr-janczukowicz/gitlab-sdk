@@ -6,6 +6,7 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiInputValue;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiPipelineScheduleDetails;
 import io.github.piotr_janczukowicz.gitlab.api.pipelinetriggers.GitLabTrigger;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
@@ -70,8 +71,8 @@ class SchedulesJsonTest {
             softly.assertThat(sut.variables().getFirst().value()).contains("staging");
             softly.assertThat(sut.response().lastPipeline().id()).isEqualTo(332L);
             softly.assertThat(sut.response().inputs()).hasSize(4);
-            softly.assertThat((Object) sut.response().inputs().getLast().value())
-                    .isEqualTo(List.of("eu", "us"));
+            softly.assertThat(sut.response().inputs().getLast().value())
+                    .isEqualTo(new GitLabCiInputValue.Values(List.of("eu", "us")));
         });
     }
 

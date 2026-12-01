@@ -24,8 +24,8 @@ import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCr
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabSnippet;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabSnippetBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippet;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippetBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -160,7 +160,7 @@ class PersonalSnippetsTest {
             softly.assertThat(payload.title()).isEqualTo("test");
             softly.assertThat(payload.files()).containsExactly(new GitLabCodeSnippetsCreateFile("dir/add.rb", CONTENT));
             softly.assertThat(payload.content()).isNull();
-            softly.assertThat(payload.fileName()).isNull();
+            softly.assertThat(payload.fileName()).isEqualTo("dir/add.rb");
             softly.assertThat(payload.description()).isNull();
         });
         verify(gitLab.codesnippets(), times(1)).create(any());
@@ -205,6 +205,7 @@ class PersonalSnippetsTest {
                 .title("two files")
                 .files(List.of(
                         new GitLabCodeSnippetsCreateFile("a.txt", "a"), new GitLabCodeSnippetsCreateFile("b.txt", "b")))
+                .fileName("a.txt")
                 .build();
         when(gitLab.codesnippets().create(payload)).thenReturn(personalSnippet(4L));
 

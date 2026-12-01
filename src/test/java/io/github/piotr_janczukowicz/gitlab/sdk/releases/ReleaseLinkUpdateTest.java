@@ -15,9 +15,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdateLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabReleaseLink;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -78,12 +78,12 @@ class ReleaseLinkUpdateTest {
     void send_shouldSendType_whenTypeSet() throws IOException {
         stubUpdate(link(5, "bin", "image"));
 
-        link.update().type(ReleaseLinkType.IMAGE).send();
+        link.update().name("bin").type(ReleaseLinkType.IMAGE).send();
 
         final GitLabProjectReleaseLinksUpdatePayload payload = sent();
         assertSoftly(softly -> {
             softly.assertThat(payload.linkType()).isEqualTo(GitLabProjectReleaseLinksUpdateLinkType.IMAGE);
-            softly.assertThat(payload.name()).isNull();
+            softly.assertThat(payload.name()).isEqualTo("bin");
         });
     }
 
@@ -92,12 +92,12 @@ class ReleaseLinkUpdateTest {
     void type_shouldMapToCoreUpdateEnum_whenTypeIsAny(final ReleaseLinkType type) throws IOException {
         stubUpdate(link(5, "bin", type.value()));
 
-        link.update().type(type).send();
+        link.update().name("bin").type(type).send();
 
         final GitLabProjectReleaseLinksUpdateLinkType sent = sent().linkType();
         assertSoftly(softly -> {
             softly.assertThat(sent).isEqualTo(GitLabProjectReleaseLinksUpdateLinkType.valueOf(type.name()));
-            softly.assertThat(sent.wireValue()).isEqualTo(type.value());
+            softly.assertThat(sent.value()).isEqualTo(type.value());
         });
     }
 

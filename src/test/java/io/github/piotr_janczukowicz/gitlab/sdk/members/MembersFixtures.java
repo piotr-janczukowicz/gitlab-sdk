@@ -4,6 +4,7 @@ import io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabAccessReques
 import io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabAccessRequesterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMember;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMemberBuilder;
+import java.time.LocalDate;
 
 /** Builds the core records for the tests of the member and access request objects. */
 final class MembersFixtures {
@@ -20,7 +21,7 @@ final class MembersFixtures {
                 .build();
     }
 
-    static GitLabMember memberExpiring(final long id, final String username, final String expiresAt) {
+    static GitLabMember memberExpiring(final long id, final String username, final LocalDate expiresAt) {
         return GitLabMemberBuilder.builder()
                 .id(id)
                 .username(username)

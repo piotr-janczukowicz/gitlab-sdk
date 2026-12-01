@@ -16,6 +16,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectGroupLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsShareGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsSharePayload;
@@ -83,7 +84,7 @@ class ProjectMembersTest {
     }
 
     @Test
-    void addMember_shouldSendUserIdAsString_andLevelValue() throws IOException {
+    void addMember_shouldSendUserIdAndLevelValue() throws IOException {
         when(gitLab.members().project().create(eq(ID), any(GitLabProjectMembersCreatePayload.class)))
                 .thenReturn(member(5L, "ann", 30));
 
@@ -93,7 +94,7 @@ class ProjectMembersTest {
                 ArgumentCaptor.forClass(GitLabProjectMembersCreatePayload.class);
         verify(gitLab.members().project()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().userId()).isEqualTo("5");
+            softly.assertThat(payload.getValue().userId()).isEqualTo(GitLabProjectMembersCreateUserId.of(5L));
             softly.assertThat(payload.getValue().accessLevel()).isEqualTo(30);
             softly.assertThat(payload.getValue().username()).isNull();
             softly.assertThat(result.userId()).isEqualTo(5L);

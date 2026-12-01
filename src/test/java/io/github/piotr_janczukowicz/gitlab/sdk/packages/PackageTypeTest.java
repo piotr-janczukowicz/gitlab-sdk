@@ -34,10 +34,10 @@ class PackageTypeTest {
     @Test
     void value_shouldMatchCoreWireValue_whenEveryTypeIsMapped() {
         for (final PackageType type : PackageType.values()) {
-            assertThat(GitLabProjectPackagesListPackageType.valueOf(type.name()).wireValue())
+            assertThat(GitLabProjectPackagesListPackageType.valueOf(type.name()).value())
                     .isEqualTo(type.value());
             assertThat(GitLabGroupGroupsListPackagesPackageType.valueOf(type.name())
-                            .wireValue())
+                            .value())
                     .isEqualTo(type.value());
         }
     }

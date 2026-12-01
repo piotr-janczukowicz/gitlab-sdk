@@ -56,27 +56,23 @@ class WikiFormatTest {
     @Test
     void value_shouldMatchEveryCoreEnum_whenEveryFormatIsMapped() {
         for (final WikiFormat format : WikiFormat.values()) {
-            assertThat(GitLabProjectProjectWikisCreateFormat.fromWire(format.value())
-                            .name())
+            assertThat(GitLabProjectProjectWikisCreateFormat.of(format.value()).name())
                     .isEqualTo(format.name());
-            assertThat(GitLabProjectProjectWikisUpdateFormat.fromWire(format.value())
-                            .name())
+            assertThat(GitLabProjectProjectWikisUpdateFormat.of(format.value()).name())
                     .isEqualTo(format.name());
-            assertThat(GitLabGroupGroupWikisCreateFormat.fromWire(format.value())
-                            .name())
+            assertThat(GitLabGroupGroupWikisCreateFormat.of(format.value()).name())
                     .isEqualTo(format.name());
-            assertThat(GitLabGroupGroupWikisUpdateFormat.fromWire(format.value())
-                            .name())
+            assertThat(GitLabGroupGroupWikisUpdateFormat.of(format.value()).name())
                     .isEqualTo(format.name());
         }
     }
 
     private static String wireValue(final Enum<?> constant) {
         return switch (constant) {
-            case GitLabProjectProjectWikisCreateFormat each -> each.wireValue();
-            case GitLabProjectProjectWikisUpdateFormat each -> each.wireValue();
-            case GitLabGroupGroupWikisCreateFormat each -> each.wireValue();
-            case GitLabGroupGroupWikisUpdateFormat each -> each.wireValue();
+            case GitLabProjectProjectWikisCreateFormat each -> each.value();
+            case GitLabProjectProjectWikisUpdateFormat each -> each.value();
+            case GitLabGroupGroupWikisCreateFormat each -> each.value();
+            case GitLabGroupGroupWikisUpdateFormat each -> each.value();
             default -> throw new IllegalArgumentException("Not a wiki format: " + constant);
         };
     }

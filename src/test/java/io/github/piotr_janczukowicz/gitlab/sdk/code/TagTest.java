@@ -19,6 +19,7 @@ import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabTag;
 import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabTagBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabTagSignature;
 import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabTagSignatureBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabTagSignatureType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.releases.Release;
@@ -109,8 +110,9 @@ class TagTest {
 
     @Test
     void signature_shouldPassThrough_whenGitLabHasOne() throws IOException {
-        final GitLabTagSignature signature =
-                GitLabTagSignatureBuilder.builder().signatureType("x509").build();
+        final GitLabTagSignature signature = GitLabTagSignatureBuilder.builder()
+                .signatureType(GitLabTagSignatureType.X509)
+                .build();
         when(gitLab.tags().getSignature(ID, NAME)).thenReturn(Optional.of(signature));
 
         final Optional<GitLabTagSignature> result = sut.signature();

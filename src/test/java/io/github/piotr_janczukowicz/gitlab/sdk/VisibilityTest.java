@@ -26,19 +26,19 @@ class VisibilityTest {
     void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectProjectsListVisibility each : GitLabProjectProjectsListVisibility.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
         for (final GitLabGroupGroupsListVisibility each : GitLabGroupGroupsListVisibility.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
         for (final GitLabProjectProjectForksCreateVisibility each :
                 GitLabProjectProjectForksCreateVisibility.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
 
@@ -52,11 +52,9 @@ class VisibilityTest {
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final Visibility each : Visibility.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectProjectsListVisibility.fromWire(value).wireValue())
-                    .isEqualTo(value);
-            assertThat(GitLabGroupGroupsListVisibility.fromWire(value).wireValue())
-                    .isEqualTo(value);
-            assertThat(GitLabProjectProjectForksCreateVisibility.fromWire(value).wireValue())
+            assertThat(GitLabProjectProjectsListVisibility.of(value).value()).isEqualTo(value);
+            assertThat(GitLabGroupGroupsListVisibility.of(value).value()).isEqualTo(value);
+            assertThat(GitLabProjectProjectForksCreateVisibility.of(value).value())
                     .isEqualTo(value);
         }
     }

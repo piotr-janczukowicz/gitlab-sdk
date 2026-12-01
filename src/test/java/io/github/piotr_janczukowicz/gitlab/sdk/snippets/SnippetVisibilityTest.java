@@ -39,17 +39,17 @@ class SnippetVisibilityTest {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectProjectSnippetsCreateVisibility each :
                 GitLabProjectProjectSnippetsCreateVisibility.values()) {
-            wireValues.add(each.wireValue());
+            wireValues.add(each.value());
         }
         for (final GitLabProjectProjectSnippetsUpdateVisibility each :
                 GitLabProjectProjectSnippetsUpdateVisibility.values()) {
-            wireValues.add(each.wireValue());
+            wireValues.add(each.value());
         }
         for (final GitLabCodeSnippetsCreateVisibility each : GitLabCodeSnippetsCreateVisibility.values()) {
-            wireValues.add(each.wireValue());
+            wireValues.add(each.value());
         }
         for (final GitLabCodeSnippetsUpdateVisibility each : GitLabCodeSnippetsUpdateVisibility.values()) {
-            wireValues.add(each.wireValue());
+            wireValues.add(each.value());
         }
 
         for (final String wireValue : wireValues) {
@@ -62,16 +62,12 @@ class SnippetVisibilityTest {
     void value_shouldMatchEveryCoreEnum_whenEveryVisibilityIsMapped() {
         for (final SnippetVisibility visibility : SnippetVisibility.values()) {
             final String value = visibility.value();
-            assertThat(GitLabProjectProjectSnippetsCreateVisibility.fromWire(value)
-                            .name())
+            assertThat(GitLabProjectProjectSnippetsCreateVisibility.of(value).name())
                     .isEqualTo(visibility.name());
-            assertThat(GitLabProjectProjectSnippetsUpdateVisibility.fromWire(value)
-                            .name())
+            assertThat(GitLabProjectProjectSnippetsUpdateVisibility.of(value).name())
                     .isEqualTo(visibility.name());
-            assertThat(GitLabCodeSnippetsCreateVisibility.fromWire(value).name())
-                    .isEqualTo(visibility.name());
-            assertThat(GitLabCodeSnippetsUpdateVisibility.fromWire(value).name())
-                    .isEqualTo(visibility.name());
+            assertThat(GitLabCodeSnippetsCreateVisibility.of(value).name()).isEqualTo(visibility.name());
+            assertThat(GitLabCodeSnippetsUpdateVisibility.of(value).name()).isEqualTo(visibility.name());
         }
     }
 }

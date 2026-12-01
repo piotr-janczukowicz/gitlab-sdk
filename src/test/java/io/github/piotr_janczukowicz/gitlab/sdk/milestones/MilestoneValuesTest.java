@@ -58,15 +58,15 @@ class MilestoneValuesTest {
     @Test
     void stateEvents_shouldMatchCoreWireValues_whenListedForBothOwners() {
         assertSoftly(softly -> {
-            softly.assertThat(GitLabProjectProjectMilestonesUpdateStateEvent.CLOSE.wireValue())
+            softly.assertThat(GitLabProjectProjectMilestonesUpdateStateEvent.CLOSE.value())
                     .isEqualTo("close");
-            softly.assertThat(GitLabProjectProjectMilestonesUpdateStateEvent.ACTIVATE.wireValue())
+            softly.assertThat(GitLabProjectProjectMilestonesUpdateStateEvent.ACTIVATE.value())
                     .isEqualTo("activate");
-            softly.assertThat(GitLabGroupGroupMilestonesUpdateStateEvent.CLOSE.wireValue())
+            softly.assertThat(GitLabGroupGroupMilestonesUpdateStateEvent.CLOSE.value())
                     .isEqualTo("close");
-            softly.assertThat(GitLabGroupGroupMilestonesUpdateStateEvent.ACTIVATE.wireValue())
+            softly.assertThat(GitLabGroupGroupMilestonesUpdateStateEvent.ACTIVATE.value())
                     .isEqualTo("activate");
-            softly.assertThat(GitLabProjectProjectMilestonesListState.ACTIVE.wireValue())
+            softly.assertThat(GitLabProjectProjectMilestonesListState.ACTIVE.value())
                     .isEqualTo("active");
         });
     }

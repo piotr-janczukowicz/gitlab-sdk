@@ -13,8 +13,8 @@ class CommitLineTypeTest {
     @Test
     void value_shouldBeKnownToCoreEnum_whenEveryConstantIsMapped() {
         for (final CommitLineType each : CommitLineType.values()) {
-            assertThat(GitLabProjectCommitsCreateCommentLineType.fromWire(each.value())
-                            .wireValue())
+            assertThat(GitLabProjectCommitsCreateCommentLineType.of(each.value())
+                            .value())
                     .isEqualTo(each.value());
         }
     }
@@ -22,7 +22,7 @@ class CommitLineTypeTest {
     @Test
     void values_shouldCoverEveryCoreLineType_whenCoreEnumIsListed() {
         final String[] core = Arrays.stream(GitLabProjectCommitsCreateCommentLineType.values())
-                .map(GitLabProjectCommitsCreateCommentLineType::wireValue)
+                .map(GitLabProjectCommitsCreateCommentLineType::value)
                 .toArray(String[]::new);
 
         final String[] sdk = Arrays.stream(CommitLineType.values())
@@ -35,7 +35,7 @@ class CommitLineTypeTest {
     @Test
     void toCore_shouldReturnMatchingCoreConstant_whenEveryConstantIsMapped() {
         for (final CommitLineType each : CommitLineType.values()) {
-            assertThat(each.toCore().wireValue()).isEqualTo(each.value());
+            assertThat(each.toCore().value()).isEqualTo(each.value());
         }
     }
 }

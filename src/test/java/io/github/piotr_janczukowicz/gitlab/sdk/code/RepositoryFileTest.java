@@ -15,6 +15,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesDeleteFilter;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetResponse;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetResponseBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -205,7 +207,8 @@ class RepositoryFileTest {
         final GitLabProjectRepositoryFilesGetResponse reloaded = file(PATH, "new".getBytes(StandardCharsets.UTF_8));
         when(gitLab.repositoryfiles().update(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(updatedFile(PATH, REF));
-        when(gitLab.repositoryfiles().get(ID, PATH, REF)).thenReturn(Optional.of(reloaded));
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of(REF)))
+                .thenReturn(Optional.of(reloaded));
 
         final RepositoryFile result = sut.update("new", "Change it");
 
@@ -230,7 +233,8 @@ class RepositoryFileTest {
         final RepositoryFile sut = fileOf(new byte[0]);
         when(gitLab.repositoryfiles().update(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(updatedFile(PATH, REF));
-        when(gitLab.repositoryfiles().get(ID, PATH, REF)).thenReturn(Optional.empty());
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of(REF)))
+                .thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(() -> sut.update("x", "m"));
 
@@ -252,7 +256,8 @@ class RepositoryFileTest {
         final GitLabProjectRepositoryFilesGetResponse reloaded = file(PATH, new byte[] {0, -1, 10, 13});
         when(gitLab.repositoryfiles().update(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(updatedFile(PATH, REF));
-        when(gitLab.repositoryfiles().get(ID, PATH, REF)).thenReturn(Optional.of(reloaded));
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of(REF)))
+                .thenReturn(Optional.of(reloaded));
 
         final RepositoryFile result = sut.update(new byte[] {0, -1, 10, 13}, "Change it");
 
@@ -284,7 +289,8 @@ class RepositoryFileTest {
 
         sut.delete("Remove it");
 
-        verify(gitLab.repositoryfiles()).delete(ID, PATH, REF, "Remove it");
+        verify(gitLab.repositoryfiles())
+                .delete(ID, PATH, GitLabProjectRepositoryFilesDeleteFilter.of(REF, "Remove it"));
     }
 
     @Test
@@ -292,7 +298,8 @@ class RepositoryFileTest {
         final GitLabProjectRepositoryFilesGetResponse reloaded = file(PATH, new byte[] {1});
         when(gitLab.repositoryfiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(createdFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, "dev")).thenReturn(Optional.of(reloaded));
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
+                .thenReturn(Optional.of(reloaded));
 
         final RepositoryFile result = project.createFile(PATH, "dev", "text", "Add it");
 
@@ -314,7 +321,8 @@ class RepositoryFileTest {
     void createFile_shouldThrowIllegalStateException_whenFileIsGoneAfterCreate() throws IOException {
         when(gitLab.repositoryfiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(createdFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, "dev")).thenReturn(Optional.empty());
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
+                .thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(() -> project.createFile(PATH, "dev", "", "Add it"));
 
@@ -326,7 +334,8 @@ class RepositoryFileTest {
         final GitLabProjectRepositoryFilesGetResponse reloaded = file(PATH, new byte[] {0, -1, 10, 13});
         when(gitLab.repositoryfiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(createdFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, "dev")).thenReturn(Optional.of(reloaded));
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
+                .thenReturn(Optional.of(reloaded));
 
         final RepositoryFile result = project.createFile(PATH, "dev", new byte[] {0, -1, 10, 13}, "Add it");
 
@@ -346,7 +355,8 @@ class RepositoryFileTest {
     void createFile_shouldSendEmptyContent_whenBytesAreEmpty() throws IOException {
         when(gitLab.repositoryfiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(createdFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, "dev")).thenReturn(Optional.of(file(PATH, new byte[0])));
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
+                .thenReturn(Optional.of(file(PATH, new byte[0])));
 
         project.createFile(PATH, "dev", new byte[0], "Add it");
 
@@ -367,7 +377,8 @@ class RepositoryFileTest {
         final RepositoryFile sut = fileOf(new byte[0]);
         when(gitLab.repositoryfiles().update(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(updatedFile(PATH, REF));
-        when(gitLab.repositoryfiles().get(ID, PATH, REF)).thenReturn(Optional.empty());
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of(REF)))
+                .thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(() -> sut.update(new byte[] {1}, "m"));
 
@@ -378,7 +389,8 @@ class RepositoryFileTest {
     void createFile_shouldThrowIllegalStateException_whenFileIsGoneAfterBytesCreate() throws IOException {
         when(gitLab.repositoryfiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(createdFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, "dev")).thenReturn(Optional.empty());
+        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
+                .thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(() -> project.createFile(PATH, "dev", new byte[] {1}, "m"));
 

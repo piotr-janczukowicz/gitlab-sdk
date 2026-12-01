@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.tokens;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreateScopes;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateScopes;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreateScope;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensCreateScope;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Arrays;
 import java.util.List;
@@ -18,11 +18,10 @@ class AccessTokenScopeTest {
     @ParameterizedTest
     @EnumSource(AccessTokenScope.class)
     void value_shouldMatchBothCoreEnums_whenScopeIsKnown(final AccessTokenScope scope) {
-        final GitLabProjectAccessTokensCreateScopes project =
-                GitLabProjectAccessTokensCreateScopes.valueOf(scope.name());
-        final GitLabGroupAccessTokensCreateScopes group = GitLabGroupAccessTokensCreateScopes.valueOf(scope.name());
+        final GitLabProjectAccessTokensCreateScope project = GitLabProjectAccessTokensCreateScope.valueOf(scope.name());
+        final GitLabGroupAccessTokensCreateScope group = GitLabGroupAccessTokensCreateScope.valueOf(scope.name());
 
-        assertThat(scope.value()).isEqualTo(project.wireValue()).isEqualTo(group.wireValue());
+        assertThat(scope.value()).isEqualTo(project.value()).isEqualTo(group.value());
     }
 
     @Test
@@ -30,10 +29,10 @@ class AccessTokenScopeTest {
         final List<String> sdk = Arrays.stream(AccessTokenScope.values())
                 .map(AccessTokenScope::name)
                 .toList();
-        final List<String> project = Arrays.stream(GitLabProjectAccessTokensCreateScopes.values())
+        final List<String> project = Arrays.stream(GitLabProjectAccessTokensCreateScope.values())
                 .map(Enum::name)
                 .toList();
-        final List<String> group = Arrays.stream(GitLabGroupAccessTokensCreateScopes.values())
+        final List<String> group = Arrays.stream(GitLabGroupAccessTokensCreateScope.values())
                 .map(Enum::name)
                 .toList();
 

@@ -16,7 +16,7 @@ class ReleaseLinkTypeTest {
     @EnumSource(ReleaseLinkType.class)
     void value_shouldMatchCoreWireValue_whenTypeIsAny(final ReleaseLinkType type) {
         final String wire =
-                GitLabProjectReleaseLinksCreateLinkType.valueOf(type.name()).wireValue();
+                GitLabProjectReleaseLinksCreateLinkType.valueOf(type.name()).value();
 
         assertThat(type.value()).isEqualTo(wire);
         assertThat(ReleaseLinkType.from(wire)).isEqualTo(type);

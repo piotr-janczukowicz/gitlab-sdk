@@ -24,8 +24,8 @@ class PipelineStatusTest {
     void from_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
         for (final GitLabProjectPipelinesListProjectStatus each : GitLabProjectPipelinesListProjectStatus.values()) {
-            if (!"all".equals(each.wireValue())) {
-                wireValues.add(each.wireValue());
+            if (!"all".equals(each.value())) {
+                wireValues.add(each.value());
             }
         }
 
@@ -39,7 +39,7 @@ class PipelineStatusTest {
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final PipelineStatus each : PipelineStatus.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectPipelinesListProjectStatus.fromWire(value).wireValue())
+            assertThat(GitLabProjectPipelinesListProjectStatus.of(value).value())
                     .isEqualTo(value);
         }
     }

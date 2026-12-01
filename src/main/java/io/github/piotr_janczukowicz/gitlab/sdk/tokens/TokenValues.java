@@ -1,9 +1,9 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.tokens;
 
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessToken;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenResourceType;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithToken;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenResourceType;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import java.util.List;
 import java.util.Optional;
@@ -28,7 +28,9 @@ final class TokenValues {
     }
 
     static Optional<AccessLevel> level(final GitLabResourceAccessToken response) {
-        return Optional.ofNullable(response.accessLevel()).map(level -> AccessLevel.from(level.wireValue()));
+        return Optional.ofNullable(response.accessLevel())
+                .filter(level -> level != GitLabResourceAccessTokenAccessLevel.UNRECOGNIZED)
+                .map(level -> AccessLevel.from(level.value()));
     }
 
     static GitLabResourceAccessToken withoutSecret(final GitLabResourceAccessTokenWithToken created) {

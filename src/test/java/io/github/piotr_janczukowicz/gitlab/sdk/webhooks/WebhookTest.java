@@ -89,7 +89,7 @@ class WebhookTest {
                 .createTest(
                         ID,
                         7L,
-                        GitLabProjectProjectWebhooksCreateTestTrigger.fromWire(
+                        GitLabProjectProjectWebhooksCreateTestTrigger.of(
                                 event.name().toLowerCase(Locale.ROOT) + "_events"));
     }
 
@@ -104,7 +104,6 @@ class WebhookTest {
 
     @Test
     void delete_shouldCallCoreDelete_whenCoreReturnsOptional() throws IOException {
-        when(gitLab.projectwebhooks().delete(ID, 7L)).thenReturn(Optional.of(hook(7L, URL)));
 
         sut(hook(7L, URL)).delete();
 

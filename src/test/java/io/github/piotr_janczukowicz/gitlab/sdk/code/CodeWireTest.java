@@ -68,7 +68,7 @@ class CodeWireTest {
                         "/projects/42/statuses/abc123",
                         sdk -> commitOf(sdk)
                                 .addStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
-                                        .state(GitLabProjectCommitsCreateState.fromWire("success"))
+                                        .state(GitLabProjectCommitsCreateState.of("success"))
                                         .build())),
                 get("Commit.comments()", C + "/comments", sdk -> commitOf(sdk).comments()),
                 post(

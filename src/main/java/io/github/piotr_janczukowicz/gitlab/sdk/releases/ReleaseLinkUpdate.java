@@ -64,7 +64,7 @@ public final class ReleaseLinkUpdate {
      * @throws NullPointerException if {@code type} is {@code null}
      */
     public ReleaseLinkUpdate type(final ReleaseLinkType type) {
-        payload.linkType(GitLabProjectReleaseLinksUpdateLinkType.fromWire(
+        payload.linkType(GitLabProjectReleaseLinksUpdateLinkType.of(
                 requireNonNull(type, "type").value()));
         return changed();
     }
@@ -75,6 +75,7 @@ public final class ReleaseLinkUpdate {
      *
      * @return the link as GitLab returned it after the update
      * @throws IllegalStateException if nothing was set
+     * @throws IllegalArgumentException if neither a name nor a URL was set
      * @throws IOException if the transport fails
      */
     public ReleaseLink send() throws IOException {
