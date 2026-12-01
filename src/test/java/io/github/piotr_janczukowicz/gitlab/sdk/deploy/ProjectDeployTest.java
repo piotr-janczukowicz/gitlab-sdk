@@ -228,13 +228,9 @@ class ProjectDeployTest {
 
     @Test
     void createDeployToken_shouldThrowIllegalArgumentException_whenNoScope() {
-        final Throwable none = catchThrowable(() -> project.createDeployToken("ci"));
-        final Throwable nullArray = catchThrowable(() -> project.createDeployToken("ci", (DeployTokenScope[]) null));
+        final Throwable thrown = catchThrowable(() -> project.createDeployToken("ci"));
 
-        assertSoftly(softly -> {
-            softly.assertThat(none).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(nullArray).isInstanceOf(IllegalArgumentException.class);
-        });
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("scopes must not be empty");
         verifyNoInteractions(gitLab);
     }
 
@@ -247,13 +243,15 @@ class ProjectDeployTest {
     }
 
     @Test
-    void createDeployToken_shouldThrowNullPointerException_whenNameOrScopeIsNull() {
+    void createDeployToken_shouldThrowNullPointerException_whenNameScopesOrScopeIsNull() {
         final Throwable nullName =
                 catchThrowable(() -> project.createDeployToken(null, DeployTokenScope.READ_REPOSITORY));
+        final Throwable nullArray = catchThrowable(() -> project.createDeployToken("ci", (DeployTokenScope[]) null));
         final Throwable nullScope = catchThrowable(() -> project.createDeployToken("ci", (DeployTokenScope) null));
 
         assertSoftly(softly -> {
             softly.assertThat(nullName).isInstanceOf(NullPointerException.class);
+            softly.assertThat(nullArray).isInstanceOf(NullPointerException.class);
             softly.assertThat(nullScope).isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab);

@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.FILTER;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.NAME;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadRunners;
 import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Gone.requirePresent;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
@@ -1557,16 +1558,14 @@ public final class Project {
      * @param name the name of the token
      * @param scopes what the token may be used for
      * @return the new token with its secret
-     * @throws NullPointerException if {@code name} or a scope is {@code null}
+     * @throws NullPointerException if {@code name}, the scopes array or a scope is {@code null}
      * @throws IllegalArgumentException if {@code name} is blank, or no scope is given
      * @throws IOException if the transport fails
      */
-    public CreatedDeployToken createDeployToken(final String name, final DeployTokenScope @Nullable ... scopes)
+    public CreatedDeployToken createDeployToken(final String name, final DeployTokenScope... scopes)
             throws IOException {
         requireNotBlank(name, NAME);
-        if (scopes == null || scopes.length == 0) {
-            throw new IllegalArgumentException("At least one scope is required");
-        }
+        requireNonEmpty(scopes, "scopes");
         final GitLabProjectDeployTokensCreatePayload payload = GitLabProjectDeployTokensCreatePayloadBuilder.builder()
                 .name(name)
                 .scopes(Stream.of(scopes)
