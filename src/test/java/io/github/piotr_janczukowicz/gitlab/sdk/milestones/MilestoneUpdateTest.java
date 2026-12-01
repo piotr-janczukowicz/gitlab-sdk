@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -32,16 +32,16 @@ class MilestoneUpdateTest {
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Milestone milestone = new Milestone(GitLabSdk.of(gitLab).project(ID), milestone(MILESTONE_ID, "v1"));
 
-    private GitLabProjectProjectMilestonesUpdatePayload sent() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectMilestonesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectMilestonesUpdatePayload.class);
+    private GitLabProjectMilestonesUpdatePayload sent() throws IOException {
+        final ArgumentCaptor<GitLabProjectMilestonesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectMilestonesUpdatePayload.class);
         verify(gitLab.projectmilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate(final GitLabMilestone answer) throws IOException {
         when(gitLab.projectmilestones()
-                        .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectProjectMilestonesUpdatePayload.class)))
+                        .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectMilestonesUpdatePayload.class)))
                 .thenReturn(answer);
     }
 
@@ -61,7 +61,7 @@ class MilestoneUpdateTest {
 
         milestone.update().title("v2").description("Goals").send();
 
-        final GitLabProjectProjectMilestonesUpdatePayload payload = sent();
+        final GitLabProjectMilestonesUpdatePayload payload = sent();
         assertSoftly(softly -> {
             softly.assertThat(payload.title()).isEqualTo("v2");
             softly.assertThat(payload.description()).isEqualTo("Goals");
@@ -81,7 +81,7 @@ class MilestoneUpdateTest {
                 .startDate(LocalDate.of(2026, 1, 5))
                 .send();
 
-        final GitLabProjectProjectMilestonesUpdatePayload payload = sent();
+        final GitLabProjectMilestonesUpdatePayload payload = sent();
         assertSoftly(softly -> {
             softly.assertThat(payload.dueDate()).isEqualTo("2026-12-31");
             softly.assertThat(payload.startDate()).isEqualTo("2026-01-05");

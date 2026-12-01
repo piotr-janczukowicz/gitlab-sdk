@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.variables;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesUpdateVariableType;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -19,8 +19,8 @@ import java.io.IOException;
 public final class VariableUpdate {
 
     private final Variable variable;
-    private final GitLabProjectProjectLevelVariablesUpdatePayloadBuilder payload =
-            GitLabProjectProjectLevelVariablesUpdatePayloadBuilder.builder();
+    private final GitLabProjectLevelVariablesUpdatePayloadBuilder payload =
+            GitLabProjectLevelVariablesUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**
@@ -87,7 +87,7 @@ public final class VariableUpdate {
      * @throws NullPointerException if {@code type} is {@code null}
      */
     public VariableUpdate type(final VariableType type) {
-        payload.variableType(GitLabProjectProjectLevelVariablesUpdateVariableType.valueOf(
+        payload.variableType(GitLabProjectLevelVariablesUpdateVariableType.valueOf(
                 requireNonNull(type, "type").name()));
         return changed();
     }

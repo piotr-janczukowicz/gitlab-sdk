@@ -3,9 +3,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListVisibility;
-import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectProjectForksCreateVisibility;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectForksCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListVisibility;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,18 +25,17 @@ class VisibilityTest {
     @Test
     void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
-        for (final GitLabProjectProjectsListVisibility each : GitLabProjectProjectsListVisibility.values()) {
+        for (final GitLabProjectListVisibility each : GitLabProjectListVisibility.values()) {
             if (!"all".equals(each.value())) {
                 wireValues.add(each.value());
             }
         }
-        for (final GitLabGroupGroupsListVisibility each : GitLabGroupGroupsListVisibility.values()) {
+        for (final GitLabGroupListVisibility each : GitLabGroupListVisibility.values()) {
             if (!"all".equals(each.value())) {
                 wireValues.add(each.value());
             }
         }
-        for (final GitLabProjectProjectForksCreateVisibility each :
-                GitLabProjectProjectForksCreateVisibility.values()) {
+        for (final GitLabProjectForksCreateVisibility each : GitLabProjectForksCreateVisibility.values()) {
             if (!"all".equals(each.value())) {
                 wireValues.add(each.value());
             }
@@ -52,10 +51,9 @@ class VisibilityTest {
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final Visibility each : Visibility.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectProjectsListVisibility.of(value).value()).isEqualTo(value);
-            assertThat(GitLabGroupGroupsListVisibility.of(value).value()).isEqualTo(value);
-            assertThat(GitLabProjectProjectForksCreateVisibility.of(value).value())
-                    .isEqualTo(value);
+            assertThat(GitLabProjectListVisibility.of(value).value()).isEqualTo(value);
+            assertThat(GitLabGroupListVisibility.of(value).value()).isEqualTo(value);
+            assertThat(GitLabProjectForksCreateVisibility.of(value).value()).isEqualTo(value);
         }
     }
 

@@ -5,14 +5,14 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupGroupPushRulesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListPackagesFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListRunnersFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRulesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackagesFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabGroupIssuesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabGroupMergeRequestsListFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
@@ -106,7 +106,7 @@ class GroupWireTest {
                         "Group.createWebhook(payload)",
                         G + "/hooks",
                         sdk -> group(sdk)
-                                .createWebhook(GitLabGroupGroupWebhooksCreatePayloadBuilder.builder()
+                                .createWebhook(GitLabGroupWebhooksCreatePayloadBuilder.builder()
                                         .url("https://example.com/hook")
                                         .build())),
                 get(
@@ -141,7 +141,7 @@ class GroupWireTest {
                 get(
                         "Group.milestones(filter)",
                         G + "/milestones",
-                        sdk -> group(sdk).milestones(GitLabGroupGroupMilestonesListFilter.empty())),
+                        sdk -> group(sdk).milestones(GitLabGroupMilestonesListFilter.empty())),
                 get(
                         "Group.milestone(milestoneId)",
                         G + "/milestones/9",
@@ -154,14 +154,14 @@ class GroupWireTest {
                         "Group.createMilestone(payload)",
                         G + "/milestones",
                         sdk -> group(sdk)
-                                .createMilestone(GitLabGroupGroupMilestonesCreatePayloadBuilder.builder()
+                                .createMilestone(GitLabGroupMilestonesCreatePayloadBuilder.builder()
                                         .title("title")
                                         .build())),
                 get("Group.labels()", G + "/labels", sdk -> group(sdk).labels()),
                 get(
                         "Group.labels(filter)",
                         G + "/labels",
-                        sdk -> group(sdk).labels(GitLabGroupGroupLabelsListFilter.empty())),
+                        sdk -> group(sdk).labels(GitLabGroupLabelsListFilter.empty())),
                 get("Group.label(name)", G + "/labels/bug", sdk -> group(sdk).label("bug")),
                 post(
                         "Group.createLabel(name, color)",
@@ -180,7 +180,7 @@ class GroupWireTest {
                         "Group.createVariable(payload)",
                         G + "/variables",
                         sdk -> group(sdk)
-                                .createVariable(GitLabGroupGroupLevelVariablesCreatePayloadBuilder.builder()
+                                .createVariable(GitLabGroupLevelVariablesCreatePayloadBuilder.builder()
                                         .key("KEY")
                                         .value("value")
                                         .build())),
@@ -188,7 +188,7 @@ class GroupWireTest {
                 get(
                         "Group.runners(filter)",
                         G + "/runners",
-                        sdk -> group(sdk).runners(GitLabGroupGroupsListRunnersFilter.empty())),
+                        sdk -> group(sdk).runners(GitLabGroupListRunnersFilter.empty())),
                 post(
                         "Group.resetRunnerRegistrationToken()",
                         G + "/runners/reset_registration_token",
@@ -197,7 +197,7 @@ class GroupWireTest {
                 get(
                         "Group.packages(filter)",
                         G + "/packages",
-                        sdk -> group(sdk).packages(GitLabGroupGroupsListPackagesFilter.empty())),
+                        sdk -> group(sdk).packages(GitLabGroupListPackagesFilter.empty())),
                 get(
                         "Group.registryRepositories()",
                         G + "/registry/repositories",
@@ -234,7 +234,7 @@ class GroupWireTest {
                         "Group.createPushRules(payload)",
                         G + "/push_rule",
                         sdk -> group(sdk)
-                                .createPushRules(GitLabGroupGroupPushRulesCreatePayloadBuilder.builder()
+                                .createPushRules(GitLabGroupPushRulesCreatePayloadBuilder.builder()
                                         .denyDeleteTag(true)
                                         .build())),
                 get(

@@ -14,7 +14,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectProjectForksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectForksCreatePayload;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.List;
@@ -39,8 +39,8 @@ class ProjectForksTest {
 
         final Project fork = sut.fork("me/sandbox");
 
-        final ArgumentCaptor<GitLabProjectProjectForksCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectForksCreatePayload.class);
+        final ArgumentCaptor<GitLabProjectForksCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectForksCreatePayload.class);
         verify(gitLab.projectforks()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().namespacePath()).isEqualTo("me/sandbox");

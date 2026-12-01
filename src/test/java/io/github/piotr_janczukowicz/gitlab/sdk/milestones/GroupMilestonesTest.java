@@ -15,11 +15,11 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesListFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesListState;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesListState;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -65,8 +65,8 @@ class GroupMilestonesTest {
 
     @Test
     void milestones_shouldPassFilter_whenGiven() throws IOException {
-        final GitLabGroupGroupMilestonesListFilter filter = GitLabGroupGroupMilestonesListFilterBuilder.builder()
-                .state(GitLabGroupGroupMilestonesListState.CLOSED)
+        final GitLabGroupMilestonesListFilter filter = GitLabGroupMilestonesListFilterBuilder.builder()
+                .state(GitLabGroupMilestonesListState.CLOSED)
                 .includeDescendants(true)
                 .build();
         when(gitLab.groupmilestones().list(ID, filter).stream()).thenReturn(Stream.of(milestone(1, "a")));
@@ -108,9 +108,8 @@ class GroupMilestonesTest {
     @Test
     void createMilestone_shouldSendTitle_whenTitleGiven() throws IOException {
         final GitLabMilestone created = milestone(7, "v1");
-        final GitLabGroupGroupMilestonesCreatePayload payload = GitLabGroupGroupMilestonesCreatePayloadBuilder.builder()
-                .title("v1")
-                .build();
+        final GitLabGroupMilestonesCreatePayload payload =
+                GitLabGroupMilestonesCreatePayloadBuilder.builder().title("v1").build();
         when(gitLab.groupmilestones().create(ID, payload)).thenReturn(created);
 
         final GroupMilestone result = sut.createMilestone("v1");
@@ -124,7 +123,7 @@ class GroupMilestonesTest {
     @Test
     void createMilestone_shouldSendPayloadAsGiven_whenPayloadGiven() throws IOException {
         final GitLabMilestone created = milestone(7, "v1");
-        final GitLabGroupGroupMilestonesCreatePayload payload = GitLabGroupGroupMilestonesCreatePayloadBuilder.builder()
+        final GitLabGroupMilestonesCreatePayload payload = GitLabGroupMilestonesCreatePayloadBuilder.builder()
                 .title("v1")
                 .dueDate("2026-12-31")
                 .build();
@@ -150,7 +149,7 @@ class GroupMilestonesTest {
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> sut.createMilestone((String) null))
                     .isInstanceOf(NullPointerException.class);
-            softly.assertThatThrownBy(() -> sut.createMilestone((GitLabGroupGroupMilestonesCreatePayload) null))
+            softly.assertThatThrownBy(() -> sut.createMilestone((GitLabGroupMilestonesCreatePayload) null))
                     .isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab.groupmilestones());

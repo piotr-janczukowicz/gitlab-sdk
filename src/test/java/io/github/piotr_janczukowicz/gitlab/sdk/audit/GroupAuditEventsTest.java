@@ -18,7 +18,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListAuditEventsFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListAuditEventsFilter;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabForbiddenException;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabTierException;
@@ -72,13 +72,13 @@ class GroupAuditEventsTest {
 
     @Test
     void all_shouldRequestKeysetById_whenListing() throws IOException {
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(2L), event(1L)));
 
         final List<AuditEvent> result = sut.all().toList();
 
-        final ArgumentCaptor<GitLabGroupGroupsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabGroupGroupsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabGroupListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabGroupListAuditEventsFilter.class);
         final ArgumentCaptor<GitLabPageRequest> request = ArgumentCaptor.forClass(GitLabPageRequest.class);
         verify(gitLab.groups(), times(1)).listAuditEvents(eq(ID), filter.capture(), request.capture());
         assertSoftly(softly -> {
@@ -96,7 +96,7 @@ class GroupAuditEventsTest {
 
     @Test
     void all_shouldNeverUseOffsetOverloads_whenListing() throws IOException {
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(2L)));
 
         sut.all().toList();
@@ -104,13 +104,12 @@ class GroupAuditEventsTest {
 
         verify(gitLab.groups(), never()).listAuditEvents(anyString());
         verify(gitLab.groups(), never()).listAuditEvents(anyString(), any(GitLabPageRequest.class));
-        verify(gitLab.groups(), never())
-                .listAuditEvents(anyString(), any(GitLabGroupGroupsListAuditEventsFilter.class));
+        verify(gitLab.groups(), never()).listAuditEvents(anyString(), any(GitLabGroupListAuditEventsFilter.class));
     }
 
     @Test
     void all_shouldNotLoadSecondPage_whenLimitedToOne() throws IOException {
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(2L)));
 
         final List<AuditEvent> result = sut.all().limit(1).toList();
@@ -128,7 +127,7 @@ class GroupAuditEventsTest {
             mapped.incrementAndGet();
             return event(id);
         }));
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(counting);
 
         final Stream<AuditEvent> result = sut.all();
@@ -139,13 +138,13 @@ class GroupAuditEventsTest {
 
     @Test
     void createdBetween_shouldSendBounds_whenGiven() throws IOException {
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(2L)));
 
         final List<AuditEvent> result = sut.createdBetween(AFTER, BEFORE).toList();
 
-        final ArgumentCaptor<GitLabGroupGroupsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabGroupGroupsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabGroupListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabGroupListAuditEventsFilter.class);
         final ArgumentCaptor<GitLabPageRequest> request = ArgumentCaptor.forClass(GitLabPageRequest.class);
         verify(gitLab.groups(), times(1)).listAuditEvents(eq(ID), filter.capture(), request.capture());
         assertSoftly(softly -> {
@@ -161,14 +160,14 @@ class GroupAuditEventsTest {
 
     @Test
     void createdBetween_shouldWidenToWholeSeconds_whenBoundsHaveFraction() throws IOException {
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(2L)));
 
         sut.createdBetween(Instant.parse("2026-11-13T00:00:00.123456789Z"), Instant.parse("2026-11-14T00:00:00.999Z"))
                 .toList();
 
-        final ArgumentCaptor<GitLabGroupGroupsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabGroupGroupsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabGroupListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabGroupListAuditEventsFilter.class);
         verify(gitLab.groups(), times(1)).listAuditEvents(eq(ID), filter.capture(), any());
         assertThat(filter.getValue().toQueryParameters())
                 .containsExactlyInAnyOrderEntriesOf(
@@ -177,26 +176,26 @@ class GroupAuditEventsTest {
 
     @Test
     void createdBetween_shouldKeepLatestBound_whenBeforeIsInstantMax() throws IOException {
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(2L)));
 
         sut.createdBetween(AFTER, Instant.MAX).toList();
 
-        final ArgumentCaptor<GitLabGroupGroupsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabGroupGroupsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabGroupListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabGroupListAuditEventsFilter.class);
         verify(gitLab.groups(), times(1)).listAuditEvents(eq(ID), filter.capture(), any());
         assertThat(filter.getValue().createdBefore()).isEqualTo(Instant.MAX.truncatedTo(ChronoUnit.SECONDS));
     }
 
     @Test
     void createdBetween_shouldAcceptEqualBounds_whenOneInstant() throws IOException {
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk));
 
         sut.createdBetween(AFTER, AFTER).toList();
 
-        final ArgumentCaptor<GitLabGroupGroupsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabGroupGroupsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabGroupListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabGroupListAuditEventsFilter.class);
         verify(gitLab.groups(), times(1)).listAuditEvents(eq(ID), filter.capture(), any());
         assertSoftly(softly -> {
             softly.assertThat(filter.getValue().createdAfter()).isEqualTo(AFTER);
@@ -221,7 +220,7 @@ class GroupAuditEventsTest {
     @Test
     void all_shouldLoadNextPage_whenFirstPageIsConsumed() throws IOException {
         final GitLabPage<GitLabAuditEvent> first = page(walk, event(2L));
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenReturn(first);
         when(walk.loadNext(first)).thenReturn(Optional.of(page(walk, event(1L))));
 
@@ -277,7 +276,7 @@ class GroupAuditEventsTest {
     @Test
     void all_shouldPassForbiddenException_whenTierMissing() throws IOException {
         final GitLabForbiddenException forbidden = mock(GitLabForbiddenException.class);
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenThrow(forbidden);
 
         final Throwable thrown = catchThrowable(sut::all);
@@ -289,7 +288,7 @@ class GroupAuditEventsTest {
     void all_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier =
                 new GitLabTierException("getApiV4GroupsIdAuditEvents", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
+        when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupListAuditEventsFilter.class), any()))
                 .thenThrow(tier);
 
         final Throwable thrown = catchThrowable(sut::all);

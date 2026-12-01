@@ -15,7 +15,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupProtectedBranch;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
@@ -39,7 +39,7 @@ class GroupProtectedBranchTest {
 
     private void stubUpdate(final String name, final GitLabGroupProtectedBranch answer) throws IOException {
         when(gitLab.grouplevelprotectedbranches()
-                        .update(eq(ID), eq(name), any(GitLabGroupGroupLevelProtectedBranchesUpdatePayload.class)))
+                        .update(eq(ID), eq(name), any(GitLabGroupLevelProtectedBranchesUpdatePayload.class)))
                 .thenReturn(answer);
     }
 
@@ -102,8 +102,8 @@ class GroupProtectedBranchTest {
 
         final GroupProtectedBranch result = sut.allowForcePush(true);
 
-        final ArgumentCaptor<GitLabGroupGroupLevelProtectedBranchesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLevelProtectedBranchesUpdatePayload.class);
+        final ArgumentCaptor<GitLabGroupLevelProtectedBranchesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesUpdatePayload.class);
         verify(gitLab.grouplevelprotectedbranches()).update(eq(ID), eq("main"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().allowForcePush()).isTrue();
@@ -122,8 +122,8 @@ class GroupProtectedBranchTest {
 
         final GroupProtectedBranch result = sut.requireCodeOwnerApproval(true);
 
-        final ArgumentCaptor<GitLabGroupGroupLevelProtectedBranchesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLevelProtectedBranchesUpdatePayload.class);
+        final ArgumentCaptor<GitLabGroupLevelProtectedBranchesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesUpdatePayload.class);
         verify(gitLab.grouplevelprotectedbranches()).update(eq(ID), eq("main"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().codeOwnerApprovalRequired()).isTrue();
@@ -169,7 +169,7 @@ class GroupProtectedBranchTest {
         sut.unprotect();
 
         verify(gitLab.grouplevelprotectedbranches())
-                .update(eq(ID), eq("release/1.x"), any(GitLabGroupGroupLevelProtectedBranchesUpdatePayload.class));
+                .update(eq(ID), eq("release/1.x"), any(GitLabGroupLevelProtectedBranchesUpdatePayload.class));
         verify(gitLab.grouplevelprotectedbranches()).delete(ID, "release/1.x");
     }
 

@@ -9,11 +9,11 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroup;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserPublic;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabInstanceIssuesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabInstanceMergeRequestsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccess;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersListFilterBuilder;
@@ -238,7 +238,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Project> projects() throws IOException {
-        return projects(GitLabProjectProjectsListFilter.empty());
+        return projects(GitLabProjectListFilter.empty());
     }
 
     /**
@@ -251,7 +251,7 @@ public final class GitLabSdk {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<Project> projects(final GitLabProjectProjectsListFilter filter) throws IOException {
+    public Stream<Project> projects(final GitLabProjectListFilter filter) throws IOException {
         return loadedProjects(gitlab.projects().project().list(requireNonNull(filter, FILTER)).stream());
     }
 
@@ -268,7 +268,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Group> groups() throws IOException {
-        return groups(GitLabGroupGroupsListFilter.empty());
+        return groups(GitLabGroupListFilter.empty());
     }
 
     /**
@@ -282,7 +282,7 @@ public final class GitLabSdk {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<Group> groups(final GitLabGroupGroupsListFilter filter) throws IOException {
+    public Stream<Group> groups(final GitLabGroupListFilter filter) throws IOException {
         return loadedGroups(gitlab.groups().list(requireNonNull(filter, FILTER)).stream());
     }
 

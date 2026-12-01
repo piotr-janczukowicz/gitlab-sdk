@@ -15,9 +15,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListRunnersFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListRunnersFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListRunnersType;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -63,8 +63,8 @@ class GroupRunnersTest {
 
     @Test
     void runners_shouldPassFilter_whenGiven() throws IOException {
-        final GitLabGroupGroupsListRunnersFilter filter = GitLabGroupGroupsListRunnersFilterBuilder.builder()
-                .type(GitLabGroupGroupsListRunnersType.GROUP_TYPE)
+        final GitLabGroupListRunnersFilter filter = GitLabGroupListRunnersFilterBuilder.builder()
+                .type(GitLabGroupListRunnersType.GROUP_TYPE)
                 .build();
         when(gitLab.groups().listRunners(ID, filter).stream()).thenReturn(Stream.of(listed(1)));
         when(gitLab.runners().instance().get(1L)).thenReturn(Optional.of(runner(1)));

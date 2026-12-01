@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.approvals;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsUpdateApprovalRulePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateApprovalRulePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.util.List;
@@ -16,8 +16,8 @@ import java.util.List;
 public final class GroupApprovalRuleUpdate {
 
     private final GroupApprovalRule rule;
-    private final GitLabGroupGroupsUpdateApprovalRulePayloadBuilder payload =
-            GitLabGroupGroupsUpdateApprovalRulePayloadBuilder.builder();
+    private final GitLabGroupUpdateApprovalRulePayloadBuilder payload =
+            GitLabGroupUpdateApprovalRulePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

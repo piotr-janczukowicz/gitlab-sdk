@@ -4,11 +4,11 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBasic;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisApi;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisCreateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisApi;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import java.io.IOException;
 import java.util.List;
@@ -41,13 +41,10 @@ final class ProjectWikiGateway implements WikiGateway {
             throws IOException {
         return api().create(
                         id,
-                        GitLabProjectProjectWikisCreatePayloadBuilder.builder()
+                        GitLabProjectWikisCreatePayloadBuilder.builder()
                                 .title(title)
                                 .content(content)
-                                .format(
-                                        format == null
-                                                ? null
-                                                : GitLabProjectProjectWikisCreateFormat.of(format.value()))
+                                .format(format == null ? null : GitLabProjectWikisCreateFormat.of(format.value()))
                                 .build());
     }
 
@@ -57,13 +54,10 @@ final class ProjectWikiGateway implements WikiGateway {
         return api().update(
                         id,
                         slug,
-                        GitLabProjectProjectWikisUpdatePayloadBuilder.builder()
+                        GitLabProjectWikisUpdatePayloadBuilder.builder()
                                 .title(changes.title())
                                 .content(changes.content())
-                                .format(
-                                        format == null
-                                                ? null
-                                                : GitLabProjectProjectWikisUpdateFormat.of(format.value()))
+                                .format(format == null ? null : GitLabProjectWikisUpdateFormat.of(format.value()))
                                 .build());
     }
 
@@ -77,7 +71,7 @@ final class ProjectWikiGateway implements WikiGateway {
         return api().createAttachment(id, form);
     }
 
-    private GitLabProjectProjectWikisApi api() {
+    private GitLabProjectWikisApi api() {
         return gitLab.projectwikis();
     }
 }

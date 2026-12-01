@@ -18,8 +18,8 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectGroupLinkBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsShareGroupAccess;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsSharePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectShareGroupAccess;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectSharePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.ProjectGroupLink;
@@ -152,7 +152,7 @@ class ProjectMembersTest {
 
     @Test
     void share_shouldSendGroupAccess_whenCalled() throws IOException {
-        when(gitLab.projects().project().share(eq(ID), any(GitLabProjectProjectsSharePayload.class)))
+        when(gitLab.projects().project().share(eq(ID), any(GitLabProjectSharePayload.class)))
                 .thenReturn(GitLabProjectGroupLinkBuilder.builder()
                         .groupId(9L)
                         .groupAccess(30)
@@ -160,12 +160,12 @@ class ProjectMembersTest {
 
         final ProjectGroupLink link = sut.share(9L, AccessLevel.DEVELOPER);
 
-        final ArgumentCaptor<GitLabProjectProjectsSharePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsSharePayload.class);
+        final ArgumentCaptor<GitLabProjectSharePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectSharePayload.class);
         verify(gitLab.projects().project()).share(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().groupId()).isEqualTo(9L);
-            softly.assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabProjectProjectsShareGroupAccess.N_30);
+            softly.assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabProjectShareGroupAccess.N_30);
             softly.assertThat(link.groupId()).isEqualTo(9L);
             softly.assertThat(link.project()).isSameAs(sut);
         });

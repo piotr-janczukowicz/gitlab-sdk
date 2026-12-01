@@ -15,8 +15,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesUpdateVariableType;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -33,17 +33,16 @@ class GroupVariableUpdateTest {
     private final GroupVariable scopedVariable = new GroupVariable(sdk.group(ID), scoped("K", "v", "prod"));
     private final GroupVariable plainVariable = new GroupVariable(sdk.group(ID), variable("K", "v"));
 
-    private GitLabGroupGroupLevelVariablesUpdatePayload payload() throws IOException {
-        final ArgumentCaptor<GitLabGroupGroupLevelVariablesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLevelVariablesUpdatePayload.class);
+    private GitLabGroupLevelVariablesUpdatePayload payload() throws IOException {
+        final ArgumentCaptor<GitLabGroupLevelVariablesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelVariablesUpdatePayload.class);
         verify(gitLab.grouplevelvariables()).update(eq(ID), eq("K"), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate(final io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable answer)
             throws IOException {
-        when(gitLab.grouplevelvariables()
-                        .update(eq(ID), eq("K"), any(GitLabGroupGroupLevelVariablesUpdatePayload.class)))
+        when(gitLab.grouplevelvariables().update(eq(ID), eq("K"), any(GitLabGroupLevelVariablesUpdatePayload.class)))
                 .thenReturn(answer);
     }
 
@@ -65,7 +64,7 @@ class GroupVariableUpdateTest {
 
         final GroupVariable result = plainVariable.update().value("n").send();
 
-        final GitLabGroupGroupLevelVariablesUpdatePayload sent = payload();
+        final GitLabGroupLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.value()).isEqualTo("n");
             softly.assertThat(sent.protectedValue()).isNull();
@@ -85,7 +84,7 @@ class GroupVariableUpdateTest {
         final GroupVariable result =
                 scopedVariable.update().environmentScope("staging").send();
 
-        final GitLabGroupGroupLevelVariablesUpdatePayload sent = payload();
+        final GitLabGroupLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.environmentScope()).isEqualTo("staging");
             softly.assertThat(result.environmentScope()).contains("staging");
@@ -106,12 +105,12 @@ class GroupVariableUpdateTest {
                 .description("d")
                 .send();
 
-        final GitLabGroupGroupLevelVariablesUpdatePayload sent = payload();
+        final GitLabGroupLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.protectedValue()).isTrue();
             softly.assertThat(sent.masked()).isTrue();
             softly.assertThat(sent.raw()).isTrue();
-            softly.assertThat(sent.variableType()).isEqualTo(GitLabGroupGroupLevelVariablesUpdateVariableType.FILE);
+            softly.assertThat(sent.variableType()).isEqualTo(GitLabGroupLevelVariablesUpdateVariableType.FILE);
             softly.assertThat(sent.description()).isEqualTo("d");
         });
     }

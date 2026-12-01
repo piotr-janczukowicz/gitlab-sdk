@@ -14,7 +14,7 @@ import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeR
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesListProjectFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsHousekeepingTask;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingTask;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -89,7 +89,7 @@ class ProjectCoreWireTest {
                 post(
                         "Project.startHousekeeping(task)",
                         P + "/housekeeping",
-                        sdk -> project(sdk).startHousekeeping(GitLabProjectProjectsHousekeepingTask.of("prune"))),
+                        sdk -> project(sdk).startHousekeeping(GitLabProjectHousekeepingTask.of("prune"))),
                 get(
                         "Project.templates(type)",
                         P + "/templates/issues",

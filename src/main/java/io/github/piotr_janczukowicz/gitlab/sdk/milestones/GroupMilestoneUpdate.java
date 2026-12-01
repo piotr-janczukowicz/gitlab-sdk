@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.milestones;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.time.LocalDate;
@@ -17,8 +17,8 @@ import java.time.LocalDate;
 public final class GroupMilestoneUpdate {
 
     private final GroupMilestone milestone;
-    private final GitLabGroupGroupMilestonesUpdatePayloadBuilder payload =
-            GitLabGroupGroupMilestonesUpdatePayloadBuilder.builder();
+    private final GitLabGroupMilestonesUpdatePayloadBuilder payload =
+            GitLabGroupMilestonesUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

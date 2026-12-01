@@ -14,10 +14,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -75,13 +75,13 @@ class ProjectWebhooksTest {
 
     @Test
     void createWebhook_shouldSendUrl_whenUrlGiven() throws IOException {
-        when(gitLab.projectwebhooks().create(eq(PROJECT_ID), any(GitLabProjectProjectWebhooksCreatePayload.class)))
+        when(gitLab.projectwebhooks().create(eq(PROJECT_ID), any(GitLabProjectWebhooksCreatePayload.class)))
                 .thenReturn(hook(7L, URL));
 
         final Webhook result = project.createWebhook(URL);
 
-        final ArgumentCaptor<GitLabProjectProjectWebhooksCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectWebhooksCreatePayload.class);
+        final ArgumentCaptor<GitLabProjectWebhooksCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectWebhooksCreatePayload.class);
         verify(gitLab.projectwebhooks()).create(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().url()).isEqualTo(URL);
@@ -107,11 +107,10 @@ class ProjectWebhooksTest {
 
     @Test
     void createWebhook_shouldSendPayload_whenPayloadGiven() throws IOException {
-        final GitLabProjectProjectWebhooksCreatePayload payload =
-                GitLabProjectProjectWebhooksCreatePayloadBuilder.builder()
-                        .url(URL)
-                        .pushEvents(true)
-                        .build();
+        final GitLabProjectWebhooksCreatePayload payload = GitLabProjectWebhooksCreatePayloadBuilder.builder()
+                .url(URL)
+                .pushEvents(true)
+                .build();
         when(gitLab.projectwebhooks().create(PROJECT_ID, payload)).thenReturn(hook(7L, URL));
 
         final Webhook result = project.createWebhook(payload);
@@ -121,8 +120,7 @@ class ProjectWebhooksTest {
 
     @Test
     void createWebhook_shouldThrowNullPointerException_whenPayloadIsNull() {
-        final Throwable thrown =
-                catchThrowable(() -> project.createWebhook((GitLabProjectProjectWebhooksCreatePayload) null));
+        final Throwable thrown = catchThrowable(() -> project.createWebhook((GitLabProjectWebhooksCreatePayload) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }
@@ -162,13 +160,13 @@ class ProjectWebhooksTest {
 
     @Test
     void createWebhook_shouldSendUrl_whenGroupUrlGiven() throws IOException {
-        when(gitLab.groupwebhooks().create(eq(GROUP_ID), any(GitLabGroupGroupWebhooksCreatePayload.class)))
+        when(gitLab.groupwebhooks().create(eq(GROUP_ID), any(GitLabGroupWebhooksCreatePayload.class)))
                 .thenReturn(groupHook(7L, URL));
 
         final GroupWebhook result = group.createWebhook(URL);
 
-        final ArgumentCaptor<GitLabGroupGroupWebhooksCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupWebhooksCreatePayload.class);
+        final ArgumentCaptor<GitLabGroupWebhooksCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupWebhooksCreatePayload.class);
         verify(gitLab.groupwebhooks()).create(eq(GROUP_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().url()).isEqualTo(URL);
@@ -186,7 +184,7 @@ class ProjectWebhooksTest {
 
     @Test
     void createWebhook_shouldSendPayload_whenGroupPayloadGiven() throws IOException {
-        final GitLabGroupGroupWebhooksCreatePayload payload = GitLabGroupGroupWebhooksCreatePayloadBuilder.builder()
+        final GitLabGroupWebhooksCreatePayload payload = GitLabGroupWebhooksCreatePayloadBuilder.builder()
                 .url(URL)
                 .memberEvents(true)
                 .build();
@@ -199,8 +197,7 @@ class ProjectWebhooksTest {
 
     @Test
     void createWebhook_shouldThrowNullPointerException_whenGroupPayloadIsNull() {
-        final Throwable thrown =
-                catchThrowable(() -> group.createWebhook((GitLabGroupGroupWebhooksCreatePayload) null));
+        final Throwable thrown = catchThrowable(() -> group.createWebhook((GitLabGroupWebhooksCreatePayload) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.audit;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListAuditEventsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListAuditEventsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.pagination.GitLabKeysetRequest;
 import java.io.IOException;
 import java.time.Instant;
@@ -28,7 +28,7 @@ final class GroupAuditEventGateway implements AuditEventGateway {
                 .groups()
                 .listAuditEvents(
                         id,
-                        GitLabGroupGroupsListAuditEventsFilterBuilder.builder()
+                        GitLabGroupListAuditEventsFilterBuilder.builder()
                                 .createdAfter(after)
                                 .createdBefore(before)
                                 .build(),

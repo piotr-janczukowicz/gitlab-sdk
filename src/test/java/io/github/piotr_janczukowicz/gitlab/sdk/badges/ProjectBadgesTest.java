@@ -19,8 +19,8 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetailsBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesGetRenderFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectBadgesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectBadgesGetRenderFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -39,9 +39,9 @@ class ProjectBadgesTest {
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
 
-    private GitLabProjectProjectBadgesCreatePayload sentCreate() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectBadgesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectBadgesCreatePayload.class);
+    private GitLabProjectBadgesCreatePayload sentCreate() throws IOException {
+        final ArgumentCaptor<GitLabProjectBadgesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectBadgesCreatePayload.class);
         verify(gitLab.projectbadges()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
@@ -82,12 +82,12 @@ class ProjectBadgesTest {
 
     @Test
     void createBadge_shouldSendLinkAndImageOnly_whenNoNameIsGiven() throws IOException {
-        when(gitLab.projectbadges().create(eq(ID), any(GitLabProjectProjectBadgesCreatePayload.class)))
+        when(gitLab.projectbadges().create(eq(ID), any(GitLabProjectBadgesCreatePayload.class)))
                 .thenReturn(badge(5L));
 
         final Badge result = project.createBadge(LINK, IMAGE);
 
-        final GitLabProjectProjectBadgesCreatePayload payload = sentCreate();
+        final GitLabProjectBadgesCreatePayload payload = sentCreate();
         assertSoftly(softly -> {
             softly.assertThat(payload.linkUrl()).isEqualTo(LINK);
             softly.assertThat(payload.imageUrl()).isEqualTo(IMAGE);
@@ -98,7 +98,7 @@ class ProjectBadgesTest {
 
     @Test
     void createBadge_shouldSendName_whenNameIsGiven() throws IOException {
-        when(gitLab.projectbadges().create(eq(ID), any(GitLabProjectProjectBadgesCreatePayload.class)))
+        when(gitLab.projectbadges().create(eq(ID), any(GitLabProjectBadgesCreatePayload.class)))
                 .thenReturn(namedBadge(5L, "ci"));
 
         project.createBadge(LINK, IMAGE, "ci");
@@ -137,7 +137,7 @@ class ProjectBadgesTest {
         final GitLabBasicBadgeDetails rendered = GitLabBasicBadgeDetailsBuilder.builder()
                 .renderedLinkUrl("https://example.test/rendered")
                 .build();
-        when(gitLab.projectbadges().getRender(ID, GitLabProjectProjectBadgesGetRenderFilter.of(LINK, IMAGE)))
+        when(gitLab.projectbadges().getRender(ID, GitLabProjectBadgesGetRenderFilter.of(LINK, IMAGE)))
                 .thenReturn(rendered);
 
         assertThat(project.previewBadge(LINK, IMAGE)).isSameAs(rendered);

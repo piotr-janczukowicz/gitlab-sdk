@@ -5,7 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectHook;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -132,7 +132,7 @@ public final class Webhook {
         return response;
     }
 
-    Webhook apply(final GitLabProjectProjectWebhooksUpdatePayload payload) throws IOException {
+    Webhook apply(final GitLabProjectWebhooksUpdatePayload payload) throws IOException {
         return new Webhook(project, gitLab().projectwebhooks().update(project.id(), id(), payload));
     }
 

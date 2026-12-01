@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.pushrules;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectProjectPushRulesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRulesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -14,8 +14,8 @@ import java.io.IOException;
 public final class PushRulesUpdate {
 
     private final PushRules rules;
-    private final GitLabProjectProjectPushRulesUpdatePayloadBuilder payload =
-            GitLabProjectProjectPushRulesUpdatePayloadBuilder.builder();
+    private final GitLabProjectPushRulesUpdatePayloadBuilder payload =
+            GitLabProjectPushRulesUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

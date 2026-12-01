@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.pushrules;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupGroupPushRulesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRulesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -14,8 +14,7 @@ import java.io.IOException;
 public final class GroupPushRulesUpdate {
 
     private final GroupPushRules rules;
-    private final GitLabGroupGroupPushRulesUpdatePayloadBuilder payload =
-            GitLabGroupGroupPushRulesUpdatePayloadBuilder.builder();
+    private final GitLabGroupPushRulesUpdatePayloadBuilder payload = GitLabGroupPushRulesUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

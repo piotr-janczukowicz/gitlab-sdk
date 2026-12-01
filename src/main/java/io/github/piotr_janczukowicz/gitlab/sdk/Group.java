@@ -16,29 +16,29 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreateScope;
-import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesGetRenderFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesCreateMergeAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesCreatePushAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupGroupPushRulesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesGetRenderFilter;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreateMergeAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePushAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRulesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateApprovalRulePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDetail;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsCreateApprovalRulePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListPackagesFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListRunnersFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsShareGroupAccess;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsSharePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsTransferPayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackagesFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupShareGroupAccess;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupSharePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupTransferPayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabGroupIssuesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksCreateGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksCreatePayload;
@@ -227,7 +227,7 @@ public final class Group {
     public Group transfer(final long newParentGroupId) throws IOException {
         final long numericId =
                 requireNonNull((response != null ? this : refresh()).response().id(), "id");
-        sdk.gitLab().groups().transfer(id, new GitLabGroupGroupsTransferPayload(newParentGroupId));
+        sdk.gitLab().groups().transfer(id, new GitLabGroupTransferPayload(newParentGroupId));
         final String movedId = String.valueOf(numericId);
         return requirePresent(sdk.group(movedId).find(), "Group " + movedId);
     }
@@ -243,10 +243,9 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Group share(final long groupId, final AccessLevel level) throws IOException {
-        final GitLabGroupGroupsSharePayload payload = new GitLabGroupGroupsSharePayload(
+        final GitLabGroupSharePayload payload = new GitLabGroupSharePayload(
                 groupId,
-                GitLabGroupGroupsShareGroupAccess.of(
-                        requireNonNull(level, LEVEL).value()),
+                GitLabGroupShareGroupAccess.of(requireNonNull(level, LEVEL).value()),
                 null,
                 null);
         return new Group(sdk, id, sdk.gitLab().groups().share(id, payload));
@@ -465,7 +464,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupWebhook createWebhook(final String url) throws IOException {
-        return createWebhook(GitLabGroupGroupWebhooksCreatePayloadBuilder.builder()
+        return createWebhook(GitLabGroupWebhooksCreatePayloadBuilder.builder()
                 .url(requireNotBlank(url, "url"))
                 .build());
     }
@@ -479,7 +478,7 @@ public final class Group {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public GroupWebhook createWebhook(final GitLabGroupGroupWebhooksCreatePayload payload) throws IOException {
+    public GroupWebhook createWebhook(final GitLabGroupWebhooksCreatePayload payload) throws IOException {
         return new GroupWebhook(this, sdk.gitLab().groupwebhooks().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
@@ -572,9 +571,8 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupProtectedBranch protectBranch(final String name) throws IOException {
-        final GitLabGroupGroupLevelProtectedBranchesCreatePayloadBuilder builder =
-                GitLabGroupGroupLevelProtectedBranchesCreatePayloadBuilder.builder()
-                        .name(requireNotBlank(name, NAME));
+        final GitLabGroupLevelProtectedBranchesCreatePayloadBuilder builder =
+                GitLabGroupLevelProtectedBranchesCreatePayloadBuilder.builder().name(requireNotBlank(name, NAME));
         return new GroupProtectedBranch(
                 this, sdk.gitLab().grouplevelprotectedbranches().create(id, builder.build()));
     }
@@ -594,12 +592,12 @@ public final class Group {
     public GroupProtectedBranch protectBranch(
             final String name, final ProtectedAccess push, final ProtectedAccess merge) throws IOException {
         requireNotBlank(name, NAME);
-        final GitLabGroupGroupLevelProtectedBranchesCreatePayloadBuilder builder =
-                GitLabGroupGroupLevelProtectedBranchesCreatePayloadBuilder.builder()
+        final GitLabGroupLevelProtectedBranchesCreatePayloadBuilder builder =
+                GitLabGroupLevelProtectedBranchesCreatePayloadBuilder.builder()
                         .name(name)
-                        .pushAccessLevel(GitLabGroupGroupLevelProtectedBranchesCreatePushAccessLevel.of(
+                        .pushAccessLevel(GitLabGroupLevelProtectedBranchesCreatePushAccessLevel.of(
                                 requireNonNull(push, "push").value()))
-                        .mergeAccessLevel(GitLabGroupGroupLevelProtectedBranchesCreateMergeAccessLevel.of(
+                        .mergeAccessLevel(GitLabGroupLevelProtectedBranchesCreateMergeAccessLevel.of(
                                 requireNonNull(merge, "merge").value()));
         return new GroupProtectedBranch(
                 this, sdk.gitLab().grouplevelprotectedbranches().create(id, builder.build()));
@@ -625,7 +623,7 @@ public final class Group {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<GroupMilestone> milestones(final GitLabGroupGroupMilestonesListFilter filter) throws IOException {
+    public Stream<GroupMilestone> milestones(final GitLabGroupMilestonesListFilter filter) throws IOException {
         return sdk.gitLab().groupmilestones().list(id, requireNonNull(filter, "filter")).stream()
                 .map(listed -> new GroupMilestone(this, listed));
     }
@@ -651,7 +649,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupMilestone createMilestone(final String title) throws IOException {
-        return createMilestone(GitLabGroupGroupMilestonesCreatePayloadBuilder.builder()
+        return createMilestone(GitLabGroupMilestonesCreatePayloadBuilder.builder()
                 .title(requireNotBlank(title, "title"))
                 .build());
     }
@@ -665,7 +663,7 @@ public final class Group {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public GroupMilestone createMilestone(final GitLabGroupGroupMilestonesCreatePayload payload) throws IOException {
+    public GroupMilestone createMilestone(final GitLabGroupMilestonesCreatePayload payload) throws IOException {
         return new GroupMilestone(this, sdk.gitLab().groupmilestones().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
@@ -689,7 +687,7 @@ public final class Group {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<GroupLabel> labels(final GitLabGroupGroupLabelsListFilter filter) throws IOException {
+    public Stream<GroupLabel> labels(final GitLabGroupLabelsListFilter filter) throws IOException {
         return sdk.gitLab().grouplabels().list(id, requireNonNull(filter, FILTER)).stream()
                 .map(listed -> new GroupLabel(this, listed));
     }
@@ -722,7 +720,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupLabel createLabel(final String name, final String color) throws IOException {
-        final GitLabGroupGroupLabelsCreatePayload payload = GitLabGroupGroupLabelsCreatePayloadBuilder.builder()
+        final GitLabGroupLabelsCreatePayload payload = GitLabGroupLabelsCreatePayloadBuilder.builder()
                 .name(requireNotBlank(name, NAME))
                 .color(requireNotBlank(color, "color"))
                 .build();
@@ -762,8 +760,8 @@ public final class Group {
     /**
      * Creates a variable with a key and a value ({@code POST /groups/{id}/variables}). GitLab's defaults decide the
      * type, the scope and the flags; an empty value is sent as given. Use
-     * {@link #createVariable(GitLabGroupGroupLevelVariablesCreatePayload)} for the other fields, such as the
-     * environment scope, masking and the hidden flag.
+     * {@link #createVariable(GitLabGroupLevelVariablesCreatePayload)} for the other fields, such as the environment
+     * scope, masking and the hidden flag.
      *
      * @param key the key of the variable
      * @param value the value; it is secret, do not log it
@@ -773,7 +771,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupVariable createVariable(final String key, final String value) throws IOException {
-        return createVariable(GitLabGroupGroupLevelVariablesCreatePayloadBuilder.builder()
+        return createVariable(GitLabGroupLevelVariablesCreatePayloadBuilder.builder()
                 .key(requireNotBlank(key, "key"))
                 .value(requireNonNull(value, "value"))
                 .build());
@@ -788,7 +786,7 @@ public final class Group {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public GroupVariable createVariable(final GitLabGroupGroupLevelVariablesCreatePayload payload) throws IOException {
+    public GroupVariable createVariable(final GitLabGroupLevelVariablesCreatePayload payload) throws IOException {
         return new GroupVariable(this, sdk.gitLab().grouplevelvariables().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
@@ -814,8 +812,8 @@ public final class Group {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<Runner> runners(final GitLabGroupGroupsListRunnersFilter filter) throws IOException {
-        final GitLabGroupGroupsListRunnersFilter checked = requireNonNull(filter, FILTER);
+    public Stream<Runner> runners(final GitLabGroupListRunnersFilter filter) throws IOException {
+        final GitLabGroupListRunnersFilter checked = requireNonNull(filter, FILTER);
         return loadRunners(sdk, sdk.gitLab().groups().listRunners(id, checked).stream());
     }
 
@@ -852,8 +850,8 @@ public final class Group {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<ProjectPackage> packages(final GitLabGroupGroupsListPackagesFilter filter) throws IOException {
-        final GitLabGroupGroupsListPackagesFilter checked = requireNonNull(filter, FILTER);
+    public Stream<ProjectPackage> packages(final GitLabGroupListPackagesFilter filter) throws IOException {
+        final GitLabGroupListPackagesFilter checked = requireNonNull(filter, FILTER);
         return sdk.gitLab().groups().listPackages(id, checked).stream().map(item -> new ProjectPackage(sdk, item));
     }
 
@@ -1014,7 +1012,7 @@ public final class Group {
     public GitLabBasicBadgeDetails previewBadge(final String linkUrl, final String imageUrl) throws IOException {
         final String link = requireNotBlank(linkUrl, "linkUrl");
         final String image = requireNotBlank(imageUrl, "imageUrl");
-        return sdk.gitLab().groupbadges().getRender(id, GitLabGroupGroupBadgesGetRenderFilter.of(link, image));
+        return sdk.gitLab().groupbadges().getRender(id, GitLabGroupBadgesGetRenderFilter.of(link, image));
     }
 
     /**
@@ -1046,8 +1044,8 @@ public final class Group {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public GroupPushRules createPushRules(final GitLabGroupGroupPushRulesCreatePayload payload) throws IOException {
-        final GitLabGroupGroupPushRulesCreatePayload checked = requireNonNull(payload, PAYLOAD);
+    public GroupPushRules createPushRules(final GitLabGroupPushRulesCreatePayload payload) throws IOException {
+        final GitLabGroupPushRulesCreatePayload checked = requireNonNull(payload, PAYLOAD);
         return new GroupPushRules(this, sdk.gitLab().grouppushrules().create(id, checked));
     }
 
@@ -1175,8 +1173,8 @@ public final class Group {
         if (approvalsRequired < 0) {
             throw new IllegalArgumentException("approvalsRequired must not be negative");
         }
-        final GitLabGroupGroupsCreateApprovalRulePayloadBuilder builder =
-                GitLabGroupGroupsCreateApprovalRulePayloadBuilder.builder()
+        final GitLabGroupCreateApprovalRulePayloadBuilder builder =
+                GitLabGroupCreateApprovalRulePayloadBuilder.builder()
                         .name(requireNotBlank(name, NAME))
                         .approvalsRequired(approvalsRequired);
         if (!requireNonNull(userIds, "userIds").isEmpty()) {
@@ -1421,7 +1419,7 @@ public final class Group {
 
     private GroupBadge postBadge(final String linkUrl, final String imageUrl, final @Nullable String name)
             throws IOException {
-        final GitLabGroupGroupBadgesCreatePayloadBuilder payload = GitLabGroupGroupBadgesCreatePayloadBuilder.builder()
+        final GitLabGroupBadgesCreatePayloadBuilder payload = GitLabGroupBadgesCreatePayloadBuilder.builder()
                 .linkUrl(requireNotBlank(linkUrl, "linkUrl"))
                 .imageUrl(requireNotBlank(imageUrl, "imageUrl"))
                 .name(name);

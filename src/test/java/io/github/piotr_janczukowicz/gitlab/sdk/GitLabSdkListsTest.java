@@ -18,10 +18,10 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroup;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccess;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersListFilter;
@@ -54,7 +54,7 @@ class GitLabSdkListsTest {
 
     @Test
     void projects_shouldLoadEachListedProject_whenListed() throws IOException {
-        when(gitLab.projects().project().list(any(GitLabProjectProjectsListFilter.class)).stream())
+        when(gitLab.projects().project().list(any(GitLabProjectListFilter.class)).stream())
                 .thenReturn(Stream.of(listedProject(1L), listedProject(2L)));
         when(gitLab.projects().project().get("1")).thenReturn(Optional.of(loadedProject(1L, "one")));
         when(gitLab.projects().project().get("2")).thenReturn(Optional.of(loadedProject(2L, "two")));
@@ -66,7 +66,7 @@ class GitLabSdkListsTest {
 
     @Test
     void projects_shouldSkipProjectGone_whenListedButNotLoadable() throws IOException {
-        when(gitLab.projects().project().list(any(GitLabProjectProjectsListFilter.class)).stream())
+        when(gitLab.projects().project().list(any(GitLabProjectListFilter.class)).stream())
                 .thenReturn(Stream.of(listedProject(1L), listedProject(2L)));
         when(gitLab.projects().project().get("1")).thenReturn(Optional.empty());
         when(gitLab.projects().project().get("2")).thenReturn(Optional.of(loadedProject(2L, "two")));
@@ -79,7 +79,7 @@ class GitLabSdkListsTest {
     @Test
     void projects_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projects().project().list(any(GitLabProjectProjectsListFilter.class)).stream())
+        when(gitLab.projects().project().list(any(GitLabProjectListFilter.class)).stream())
                 .thenReturn(Stream.of(1L, 2L).map(id -> {
                     consumed.incrementAndGet();
                     return listedProject(id);
@@ -98,7 +98,7 @@ class GitLabSdkListsTest {
 
     @Test
     void projects_shouldThrowIllegalStateException_whenStreamIsConsumedTwice() throws IOException {
-        when(gitLab.projects().project().list(any(GitLabProjectProjectsListFilter.class)).stream())
+        when(gitLab.projects().project().list(any(GitLabProjectListFilter.class)).stream())
                 .thenReturn(Stream.empty());
         final Stream<Project> projects = sut.projects();
         projects.toList();
@@ -110,7 +110,7 @@ class GitLabSdkListsTest {
 
     @Test
     void projects_shouldPassFilterToCore_whenOwnedAndStarredAreSet() throws IOException {
-        final GitLabProjectProjectsListFilter filter = GitLabProjectProjectsListFilterBuilder.builder()
+        final GitLabProjectListFilter filter = GitLabProjectListFilterBuilder.builder()
                 .owned(true)
                 .starred(true)
                 .membership(true)
@@ -132,7 +132,7 @@ class GitLabSdkListsTest {
 
     @Test
     void groups_shouldLoadEachListedGroupAndSkipGoneOnes_whenListed() throws IOException {
-        when(gitLab.groups().list(any(GitLabGroupGroupsListFilter.class)).stream())
+        when(gitLab.groups().list(any(GitLabGroupListFilter.class)).stream())
                 .thenReturn(Stream.of(listedGroup(1L), listedGroup(2L)));
         when(gitLab.groups().get("1")).thenReturn(Optional.empty());
         when(gitLab.groups().get("2")).thenReturn(Optional.of(loadedGroup(2L, "two")));
@@ -144,8 +144,8 @@ class GitLabSdkListsTest {
 
     @Test
     void groups_shouldPassFilterToCore_whenFilterIsGiven() throws IOException {
-        final GitLabGroupGroupsListFilter filter =
-                GitLabGroupGroupsListFilterBuilder.builder().owned(true).build();
+        final GitLabGroupListFilter filter =
+                GitLabGroupListFilterBuilder.builder().owned(true).build();
         when(gitLab.groups().list(filter).stream()).thenReturn(Stream.of(listedGroup(1L)));
         when(gitLab.groups().get("1")).thenReturn(Optional.of(loadedGroup(1L, "one")));
 

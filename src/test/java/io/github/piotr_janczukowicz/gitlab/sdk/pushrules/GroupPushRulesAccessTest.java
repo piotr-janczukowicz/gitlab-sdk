@@ -9,8 +9,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupGroupPushRulesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupGroupPushRulesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRulesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRulesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabForbiddenException;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
@@ -72,7 +72,7 @@ class GroupPushRulesAccessTest {
 
     @Test
     void createPushRules_shouldSendPayloadAndWrapAnswer_whenCalled() throws IOException {
-        final GitLabGroupGroupPushRulesCreatePayload payload = GitLabGroupGroupPushRulesCreatePayloadBuilder.builder()
+        final GitLabGroupPushRulesCreatePayload payload = GitLabGroupPushRulesCreatePayloadBuilder.builder()
                 .commitMessageRegex("^JIRA-")
                 .build();
         when(gitLab.grouppushrules().create(ID, payload)).thenReturn(fullGroupRule(3L));

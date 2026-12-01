@@ -14,8 +14,8 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDetailBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsShareGroupAccess;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsSharePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupShareGroupAccess;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupSharePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -124,7 +124,7 @@ class GroupMembersTest {
 
     @Test
     void share_shouldSendGroupAccessAndBuildGroupFromAnswer_whenCalled() throws IOException {
-        when(gitLab.groups().share(eq(ID), any(GitLabGroupGroupsSharePayload.class)))
+        when(gitLab.groups().share(eq(ID), any(GitLabGroupSharePayload.class)))
                 .thenReturn(GitLabGroupDetailBuilder.builder()
                         .id(7L)
                         .path("my-group")
@@ -132,12 +132,11 @@ class GroupMembersTest {
 
         final Group result = sut.share(9L, AccessLevel.MAINTAINER);
 
-        final ArgumentCaptor<GitLabGroupGroupsSharePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupsSharePayload.class);
+        final ArgumentCaptor<GitLabGroupSharePayload> payload = ArgumentCaptor.forClass(GitLabGroupSharePayload.class);
         verify(gitLab.groups()).share(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().groupId()).isEqualTo(9L);
-            softly.assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabGroupGroupsShareGroupAccess.N_40);
+            softly.assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabGroupShareGroupAccess.N_40);
             softly.assertThat(result.id()).isEqualTo(ID);
             softly.assertThat(result.response().id()).isEqualTo(7L);
         });
@@ -146,15 +145,14 @@ class GroupMembersTest {
 
     @Test
     void share_shouldSendLevelFive_whenLevelIsMinimalAccess() throws IOException {
-        when(gitLab.groups().share(eq(ID), any(GitLabGroupGroupsSharePayload.class)))
+        when(gitLab.groups().share(eq(ID), any(GitLabGroupSharePayload.class)))
                 .thenReturn(GitLabGroupDetailBuilder.builder().id(7L).build());
 
         sut.share(9L, AccessLevel.MINIMAL_ACCESS);
 
-        final ArgumentCaptor<GitLabGroupGroupsSharePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupsSharePayload.class);
+        final ArgumentCaptor<GitLabGroupSharePayload> payload = ArgumentCaptor.forClass(GitLabGroupSharePayload.class);
         verify(gitLab.groups()).share(eq(ID), payload.capture());
-        assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabGroupGroupsShareGroupAccess.N_5);
+        assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabGroupShareGroupAccess.N_5);
     }
 
     @Test

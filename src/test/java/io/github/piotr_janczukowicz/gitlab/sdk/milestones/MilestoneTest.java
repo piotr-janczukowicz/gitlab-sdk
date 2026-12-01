@@ -19,8 +19,8 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdateStateEvent;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdateStateEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
@@ -180,9 +180,9 @@ class MilestoneTest {
         verify(gitLab.projectmilestones()).promote(ID, MILESTONE_ID);
     }
 
-    private GitLabProjectProjectMilestonesUpdatePayload sentUpdate() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectMilestonesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectMilestonesUpdatePayload.class);
+    private GitLabProjectMilestonesUpdatePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabProjectMilestonesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectMilestonesUpdatePayload.class);
         verify(gitLab.projectmilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
         return payload.getValue();
     }
@@ -192,14 +192,14 @@ class MilestoneTest {
         final GitLabMilestone closed =
                 GitLabMilestoneBuilder.builder(response).state("closed").build();
         when(gitLab.projectmilestones()
-                        .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectProjectMilestonesUpdatePayload.class)))
+                        .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectMilestonesUpdatePayload.class)))
                 .thenReturn(closed);
 
         final Milestone result = sut.close();
 
-        final GitLabProjectProjectMilestonesUpdatePayload payload = sentUpdate();
+        final GitLabProjectMilestonesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
-            softly.assertThat(payload.stateEvent()).isEqualTo(GitLabProjectProjectMilestonesUpdateStateEvent.CLOSE);
+            softly.assertThat(payload.stateEvent()).isEqualTo(GitLabProjectMilestonesUpdateStateEvent.CLOSE);
             softly.assertThat(payload.title()).isNull();
             softly.assertThat(result.response()).isSameAs(closed);
             softly.assertThat(sut.state()).isEqualTo(MilestoneState.ACTIVE);
@@ -211,14 +211,14 @@ class MilestoneTest {
     void reopen_shouldSendActivateStateEvent_whenCalled() throws IOException {
         final GitLabMilestone reopened = milestone(MILESTONE_ID, "v1");
         when(gitLab.projectmilestones()
-                        .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectProjectMilestonesUpdatePayload.class)))
+                        .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectMilestonesUpdatePayload.class)))
                 .thenReturn(reopened);
 
         final Milestone result = sut.reopen();
 
         final var payload = sentUpdate();
         assertSoftly(softly -> {
-            softly.assertThat(payload.stateEvent()).isEqualTo(GitLabProjectProjectMilestonesUpdateStateEvent.ACTIVATE);
+            softly.assertThat(payload.stateEvent()).isEqualTo(GitLabProjectMilestonesUpdateStateEvent.ACTIVATE);
             softly.assertThat(result.response()).isSameAs(reopened);
         });
     }

@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.pushrules;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectProjectPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRule;
+import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -217,7 +217,7 @@ public final class PushRules {
         return response;
     }
 
-    PushRules apply(final GitLabProjectProjectPushRulesUpdatePayload payload) throws IOException {
+    PushRules apply(final GitLabProjectPushRulesUpdatePayload payload) throws IOException {
         return new PushRules(project, gitLab().projectpushrules().update(project.id(), payload));
     }
 

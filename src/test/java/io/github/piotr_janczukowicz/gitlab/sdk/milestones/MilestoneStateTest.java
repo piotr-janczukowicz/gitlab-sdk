@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.milestones;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesListState;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesListState;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesListState;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListState;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
@@ -42,12 +42,12 @@ class MilestoneStateTest {
     @Test
     void of_shouldMapEveryCoreValue_whenLoopingCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
-        for (final GitLabProjectProjectMilestonesListState each : GitLabProjectProjectMilestonesListState.values()) {
+        for (final GitLabProjectMilestonesListState each : GitLabProjectMilestonesListState.values()) {
             if (!"all".equals(each.value())) {
                 wireValues.add(each.value());
             }
         }
-        for (final GitLabGroupGroupMilestonesListState each : GitLabGroupGroupMilestonesListState.values()) {
+        for (final GitLabGroupMilestonesListState each : GitLabGroupMilestonesListState.values()) {
             if (!"all".equals(each.value())) {
                 wireValues.add(each.value());
             }
@@ -63,9 +63,8 @@ class MilestoneStateTest {
     void value_shouldBeKnownToEveryCoreEnum_whenEveryConstantIsMapped() {
         for (final MilestoneState each : MilestoneState.values()) {
             final String value = each.value();
-            assertThat(GitLabProjectProjectMilestonesListState.of(value).value())
-                    .isEqualTo(value);
-            assertThat(GitLabGroupGroupMilestonesListState.of(value).value()).isEqualTo(value);
+            assertThat(GitLabProjectMilestonesListState.of(value).value()).isEqualTo(value);
+            assertThat(GitLabGroupMilestonesListState.of(value).value()).isEqualTo(value);
         }
     }
 }

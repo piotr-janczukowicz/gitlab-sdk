@@ -20,7 +20,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommit;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeployment;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLicense;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplate;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateList;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabProjectContainerRegistryListFilterBuilder;
@@ -61,29 +61,29 @@ import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPi
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelinetriggers.GitLabProjectPipelineTriggersCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.pipelinetriggers.GitLabProjectPipelineTriggersCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesGetRenderFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectProjectForksCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectProjectForksCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesGetFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesGetFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectProjectPushRulesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsCreateApprovalRulePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsHousekeepingPayload;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsHousekeepingTask;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsPipelineRefTriggerPayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsShareGroupAccess;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsSharePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsTransferPayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectBadgesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectBadgesGetRenderFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectForksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectforks.GitLabProjectForksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesGetFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesGetFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRulesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateApprovalRulePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingPayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingTask;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectPipelineRefTriggerPayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectShareGroupAccess;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectSharePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectTransferPayload;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessAndCatalog;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreateMergeAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreatePushAccessLevel;
@@ -313,8 +313,8 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Project transfer(final String namespace) throws IOException {
-        final GitLabProjectProjectsTransferPayload payload =
-                new GitLabProjectProjectsTransferPayload(requireNotBlank(namespace, "namespace"));
+        final GitLabProjectTransferPayload payload =
+                new GitLabProjectTransferPayload(requireNotBlank(namespace, "namespace"));
         return loadById(sdk.gitLab().projects().project().transfer(id, payload).id());
     }
 
@@ -331,7 +331,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Project fork(final String namespacePath) throws IOException {
-        final GitLabProjectProjectForksCreatePayload payload = GitLabProjectProjectForksCreatePayloadBuilder.builder()
+        final GitLabProjectForksCreatePayload payload = GitLabProjectForksCreatePayloadBuilder.builder()
                 .namespacePath(requireNotBlank(namespacePath, "namespacePath"))
                 .build();
         return loadById(sdk.gitLab().projectforks().create(id, payload).id());
@@ -376,8 +376,8 @@ public final class Project {
         if (requireNonNull(level, "level") == AccessLevel.MINIMAL_ACCESS) {
             throw new IllegalArgumentException("A project cannot be shared with access level " + level);
         }
-        final GitLabProjectProjectsSharePayload payload = new GitLabProjectProjectsSharePayload(
-                groupId, GitLabProjectProjectsShareGroupAccess.of(level.value()), null, null);
+        final GitLabProjectSharePayload payload =
+                new GitLabProjectSharePayload(groupId, GitLabProjectShareGroupAccess.of(level.value()), null, null);
         return new ProjectGroupLink(this, sdk.gitLab().projects().project().share(id, payload));
     }
 
@@ -512,8 +512,8 @@ public final class Project {
      * @param task the task ({@code EAGER} or {@code PRUNE}), or {@code null} for GitLab's default
      * @throws IOException if the transport fails
      */
-    public void startHousekeeping(final @Nullable GitLabProjectProjectsHousekeepingTask task) throws IOException {
-        sdk.gitLab().projects().project().housekeeping(id, new GitLabProjectProjectsHousekeepingPayload(task));
+    public void startHousekeeping(final @Nullable GitLabProjectHousekeepingTask task) throws IOException {
+        sdk.gitLab().projects().project().housekeeping(id, new GitLabProjectHousekeepingPayload(task));
     }
 
     /**
@@ -535,9 +535,7 @@ public final class Project {
     }
 
     /**
-     * Loads one template ({@code GET /projects/{id}/templates/{type}/{name}}). The core types the answer of every kind
-     * as its license record: {@code name} and {@code content} are filled for every kind, the other fields only for
-     * licenses.
+     * Loads one template ({@code GET /projects/{id}/templates/{type}/{name}}): its name and content, for every kind.
      *
      * @param type the kind of template
      * @param name the name (key) of the template, as {@link #templates(TemplateType)} lists it
@@ -546,7 +544,7 @@ public final class Project {
      * @throws IllegalArgumentException if {@code name} is blank; no request is made
      * @throws IOException if the transport fails
      */
-    public Optional<GitLabLicense> template(final TemplateType type, final String name) throws IOException {
+    public Optional<GitLabTemplate> template(final TemplateType type, final String name) throws IOException {
         return sdk.gitLab()
                 .projecttemplates()
                 .get(id, requireNonNull(type, "type").toGetType(), requireNotBlank(name, "name"));
@@ -1444,7 +1442,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Webhook createWebhook(final String url) throws IOException {
-        return createWebhook(GitLabProjectProjectWebhooksCreatePayloadBuilder.builder()
+        return createWebhook(GitLabProjectWebhooksCreatePayloadBuilder.builder()
                 .url(requireNotBlank(url, "url"))
                 .build());
     }
@@ -1458,7 +1456,7 @@ public final class Project {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public Webhook createWebhook(final GitLabProjectProjectWebhooksCreatePayload payload) throws IOException {
+    public Webhook createWebhook(final GitLabProjectWebhooksCreatePayload payload) throws IOException {
         return new Webhook(this, sdk.gitLab().projectwebhooks().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
@@ -1871,7 +1869,7 @@ public final class Project {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<Milestone> milestones(final GitLabProjectProjectMilestonesListFilter filter) throws IOException {
+    public Stream<Milestone> milestones(final GitLabProjectMilestonesListFilter filter) throws IOException {
         return sdk.gitLab().projectmilestones().list(id, requireNonNull(filter, FILTER)).stream()
                 .map(listed -> new Milestone(this, listed));
     }
@@ -1897,7 +1895,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Milestone createMilestone(final String title) throws IOException {
-        return createMilestone(GitLabProjectProjectMilestonesCreatePayloadBuilder.builder()
+        return createMilestone(GitLabProjectMilestonesCreatePayloadBuilder.builder()
                 .title(requireNotBlank(title, "title"))
                 .build());
     }
@@ -1911,7 +1909,7 @@ public final class Project {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public Milestone createMilestone(final GitLabProjectProjectMilestonesCreatePayload payload) throws IOException {
+    public Milestone createMilestone(final GitLabProjectMilestonesCreatePayload payload) throws IOException {
         return new Milestone(this, sdk.gitLab().projectmilestones().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
@@ -1957,10 +1955,9 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<Variable> variable(final String key, final String environmentScope) throws IOException {
-        final GitLabProjectProjectLevelVariablesGetFilter filter =
-                GitLabProjectProjectLevelVariablesGetFilterBuilder.builder()
-                        .filterEnvironmentScope(requireNotBlank(environmentScope, "environmentScope"))
-                        .build();
+        final GitLabProjectLevelVariablesGetFilter filter = GitLabProjectLevelVariablesGetFilterBuilder.builder()
+                .filterEnvironmentScope(requireNotBlank(environmentScope, "environmentScope"))
+                .build();
         return sdk.gitLab()
                 .projectlevelvariables()
                 .get(id, requireNotBlank(key, KEY), filter)
@@ -1970,8 +1967,8 @@ public final class Project {
     /**
      * Creates a variable with a key and a value ({@code POST /projects/{id}/variables}). GitLab's defaults decide the
      * type, the scope and the flags; an empty value is sent as given. Use
-     * {@link #createVariable(GitLabProjectProjectLevelVariablesCreatePayload)} for the other fields, such as the
-     * environment scope, masking and the hidden flag.
+     * {@link #createVariable(GitLabProjectLevelVariablesCreatePayload)} for the other fields, such as the environment
+     * scope, masking and the hidden flag.
      *
      * @param key the key of the variable
      * @param value the value; it is secret, do not log it
@@ -1981,7 +1978,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Variable createVariable(final String key, final String value) throws IOException {
-        return createVariable(GitLabProjectProjectLevelVariablesCreatePayloadBuilder.builder()
+        return createVariable(GitLabProjectLevelVariablesCreatePayloadBuilder.builder()
                 .key(requireNotBlank(key, KEY))
                 .value(requireNonNull(value, "value"))
                 .build());
@@ -1996,7 +1993,7 @@ public final class Project {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public Variable createVariable(final GitLabProjectProjectLevelVariablesCreatePayload payload) throws IOException {
+    public Variable createVariable(final GitLabProjectLevelVariablesCreatePayload payload) throws IOException {
         return new Variable(this, sdk.gitLab().projectlevelvariables().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
@@ -2513,7 +2510,7 @@ public final class Project {
     public GitLabBasicBadgeDetails previewBadge(final String linkUrl, final String imageUrl) throws IOException {
         final String link = requireNotBlank(linkUrl, "linkUrl");
         final String image = requireNotBlank(imageUrl, "imageUrl");
-        return sdk.gitLab().projectbadges().getRender(id, GitLabProjectProjectBadgesGetRenderFilter.of(link, image));
+        return sdk.gitLab().projectbadges().getRender(id, GitLabProjectBadgesGetRenderFilter.of(link, image));
     }
 
     /**
@@ -2546,8 +2543,8 @@ public final class Project {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public PushRules createPushRules(final GitLabProjectProjectPushRulesCreatePayload payload) throws IOException {
-        final GitLabProjectProjectPushRulesCreatePayload checked = requireNonNull(payload, PAYLOAD);
+    public PushRules createPushRules(final GitLabProjectPushRulesCreatePayload payload) throws IOException {
+        final GitLabProjectPushRulesCreatePayload checked = requireNonNull(payload, PAYLOAD);
         return new PushRules(this, sdk.gitLab().projectpushrules().create(id, checked));
     }
 
@@ -2794,8 +2791,8 @@ public final class Project {
         if (approvalsRequired < 0) {
             throw new IllegalArgumentException("approvalsRequired must not be negative");
         }
-        final GitLabProjectProjectsCreateApprovalRulePayloadBuilder builder =
-                GitLabProjectProjectsCreateApprovalRulePayloadBuilder.builder()
+        final GitLabProjectCreateApprovalRulePayloadBuilder builder =
+                GitLabProjectCreateApprovalRulePayloadBuilder.builder()
                         .name(requireNotBlank(name, NAME))
                         .approvalsRequired(approvalsRequired);
         if (!requireNonNull(userIds, "userIds").isEmpty()) {
@@ -2885,7 +2882,7 @@ public final class Project {
                         .pipelineRefTrigger(
                                 id,
                                 ref,
-                                GitLabProjectProjectsPipelineRefTriggerPayloadBuilder.builder()
+                                GitLabProjectPipelineRefTriggerPayloadBuilder.builder()
                                         .token(token)
                                         .variables(
                                                 variables == null || variables.isEmpty() ? null : Map.copyOf(variables))
@@ -2899,11 +2896,10 @@ public final class Project {
 
     private Badge postBadge(final String linkUrl, final String imageUrl, final @Nullable String name)
             throws IOException {
-        final GitLabProjectProjectBadgesCreatePayloadBuilder payload =
-                GitLabProjectProjectBadgesCreatePayloadBuilder.builder()
-                        .linkUrl(requireNotBlank(linkUrl, "linkUrl"))
-                        .imageUrl(requireNotBlank(imageUrl, "imageUrl"))
-                        .name(name);
+        final GitLabProjectBadgesCreatePayloadBuilder payload = GitLabProjectBadgesCreatePayloadBuilder.builder()
+                .linkUrl(requireNotBlank(linkUrl, "linkUrl"))
+                .imageUrl(requireNotBlank(imageUrl, "imageUrl"))
+                .name(name);
         return new Badge(this, sdk.gitLab().projectbadges().create(id, payload.build()));
     }
 

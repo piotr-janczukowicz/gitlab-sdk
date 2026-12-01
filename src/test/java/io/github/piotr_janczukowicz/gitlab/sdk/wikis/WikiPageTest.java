@@ -14,9 +14,9 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -155,7 +155,7 @@ class WikiPageTest {
 
     @Test
     void update_shouldSendOnlySetFields_whenSomeAreSet() throws IOException {
-        final GitLabProjectProjectWikisUpdatePayload expected = GitLabProjectProjectWikisUpdatePayloadBuilder.builder()
+        final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
                 .content("new text")
                 .build();
         when(gitLab.projectwikis().update(ID, "home", expected)).thenReturn(page("home"));
@@ -169,9 +169,9 @@ class WikiPageTest {
 
     @Test
     void update_shouldSendFormat_whenSet() throws IOException {
-        final GitLabProjectProjectWikisUpdatePayload expected = GitLabProjectProjectWikisUpdatePayloadBuilder.builder()
+        final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
                 .content("= Title")
-                .format(GitLabProjectProjectWikisUpdateFormat.ASCIIDOC)
+                .format(GitLabProjectWikisUpdateFormat.ASCIIDOC)
                 .build();
         when(gitLab.projectwikis().update(ID, "home", expected)).thenReturn(page("home"));
 
@@ -186,7 +186,7 @@ class WikiPageTest {
 
     @Test
     void update_shouldTargetOldSlugAndReturnNewSlug_whenTitleChanges() throws IOException {
-        final GitLabProjectProjectWikisUpdatePayload expected = GitLabProjectProjectWikisUpdatePayloadBuilder.builder()
+        final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
                 .title("dir/renamed")
                 .build();
         when(gitLab.projectwikis().update(ID, "dir/page", expected)).thenReturn(page("dir/renamed"));

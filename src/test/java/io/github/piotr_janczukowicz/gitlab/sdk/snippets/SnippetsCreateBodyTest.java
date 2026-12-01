@@ -8,9 +8,9 @@ import static io.github.piotr_janczukowicz.http.HttpHeaderNames.CONTENT_TYPE;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFile;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateFile;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabClient;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -54,12 +54,12 @@ class SnippetsCreateBodyTest {
             GitLabSdk.of(client)
                     .project("42")
                     .snippets()
-                    .create(GitLabProjectProjectSnippetsCreatePayloadBuilder.builder()
+                    .create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                             .title("t")
-                            .visibility(GitLabProjectProjectSnippetsCreateVisibility.PRIVATE)
+                            .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
                             .files(List.of(
-                                    new GitLabProjectProjectSnippetsCreateFile("a.txt", "a"),
-                                    new GitLabProjectProjectSnippetsCreateFile("b.txt", "b")))
+                                    new GitLabProjectSnippetsCreateFile("a.txt", "a"),
+                                    new GitLabProjectSnippetsCreateFile("b.txt", "b")))
                             .build());
         }
 

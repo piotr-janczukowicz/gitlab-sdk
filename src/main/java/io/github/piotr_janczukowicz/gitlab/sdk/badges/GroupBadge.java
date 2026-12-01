@@ -5,7 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBadge;
-import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -134,7 +134,7 @@ public final class GroupBadge {
         return response;
     }
 
-    GroupBadge apply(final GitLabGroupGroupBadgesUpdatePayload payload) throws IOException {
+    GroupBadge apply(final GitLabGroupBadgesUpdatePayload payload) throws IOException {
         return new GroupBadge(group, gitLab().groupbadges().update(group.id(), id(), payload));
     }
 

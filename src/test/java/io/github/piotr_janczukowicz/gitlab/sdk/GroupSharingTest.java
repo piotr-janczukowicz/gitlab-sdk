@@ -14,7 +14,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsTransferPayload;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupTransferPayload;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.Optional;
@@ -36,8 +36,8 @@ class GroupSharingTest {
 
         final Group moved = sut.transfer(5L);
 
-        final ArgumentCaptor<GitLabGroupGroupsTransferPayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupsTransferPayload.class);
+        final ArgumentCaptor<GitLabGroupTransferPayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupTransferPayload.class);
         verify(gitLab.groups()).transfer(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().groupId()).isEqualTo(5L);

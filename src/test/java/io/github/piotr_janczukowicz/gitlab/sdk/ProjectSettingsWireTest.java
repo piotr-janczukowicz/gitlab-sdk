@@ -11,11 +11,11 @@ import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnviron
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabProjectPackagesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectProjectPushRulesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRulesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabProjectRunnersListFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
@@ -64,7 +64,7 @@ class ProjectSettingsWireTest {
                         "Project.createWebhook(payload)",
                         P + "/hooks",
                         sdk -> project(sdk)
-                                .createWebhook(GitLabProjectProjectWebhooksCreatePayloadBuilder.builder()
+                                .createWebhook(GitLabProjectWebhooksCreatePayloadBuilder.builder()
                                         .url("https://example.com/hook")
                                         .build())),
                 get(
@@ -106,7 +106,7 @@ class ProjectSettingsWireTest {
                 get(
                         "Project.milestones(filter)",
                         P + "/milestones",
-                        sdk -> project(sdk).milestones(GitLabProjectProjectMilestonesListFilter.empty())),
+                        sdk -> project(sdk).milestones(GitLabProjectMilestonesListFilter.empty())),
                 get(
                         "Project.milestone(milestoneId)",
                         P + "/milestones/9",
@@ -119,7 +119,7 @@ class ProjectSettingsWireTest {
                         "Project.createMilestone(payload)",
                         P + "/milestones",
                         sdk -> project(sdk)
-                                .createMilestone(GitLabProjectProjectMilestonesCreatePayloadBuilder.builder()
+                                .createMilestone(GitLabProjectMilestonesCreatePayloadBuilder.builder()
                                         .title("title")
                                         .build())),
                 get("Project.variables()", P + "/variables", sdk -> project(sdk).variables()),
@@ -139,7 +139,7 @@ class ProjectSettingsWireTest {
                         "Project.createVariable(payload)",
                         P + "/variables",
                         sdk -> project(sdk)
-                                .createVariable(GitLabProjectProjectLevelVariablesCreatePayloadBuilder.builder()
+                                .createVariable(GitLabProjectLevelVariablesCreatePayloadBuilder.builder()
                                         .key("KEY")
                                         .value("value")
                                         .build())),
@@ -276,7 +276,7 @@ class ProjectSettingsWireTest {
                         "Project.createPushRules(payload)",
                         P + "/push_rule",
                         sdk -> project(sdk)
-                                .createPushRules(GitLabProjectProjectPushRulesCreatePayloadBuilder.builder()
+                                .createPushRules(GitLabProjectPushRulesCreatePayloadBuilder.builder()
                                         .denyDeleteTag(true)
                                         .build())),
                 get(

@@ -4,8 +4,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupProtectedBranch;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -129,7 +129,7 @@ public final class GroupProtectedBranch {
      * @throws IOException if the transport fails
      */
     public GroupProtectedBranch allowForcePush(final boolean allow) throws IOException {
-        return update(GitLabGroupGroupLevelProtectedBranchesUpdatePayloadBuilder.builder()
+        return update(GitLabGroupLevelProtectedBranchesUpdatePayloadBuilder.builder()
                 .allowForcePush(allow)
                 .build());
     }
@@ -143,7 +143,7 @@ public final class GroupProtectedBranch {
      * @throws IOException if the transport fails
      */
     public GroupProtectedBranch requireCodeOwnerApproval(final boolean required) throws IOException {
-        return update(GitLabGroupGroupLevelProtectedBranchesUpdatePayloadBuilder.builder()
+        return update(GitLabGroupLevelProtectedBranchesUpdatePayloadBuilder.builder()
                 .codeOwnerApprovalRequired(required)
                 .build());
     }
@@ -178,7 +178,7 @@ public final class GroupProtectedBranch {
         return response;
     }
 
-    private GroupProtectedBranch update(final GitLabGroupGroupLevelProtectedBranchesUpdatePayload payload)
+    private GroupProtectedBranch update(final GitLabGroupLevelProtectedBranchesUpdatePayload payload)
             throws IOException {
         return new GroupProtectedBranch(
                 group, gitLab().grouplevelprotectedbranches().update(group.id(), name(), payload));

@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabUserProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserAssociationsCount;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserProfile;
 import java.io.IOException;
@@ -88,7 +88,7 @@ public final class User {
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<Project> projects(final GitLabInstanceProjectsListFilter filter) throws IOException {
+    public Stream<Project> projects(final GitLabUserProjectsListFilter filter) throws IOException {
         return sdk.loadedProjects(
                 sdk
                         .gitLab()
@@ -100,8 +100,8 @@ public final class User {
 
     /**
      * Lists the projects the user starred ({@code GET /users/{user_id}/starred_projects}), loaded one by one as
-     * described at {@link #projects(GitLabInstanceProjectsListFilter)}. The GitLab documentation page for this call was
-     * not read, so its default order is not stated here.
+     * described at {@link #projects(GitLabUserProjectsListFilter)}. The GitLab documentation page for this call was not
+     * read, so its default order is not stated here.
      *
      * @return the projects
      * @throws IOException if the first page cannot be loaded

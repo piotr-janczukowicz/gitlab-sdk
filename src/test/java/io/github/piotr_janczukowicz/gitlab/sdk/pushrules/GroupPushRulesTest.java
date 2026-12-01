@@ -15,8 +15,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupGroupPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRule;
+import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -35,15 +35,15 @@ class GroupPushRulesTest {
         return new GroupPushRules(GitLabSdk.of(gitLab).group(ID), response);
     }
 
-    private GitLabGroupGroupPushRulesUpdatePayload sentUpdate() throws IOException {
-        final ArgumentCaptor<GitLabGroupGroupPushRulesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupPushRulesUpdatePayload.class);
+    private GitLabGroupPushRulesUpdatePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabGroupPushRulesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupPushRulesUpdatePayload.class);
         verify(gitLab.grouppushrules()).update(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.grouppushrules().update(eq(ID), any(GitLabGroupGroupPushRulesUpdatePayload.class)))
+        when(gitLab.grouppushrules().update(eq(ID), any(GitLabGroupPushRulesUpdatePayload.class)))
                 .thenReturn(fullGroupRule(3L));
     }
 
@@ -103,7 +103,7 @@ class GroupPushRulesTest {
                 .maxFileSize(2)
                 .send();
 
-        final GitLabGroupGroupPushRulesUpdatePayload payload = sentUpdate();
+        final GitLabGroupPushRulesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.commitMessageRegex()).isEqualTo("^FIX-");
             softly.assertThat(payload.maxFileSize()).isEqualTo(2L);
@@ -143,7 +143,7 @@ class GroupPushRulesTest {
                 .rejectNonDcoCommits(true)
                 .send();
 
-        final GitLabGroupGroupPushRulesUpdatePayload payload = sentUpdate();
+        final GitLabGroupPushRulesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.commitMessageRegex()).isEqualTo("a");
             softly.assertThat(payload.commitMessageNegativeRegex()).isEqualTo("b");

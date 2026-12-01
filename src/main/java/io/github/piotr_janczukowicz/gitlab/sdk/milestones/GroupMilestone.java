@@ -5,9 +5,9 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesUpdateStateEvent;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdateStateEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
@@ -153,7 +153,7 @@ public final class GroupMilestone {
      * @throws IOException if the transport fails
      */
     public GroupMilestone close() throws IOException {
-        return changeState(GitLabGroupGroupMilestonesUpdateStateEvent.CLOSE);
+        return changeState(GitLabGroupMilestonesUpdateStateEvent.CLOSE);
     }
 
     /**
@@ -163,7 +163,7 @@ public final class GroupMilestone {
      * @throws IOException if the transport fails
      */
     public GroupMilestone reopen() throws IOException {
-        return changeState(GitLabGroupGroupMilestonesUpdateStateEvent.ACTIVATE);
+        return changeState(GitLabGroupMilestonesUpdateStateEvent.ACTIVATE);
     }
 
     /**
@@ -227,12 +227,12 @@ public final class GroupMilestone {
         return response;
     }
 
-    GroupMilestone apply(final GitLabGroupGroupMilestonesUpdatePayload payload) throws IOException {
+    GroupMilestone apply(final GitLabGroupMilestonesUpdatePayload payload) throws IOException {
         return new GroupMilestone(group, gitLab().groupmilestones().update(group.id(), id(), payload));
     }
 
-    private GroupMilestone changeState(final GitLabGroupGroupMilestonesUpdateStateEvent event) throws IOException {
-        return apply(GitLabGroupGroupMilestonesUpdatePayloadBuilder.builder()
+    private GroupMilestone changeState(final GitLabGroupMilestonesUpdateStateEvent event) throws IOException {
+        return apply(GitLabGroupMilestonesUpdatePayloadBuilder.builder()
                 .stateEvent(event)
                 .build());
     }

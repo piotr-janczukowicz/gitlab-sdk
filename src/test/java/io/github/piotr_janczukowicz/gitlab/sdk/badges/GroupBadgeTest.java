@@ -17,7 +17,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBadge;
-import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -36,9 +36,9 @@ class GroupBadgeTest {
         return new GroupBadge(GitLabSdk.of(gitLab).group(ID), response);
     }
 
-    private GitLabGroupGroupBadgesUpdatePayload sentUpdate() throws IOException {
-        final ArgumentCaptor<GitLabGroupGroupBadgesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupBadgesUpdatePayload.class);
+    private GitLabGroupBadgesUpdatePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabGroupBadgesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupBadgesUpdatePayload.class);
         verify(gitLab.groupbadges()).update(eq(ID), eq(7L), payload.capture());
         return payload.getValue();
     }
@@ -71,12 +71,12 @@ class GroupBadgeTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenNameIsSet() throws IOException {
-        when(gitLab.groupbadges().update(eq(ID), eq(7L), any(GitLabGroupGroupBadgesUpdatePayload.class)))
+        when(gitLab.groupbadges().update(eq(ID), eq(7L), any(GitLabGroupBadgesUpdatePayload.class)))
                 .thenReturn(namedBadge(7L, "renamed"));
 
         final GroupBadge result = sut(badge(7L)).update().name("renamed").send();
 
-        final GitLabGroupGroupBadgesUpdatePayload payload = sentUpdate();
+        final GitLabGroupBadgesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.name()).isEqualTo("renamed");
             softly.assertThat(payload.linkUrl()).isNull();
@@ -87,7 +87,7 @@ class GroupBadgeTest {
 
     @Test
     void send_shouldSendLinkAndImage_whenBothAreSet() throws IOException {
-        when(gitLab.groupbadges().update(eq(ID), eq(7L), any(GitLabGroupGroupBadgesUpdatePayload.class)))
+        when(gitLab.groupbadges().update(eq(ID), eq(7L), any(GitLabGroupBadgesUpdatePayload.class)))
                 .thenReturn(badge(7L));
 
         sut(badge(7L))
@@ -96,7 +96,7 @@ class GroupBadgeTest {
                 .imageUrl("https://new.test/i.svg")
                 .send();
 
-        final GitLabGroupGroupBadgesUpdatePayload payload = sentUpdate();
+        final GitLabGroupBadgesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.linkUrl()).isEqualTo("https://new.test/l");
             softly.assertThat(payload.imageUrl()).isEqualTo("https://new.test/i.svg");

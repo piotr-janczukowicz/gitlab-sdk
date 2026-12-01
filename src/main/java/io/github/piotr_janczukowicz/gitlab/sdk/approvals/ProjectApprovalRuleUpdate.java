@@ -4,7 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
 
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsUpdateApprovalRulePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateApprovalRulePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.util.List;
@@ -19,8 +19,8 @@ import java.util.List;
 public final class ProjectApprovalRuleUpdate {
 
     private final ProjectApprovalRule rule;
-    private final GitLabProjectProjectsUpdateApprovalRulePayloadBuilder payload =
-            GitLabProjectProjectsUpdateApprovalRulePayloadBuilder.builder();
+    private final GitLabProjectUpdateApprovalRulePayloadBuilder payload =
+            GitLabProjectUpdateApprovalRulePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

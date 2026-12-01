@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.pushrules;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupGroupPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRule;
+import io.github.piotr_janczukowicz.gitlab.api.grouppushrules.GitLabGroupPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -217,7 +217,7 @@ public final class GroupPushRules {
         return response;
     }
 
-    GroupPushRules apply(final GitLabGroupGroupPushRulesUpdatePayload payload) throws IOException {
+    GroupPushRules apply(final GitLabGroupPushRulesUpdatePayload payload) throws IOException {
         return new GroupPushRules(group, gitLab().grouppushrules().update(group.id(), payload));
     }
 

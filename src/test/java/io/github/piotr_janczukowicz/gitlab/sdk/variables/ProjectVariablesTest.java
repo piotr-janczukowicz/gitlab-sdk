@@ -16,9 +16,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesGetFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesGetFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -78,7 +78,7 @@ class ProjectVariablesTest {
                         .get(
                                 ID,
                                 "K",
-                                GitLabProjectProjectLevelVariablesGetFilterBuilder.builder()
+                                GitLabProjectLevelVariablesGetFilterBuilder.builder()
                                         .filterEnvironmentScope("prod")
                                         .build()))
                 .thenReturn(Optional.of(scoped("K", "v", "prod")));
@@ -96,7 +96,7 @@ class ProjectVariablesTest {
                                 any(String.class),
                                 any(
                                         io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables
-                                                .GitLabProjectProjectLevelVariablesGetFilter.class)))
+                                                .GitLabProjectLevelVariablesGetFilter.class)))
                 .thenReturn(Optional.empty());
 
         assertThat(project.variable("K", "prod")).isEmpty();
@@ -125,13 +125,13 @@ class ProjectVariablesTest {
 
     @Test
     void createVariable_shouldSendKeyAndValue_whenGiven() throws IOException {
-        when(gitLab.projectlevelvariables().create(eq(ID), any(GitLabProjectProjectLevelVariablesCreatePayload.class)))
+        when(gitLab.projectlevelvariables().create(eq(ID), any(GitLabProjectLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", SECRET));
 
         final Variable result = project.createVariable("K", SECRET);
 
-        final ArgumentCaptor<GitLabProjectProjectLevelVariablesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectLevelVariablesCreatePayload.class);
+        final ArgumentCaptor<GitLabProjectLevelVariablesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectLevelVariablesCreatePayload.class);
         verify(gitLab.projectlevelvariables()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().key()).isEqualTo("K");
@@ -144,13 +144,13 @@ class ProjectVariablesTest {
 
     @Test
     void createVariable_shouldSendEmptyValue_whenValueIsEmpty() throws IOException {
-        when(gitLab.projectlevelvariables().create(eq(ID), any(GitLabProjectProjectLevelVariablesCreatePayload.class)))
+        when(gitLab.projectlevelvariables().create(eq(ID), any(GitLabProjectLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", ""));
 
         project.createVariable("K", "");
 
-        final ArgumentCaptor<GitLabProjectProjectLevelVariablesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectLevelVariablesCreatePayload.class);
+        final ArgumentCaptor<GitLabProjectLevelVariablesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectLevelVariablesCreatePayload.class);
         verify(gitLab.projectlevelvariables()).create(eq(ID), payload.capture());
         assertThat(payload.getValue().value()).isEmpty();
     }
@@ -170,8 +170,8 @@ class ProjectVariablesTest {
 
     @Test
     void createVariable_shouldSendPayload_whenPayloadGiven() throws IOException {
-        final GitLabProjectProjectLevelVariablesCreatePayload payload =
-                GitLabProjectProjectLevelVariablesCreatePayloadBuilder.builder()
+        final GitLabProjectLevelVariablesCreatePayload payload =
+                GitLabProjectLevelVariablesCreatePayloadBuilder.builder()
                         .key("K")
                         .value("v")
                         .maskedAndHidden(true)
@@ -186,7 +186,7 @@ class ProjectVariablesTest {
     @Test
     void createVariable_shouldThrowNullPointerException_whenPayloadIsNull() {
         final Throwable thrown =
-                catchThrowable(() -> project.createVariable((GitLabProjectProjectLevelVariablesCreatePayload) null));
+                catchThrowable(() -> project.createVariable((GitLabProjectLevelVariablesCreatePayload) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

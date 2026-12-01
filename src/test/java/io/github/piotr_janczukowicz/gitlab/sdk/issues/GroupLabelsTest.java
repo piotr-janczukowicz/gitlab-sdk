@@ -13,9 +13,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -63,8 +63,8 @@ class GroupLabelsTest {
 
     @Test
     void labels_shouldPassFilter_whenGiven() throws IOException {
-        final GitLabGroupGroupLabelsListFilter filter =
-                GitLabGroupGroupLabelsListFilterBuilder.builder().search("bug").build();
+        final GitLabGroupLabelsListFilter filter =
+                GitLabGroupLabelsListFilterBuilder.builder().search("bug").build();
         when(gitLab.grouplabels().list(ID, filter).stream()).thenReturn(Stream.of(groupLabel("bug", "#111")));
 
         final List<GroupLabel> result = sut.labels(filter).toList();
@@ -124,13 +124,13 @@ class GroupLabelsTest {
 
     @Test
     void createLabel_shouldSendNameAndColor_whenCalled() throws IOException {
-        when(gitLab.grouplabels().create(any(), any(GitLabGroupGroupLabelsCreatePayload.class)))
+        when(gitLab.grouplabels().create(any(), any(GitLabGroupLabelsCreatePayload.class)))
                 .thenReturn(groupLabel("bug", "#FF0000"));
 
         final GroupLabel result = sut.createLabel("bug", "#FF0000");
 
-        final ArgumentCaptor<GitLabGroupGroupLabelsCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLabelsCreatePayload.class);
+        final ArgumentCaptor<GitLabGroupLabelsCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLabelsCreatePayload.class);
         verify(gitLab.grouplabels()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("bug");

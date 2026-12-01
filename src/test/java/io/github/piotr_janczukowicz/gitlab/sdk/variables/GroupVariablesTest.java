@@ -15,8 +15,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -87,13 +87,13 @@ class GroupVariablesTest {
 
     @Test
     void createVariable_shouldSendKeyAndValue_whenGiven() throws IOException {
-        when(gitLab.grouplevelvariables().create(eq(ID), any(GitLabGroupGroupLevelVariablesCreatePayload.class)))
+        when(gitLab.grouplevelvariables().create(eq(ID), any(GitLabGroupLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", SECRET));
 
         final GroupVariable result = group.createVariable("K", SECRET);
 
-        final ArgumentCaptor<GitLabGroupGroupLevelVariablesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLevelVariablesCreatePayload.class);
+        final ArgumentCaptor<GitLabGroupLevelVariablesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelVariablesCreatePayload.class);
         verify(gitLab.grouplevelvariables()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().key()).isEqualTo("K");
@@ -106,13 +106,13 @@ class GroupVariablesTest {
 
     @Test
     void createVariable_shouldSendEmptyValue_whenValueIsEmpty() throws IOException {
-        when(gitLab.grouplevelvariables().create(eq(ID), any(GitLabGroupGroupLevelVariablesCreatePayload.class)))
+        when(gitLab.grouplevelvariables().create(eq(ID), any(GitLabGroupLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", ""));
 
         group.createVariable("K", "");
 
-        final ArgumentCaptor<GitLabGroupGroupLevelVariablesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLevelVariablesCreatePayload.class);
+        final ArgumentCaptor<GitLabGroupLevelVariablesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelVariablesCreatePayload.class);
         verify(gitLab.grouplevelvariables()).create(eq(ID), payload.capture());
         assertThat(payload.getValue().value()).isEmpty();
     }
@@ -132,12 +132,11 @@ class GroupVariablesTest {
 
     @Test
     void createVariable_shouldSendPayload_whenPayloadGiven() throws IOException {
-        final GitLabGroupGroupLevelVariablesCreatePayload payload =
-                GitLabGroupGroupLevelVariablesCreatePayloadBuilder.builder()
-                        .key("K")
-                        .value("v")
-                        .maskedAndHidden(true)
-                        .build();
+        final GitLabGroupLevelVariablesCreatePayload payload = GitLabGroupLevelVariablesCreatePayloadBuilder.builder()
+                .key("K")
+                .value("v")
+                .maskedAndHidden(true)
+                .build();
         when(gitLab.grouplevelvariables().create(ID, payload)).thenReturn(variable("K", null));
 
         final GroupVariable result = group.createVariable(payload);
@@ -148,7 +147,7 @@ class GroupVariablesTest {
     @Test
     void createVariable_shouldThrowNullPointerException_whenPayloadIsNull() {
         final Throwable thrown =
-                catchThrowable(() -> group.createVariable((GitLabGroupGroupLevelVariablesCreatePayload) null));
+                catchThrowable(() -> group.createVariable((GitLabGroupLevelVariablesCreatePayload) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }

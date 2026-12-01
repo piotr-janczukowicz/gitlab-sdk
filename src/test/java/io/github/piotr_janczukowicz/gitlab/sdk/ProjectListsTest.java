@@ -11,8 +11,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLicense;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLicenseBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplate;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateList;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateListBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
@@ -21,12 +21,12 @@ import io.github.piotr_janczukowicz.gitlab.api.events.GitLabEvent;
 import io.github.piotr_janczukowicz.gitlab.api.events.GitLabEventBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.events.GitLabProjectEventsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.events.GitLabProjectEventsListFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsHousekeepingPayload;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsHousekeepingTask;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingPayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingTask;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetailsBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectProjectTemplatesGetType;
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectProjectTemplatesListType;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesGetType;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesListType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.LinkedHashMap;
@@ -103,7 +103,7 @@ class ProjectListsTest {
     @Test
     void templates_shouldBeLazyAndSingleUse_whenNotConsumed() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projecttemplates().list(ID, GitLabProjectProjectTemplatesListType.LICENSES).stream())
+        when(gitLab.projecttemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
                 .thenReturn(Stream.of("MIT", "Apache").map(key -> {
                     consumed.incrementAndGet();
                     return GitLabTemplateListBuilder.builder().key(key).build();
@@ -223,27 +223,27 @@ class ProjectListsTest {
     void startHousekeeping_shouldSendNoTask_whenCalledWithoutOne() throws IOException {
         sut.startHousekeeping();
 
-        final ArgumentCaptor<GitLabProjectProjectsHousekeepingPayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsHousekeepingPayload.class);
+        final ArgumentCaptor<GitLabProjectHousekeepingPayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectHousekeepingPayload.class);
         verify(gitLab.projects().project()).housekeeping(eq(ID), payload.capture());
         assertThat(payload.getValue().task()).isNull();
     }
 
     @Test
     void startHousekeeping_shouldSendTask_whenTaskIsGiven() throws IOException {
-        sut.startHousekeeping(GitLabProjectProjectsHousekeepingTask.PRUNE);
+        sut.startHousekeeping(GitLabProjectHousekeepingTask.PRUNE);
 
-        final ArgumentCaptor<GitLabProjectProjectsHousekeepingPayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsHousekeepingPayload.class);
+        final ArgumentCaptor<GitLabProjectHousekeepingPayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectHousekeepingPayload.class);
         verify(gitLab.projects().project()).housekeeping(eq(ID), payload.capture());
-        assertThat(payload.getValue().task()).isEqualTo(GitLabProjectProjectsHousekeepingTask.PRUNE);
+        assertThat(payload.getValue().task()).isEqualTo(GitLabProjectHousekeepingTask.PRUNE);
     }
 
     @Test
     void templates_shouldListWithMatchingCoreType_whenTypeIsGiven() throws IOException {
         final GitLabTemplateList template =
                 GitLabTemplateListBuilder.builder().key("MIT").name("MIT").build();
-        when(gitLab.projecttemplates().list(ID, GitLabProjectProjectTemplatesListType.LICENSES).stream())
+        when(gitLab.projecttemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
                 .thenReturn(Stream.of(template));
 
         final List<GitLabTemplateList> templates =
@@ -261,23 +261,23 @@ class ProjectListsTest {
 
     @Test
     void template_shouldLoadWithMatchingCoreType_whenFound() throws IOException {
-        final GitLabLicense license =
-                GitLabLicenseBuilder.builder().name("Java").content("*.class").build();
-        when(gitLab.projecttemplates().get(ID, GitLabProjectProjectTemplatesGetType.GITIGNORES, "Java"))
-                .thenReturn(Optional.of(license));
+        final GitLabTemplate template =
+                GitLabTemplateBuilder.builder().name("Java").content("*.class").build();
+        when(gitLab.projecttemplates().get(ID, GitLabProjectTemplatesGetType.GITIGNORES, "Java"))
+                .thenReturn(Optional.of(template));
 
-        final Optional<GitLabLicense> found = sut.template(TemplateType.GITIGNORES, "Java");
+        final Optional<GitLabTemplate> found = sut.template(TemplateType.GITIGNORES, "Java");
 
-        assertThat(found).containsSame(license);
+        assertThat(found).containsSame(template);
     }
 
     @Test
     void template_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projecttemplates().get(ID, GitLabProjectProjectTemplatesGetType.ISSUES, "Bug"))
+        when(gitLab.projecttemplates().get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug"))
                 .thenReturn(Optional.empty());
 
         assertThat(sut.template(TemplateType.ISSUES, "Bug")).isEmpty();
-        verify(gitLab.projecttemplates()).get(ID, GitLabProjectProjectTemplatesGetType.ISSUES, "Bug");
+        verify(gitLab.projecttemplates()).get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug");
     }
 
     @Test

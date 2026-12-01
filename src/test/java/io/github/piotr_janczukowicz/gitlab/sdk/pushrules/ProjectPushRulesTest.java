@@ -9,8 +9,8 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectProjectPushRulesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectProjectPushRulesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRulesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRulesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabForbiddenException;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
@@ -72,10 +72,9 @@ class ProjectPushRulesTest {
 
     @Test
     void createPushRules_shouldSendPayloadAndWrapAnswer_whenCalled() throws IOException {
-        final GitLabProjectProjectPushRulesCreatePayload payload =
-                GitLabProjectProjectPushRulesCreatePayloadBuilder.builder()
-                        .commitMessageRegex("^JIRA-")
-                        .build();
+        final GitLabProjectPushRulesCreatePayload payload = GitLabProjectPushRulesCreatePayloadBuilder.builder()
+                .commitMessageRegex("^JIRA-")
+                .build();
         when(gitLab.projectpushrules().create(ID, payload)).thenReturn(fullRule(3L));
 
         final PushRules result = project.createPushRules(payload);

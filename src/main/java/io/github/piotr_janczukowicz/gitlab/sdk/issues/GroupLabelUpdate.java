@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsUpdateByNamePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsUpdateByNamePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -15,8 +15,8 @@ import java.io.IOException;
 public final class GroupLabelUpdate {
 
     private final GroupLabel label;
-    private final GitLabGroupGroupLabelsUpdateByNamePayloadBuilder payload =
-            GitLabGroupGroupLabelsUpdateByNamePayloadBuilder.builder();
+    private final GitLabGroupLabelsUpdateByNamePayloadBuilder payload =
+            GitLabGroupLabelsUpdateByNamePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

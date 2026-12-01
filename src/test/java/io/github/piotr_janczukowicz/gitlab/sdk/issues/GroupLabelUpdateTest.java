@@ -14,7 +14,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupLabel;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsUpdateByNamePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsUpdateByNamePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -31,13 +31,13 @@ class GroupLabelUpdateTest {
     private final GroupLabel label = new GroupLabel(GitLabSdk.of(gitLab).group(ID), groupLabel(NAME, "#FF0000"));
 
     private void stubUpdate(final GitLabGroupLabel answer) throws IOException {
-        when(gitLab.grouplabels().updateByName(eq(ID), eq(NAME), any(GitLabGroupGroupLabelsUpdateByNamePayload.class)))
+        when(gitLab.grouplabels().updateByName(eq(ID), eq(NAME), any(GitLabGroupLabelsUpdateByNamePayload.class)))
                 .thenReturn(answer);
     }
 
-    private GitLabGroupGroupLabelsUpdateByNamePayload sent() throws IOException {
-        final ArgumentCaptor<GitLabGroupGroupLabelsUpdateByNamePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLabelsUpdateByNamePayload.class);
+    private GitLabGroupLabelsUpdateByNamePayload sent() throws IOException {
+        final ArgumentCaptor<GitLabGroupLabelsUpdateByNamePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLabelsUpdateByNamePayload.class);
         verify(gitLab.grouplabels()).updateByName(eq(ID), eq(NAME), payload.capture());
         return payload.getValue();
     }
@@ -59,7 +59,7 @@ class GroupLabelUpdateTest {
 
         final GroupLabel result = label.update().name("renamed").send();
 
-        final GitLabGroupGroupLabelsUpdateByNamePayload payload = sent();
+        final GitLabGroupLabelsUpdateByNamePayload payload = sent();
         assertSoftly(softly -> {
             softly.assertThat(payload.newName()).isEqualTo("renamed");
             softly.assertThat(payload.color()).isNull();
@@ -76,7 +76,7 @@ class GroupLabelUpdateTest {
 
         label.update().color("#00FF00").description("d").archived(true).send();
 
-        final GitLabGroupGroupLabelsUpdateByNamePayload payload = sent();
+        final GitLabGroupLabelsUpdateByNamePayload payload = sent();
         assertSoftly(softly -> {
             softly.assertThat(payload.color()).isEqualTo("#00FF00");
             softly.assertThat(payload.description()).isEqualTo("d");

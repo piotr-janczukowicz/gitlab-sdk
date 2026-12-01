@@ -5,8 +5,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateVisibility;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateVisibility;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,12 +37,10 @@ class SnippetVisibilityTest {
     @Test
     void of_shouldMapEveryCoreVisibility_whenLoopingFourCoreEnums() {
         final List<String> wireValues = new ArrayList<>();
-        for (final GitLabProjectProjectSnippetsCreateVisibility each :
-                GitLabProjectProjectSnippetsCreateVisibility.values()) {
+        for (final GitLabProjectSnippetsCreateVisibility each : GitLabProjectSnippetsCreateVisibility.values()) {
             wireValues.add(each.value());
         }
-        for (final GitLabProjectProjectSnippetsUpdateVisibility each :
-                GitLabProjectProjectSnippetsUpdateVisibility.values()) {
+        for (final GitLabProjectSnippetsUpdateVisibility each : GitLabProjectSnippetsUpdateVisibility.values()) {
             wireValues.add(each.value());
         }
         for (final GitLabCodeSnippetsCreateVisibility each : GitLabCodeSnippetsCreateVisibility.values()) {
@@ -62,10 +60,8 @@ class SnippetVisibilityTest {
     void value_shouldMatchEveryCoreEnum_whenEveryVisibilityIsMapped() {
         for (final SnippetVisibility visibility : SnippetVisibility.values()) {
             final String value = visibility.value();
-            assertThat(GitLabProjectProjectSnippetsCreateVisibility.of(value).name())
-                    .isEqualTo(visibility.name());
-            assertThat(GitLabProjectProjectSnippetsUpdateVisibility.of(value).name())
-                    .isEqualTo(visibility.name());
+            assertThat(GitLabProjectSnippetsCreateVisibility.of(value).name()).isEqualTo(visibility.name());
+            assertThat(GitLabProjectSnippetsUpdateVisibility.of(value).name()).isEqualTo(visibility.name());
             assertThat(GitLabCodeSnippetsCreateVisibility.of(value).name()).isEqualTo(visibility.name());
             assertThat(GitLabCodeSnippetsUpdateVisibility.of(value).name()).isEqualTo(visibility.name());
         }

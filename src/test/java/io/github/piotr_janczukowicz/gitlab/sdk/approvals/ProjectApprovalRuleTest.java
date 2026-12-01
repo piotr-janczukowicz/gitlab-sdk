@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectApprovalRule;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsUpdateApprovalRulePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -35,9 +35,9 @@ class ProjectApprovalRuleTest {
         return new ProjectApprovalRule(GitLabSdk.of(gitLab).project(ID), response);
     }
 
-    private GitLabProjectProjectsUpdateApprovalRulePayload sentUpdate() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectsUpdateApprovalRulePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsUpdateApprovalRulePayload.class);
+    private GitLabProjectUpdateApprovalRulePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabProjectUpdateApprovalRulePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectUpdateApprovalRulePayload.class);
         verify(gitLab.projects().project()).updateApprovalRule(eq(ID), eq(3L), payload.capture());
         return payload.getValue();
     }
@@ -45,7 +45,7 @@ class ProjectApprovalRuleTest {
     private void stubUpdate() throws IOException {
         when(gitLab.projects()
                         .project()
-                        .updateApprovalRule(eq(ID), eq(3L), any(GitLabProjectProjectsUpdateApprovalRulePayload.class)))
+                        .updateApprovalRule(eq(ID), eq(3L), any(GitLabProjectUpdateApprovalRulePayload.class)))
                 .thenReturn(fullProjectRule(3L));
     }
 
@@ -86,7 +86,7 @@ class ProjectApprovalRuleTest {
         final ProjectApprovalRule result =
                 sut(projectRule(3L)).update().name("sec").approvalsRequired(1).send();
 
-        final GitLabProjectProjectsUpdateApprovalRulePayload payload = sentUpdate();
+        final GitLabProjectUpdateApprovalRulePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.name()).isEqualTo("sec");
             softly.assertThat(payload.approvalsRequired()).isEqualTo(1);
@@ -114,7 +114,7 @@ class ProjectApprovalRuleTest {
                 .removeHiddenGroups(true)
                 .send();
 
-        final GitLabProjectProjectsUpdateApprovalRulePayload payload = sentUpdate();
+        final GitLabProjectUpdateApprovalRulePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.userIds()).containsExactly(1L, 2L);
             softly.assertThat(payload.groupIds()).containsExactly(5L);
@@ -133,7 +133,7 @@ class ProjectApprovalRuleTest {
 
         sut(projectRule(3L)).update().userIds(List.of()).groupIds(List.of()).send();
 
-        final GitLabProjectProjectsUpdateApprovalRulePayload payload = sentUpdate();
+        final GitLabProjectUpdateApprovalRulePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.userIds()).isEmpty();
             softly.assertThat(payload.groupIds()).isEmpty();

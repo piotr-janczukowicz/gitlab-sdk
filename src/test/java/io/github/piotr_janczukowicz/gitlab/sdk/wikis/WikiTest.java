@@ -22,9 +22,9 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisCreateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectProjectWikisCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
@@ -168,10 +168,10 @@ class WikiTest {
 
     @Test
     void create_shouldSendTitleContentAndFormat_whenCalled() throws IOException {
-        final GitLabProjectProjectWikisCreatePayload expected = GitLabProjectProjectWikisCreatePayloadBuilder.builder()
+        final GitLabProjectWikisCreatePayload expected = GitLabProjectWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content(CONTENT)
-                .format(GitLabProjectProjectWikisCreateFormat.ASCIIDOC)
+                .format(GitLabProjectWikisCreateFormat.ASCIIDOC)
                 .build();
         when(gitLab.projectwikis().create(ID, expected)).thenReturn(page("Guide"));
 
@@ -186,7 +186,7 @@ class WikiTest {
 
     @Test
     void create_shouldOmitFormat_whenNotGiven() throws IOException {
-        final GitLabProjectProjectWikisCreatePayload expected = GitLabProjectProjectWikisCreatePayloadBuilder.builder()
+        final GitLabProjectWikisCreatePayload expected = GitLabProjectWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content("")
                 .build();

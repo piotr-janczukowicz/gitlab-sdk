@@ -4,12 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLicense;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplate;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateList;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.events.GitLabEvent;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabUserProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.TemplateType;
@@ -63,9 +63,8 @@ class AccountSmokeIT {
     void userLists_shouldFindTheSignedInUser_whenQueriedByUsername() throws IOException {
         final User me = ENV.sdk().me().profile();
 
-        final List<Project> personal = me.projects(GitLabInstanceProjectsListFilter.empty())
-                .limit(LIMIT)
-                .toList();
+        final List<Project> personal =
+                me.projects(GitLabUserProjectsListFilter.empty()).limit(LIMIT).toList();
         final List<Project> starred = me.starredProjects().limit(LIMIT).toList();
         final Optional<User> byName = ENV.sdk().userByUsername(me.username());
 
@@ -111,9 +110,9 @@ class AccountSmokeIT {
                 sandbox.templates(TemplateType.LICENSES).findFirst();
         assumeTrue(first.isPresent(), "the instance lists no license templates");
 
-        final Optional<GitLabLicense> loaded =
+        final Optional<GitLabTemplate> loaded =
                 sandbox.template(TemplateType.LICENSES, first.orElseThrow().key());
-        final Optional<GitLabLicense> missing = sandbox.template(TemplateType.LICENSES, ENV.name("missing"));
+        final Optional<GitLabTemplate> missing = sandbox.template(TemplateType.LICENSES, ENV.name("missing"));
 
         assertSoftly(softly -> {
             softly.assertThat(loaded).isPresent();

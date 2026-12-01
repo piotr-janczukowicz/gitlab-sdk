@@ -9,8 +9,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -81,9 +81,9 @@ class SnippetsWireTest {
                         "/projects/42/snippets",
                         sdk -> sdk.project("42")
                                 .snippets()
-                                .create(GitLabProjectProjectSnippetsCreatePayloadBuilder.builder()
+                                .create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                                         .title("title")
-                                        .visibility(GitLabProjectProjectSnippetsCreateVisibility.of("private"))
+                                        .visibility(GitLabProjectSnippetsCreateVisibility.of("private"))
                                         .content("puts 1")
                                         .fileName("a.rb")
                                         .build())),

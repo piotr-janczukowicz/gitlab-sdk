@@ -6,9 +6,9 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupGroupMilestonesUpdateStateEvent;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesListState;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdateStateEvent;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdateStateEvent;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListState;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdateStateEvent;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.lang.reflect.Constructor;
 import java.time.LocalDate;
@@ -58,16 +58,15 @@ class MilestoneValuesTest {
     @Test
     void stateEvents_shouldMatchCoreWireValues_whenListedForBothOwners() {
         assertSoftly(softly -> {
-            softly.assertThat(GitLabProjectProjectMilestonesUpdateStateEvent.CLOSE.value())
+            softly.assertThat(GitLabProjectMilestonesUpdateStateEvent.CLOSE.value())
                     .isEqualTo("close");
-            softly.assertThat(GitLabProjectProjectMilestonesUpdateStateEvent.ACTIVATE.value())
+            softly.assertThat(GitLabProjectMilestonesUpdateStateEvent.ACTIVATE.value())
                     .isEqualTo("activate");
-            softly.assertThat(GitLabGroupGroupMilestonesUpdateStateEvent.CLOSE.value())
+            softly.assertThat(GitLabGroupMilestonesUpdateStateEvent.CLOSE.value())
                     .isEqualTo("close");
-            softly.assertThat(GitLabGroupGroupMilestonesUpdateStateEvent.ACTIVATE.value())
+            softly.assertThat(GitLabGroupMilestonesUpdateStateEvent.ACTIVATE.value())
                     .isEqualTo("activate");
-            softly.assertThat(GitLabProjectProjectMilestonesListState.ACTIVE.value())
-                    .isEqualTo("active");
+            softly.assertThat(GitLabProjectMilestonesListState.ACTIVE.value()).isEqualTo("active");
         });
     }
 }

@@ -5,7 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectApprovalRule;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsUpdateApprovalRulePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -145,7 +145,7 @@ public final class ProjectApprovalRule {
         return response;
     }
 
-    ProjectApprovalRule apply(final GitLabProjectProjectsUpdateApprovalRulePayload payload) throws IOException {
+    ProjectApprovalRule apply(final GitLabProjectUpdateApprovalRulePayload payload) throws IOException {
         return new ProjectApprovalRule(
                 project, gitLab().projects().project().updateApprovalRule(project.id(), id(), payload));
     }

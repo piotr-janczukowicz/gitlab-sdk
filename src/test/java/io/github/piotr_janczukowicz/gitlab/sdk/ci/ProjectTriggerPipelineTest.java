@@ -16,7 +16,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsPipelineRefTriggerPayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectPipelineRefTriggerPayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -44,8 +44,8 @@ class ProjectTriggerPipelineTest {
 
         final Pipeline triggered = sut.triggerPipeline(TOKEN, "release/1.x", Map.of("DEPLOY", "yes"));
 
-        final ArgumentCaptor<GitLabProjectProjectsPipelineRefTriggerPayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsPipelineRefTriggerPayload.class);
+        final ArgumentCaptor<GitLabProjectPipelineRefTriggerPayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectPipelineRefTriggerPayload.class);
         verify(gitLab.projects().project()).pipelineRefTrigger(eq(ID), eq("release/1.x"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().token()).isEqualTo(TOKEN);
@@ -62,8 +62,8 @@ class ProjectTriggerPipelineTest {
 
         sut.triggerPipeline(TOKEN, "main");
 
-        final ArgumentCaptor<GitLabProjectProjectsPipelineRefTriggerPayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsPipelineRefTriggerPayload.class);
+        final ArgumentCaptor<GitLabProjectPipelineRefTriggerPayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectPipelineRefTriggerPayload.class);
         verify(gitLab.projects().project()).pipelineRefTrigger(eq(ID), eq("main"), payload.capture());
         assertThat(payload.getValue().variables()).isNull();
     }

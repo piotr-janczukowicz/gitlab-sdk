@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupApprovalRule;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsUpdateApprovalRulePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -34,15 +34,15 @@ class GroupApprovalRuleTest {
         return new GroupApprovalRule(GitLabSdk.of(gitLab).group(ID), response);
     }
 
-    private GitLabGroupGroupsUpdateApprovalRulePayload sentUpdate() throws IOException {
-        final ArgumentCaptor<GitLabGroupGroupsUpdateApprovalRulePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupsUpdateApprovalRulePayload.class);
+    private GitLabGroupUpdateApprovalRulePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabGroupUpdateApprovalRulePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupUpdateApprovalRulePayload.class);
         verify(gitLab.groups()).updateApprovalRule(eq(ID), eq(3L), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.groups().updateApprovalRule(eq(ID), eq(3L), any(GitLabGroupGroupsUpdateApprovalRulePayload.class)))
+        when(gitLab.groups().updateApprovalRule(eq(ID), eq(3L), any(GitLabGroupUpdateApprovalRulePayload.class)))
                 .thenReturn(fullGroupRule(3L));
     }
 
@@ -83,7 +83,7 @@ class GroupApprovalRuleTest {
         final GroupApprovalRule result =
                 sut(groupRule(3L)).update().name("sec").approvalsRequired(1).send();
 
-        final GitLabGroupGroupsUpdateApprovalRulePayload payload = sentUpdate();
+        final GitLabGroupUpdateApprovalRulePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.name()).isEqualTo("sec");
             softly.assertThat(payload.approvalsRequired()).isEqualTo(1);
@@ -100,7 +100,7 @@ class GroupApprovalRuleTest {
 
         sut(groupRule(3L)).update().userIds(List.of(1L, 2L)).groupIds(List.of()).send();
 
-        final GitLabGroupGroupsUpdateApprovalRulePayload payload = sentUpdate();
+        final GitLabGroupUpdateApprovalRulePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.userIds()).containsExactly(1L, 2L);
             softly.assertThat(payload.groupIds()).isEmpty();

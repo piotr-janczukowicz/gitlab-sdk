@@ -5,9 +5,9 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesDeleteFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesUpdateFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesDeleteFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdateFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -165,7 +165,7 @@ public final class Variable {
                     .delete(
                             project.id(),
                             key(),
-                            GitLabProjectProjectLevelVariablesDeleteFilterBuilder.builder()
+                            GitLabProjectLevelVariablesDeleteFilterBuilder.builder()
                                     .filterEnvironmentScope(scope.get())
                                     .build());
         } else {
@@ -198,9 +198,9 @@ public final class Variable {
         return response;
     }
 
-    Variable apply(final GitLabProjectProjectLevelVariablesUpdatePayloadBuilder payload) throws IOException {
+    Variable apply(final GitLabProjectLevelVariablesUpdatePayloadBuilder payload) throws IOException {
         targetScope()
-                .ifPresent(scope -> payload.filter(GitLabProjectProjectLevelVariablesUpdateFilterBuilder.builder()
+                .ifPresent(scope -> payload.filter(GitLabProjectLevelVariablesUpdateFilterBuilder.builder()
                         .environmentScope(scope)
                         .build()));
         return new Variable(project, gitLab().projectlevelvariables().update(project.id(), key(), payload.build()));

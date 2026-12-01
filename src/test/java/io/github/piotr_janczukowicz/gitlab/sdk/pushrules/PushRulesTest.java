@@ -15,8 +15,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectProjectPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRule;
+import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -35,15 +35,15 @@ class PushRulesTest {
         return new PushRules(GitLabSdk.of(gitLab).project(ID), response);
     }
 
-    private GitLabProjectProjectPushRulesUpdatePayload sentUpdate() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectPushRulesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectPushRulesUpdatePayload.class);
+    private GitLabProjectPushRulesUpdatePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabProjectPushRulesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectPushRulesUpdatePayload.class);
         verify(gitLab.projectpushrules()).update(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.projectpushrules().update(eq(ID), any(GitLabProjectProjectPushRulesUpdatePayload.class)))
+        when(gitLab.projectpushrules().update(eq(ID), any(GitLabProjectPushRulesUpdatePayload.class)))
                 .thenReturn(fullRule(3L));
     }
 
@@ -103,7 +103,7 @@ class PushRulesTest {
                 .maxFileSize(2)
                 .send();
 
-        final GitLabProjectProjectPushRulesUpdatePayload payload = sentUpdate();
+        final GitLabProjectPushRulesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.commitMessageRegex()).isEqualTo("^FIX-");
             softly.assertThat(payload.maxFileSize()).isEqualTo(2L);
@@ -143,7 +143,7 @@ class PushRulesTest {
                 .rejectNonDcoCommits(true)
                 .send();
 
-        final GitLabProjectProjectPushRulesUpdatePayload payload = sentUpdate();
+        final GitLabProjectPushRulesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.commitMessageRegex()).isEqualTo("a");
             softly.assertThat(payload.commitMessageNegativeRegex()).isEqualTo("b");

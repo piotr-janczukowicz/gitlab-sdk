@@ -5,7 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupLabel;
-import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupGroupLabelsUpdateByNamePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsUpdateByNamePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -138,7 +138,7 @@ public final class GroupLabel {
         return response;
     }
 
-    GroupLabel apply(final GitLabGroupGroupLabelsUpdateByNamePayload payload) throws IOException {
+    GroupLabel apply(final GitLabGroupLabelsUpdateByNamePayload payload) throws IOException {
         return new GroupLabel(group, gitLab().grouplabels().updateByName(group.id(), name(), payload));
     }
 

@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.audit;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListAuditEventsFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListAuditEventsFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.pagination.GitLabKeysetRequest;
 import java.io.IOException;
 import java.time.Instant;
@@ -29,7 +29,7 @@ final class ProjectAuditEventGateway implements AuditEventGateway {
                 .project()
                 .listAuditEvents(
                         id,
-                        GitLabProjectProjectsListAuditEventsFilterBuilder.builder()
+                        GitLabProjectListAuditEventsFilterBuilder.builder()
                                 .createdAfter(after)
                                 .createdBefore(before)
                                 .build(),

@@ -17,10 +17,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdateFile;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdateFileAction;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileAction;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -36,8 +36,8 @@ class SnippetUpdateTest {
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
     private final Snippet snippet = new Snippet(project.snippets(), projectSnippet(5L));
-    private final ArgumentCaptor<GitLabProjectProjectSnippetsUpdatePayload> sent =
-            ArgumentCaptor.forClass(GitLabProjectProjectSnippetsUpdatePayload.class);
+    private final ArgumentCaptor<GitLabProjectSnippetsUpdatePayload> sent =
+            ArgumentCaptor.forClass(GitLabProjectSnippetsUpdatePayload.class);
 
     @Test
     void constructor_shouldThrowNullPointerException_whenSnippetIsNull() {
@@ -64,11 +64,11 @@ class SnippetUpdateTest {
                 .visibility(SnippetVisibility.INTERNAL)
                 .send();
 
-        final GitLabProjectProjectSnippetsUpdatePayload payload = sent.getValue();
+        final GitLabProjectSnippetsUpdatePayload payload = sent.getValue();
         assertSoftly(softly -> {
             softly.assertThat(payload.title()).isEqualTo("renamed");
             softly.assertThat(payload.description()).isEmpty();
-            softly.assertThat(payload.visibility()).isEqualTo(GitLabProjectProjectSnippetsUpdateVisibility.INTERNAL);
+            softly.assertThat(payload.visibility()).isEqualTo(GitLabProjectSnippetsUpdateVisibility.INTERNAL);
             softly.assertThat(payload.files()).isNull();
             softly.assertThat(payload.content()).isNull();
             softly.assertThat(payload.fileName()).isNull();
@@ -88,18 +88,18 @@ class SnippetUpdateTest {
                 .moveFile("a.rb", "b.rb")
                 .send();
 
-        final GitLabProjectProjectSnippetsUpdatePayload payload = sent.getValue();
+        final GitLabProjectSnippetsUpdatePayload payload = sent.getValue();
         assertSoftly(softly -> {
             softly.assertThat(payload.files())
                     .containsExactly(
-                            new GitLabProjectProjectSnippetsUpdateFile(
-                                    GitLabProjectProjectSnippetsUpdateFileAction.DELETE, null, "old.rb", null),
-                            new GitLabProjectProjectSnippetsUpdateFile(
-                                    GitLabProjectProjectSnippetsUpdateFileAction.CREATE, CONTENT, "dir/new.rb", null),
-                            new GitLabProjectProjectSnippetsUpdateFile(
-                                    GitLabProjectProjectSnippetsUpdateFileAction.UPDATE, "changed", "add.rb", null),
-                            new GitLabProjectProjectSnippetsUpdateFile(
-                                    GitLabProjectProjectSnippetsUpdateFileAction.MOVE, null, "b.rb", "a.rb"));
+                            new GitLabProjectSnippetsUpdateFile(
+                                    GitLabProjectSnippetsUpdateFileAction.DELETE, null, "old.rb", null),
+                            new GitLabProjectSnippetsUpdateFile(
+                                    GitLabProjectSnippetsUpdateFileAction.CREATE, CONTENT, "dir/new.rb", null),
+                            new GitLabProjectSnippetsUpdateFile(
+                                    GitLabProjectSnippetsUpdateFileAction.UPDATE, "changed", "add.rb", null),
+                            new GitLabProjectSnippetsUpdateFile(
+                                    GitLabProjectSnippetsUpdateFileAction.MOVE, null, "b.rb", "a.rb"));
             softly.assertThat(payload.title()).isNull();
             softly.assertThat(payload.visibility()).isNull();
             softly.assertThat(payload.content()).isNull();
@@ -113,10 +113,9 @@ class SnippetUpdateTest {
 
         snippet.update().moveFile("dir/a.rb", "dir/b.rb").send();
 
-        final GitLabProjectProjectSnippetsUpdateFile file =
-                sent.getValue().files().getFirst();
+        final GitLabProjectSnippetsUpdateFile file = sent.getValue().files().getFirst();
         assertSoftly(softly -> {
-            softly.assertThat(file.action()).isEqualTo(GitLabProjectProjectSnippetsUpdateFileAction.MOVE);
+            softly.assertThat(file.action()).isEqualTo(GitLabProjectSnippetsUpdateFileAction.MOVE);
             softly.assertThat(file.previousPath()).isEqualTo("dir/a.rb");
             softly.assertThat(file.filePath()).isEqualTo("dir/b.rb");
             softly.assertThat(file.content()).isNull();

@@ -9,7 +9,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListAuditEventsFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListAuditEventsFilter;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.pagination.GitLabPage;
 import io.github.piotr_janczukowicz.gitlab.pagination.GitLabPageWalk;
@@ -109,9 +109,7 @@ class AuditEventsJsonTest {
         when(gitLab.projects()
                         .project()
                         .listAuditEvents(
-                                eq("twitter/typeahead-js"),
-                                any(GitLabProjectProjectsListAuditEventsFilter.class),
-                                any()))
+                                eq("twitter/typeahead-js"), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(new GitLabPage<>(listed, walk, 1, null));
         when(gitLab.groups().getAuditEvent("flightjs", 2L))
                 .thenReturn(Optional.of(decode(GROUP_EVENT, GitLabAuditEvent.class)));

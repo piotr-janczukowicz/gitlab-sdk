@@ -1,7 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk;
 
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectProjectTemplatesGetType;
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectProjectTemplatesListType;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesGetType;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesListType;
 import java.util.Locale;
 
 /**
@@ -31,11 +31,11 @@ public enum TemplateType {
         return name().toLowerCase(Locale.ROOT);
     }
 
-    GitLabProjectProjectTemplatesListType toListType() {
-        return GitLabProjectProjectTemplatesListType.of(value());
+    GitLabProjectTemplatesListType toListType() {
+        return GitLabProjectTemplatesListType.of(value());
     }
 
-    GitLabProjectProjectTemplatesGetType toGetType() {
-        return GitLabProjectProjectTemplatesGetType.of(value());
+    GitLabProjectTemplatesGetType toGetType() {
+        return GitLabProjectTemplatesGetType.of(value());
     }
 }

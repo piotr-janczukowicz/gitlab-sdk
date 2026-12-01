@@ -5,9 +5,9 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesUpdateStateEvent;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdateStateEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
@@ -153,7 +153,7 @@ public final class Milestone {
      * @throws IOException if the transport fails
      */
     public Milestone close() throws IOException {
-        return changeState(GitLabProjectProjectMilestonesUpdateStateEvent.CLOSE);
+        return changeState(GitLabProjectMilestonesUpdateStateEvent.CLOSE);
     }
 
     /**
@@ -163,7 +163,7 @@ public final class Milestone {
      * @throws IOException if the transport fails
      */
     public Milestone reopen() throws IOException {
-        return changeState(GitLabProjectProjectMilestonesUpdateStateEvent.ACTIVATE);
+        return changeState(GitLabProjectMilestonesUpdateStateEvent.ACTIVATE);
     }
 
     /**
@@ -239,12 +239,12 @@ public final class Milestone {
         return response;
     }
 
-    Milestone apply(final GitLabProjectProjectMilestonesUpdatePayload payload) throws IOException {
+    Milestone apply(final GitLabProjectMilestonesUpdatePayload payload) throws IOException {
         return new Milestone(project, gitLab().projectmilestones().update(project.id(), id(), payload));
     }
 
-    private Milestone changeState(final GitLabProjectProjectMilestonesUpdateStateEvent event) throws IOException {
-        return apply(GitLabProjectProjectMilestonesUpdatePayloadBuilder.builder()
+    private Milestone changeState(final GitLabProjectMilestonesUpdateStateEvent event) throws IOException {
+        return apply(GitLabProjectMilestonesUpdatePayloadBuilder.builder()
                 .stateEvent(event)
                 .build());
     }

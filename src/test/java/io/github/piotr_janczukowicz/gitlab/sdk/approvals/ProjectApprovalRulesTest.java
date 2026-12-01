@@ -17,7 +17,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsCreateApprovalRulePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabTierException;
@@ -80,13 +80,13 @@ class ProjectApprovalRulesTest {
     void createApprovalRule_shouldSendNameAndCountOnly_whenProjectRuleIsCreated() throws IOException {
         when(gitLab.projects()
                         .project()
-                        .createApprovalRule(eq(PROJECT_ID), any(GitLabProjectProjectsCreateApprovalRulePayload.class)))
+                        .createApprovalRule(eq(PROJECT_ID), any(GitLabProjectCreateApprovalRulePayload.class)))
                 .thenReturn(fullProjectRule(4L));
 
         final ProjectApprovalRule result = project.createApprovalRule("security", 2);
 
-        final ArgumentCaptor<GitLabProjectProjectsCreateApprovalRulePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsCreateApprovalRulePayload.class);
+        final ArgumentCaptor<GitLabProjectCreateApprovalRulePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectCreateApprovalRulePayload.class);
         verify(gitLab.projects().project()).createApprovalRule(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("security");
@@ -103,13 +103,13 @@ class ProjectApprovalRulesTest {
     void createApprovalRule_shouldSendTheApproversAndNoDeprecatedField_whenApproversAreGiven() throws IOException {
         when(gitLab.projects()
                         .project()
-                        .createApprovalRule(eq(PROJECT_ID), any(GitLabProjectProjectsCreateApprovalRulePayload.class)))
+                        .createApprovalRule(eq(PROJECT_ID), any(GitLabProjectCreateApprovalRulePayload.class)))
                 .thenReturn(fullProjectRule(4L));
 
         project.createApprovalRule("owners", 1, List.of(7L, 8L), List.of(9L), List.of("anna"));
 
-        final ArgumentCaptor<GitLabProjectProjectsCreateApprovalRulePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsCreateApprovalRulePayload.class);
+        final ArgumentCaptor<GitLabProjectCreateApprovalRulePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectCreateApprovalRulePayload.class);
         verify(gitLab.projects().project()).createApprovalRule(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().userIds()).containsExactly(7L, 8L);

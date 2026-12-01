@@ -16,8 +16,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupGroupLevelProtectedBranchesCreatePushAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePushAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreateMergeAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreatePushAccessLevel;
@@ -298,13 +298,13 @@ class ProjectProtectionTest {
     @Test
     void protectBranch_shouldSendOnlyName_whenGroupBranchProtected() throws IOException {
         when(gitLab.grouplevelprotectedbranches()
-                        .create(eq(GROUP_ID), any(GitLabGroupGroupLevelProtectedBranchesCreatePayload.class)))
+                        .create(eq(GROUP_ID), any(GitLabGroupLevelProtectedBranchesCreatePayload.class)))
                 .thenReturn(groupBranch("main"));
 
         final GroupProtectedBranch result = group.protectBranch("main");
 
-        final ArgumentCaptor<GitLabGroupGroupLevelProtectedBranchesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLevelProtectedBranchesCreatePayload.class);
+        final ArgumentCaptor<GitLabGroupLevelProtectedBranchesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesCreatePayload.class);
         verify(gitLab.grouplevelprotectedbranches()).create(eq(GROUP_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("main");
@@ -317,18 +317,18 @@ class ProjectProtectionTest {
     @Test
     void protectBranch_shouldSendNameAndLevels_whenGroupLevelsGiven() throws IOException {
         when(gitLab.grouplevelprotectedbranches()
-                        .create(eq(GROUP_ID), any(GitLabGroupGroupLevelProtectedBranchesCreatePayload.class)))
+                        .create(eq(GROUP_ID), any(GitLabGroupLevelProtectedBranchesCreatePayload.class)))
                 .thenReturn(groupBranch("main", 60, 40));
 
         final GroupProtectedBranch result =
                 group.protectBranch("main", ProtectedAccess.ADMINISTRATOR, ProtectedAccess.MAINTAINER);
 
-        final ArgumentCaptor<GitLabGroupGroupLevelProtectedBranchesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupLevelProtectedBranchesCreatePayload.class);
+        final ArgumentCaptor<GitLabGroupLevelProtectedBranchesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesCreatePayload.class);
         verify(gitLab.grouplevelprotectedbranches()).create(eq(GROUP_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().pushAccessLevel())
-                    .isEqualTo(GitLabGroupGroupLevelProtectedBranchesCreatePushAccessLevel.ADMINISTRATOR);
+                    .isEqualTo(GitLabGroupLevelProtectedBranchesCreatePushAccessLevel.ADMINISTRATOR);
             softly.assertThat(payload.getValue().mergeAccessLevel().value()).isEqualTo(40);
             softly.assertThat(result.pushAccess()).containsExactly(ProtectedAccess.ADMINISTRATOR);
         });

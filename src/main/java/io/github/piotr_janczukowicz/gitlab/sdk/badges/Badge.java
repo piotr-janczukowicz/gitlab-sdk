@@ -5,7 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBadge;
-import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectBadgesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -134,7 +134,7 @@ public final class Badge {
         return response;
     }
 
-    Badge apply(final GitLabProjectProjectBadgesUpdatePayload payload) throws IOException {
+    Badge apply(final GitLabProjectBadgesUpdatePayload payload) throws IOException {
         return new Badge(project, gitLab().projectbadges().update(project.id(), id(), payload));
     }
 

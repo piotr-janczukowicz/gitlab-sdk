@@ -17,7 +17,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBadge;
-import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectProjectBadgesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectbadges.GitLabProjectBadgesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -36,9 +36,9 @@ class BadgeTest {
         return new Badge(GitLabSdk.of(gitLab).project(ID), response);
     }
 
-    private GitLabProjectProjectBadgesUpdatePayload sentUpdate() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectBadgesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectBadgesUpdatePayload.class);
+    private GitLabProjectBadgesUpdatePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabProjectBadgesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectBadgesUpdatePayload.class);
         verify(gitLab.projectbadges()).update(eq(ID), eq(7L), payload.capture());
         return payload.getValue();
     }
@@ -71,12 +71,12 @@ class BadgeTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenNameIsSet() throws IOException {
-        when(gitLab.projectbadges().update(eq(ID), eq(7L), any(GitLabProjectProjectBadgesUpdatePayload.class)))
+        when(gitLab.projectbadges().update(eq(ID), eq(7L), any(GitLabProjectBadgesUpdatePayload.class)))
                 .thenReturn(namedBadge(7L, "renamed"));
 
         final Badge result = sut(badge(7L)).update().name("renamed").send();
 
-        final GitLabProjectProjectBadgesUpdatePayload payload = sentUpdate();
+        final GitLabProjectBadgesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.name()).isEqualTo("renamed");
             softly.assertThat(payload.linkUrl()).isNull();
@@ -87,7 +87,7 @@ class BadgeTest {
 
     @Test
     void send_shouldSendLinkAndImage_whenBothAreSet() throws IOException {
-        when(gitLab.projectbadges().update(eq(ID), eq(7L), any(GitLabProjectProjectBadgesUpdatePayload.class)))
+        when(gitLab.projectbadges().update(eq(ID), eq(7L), any(GitLabProjectBadgesUpdatePayload.class)))
                 .thenReturn(badge(7L));
 
         sut(badge(7L))
@@ -96,7 +96,7 @@ class BadgeTest {
                 .imageUrl("https://new.test/i.svg")
                 .send();
 
-        final GitLabProjectProjectBadgesUpdatePayload payload = sentUpdate();
+        final GitLabProjectBadgesUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.linkUrl()).isEqualTo("https://new.test/l");
             softly.assertThat(payload.imageUrl()).isEqualTo("https://new.test/i.svg");

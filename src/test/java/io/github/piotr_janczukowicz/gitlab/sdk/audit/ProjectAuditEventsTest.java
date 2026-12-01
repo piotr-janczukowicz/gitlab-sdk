@@ -18,7 +18,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListAuditEventsFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListAuditEventsFilter;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabForbiddenException;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabTierException;
@@ -72,15 +72,13 @@ class ProjectAuditEventsTest {
 
     @Test
     void all_shouldRequestKeysetById_whenListing() throws IOException {
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(5L), event(4L)));
 
         final List<AuditEvent> result = sut.all().toList();
 
-        final ArgumentCaptor<GitLabProjectProjectsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabProjectProjectsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabProjectListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabProjectListAuditEventsFilter.class);
         final ArgumentCaptor<GitLabPageRequest> request = ArgumentCaptor.forClass(GitLabPageRequest.class);
         verify(gitLab.projects().project(), times(1)).listAuditEvents(eq(ID), filter.capture(), request.capture());
         assertSoftly(softly -> {
@@ -98,9 +96,7 @@ class ProjectAuditEventsTest {
 
     @Test
     void all_shouldNeverUseOffsetOverloads_whenListing() throws IOException {
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(5L)));
 
         sut.all().toList();
@@ -109,14 +105,12 @@ class ProjectAuditEventsTest {
         verify(gitLab.projects().project(), never()).listAuditEvents(anyString());
         verify(gitLab.projects().project(), never()).listAuditEvents(anyString(), any(GitLabPageRequest.class));
         verify(gitLab.projects().project(), never())
-                .listAuditEvents(anyString(), any(GitLabProjectProjectsListAuditEventsFilter.class));
+                .listAuditEvents(anyString(), any(GitLabProjectListAuditEventsFilter.class));
     }
 
     @Test
     void all_shouldNotLoadSecondPage_whenLimitedToOne() throws IOException {
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(5L)));
 
         final List<AuditEvent> result = sut.all().limit(1).toList();
@@ -128,9 +122,7 @@ class ProjectAuditEventsTest {
     @Test
     void all_shouldLoadNextPage_whenFirstPageIsConsumed() throws IOException {
         final GitLabPage<GitLabAuditEvent> first = page(walk, event(5L));
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(first);
         when(walk.loadNext(first)).thenReturn(Optional.of(page(walk, event(4L))));
 
@@ -149,9 +141,7 @@ class ProjectAuditEventsTest {
             mapped.incrementAndGet();
             return event(id);
         }));
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(counting);
 
         final Stream<AuditEvent> result = sut.all();
@@ -162,15 +152,13 @@ class ProjectAuditEventsTest {
 
     @Test
     void createdBetween_shouldSendBounds_whenGiven() throws IOException {
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(5L)));
 
         final List<AuditEvent> result = sut.createdBetween(AFTER, BEFORE).toList();
 
-        final ArgumentCaptor<GitLabProjectProjectsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabProjectProjectsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabProjectListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabProjectListAuditEventsFilter.class);
         final ArgumentCaptor<GitLabPageRequest> request = ArgumentCaptor.forClass(GitLabPageRequest.class);
         verify(gitLab.projects().project(), times(1)).listAuditEvents(eq(ID), filter.capture(), request.capture());
         assertSoftly(softly -> {
@@ -186,16 +174,14 @@ class ProjectAuditEventsTest {
 
     @Test
     void createdBetween_shouldWidenToWholeSeconds_whenBoundsHaveFraction() throws IOException {
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(5L)));
 
         sut.createdBetween(Instant.parse("2026-11-13T00:00:00.123456789Z"), Instant.parse("2026-11-14T00:00:00.999Z"))
                 .toList();
 
-        final ArgumentCaptor<GitLabProjectProjectsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabProjectProjectsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabProjectListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabProjectListAuditEventsFilter.class);
         verify(gitLab.projects().project(), times(1)).listAuditEvents(eq(ID), filter.capture(), any());
         assertThat(filter.getValue().toQueryParameters())
                 .containsExactlyInAnyOrderEntriesOf(
@@ -204,30 +190,26 @@ class ProjectAuditEventsTest {
 
     @Test
     void createdBetween_shouldKeepLatestBound_whenBeforeIsInstantMax() throws IOException {
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(5L)));
 
         sut.createdBetween(AFTER, Instant.MAX).toList();
 
-        final ArgumentCaptor<GitLabProjectProjectsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabProjectProjectsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabProjectListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabProjectListAuditEventsFilter.class);
         verify(gitLab.projects().project(), times(1)).listAuditEvents(eq(ID), filter.capture(), any());
         assertThat(filter.getValue().createdBefore()).isEqualTo(Instant.MAX.truncatedTo(ChronoUnit.SECONDS));
     }
 
     @Test
     void createdBetween_shouldAcceptEqualBounds_whenOneInstant() throws IOException {
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk));
 
         sut.createdBetween(AFTER, AFTER).toList();
 
-        final ArgumentCaptor<GitLabProjectProjectsListAuditEventsFilter> filter =
-                ArgumentCaptor.forClass(GitLabProjectProjectsListAuditEventsFilter.class);
+        final ArgumentCaptor<GitLabProjectListAuditEventsFilter> filter =
+                ArgumentCaptor.forClass(GitLabProjectListAuditEventsFilter.class);
         verify(gitLab.projects().project(), times(1)).listAuditEvents(eq(ID), filter.capture(), any());
         assertSoftly(softly -> {
             softly.assertThat(filter.getValue().createdAfter()).isEqualTo(AFTER);
@@ -285,9 +267,7 @@ class ProjectAuditEventsTest {
     @Test
     void all_shouldPassForbiddenException_whenTierMissing() throws IOException {
         final GitLabForbiddenException forbidden = mock(GitLabForbiddenException.class);
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenThrow(forbidden);
 
         final Throwable thrown = catchThrowable(sut::all);
@@ -299,9 +279,7 @@ class ProjectAuditEventsTest {
     void all_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier =
                 new GitLabTierException("getApiV4ProjectsIdAuditEvents", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.projects()
-                        .project()
-                        .listAuditEvents(eq(ID), any(GitLabProjectProjectsListAuditEventsFilter.class), any()))
+        when(gitLab.projects().project().listAuditEvents(eq(ID), any(GitLabProjectListAuditEventsFilter.class), any()))
                 .thenThrow(tier);
 
         final Throwable thrown = catchThrowable(sut::all);

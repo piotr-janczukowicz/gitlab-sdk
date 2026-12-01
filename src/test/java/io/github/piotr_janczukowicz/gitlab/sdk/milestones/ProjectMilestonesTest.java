@@ -11,11 +11,11 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesListFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectProjectMilestonesListState;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListState;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -61,10 +61,9 @@ class ProjectMilestonesTest {
 
     @Test
     void milestones_shouldPassFilter_whenGiven() throws IOException {
-        final GitLabProjectProjectMilestonesListFilter filter =
-                GitLabProjectProjectMilestonesListFilterBuilder.builder()
-                        .state(GitLabProjectProjectMilestonesListState.CLOSED)
-                        .build();
+        final GitLabProjectMilestonesListFilter filter = GitLabProjectMilestonesListFilterBuilder.builder()
+                .state(GitLabProjectMilestonesListState.CLOSED)
+                .build();
         when(gitLab.projectmilestones().list(ID, filter).stream()).thenReturn(Stream.of(milestone(1, "a")));
 
         final List<Milestone> result = sut.milestones(filter).toList();
@@ -104,10 +103,9 @@ class ProjectMilestonesTest {
     @Test
     void createMilestone_shouldSendTitle_whenTitleGiven() throws IOException {
         final GitLabMilestone created = milestone(7, "v1");
-        final GitLabProjectProjectMilestonesCreatePayload payload =
-                GitLabProjectProjectMilestonesCreatePayloadBuilder.builder()
-                        .title("v1")
-                        .build();
+        final GitLabProjectMilestonesCreatePayload payload = GitLabProjectMilestonesCreatePayloadBuilder.builder()
+                .title("v1")
+                .build();
         when(gitLab.projectmilestones().create(ID, payload)).thenReturn(created);
 
         final Milestone result = sut.createMilestone("v1");
@@ -121,11 +119,10 @@ class ProjectMilestonesTest {
     @Test
     void createMilestone_shouldSendPayloadAsGiven_whenPayloadGiven() throws IOException {
         final GitLabMilestone created = milestone(7, "v1");
-        final GitLabProjectProjectMilestonesCreatePayload payload =
-                GitLabProjectProjectMilestonesCreatePayloadBuilder.builder()
-                        .title("v1")
-                        .dueDate("2026-12-31")
-                        .build();
+        final GitLabProjectMilestonesCreatePayload payload = GitLabProjectMilestonesCreatePayloadBuilder.builder()
+                .title("v1")
+                .dueDate("2026-12-31")
+                .build();
         when(gitLab.projectmilestones().create(ID, payload)).thenReturn(created);
 
         final Milestone result = sut.createMilestone(payload);
@@ -144,7 +141,7 @@ class ProjectMilestonesTest {
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> sut.createMilestone((String) null))
                     .isInstanceOf(NullPointerException.class);
-            softly.assertThatThrownBy(() -> sut.createMilestone((GitLabProjectProjectMilestonesCreatePayload) null))
+            softly.assertThatThrownBy(() -> sut.createMilestone((GitLabProjectMilestonesCreatePayload) null))
                     .isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab.projectmilestones());

@@ -1,13 +1,13 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.snippets;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsApi;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdateFile;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdateFileAction;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsApi;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileAction;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateVisibility;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -32,7 +32,7 @@ final class ProjectSnippetGateway {
         return api().get(id, snippetId);
     }
 
-    GitLabProjectSnippet create(final GitLabProjectProjectSnippetsCreatePayload payload) throws IOException {
+    GitLabProjectSnippet create(final GitLabProjectSnippetsCreatePayload payload) throws IOException {
         return api().create(id, payload);
     }
 
@@ -42,13 +42,13 @@ final class ProjectSnippetGateway {
         return api().update(
                         id,
                         snippetId,
-                        GitLabProjectProjectSnippetsUpdatePayloadBuilder.builder()
+                        GitLabProjectSnippetsUpdatePayloadBuilder.builder()
                                 .title(changes.title())
                                 .description(changes.description())
                                 .visibility(
                                         visibility == null
                                                 ? null
-                                                : GitLabProjectProjectSnippetsUpdateVisibility.of(visibility.value()))
+                                                : GitLabProjectSnippetsUpdateVisibility.of(visibility.value()))
                                 .files(
                                         files.isEmpty()
                                                 ? null
@@ -70,15 +70,15 @@ final class ProjectSnippetGateway {
         return api().getFilesRaw(id, snippetId, ref, filePath);
     }
 
-    private static GitLabProjectProjectSnippetsUpdateFile file(final SnippetValues.FileChange change) {
-        return new GitLabProjectProjectSnippetsUpdateFile(
-                GitLabProjectProjectSnippetsUpdateFileAction.of(change.action()),
+    private static GitLabProjectSnippetsUpdateFile file(final SnippetValues.FileChange change) {
+        return new GitLabProjectSnippetsUpdateFile(
+                GitLabProjectSnippetsUpdateFileAction.of(change.action()),
                 change.content(),
                 change.path(),
                 change.previousPath());
     }
 
-    private GitLabProjectProjectSnippetsApi api() {
+    private GitLabProjectSnippetsApi api() {
         return gitLab.projectsnippets();
     }
 }

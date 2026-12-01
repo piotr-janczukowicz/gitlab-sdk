@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.webhooks;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.util.Collection;
@@ -17,8 +17,7 @@ import java.util.Set;
 public final class GroupWebhookUpdate {
 
     private final GroupWebhook webhook;
-    private final GitLabGroupGroupWebhooksUpdatePayloadBuilder payload =
-            GitLabGroupGroupWebhooksUpdatePayloadBuilder.builder();
+    private final GitLabGroupWebhooksUpdatePayloadBuilder payload = GitLabGroupWebhooksUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

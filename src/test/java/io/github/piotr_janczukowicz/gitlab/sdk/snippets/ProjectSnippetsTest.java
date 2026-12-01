@@ -18,12 +18,12 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateFile;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateFileBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -114,18 +114,18 @@ class ProjectSnippetsTest {
 
     @Test
     void create_shouldSendFilesArray_whenSingleFile() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectSnippetsCreatePayload> sent =
-                ArgumentCaptor.forClass(GitLabProjectProjectSnippetsCreatePayload.class);
+        final ArgumentCaptor<GitLabProjectSnippetsCreatePayload> sent =
+                ArgumentCaptor.forClass(GitLabProjectSnippetsCreatePayload.class);
         when(gitLab.projectsnippets().create(eq(ID), sent.capture())).thenReturn(projectSnippet(3L));
 
         final Snippet result = sut.create("test", SnippetVisibility.PRIVATE, "dir/add.rb", CONTENT);
 
-        final GitLabProjectProjectSnippetsCreatePayload payload = sent.getValue();
+        final GitLabProjectSnippetsCreatePayload payload = sent.getValue();
         assertSoftly(softly -> {
             softly.assertThat(result.id()).isEqualTo(3L);
             softly.assertThat(payload.title()).isEqualTo("test");
             softly.assertThat(payload.files())
-                    .containsExactly(new GitLabProjectProjectSnippetsCreateFile("dir/add.rb", CONTENT));
+                    .containsExactly(new GitLabProjectSnippetsCreateFile("dir/add.rb", CONTENT));
             softly.assertThat(payload.content()).isNull();
             softly.assertThat(payload.fileName()).isNull();
             softly.assertThat(payload.description()).isNull();
@@ -135,8 +135,8 @@ class ProjectSnippetsTest {
 
     @Test
     void create_shouldSendVisibility_whenGiven() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectSnippetsCreatePayload> sent =
-                ArgumentCaptor.forClass(GitLabProjectProjectSnippetsCreatePayload.class);
+        final ArgumentCaptor<GitLabProjectSnippetsCreatePayload> sent =
+                ArgumentCaptor.forClass(GitLabProjectSnippetsCreatePayload.class);
         when(gitLab.projectsnippets().create(eq(ID), sent.capture())).thenReturn(projectSnippet(3L));
 
         for (final SnippetVisibility visibility : SnippetVisibility.values()) {
@@ -144,11 +144,11 @@ class ProjectSnippetsTest {
         }
 
         assertThat(sent.getAllValues())
-                .extracting(GitLabProjectProjectSnippetsCreatePayload::visibility)
+                .extracting(GitLabProjectSnippetsCreatePayload::visibility)
                 .containsExactly(
-                        GitLabProjectProjectSnippetsCreateVisibility.PRIVATE,
-                        GitLabProjectProjectSnippetsCreateVisibility.INTERNAL,
-                        GitLabProjectProjectSnippetsCreateVisibility.PUBLIC);
+                        GitLabProjectSnippetsCreateVisibility.PRIVATE,
+                        GitLabProjectSnippetsCreateVisibility.INTERNAL,
+                        GitLabProjectSnippetsCreateVisibility.PUBLIC);
     }
 
     @Test
@@ -168,20 +168,19 @@ class ProjectSnippetsTest {
 
     @Test
     void create_shouldPassPayloadThrough_whenPayloadGiven() throws IOException {
-        final GitLabProjectProjectSnippetsCreatePayload payload =
-                GitLabProjectProjectSnippetsCreatePayloadBuilder.builder()
-                        .title("two files")
-                        .visibility(GitLabProjectProjectSnippetsCreateVisibility.PRIVATE)
-                        .files(List.of(
-                                GitLabProjectProjectSnippetsCreateFileBuilder.builder()
-                                        .filePath("a.txt")
-                                        .content("a")
-                                        .build(),
-                                GitLabProjectProjectSnippetsCreateFileBuilder.builder()
-                                        .filePath("b.txt")
-                                        .content("b")
-                                        .build()))
-                        .build();
+        final GitLabProjectSnippetsCreatePayload payload = GitLabProjectSnippetsCreatePayloadBuilder.builder()
+                .title("two files")
+                .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
+                .files(List.of(
+                        GitLabProjectSnippetsCreateFileBuilder.builder()
+                                .filePath("a.txt")
+                                .content("a")
+                                .build(),
+                        GitLabProjectSnippetsCreateFileBuilder.builder()
+                                .filePath("b.txt")
+                                .content("b")
+                                .build()))
+                .build();
         when(gitLab.projectsnippets().create(ID, payload)).thenReturn(projectSnippet(4L));
 
         final Snippet result = sut.create(payload);

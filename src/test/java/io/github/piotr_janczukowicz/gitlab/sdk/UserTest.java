@@ -11,9 +11,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabUserProjectsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabUserProjectsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserAssociationsCount;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserProfile;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -99,8 +99,8 @@ class UserTest {
 
     @Test
     void projects_shouldListByUserIdAndLoadEach_whenListed() throws IOException {
-        final GitLabInstanceProjectsListFilter filter =
-                GitLabInstanceProjectsListFilterBuilder.builder().owned(true).build();
+        final GitLabUserProjectsListFilter filter =
+                GitLabUserProjectsListFilterBuilder.builder().owned(true).build();
         when(gitLab.projects().instance().list("7", filter).stream())
                 .thenReturn(Stream.of(
                         GitLabProjectWithAccessBuilder.builder().id(3L).build()));

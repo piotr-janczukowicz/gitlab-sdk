@@ -17,10 +17,10 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesDeleteFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesDeleteFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesGetFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesGetFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesDeleteFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesDeleteFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesGetFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesGetFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -127,7 +127,7 @@ class VariableTest {
                         .delete(
                                 any(String.class),
                                 any(String.class),
-                                any(GitLabProjectProjectLevelVariablesDeleteFilter.class)))
+                                any(GitLabProjectLevelVariablesDeleteFilter.class)))
                 .thenReturn(Optional.of(scoped("K", "v", "prod")));
 
         sut(scoped("K", "v", "prod")).delete();
@@ -136,7 +136,7 @@ class VariableTest {
                 .delete(
                         ID,
                         "K",
-                        GitLabProjectProjectLevelVariablesDeleteFilterBuilder.builder()
+                        GitLabProjectLevelVariablesDeleteFilterBuilder.builder()
                                 .filterEnvironmentScope("prod")
                                 .build());
     }
@@ -150,10 +150,9 @@ class VariableTest {
 
     @Test
     void refresh_shouldUseOwnScope_whenScopeIsSet() throws IOException {
-        final GitLabProjectProjectLevelVariablesGetFilter filter =
-                GitLabProjectProjectLevelVariablesGetFilterBuilder.builder()
-                        .filterEnvironmentScope("prod")
-                        .build();
+        final GitLabProjectLevelVariablesGetFilter filter = GitLabProjectLevelVariablesGetFilterBuilder.builder()
+                .filterEnvironmentScope("prod")
+                .build();
         when(gitLab.projectlevelvariables().get(ID, "K", filter)).thenReturn(Optional.of(scoped("K", "new", "prod")));
 
         final Variable refreshed = sut(scoped("K", "old", "prod")).refresh();
@@ -169,7 +168,7 @@ class VariableTest {
 
         assertThat(refreshed.value()).contains("new");
         verify(gitLab.projectlevelvariables(), never())
-                .get(any(String.class), any(String.class), any(GitLabProjectProjectLevelVariablesGetFilter.class));
+                .get(any(String.class), any(String.class), any(GitLabProjectLevelVariablesGetFilter.class));
     }
 
     @Test

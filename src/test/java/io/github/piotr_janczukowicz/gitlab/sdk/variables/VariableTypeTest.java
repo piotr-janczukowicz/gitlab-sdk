@@ -3,10 +3,10 @@ package io.github.piotr_janczukowicz.gitlab.sdk.variables;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesUpdateVariableType;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreateVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesUpdateVariableType;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesUpdateVariableType;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Arrays;
 import java.util.stream.Stream;
@@ -42,10 +42,10 @@ class VariableTypeTest {
     @Test
     void values_shouldExistInEveryCoreVariableTypeEnum_whenCoreEnumsAreChecked() {
         for (final VariableType type : VariableType.values()) {
-            assertThat(GitLabProjectProjectLevelVariablesUpdateVariableType.valueOf(type.name())
+            assertThat(GitLabProjectLevelVariablesUpdateVariableType.valueOf(type.name())
                             .value())
                     .isEqualTo(type.value());
-            assertThat(GitLabGroupGroupLevelVariablesUpdateVariableType.valueOf(type.name())
+            assertThat(GitLabGroupLevelVariablesUpdateVariableType.valueOf(type.name())
                             .value())
                     .isEqualTo(type.value());
             assertThat(GitLabProjectPipelineSchedulesCreateVariableType.valueOf(type.name())
@@ -62,10 +62,10 @@ class VariableTypeTest {
         final String[] names =
                 Arrays.stream(VariableType.values()).map(Enum::name).toArray(String[]::new);
 
-        assertThat(Stream.of(GitLabProjectProjectLevelVariablesUpdateVariableType.values())
+        assertThat(Stream.of(GitLabProjectLevelVariablesUpdateVariableType.values())
                         .map(Enum::name))
                 .containsExactlyInAnyOrder(names);
-        assertThat(Stream.of(GitLabGroupGroupLevelVariablesUpdateVariableType.values())
+        assertThat(Stream.of(GitLabGroupLevelVariablesUpdateVariableType.values())
                         .map(Enum::name))
                 .containsExactlyInAnyOrder(names);
         assertThat(Stream.of(GitLabProjectPipelineSchedulesCreateVariableType.values())

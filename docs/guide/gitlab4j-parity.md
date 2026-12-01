@@ -106,7 +106,7 @@ offered.
 | 5 | no file metadata call: `head` and `headBlame` return only a boolean | `RepositoryFile.info()` not offered |
 | 6 | `createCommits` takes only a multipart body; no typed JSON payload with `actions` (a conditional need: only if GitLab rejects the multipart form) | `newCommit` sends form fields, unit-tested and not verified live |
 | 7 | `GET /projects/{id}/starrers` is decoded as bare users, but GitLab documents `starred_since` and a nested `user` | `Project.stars()` not offered |
-| 8 | every template answer is typed as the license record | works (`name` and `content` are filled); a dedicated record would be cleaner |
+| 8 | nothing: the core types every template answer as `GitLabTemplate` (`name`, `content`) | `Project.template` returns it |
 | 9 | deleting an email and a GPG key returns nothing and does not map 404, unlike an SSH key | a gone email or GPG key fails with the core's exception on `delete()` |
 | 10 | `star` and `unstar` can answer 304 per the description; how the client treats an empty 304 body is unchecked | `star()` and `unstar()` unverified for an already starred project |
 | 11 | the access token response enums lack `PLANNER` and `SECURITY_MANAGER`, though the create enums have them | `createAccessToken` refuses those two roles; listing such a token may fail to decode |

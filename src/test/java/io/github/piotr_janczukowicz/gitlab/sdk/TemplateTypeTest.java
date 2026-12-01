@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectProjectTemplatesGetType;
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectProjectTemplatesListType;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesGetType;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesListType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Arrays;
 import org.junit.jupiter.api.Test;
@@ -27,8 +27,8 @@ class TemplateTypeTest {
 
     @Test
     void values_shouldCoverEveryCoreListType_whenCoreEnumIsListed() {
-        final String[] core = Arrays.stream(GitLabProjectProjectTemplatesListType.values())
-                .map(GitLabProjectProjectTemplatesListType::value)
+        final String[] core = Arrays.stream(GitLabProjectTemplatesListType.values())
+                .map(GitLabProjectTemplatesListType::value)
                 .toArray(String[]::new);
 
         final String[] sdk =
@@ -39,8 +39,8 @@ class TemplateTypeTest {
 
     @Test
     void values_shouldCoverEveryCoreGetType_whenCoreEnumIsListed() {
-        final String[] core = Arrays.stream(GitLabProjectProjectTemplatesGetType.values())
-                .map(GitLabProjectProjectTemplatesGetType::value)
+        final String[] core = Arrays.stream(GitLabProjectTemplatesGetType.values())
+                .map(GitLabProjectTemplatesGetType::value)
                 .toArray(String[]::new);
 
         final String[] sdk =

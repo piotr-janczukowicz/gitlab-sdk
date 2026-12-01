@@ -18,12 +18,12 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisCreateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisUpdateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabForbiddenException;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabTierException;
@@ -118,10 +118,10 @@ class GroupWikiTest {
 
     @Test
     void create_shouldSendTitleContentAndFormat_whenCalled() throws IOException {
-        final GitLabGroupGroupWikisCreatePayload expected = GitLabGroupGroupWikisCreatePayloadBuilder.builder()
+        final GitLabGroupWikisCreatePayload expected = GitLabGroupWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content(CONTENT)
-                .format(GitLabGroupGroupWikisCreateFormat.ORG)
+                .format(GitLabGroupWikisCreateFormat.ORG)
                 .build();
         when(gitLab.groupwikis().create(ID, expected)).thenReturn(page("Guide"));
 
@@ -133,7 +133,7 @@ class GroupWikiTest {
 
     @Test
     void create_shouldOmitFormat_whenNotGiven() throws IOException {
-        final GitLabGroupGroupWikisCreatePayload expected = GitLabGroupGroupWikisCreatePayloadBuilder.builder()
+        final GitLabGroupWikisCreatePayload expected = GitLabGroupWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content(CONTENT)
                 .build();
@@ -146,7 +146,7 @@ class GroupWikiTest {
 
     @Test
     void update_shouldSendOnlySetFields_whenSomeAreSet() throws IOException {
-        final GitLabGroupGroupWikisUpdatePayload expected = GitLabGroupGroupWikisUpdatePayloadBuilder.builder()
+        final GitLabGroupWikisUpdatePayload expected = GitLabGroupWikisUpdatePayloadBuilder.builder()
                 .title("dir/renamed")
                 .build();
         when(gitLab.groupwikis().update(ID, "dir/page", expected)).thenReturn(page("dir/renamed"));
@@ -162,9 +162,9 @@ class GroupWikiTest {
 
     @Test
     void update_shouldSendFormat_whenSet() throws IOException {
-        final GitLabGroupGroupWikisUpdatePayload expected = GitLabGroupGroupWikisUpdatePayloadBuilder.builder()
+        final GitLabGroupWikisUpdatePayload expected = GitLabGroupWikisUpdatePayloadBuilder.builder()
                 .content("* Org")
-                .format(GitLabGroupGroupWikisUpdateFormat.ORG)
+                .format(GitLabGroupWikisUpdateFormat.ORG)
                 .build();
         when(gitLab.groupwikis().update(ID, "home", expected)).thenReturn(page("home"));
 

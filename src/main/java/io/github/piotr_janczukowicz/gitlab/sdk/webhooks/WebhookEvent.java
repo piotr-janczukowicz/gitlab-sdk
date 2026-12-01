@@ -3,12 +3,12 @@ package io.github.piotr_janczukowicz.gitlab.sdk.webhooks;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreateTestTrigger;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupHook;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreateTestTrigger;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectHook;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksCreateTestTrigger;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreateTestTrigger;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksUpdatePayloadBuilder;
 import java.util.Collection;
 import java.util.EnumSet;
 import java.util.Set;
@@ -44,12 +44,12 @@ public enum WebhookEvent {
         this.trigger = trigger;
     }
 
-    GitLabProjectProjectWebhooksCreateTestTrigger projectTrigger() {
-        return GitLabProjectProjectWebhooksCreateTestTrigger.of(trigger);
+    GitLabProjectWebhooksCreateTestTrigger projectTrigger() {
+        return GitLabProjectWebhooksCreateTestTrigger.of(trigger);
     }
 
-    GitLabGroupGroupWebhooksCreateTestTrigger groupTrigger() {
-        return GitLabGroupGroupWebhooksCreateTestTrigger.of(trigger);
+    GitLabGroupWebhooksCreateTestTrigger groupTrigger() {
+        return GitLabGroupWebhooksCreateTestTrigger.of(trigger);
     }
 
     boolean isOn(final GitLabProjectHook hook) {
@@ -82,7 +82,7 @@ public enum WebhookEvent {
                 });
     }
 
-    void set(final GitLabProjectProjectWebhooksUpdatePayloadBuilder payload, final boolean on) {
+    void set(final GitLabProjectWebhooksUpdatePayloadBuilder payload, final boolean on) {
         switch (this) {
             case PUSH -> payload.pushEvents(on);
             case TAG_PUSH -> payload.tagPushEvents(on);
@@ -96,7 +96,7 @@ public enum WebhookEvent {
         }
     }
 
-    void set(final GitLabGroupGroupWebhooksUpdatePayloadBuilder payload, final boolean on) {
+    void set(final GitLabGroupWebhooksUpdatePayloadBuilder payload, final boolean on) {
         switch (this) {
             case PUSH -> payload.pushEvents(on);
             case TAG_PUSH -> payload.tagPushEvents(on);

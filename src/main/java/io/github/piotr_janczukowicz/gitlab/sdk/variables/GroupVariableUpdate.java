@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.variables;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesUpdateVariableType;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -18,8 +18,8 @@ import java.io.IOException;
 public final class GroupVariableUpdate {
 
     private final GroupVariable variable;
-    private final GitLabGroupGroupLevelVariablesUpdatePayloadBuilder payload =
-            GitLabGroupGroupLevelVariablesUpdatePayloadBuilder.builder();
+    private final GitLabGroupLevelVariablesUpdatePayloadBuilder payload =
+            GitLabGroupLevelVariablesUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**
@@ -86,7 +86,7 @@ public final class GroupVariableUpdate {
      * @throws NullPointerException if {@code type} is {@code null}
      */
     public GroupVariableUpdate type(final VariableType type) {
-        payload.variableType(GitLabGroupGroupLevelVariablesUpdateVariableType.valueOf(
+        payload.variableType(GitLabGroupLevelVariablesUpdateVariableType.valueOf(
                 requireNonNull(type, "type").name()));
         return changed();
     }

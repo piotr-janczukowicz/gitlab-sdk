@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.approvals;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupApprovalRule;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsUpdateApprovalRulePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -123,7 +123,7 @@ public final class GroupApprovalRule {
         return response;
     }
 
-    GroupApprovalRule apply(final GitLabGroupGroupsUpdateApprovalRulePayload payload) throws IOException {
+    GroupApprovalRule apply(final GitLabGroupUpdateApprovalRulePayload payload) throws IOException {
         return new GroupApprovalRule(
                 group, Internals.gitLab(group).groups().updateApprovalRule(group.id(), id(), payload));
     }

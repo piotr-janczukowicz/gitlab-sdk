@@ -13,7 +13,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsTransferPayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectTransferPayload;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetailsBuilder;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -39,8 +39,8 @@ class ProjectSharingTest {
 
         final Project moved = sut.transfer("other-group");
 
-        final ArgumentCaptor<GitLabProjectProjectsTransferPayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectsTransferPayload.class);
+        final ArgumentCaptor<GitLabProjectTransferPayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectTransferPayload.class);
         verify(gitLab.projects().project()).transfer(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().namespace()).isEqualTo("other-group");

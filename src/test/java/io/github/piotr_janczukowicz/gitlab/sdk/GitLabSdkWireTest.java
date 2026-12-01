@@ -3,11 +3,11 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabInstanceIssuesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabInstanceMergeRequestsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabUserProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersListFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -37,21 +37,18 @@ class GitLabSdkWireTest {
                         "/merge_requests",
                         sdk -> sdk.mergeRequests(GitLabInstanceMergeRequestsListFilter.empty())),
                 get("GitLabSdk.projects()", "/projects", sdk -> sdk.projects()),
-                get(
-                        "GitLabSdk.projects(filter)",
-                        "/projects",
-                        sdk -> sdk.projects(GitLabProjectProjectsListFilter.empty())),
+                get("GitLabSdk.projects(filter)", "/projects", sdk -> sdk.projects(GitLabProjectListFilter.empty())),
                 get(
                         "User.projects(filter)",
                         "/users/9/projects",
                         sdk -> new User(sdk, ProjectsFixtures.profile(9L, "tanuki"))
-                                .projects(GitLabInstanceProjectsListFilter.empty())),
+                                .projects(GitLabUserProjectsListFilter.empty())),
                 get(
                         "User.starredProjects()",
                         "/users/9/starred_projects",
                         sdk -> new User(sdk, ProjectsFixtures.profile(9L, "tanuki")).starredProjects()),
                 get("GitLabSdk.groups()", "/groups", sdk -> sdk.groups()),
-                get("GitLabSdk.groups(filter)", "/groups", sdk -> sdk.groups(GitLabGroupGroupsListFilter.empty())),
+                get("GitLabSdk.groups(filter)", "/groups", sdk -> sdk.groups(GitLabGroupListFilter.empty())),
                 get("GitLabSdk.users()", "/users", sdk -> sdk.users()),
                 get("GitLabSdk.users(filter)", "/users", sdk -> sdk.users(GitLabUsersListFilter.empty())),
                 get("GitLabSdk.userByUsername(username)", "/users", sdk -> sdk.userByUsername("jane")),

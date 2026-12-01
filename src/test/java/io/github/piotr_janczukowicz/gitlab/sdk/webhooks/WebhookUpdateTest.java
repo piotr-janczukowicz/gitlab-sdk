@@ -21,8 +21,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -46,28 +46,27 @@ class WebhookUpdateTest {
     private final Webhook projectHook = new Webhook(sdk.project(PROJECT_ID), hook(7L, URL));
     private final GroupWebhook groupHook = new GroupWebhook(sdk.group(GROUP_ID), groupHook(7L, URL));
 
-    private GitLabProjectProjectWebhooksUpdatePayload projectPayload() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectWebhooksUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectWebhooksUpdatePayload.class);
+    private GitLabProjectWebhooksUpdatePayload projectPayload() throws IOException {
+        final ArgumentCaptor<GitLabProjectWebhooksUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectWebhooksUpdatePayload.class);
         verify(gitLab.projectwebhooks()).update(eq(PROJECT_ID), eq(7L), payload.capture());
         return payload.getValue();
     }
 
-    private GitLabGroupGroupWebhooksUpdatePayload groupPayload() throws IOException {
-        final ArgumentCaptor<GitLabGroupGroupWebhooksUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupWebhooksUpdatePayload.class);
+    private GitLabGroupWebhooksUpdatePayload groupPayload() throws IOException {
+        final ArgumentCaptor<GitLabGroupWebhooksUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupWebhooksUpdatePayload.class);
         verify(gitLab.groupwebhooks()).update(eq(GROUP_ID), eq(7L), payload.capture());
         return payload.getValue();
     }
 
     private void stubProjectUpdate() throws IOException {
-        when(gitLab.projectwebhooks()
-                        .update(eq(PROJECT_ID), eq(7L), any(GitLabProjectProjectWebhooksUpdatePayload.class)))
+        when(gitLab.projectwebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
                 .thenReturn(hook(7L, URL));
     }
 
     private void stubGroupUpdate() throws IOException {
-        when(gitLab.groupwebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupGroupWebhooksUpdatePayload.class)))
+        when(gitLab.groupwebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupWebhooksUpdatePayload.class)))
                 .thenReturn(groupHook(7L, URL));
     }
 
@@ -83,14 +82,13 @@ class WebhookUpdateTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenUrlAndNameAreSet() throws IOException {
-        when(gitLab.projectwebhooks()
-                        .update(eq(PROJECT_ID), eq(7L), any(GitLabProjectProjectWebhooksUpdatePayload.class)))
+        when(gitLab.projectwebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
                 .thenReturn(hookNamed(7L, "https://new.example", "ci"));
 
         final Webhook result =
                 projectHook.update().url("https://new.example").name("ci").send();
 
-        final GitLabProjectProjectWebhooksUpdatePayload payload = projectPayload();
+        final GitLabProjectWebhooksUpdatePayload payload = projectPayload();
         assertSoftly(softly -> {
             softly.assertThat(payload.url()).isEqualTo("https://new.example");
             softly.assertThat(payload.name()).isEqualTo("ci");
@@ -105,8 +103,7 @@ class WebhookUpdateTest {
 
     @Test
     void send_shouldSendDescriptionTokenAndSslFlag_whenSet() throws IOException {
-        when(gitLab.projectwebhooks()
-                        .update(eq(PROJECT_ID), eq(7L), any(GitLabProjectProjectWebhooksUpdatePayload.class)))
+        when(gitLab.projectwebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
                 .thenReturn(hook(7L, URL));
 
         projectHook
@@ -116,7 +113,7 @@ class WebhookUpdateTest {
                 .enableSslVerification(false)
                 .send();
 
-        final GitLabProjectProjectWebhooksUpdatePayload payload = projectPayload();
+        final GitLabProjectWebhooksUpdatePayload payload = projectPayload();
         assertSoftly(softly -> {
             softly.assertThat(payload.description()).isEqualTo("d");
             softly.assertThat(payload.token()).isEqualTo("s3cret");
@@ -341,7 +338,7 @@ class WebhookUpdateTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenGroupWebhookFieldsAreSet() throws IOException {
-        when(gitLab.groupwebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupGroupWebhooksUpdatePayload.class)))
+        when(gitLab.groupwebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupWebhooksUpdatePayload.class)))
                 .thenReturn(groupHookNamed(7L, "https://new.example", "ci"));
 
         final GroupWebhook result = groupHook
@@ -353,7 +350,7 @@ class WebhookUpdateTest {
                 .enableSslVerification(true)
                 .send();
 
-        final GitLabGroupGroupWebhooksUpdatePayload payload = groupPayload();
+        final GitLabGroupWebhooksUpdatePayload payload = groupPayload();
         assertSoftly(softly -> {
             softly.assertThat(payload.url()).isEqualTo("https://new.example");
             softly.assertThat(payload.name()).isEqualTo("ci");

@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.badges;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -14,8 +14,7 @@ import java.io.IOException;
 public final class GroupBadgeUpdate {
 
     private final GroupBadge badge;
-    private final GitLabGroupGroupBadgesUpdatePayloadBuilder payload =
-            GitLabGroupGroupBadgesUpdatePayloadBuilder.builder();
+    private final GitLabGroupBadgesUpdatePayloadBuilder payload = GitLabGroupBadgesUpdatePayloadBuilder.builder();
     private final UpdateState state = new UpdateState();
 
     /**

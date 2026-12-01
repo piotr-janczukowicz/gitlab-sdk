@@ -4,11 +4,11 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBasic;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisApi;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisCreateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisUpdateFormat;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupGroupWikisUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisApi;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import java.io.IOException;
 import java.util.List;
@@ -41,10 +41,10 @@ final class GroupWikiGateway implements WikiGateway {
             throws IOException {
         return api().create(
                         id,
-                        GitLabGroupGroupWikisCreatePayloadBuilder.builder()
+                        GitLabGroupWikisCreatePayloadBuilder.builder()
                                 .title(title)
                                 .content(content)
-                                .format(format == null ? null : GitLabGroupGroupWikisCreateFormat.of(format.value()))
+                                .format(format == null ? null : GitLabGroupWikisCreateFormat.of(format.value()))
                                 .build());
     }
 
@@ -54,10 +54,10 @@ final class GroupWikiGateway implements WikiGateway {
         return api().update(
                         id,
                         slug,
-                        GitLabGroupGroupWikisUpdatePayloadBuilder.builder()
+                        GitLabGroupWikisUpdatePayloadBuilder.builder()
                                 .title(changes.title())
                                 .content(changes.content())
-                                .format(format == null ? null : GitLabGroupGroupWikisUpdateFormat.of(format.value()))
+                                .format(format == null ? null : GitLabGroupWikisUpdateFormat.of(format.value()))
                                 .build());
     }
 
@@ -71,7 +71,7 @@ final class GroupWikiGateway implements WikiGateway {
         return api().createAttachment(id, form);
     }
 
-    private GitLabGroupGroupWikisApi api() {
+    private GitLabGroupWikisApi api() {
         return gitLab.groupwikis();
     }
 }

@@ -13,7 +13,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectHook;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksCreateTestTrigger;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -89,8 +89,7 @@ class WebhookTest {
                 .createTest(
                         ID,
                         7L,
-                        GitLabProjectProjectWebhooksCreateTestTrigger.of(
-                                event.name().toLowerCase(Locale.ROOT) + "_events"));
+                        GitLabProjectWebhooksCreateTestTrigger.of(event.name().toLowerCase(Locale.ROOT) + "_events"));
     }
 
     @Test

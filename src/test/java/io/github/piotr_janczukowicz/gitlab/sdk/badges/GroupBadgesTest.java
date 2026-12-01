@@ -19,8 +19,8 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetailsBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupGroupBadgesGetRenderFilter;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesGetRenderFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -39,9 +39,9 @@ class GroupBadgesTest {
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Group group = GitLabSdk.of(gitLab).group(ID);
 
-    private GitLabGroupGroupBadgesCreatePayload sentCreate() throws IOException {
-        final ArgumentCaptor<GitLabGroupGroupBadgesCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupGroupBadgesCreatePayload.class);
+    private GitLabGroupBadgesCreatePayload sentCreate() throws IOException {
+        final ArgumentCaptor<GitLabGroupBadgesCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabGroupBadgesCreatePayload.class);
         verify(gitLab.groupbadges()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
@@ -81,12 +81,12 @@ class GroupBadgesTest {
 
     @Test
     void createBadge_shouldSendLinkAndImageOnly_whenNoNameIsGiven() throws IOException {
-        when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupGroupBadgesCreatePayload.class)))
+        when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupBadgesCreatePayload.class)))
                 .thenReturn(badge(5L));
 
         final GroupBadge result = group.createBadge(LINK, IMAGE);
 
-        final GitLabGroupGroupBadgesCreatePayload payload = sentCreate();
+        final GitLabGroupBadgesCreatePayload payload = sentCreate();
         assertSoftly(softly -> {
             softly.assertThat(payload.linkUrl()).isEqualTo(LINK);
             softly.assertThat(payload.imageUrl()).isEqualTo(IMAGE);
@@ -97,7 +97,7 @@ class GroupBadgesTest {
 
     @Test
     void createBadge_shouldSendName_whenNameIsGiven() throws IOException {
-        when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupGroupBadgesCreatePayload.class)))
+        when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupBadgesCreatePayload.class)))
                 .thenReturn(namedBadge(5L, "ci"));
 
         group.createBadge(LINK, IMAGE, "ci");
@@ -136,7 +136,7 @@ class GroupBadgesTest {
         final GitLabBasicBadgeDetails rendered = GitLabBasicBadgeDetailsBuilder.builder()
                 .renderedLinkUrl("https://example.test/rendered")
                 .build();
-        when(gitLab.groupbadges().getRender(ID, GitLabGroupGroupBadgesGetRenderFilter.of(LINK, IMAGE)))
+        when(gitLab.groupbadges().getRender(ID, GitLabGroupBadgesGetRenderFilter.of(LINK, IMAGE)))
                 .thenReturn(rendered);
 
         assertThat(group.previewBadge(LINK, IMAGE)).isSameAs(rendered);

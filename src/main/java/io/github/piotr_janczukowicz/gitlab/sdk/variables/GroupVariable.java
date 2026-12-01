@@ -5,7 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupGroupLevelVariablesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -178,7 +178,7 @@ public final class GroupVariable {
         return response;
     }
 
-    GroupVariable apply(final GitLabGroupGroupLevelVariablesUpdatePayload payload) throws IOException {
+    GroupVariable apply(final GitLabGroupLevelVariablesUpdatePayload payload) throws IOException {
         return new GroupVariable(group, gitLab().grouplevelvariables().update(group.id(), key(), payload));
     }
 

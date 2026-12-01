@@ -15,8 +15,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesUpdateVariableType;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -33,9 +33,9 @@ class VariableUpdateTest {
     private final Variable scopedVariable = new Variable(sdk.project(ID), scoped("K", "v", "prod"));
     private final Variable plainVariable = new Variable(sdk.project(ID), variable("K", "v"));
 
-    private GitLabProjectProjectLevelVariablesUpdatePayload payload() throws IOException {
-        final ArgumentCaptor<GitLabProjectProjectLevelVariablesUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabProjectProjectLevelVariablesUpdatePayload.class);
+    private GitLabProjectLevelVariablesUpdatePayload payload() throws IOException {
+        final ArgumentCaptor<GitLabProjectLevelVariablesUpdatePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectLevelVariablesUpdatePayload.class);
         verify(gitLab.projectlevelvariables()).update(eq(ID), eq("K"), payload.capture());
         return payload.getValue();
     }
@@ -43,7 +43,7 @@ class VariableUpdateTest {
     private void stubUpdate(final io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable answer)
             throws IOException {
         when(gitLab.projectlevelvariables()
-                        .update(eq(ID), eq("K"), any(GitLabProjectProjectLevelVariablesUpdatePayload.class)))
+                        .update(eq(ID), eq("K"), any(GitLabProjectLevelVariablesUpdatePayload.class)))
                 .thenReturn(answer);
     }
 
@@ -65,7 +65,7 @@ class VariableUpdateTest {
 
         final Variable result = plainVariable.update().value("n").send();
 
-        final GitLabProjectProjectLevelVariablesUpdatePayload sent = payload();
+        final GitLabProjectLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.value()).isEqualTo("n");
             softly.assertThat(sent.protectedValue()).isNull();
@@ -86,7 +86,7 @@ class VariableUpdateTest {
         final Variable result =
                 scopedVariable.update().environmentScope("staging").send();
 
-        final GitLabProjectProjectLevelVariablesUpdatePayload sent = payload();
+        final GitLabProjectLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.filter().environmentScope()).isEqualTo("prod");
             softly.assertThat(sent.environmentScope()).isEqualTo("staging");
@@ -110,7 +110,7 @@ class VariableUpdateTest {
 
         scopedVariable.update().value("n").send();
 
-        final GitLabProjectProjectLevelVariablesUpdatePayload sent = payload();
+        final GitLabProjectLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.filter().environmentScope()).isEqualTo("prod");
             softly.assertThat(sent.environmentScope()).isNull();
@@ -131,12 +131,12 @@ class VariableUpdateTest {
                 .description("d")
                 .send();
 
-        final GitLabProjectProjectLevelVariablesUpdatePayload sent = payload();
+        final GitLabProjectLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.protectedValue()).isTrue();
             softly.assertThat(sent.masked()).isTrue();
             softly.assertThat(sent.raw()).isTrue();
-            softly.assertThat(sent.variableType()).isEqualTo(GitLabProjectProjectLevelVariablesUpdateVariableType.FILE);
+            softly.assertThat(sent.variableType()).isEqualTo(GitLabProjectLevelVariablesUpdateVariableType.FILE);
             softly.assertThat(sent.description()).isEqualTo("d");
         });
     }

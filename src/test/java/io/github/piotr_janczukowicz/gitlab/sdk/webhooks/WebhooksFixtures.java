@@ -1,11 +1,11 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.webhooks;
 
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupHook;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupHookBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectHook;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectHookBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectProjectWebhooksUpdatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksUpdatePayload;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.Map;
@@ -69,7 +69,7 @@ final class WebhooksFixtures {
     }
 
     /** The events a project payload turns on. */
-    static Set<WebhookEvent> sent(final GitLabProjectProjectWebhooksUpdatePayload payload) {
+    static Set<WebhookEvent> sent(final GitLabProjectWebhooksUpdatePayload payload) {
         final Set<WebhookEvent> events = EnumSet.noneOf(WebhookEvent.class);
         add(events, WebhookEvent.PUSH, payload.pushEvents());
         add(events, WebhookEvent.TAG_PUSH, payload.tagPushEvents());
@@ -84,7 +84,7 @@ final class WebhooksFixtures {
     }
 
     /** The events a group payload turns on. */
-    static Set<WebhookEvent> sent(final GitLabGroupGroupWebhooksUpdatePayload payload) {
+    static Set<WebhookEvent> sent(final GitLabGroupWebhooksUpdatePayload payload) {
         final Set<WebhookEvent> events = EnumSet.noneOf(WebhookEvent.class);
         add(events, WebhookEvent.PUSH, payload.pushEvents());
         add(events, WebhookEvent.TAG_PUSH, payload.tagPushEvents());
@@ -99,7 +99,7 @@ final class WebhooksFixtures {
     }
 
     /** The event flags a project payload sends, {@code true} or {@code false}; a flag it leaves out has no entry. */
-    static Map<WebhookEvent, Boolean> flags(final GitLabProjectProjectWebhooksUpdatePayload payload) {
+    static Map<WebhookEvent, Boolean> flags(final GitLabProjectWebhooksUpdatePayload payload) {
         final Map<WebhookEvent, Boolean> flags = new EnumMap<>(WebhookEvent.class);
         put(flags, WebhookEvent.PUSH, payload.pushEvents());
         put(flags, WebhookEvent.TAG_PUSH, payload.tagPushEvents());
@@ -114,7 +114,7 @@ final class WebhooksFixtures {
     }
 
     /** The event flags a group payload sends, {@code true} or {@code false}; a flag it leaves out has no entry. */
-    static Map<WebhookEvent, Boolean> flags(final GitLabGroupGroupWebhooksUpdatePayload payload) {
+    static Map<WebhookEvent, Boolean> flags(final GitLabGroupWebhooksUpdatePayload payload) {
         final Map<WebhookEvent, Boolean> flags = new EnumMap<>(WebhookEvent.class);
         put(flags, WebhookEvent.PUSH, payload.pushEvents());
         put(flags, WebhookEvent.TAG_PUSH, payload.tagPushEvents());

@@ -12,8 +12,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupHook;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -80,8 +80,7 @@ class GroupWebhookTest {
                 .createTest(
                         ID,
                         7L,
-                        GitLabGroupGroupWebhooksCreateTestTrigger.of(
-                                event.name().toLowerCase(Locale.ROOT) + "_events"));
+                        GitLabGroupWebhooksCreateTestTrigger.of(event.name().toLowerCase(Locale.ROOT) + "_events"));
     }
 
     @Test

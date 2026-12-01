@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectProjectLevelVariablesCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.variables.GroupVariable;
@@ -57,7 +57,7 @@ class VariablesSmokeIT {
                     final Optional<Variable> inNewScope = project.variable(key, scope);
                     // the same key again, now in the default scope that the first variable has just left
                     final Variable second =
-                            project.createVariable(GitLabProjectProjectLevelVariablesCreatePayloadBuilder.builder()
+                            project.createVariable(GitLabProjectLevelVariablesCreatePayloadBuilder.builder()
                                     .key(key)
                                     .value(other)
                                     .environmentScope(DEFAULT_SCOPE)

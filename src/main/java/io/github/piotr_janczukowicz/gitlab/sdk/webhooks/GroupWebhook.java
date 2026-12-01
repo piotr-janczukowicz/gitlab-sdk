@@ -4,8 +4,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupGroupWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupHook;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -133,7 +133,7 @@ public final class GroupWebhook {
         return response;
     }
 
-    GroupWebhook apply(final GitLabGroupGroupWebhooksUpdatePayload payload) throws IOException {
+    GroupWebhook apply(final GitLabGroupWebhooksUpdatePayload payload) throws IOException {
         return new GroupWebhook(group, gitLab().groupwebhooks().update(group.id(), id(), payload));
     }
 

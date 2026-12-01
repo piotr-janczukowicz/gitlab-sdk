@@ -3,9 +3,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateFile;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectProjectSnippetsCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.PersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.PersonalSnippets;
@@ -49,12 +49,12 @@ class SnippetsSmokeIT {
         SmokeSkips.probe(
                 "the snippets of the sandbox", () -> snippets.all().limit(5).toList());
         final String title = "smoke-" + ENV.runId();
-        final Snippet created = snippets.create(GitLabProjectProjectSnippetsCreatePayloadBuilder.builder()
+        final Snippet created = snippets.create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                 .title(title)
-                .visibility(GitLabProjectProjectSnippetsCreateVisibility.PRIVATE)
+                .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
                 .files(List.of(
-                        new GitLabProjectProjectSnippetsCreateFile("first.txt", FIRST),
-                        new GitLabProjectProjectSnippetsCreateFile("dir/second.rb", SECOND)))
+                        new GitLabProjectSnippetsCreateFile("first.txt", FIRST),
+                        new GitLabProjectSnippetsCreateFile("dir/second.rb", SECOND)))
                 .build());
         SmokeCleanup.run(
                 () -> {
