@@ -13,7 +13,10 @@ concurrency:
 
 jobs:
   verify:
-    uses: piotr-janczukowicz/common-parent/.github/workflows/reusable-main.yml@c9f1a5381f07b58dbcefe999d7edb8a9e936fe2b # v16
+    permissions:
+      contents: read
+      security-events: write
+    uses: piotr-janczukowicz/common-parent/.github/workflows/reusable-main.yml@fed50ba5192dce79a5862e856be3d5463980a505 # v18
     with:
       coverage-report: target/site/jacoco/jacoco.xml
     secrets: inherit
