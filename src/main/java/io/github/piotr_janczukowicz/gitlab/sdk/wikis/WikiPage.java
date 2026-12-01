@@ -92,8 +92,8 @@ public final class WikiPage {
      * Returns the front matter of the page: the metadata block at its top, as GitLab parsed it. Nested objects are maps
      * and arrays are lists; a key with a JSON {@code null} keeps a {@code null} value.
      *
-     * @return the front matter of the response, unmodifiable at every depth when the response was decoded by the SDK;
-     *     empty when GitLab sent none
+     * @return the front matter of the response, unmodifiable at every depth when the response was decoded by the GitLab
+     *     client; empty when GitLab sent none
      */
     public Map<String, Object> frontMatter() {
         return orEmpty(response.frontMatter());

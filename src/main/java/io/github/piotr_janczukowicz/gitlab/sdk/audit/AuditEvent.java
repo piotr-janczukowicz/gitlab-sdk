@@ -83,8 +83,8 @@ public final class AuditEvent {
      * {@code target_details}. Their keys and value types differ between events (a {@code target_id} can be a number or
      * a text), so they are passed on as GitLab sent them.
      *
-     * @return the details of the response, unmodifiable at every depth when the response was decoded by the SDK; empty
-     *     when GitLab sent none
+     * @return the details of the response, unmodifiable at every depth when the response was decoded by the GitLab
+     *     client; empty when GitLab sent none
      */
     public Map<String, Object> details() {
         return orEmpty(response.details());
