@@ -44,7 +44,7 @@ public final class ApprovalState {
      *
      * @return {@code true} when GitLab says so; {@code false} when it says otherwise or does not return the flag
      */
-    public boolean approvalRulesOverwritten() {
+    public boolean areApprovalRulesOverwritten() {
         return Boolean.TRUE.equals(response.approvalRulesOverwritten());
     }
 

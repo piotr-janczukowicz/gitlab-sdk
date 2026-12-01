@@ -96,7 +96,7 @@ public final class Commit {
      * @return the diffs
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<GitLabDiff> diff() throws IOException {
+    public Stream<GitLabDiff> diffs() throws IOException {
         return gitLab().commits().listDiff(project.id(), sha()).stream();
     }
 
@@ -119,7 +119,7 @@ public final class Commit {
                         GitLabProjectCommitsCherryPickPayloadBuilder.builder()
                                 .branch(requireNotBlank(branch, "branch"))
                                 .build());
-        return load(created);
+        return reload(created);
     }
 
     /**
@@ -141,7 +141,7 @@ public final class Commit {
                         GitLabProjectCommitsRevertPayloadBuilder.builder()
                                 .branch(requireNotBlank(branch, "branch"))
                                 .build());
-        return load(created);
+        return reload(created);
     }
 
     /**
@@ -185,17 +185,17 @@ public final class Commit {
 
     /**
      * Sets the status of the commit to a state ({@code POST /projects/{id}/statuses/{sha}}). Only the state is sent, so
-     * GitLab uses its defaults for the rest; use {@link #addStatus(GitLabProjectCommitsCreatePayload)} to set a name, a
-     * ref, a description, a target URL, a coverage or a pipeline. GitLab creates the status, or updates the one with
-     * the same name and ref, and answers with it. This object is not changed.
+     * GitLab uses its defaults for the rest; use {@link #createStatus(GitLabProjectCommitsCreatePayload)} to set a
+     * name, a ref, a description, a target URL, a coverage or a pipeline. GitLab creates the status, or updates the one
+     * with the same name and ref, and answers with it. This object is not changed.
      *
      * @param state the state
      * @return the status, as GitLab answered
      * @throws NullPointerException if {@code state} is {@code null}
      * @throws IOException if the transport fails
      */
-    public CommitStatus addStatus(final CommitStatusState state) throws IOException {
-        return addStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
+    public CommitStatus createStatus(final CommitStatusState state) throws IOException {
+        return createStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
                 .state(requireNonNull(state, "state").toCore())
                 .build());
     }
@@ -210,7 +210,7 @@ public final class Commit {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public CommitStatus addStatus(final GitLabProjectCommitsCreatePayload payload) throws IOException {
+    public CommitStatus createStatus(final GitLabProjectCommitsCreatePayload payload) throws IOException {
         return new CommitStatus(
                 this, gitLab().commits().create(project.id(), sha(), requireNonNull(payload, "payload")));
     }
@@ -323,7 +323,7 @@ public final class Commit {
         return response;
     }
 
-    private Commit load(final GitLabCommit created) throws IOException {
+    private Commit reload(final GitLabCommit created) throws IOException {
         final String createdSha = requireNonNull(created.id(), "id");
         return project.commit(createdSha)
                 .orElseThrow(() -> new IllegalStateException("Commit " + createdSha + " is gone"));

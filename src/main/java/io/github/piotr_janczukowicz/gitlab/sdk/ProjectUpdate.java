@@ -104,7 +104,7 @@ public final class ProjectUpdate {
         final String updated = String.valueOf(requireNonNull(
                 sdk.gitLab().projects().project().update(id, form.build()).id(), "id"));
         return sdk.project(updated)
-                .fetch()
+                .find()
                 .orElseThrow(() -> new IllegalStateException("Project " + updated + " is gone"));
     }
 

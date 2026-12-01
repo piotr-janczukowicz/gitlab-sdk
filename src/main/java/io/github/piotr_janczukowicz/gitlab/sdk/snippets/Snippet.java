@@ -112,12 +112,12 @@ public final class Snippet {
      * Reads the content of the snippet as text ({@code GET /projects/{id}/snippets/{snippet_id}/raw}). Binary content
      * comes back decoded as UTF-8. A snippet that is gone is the core's {@code GitLabNotFoundException}, not an empty
      * result. For a snippet with several files GitLab is expected to return the content of one file only (which one is
-     * not checked): read each file with {@link #files()} and {@link #fileContent(String, String)}.
+     * not checked): read each file with {@link #files()} and {@link #fetchFileContent(String, String)}.
      *
      * @return the content
      * @throws IOException if the transport fails
      */
-    public String content() throws IOException {
+    public String fetchContent() throws IOException {
         return snippets.gateway().raw(id());
     }
 
@@ -127,17 +127,17 @@ public final class Snippet {
      * unchanged, not URL-encoded: {@code dir/add.rb} stays as it is. Binary content comes back decoded as UTF-8. A
      * missing file or ref is the core's {@code GitLabNotFoundException}, not an empty result.
      *
+     * @param path the path of the file
      * @param ref any branch, tag or commit of the snippet repository; usually the default branch, which
      *     {@link SnippetFile#rawUrl()} shows (as in {@code .../-/snippets/1/raw/main/add.rb})
-     * @param path the path of the file
      * @return the content of the file
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if an argument is blank
      * @throws IOException if the transport fails
      */
-    public String fileContent(final String ref, final String path) throws IOException {
-        final String checkedRef = requireNotBlank(ref, "ref");
-        return snippets.gateway().fileRaw(id(), checkedRef, requireNotBlank(path, "path"));
+    public String fetchFileContent(final String path, final String ref) throws IOException {
+        final String checkedPath = requireNotBlank(path, "path");
+        return snippets.gateway().fileRaw(id(), requireNotBlank(ref, "ref"), checkedPath);
     }
 
     /**

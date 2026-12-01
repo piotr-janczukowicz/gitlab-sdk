@@ -31,7 +31,7 @@ final class MilestoneValues {
     }
 
     static MilestoneState state(final GitLabMilestone response) {
-        return MilestoneState.from(stateName(response));
+        return MilestoneState.of(stateName(response));
     }
 
     static String stateName(final GitLabMilestone response) {

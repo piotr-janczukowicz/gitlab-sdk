@@ -11,9 +11,9 @@ import java.util.Optional;
 
 /**
  * One version of the diff of a {@link MergeRequest} with its commits and changed files, as GitLab returned it for
- * {@link MergeRequest#version(long)}. The object is immutable, and {@link #response()} gives the complete response.
+ * {@link MergeRequest#diffVersion(long)}. The object is immutable, and {@link #response()} gives the complete response.
  */
-public final class MergeRequestDiff {
+public final class DiffVersionDetail {
 
     private final GitLabMergeRequestDiffFull response;
 
@@ -24,7 +24,7 @@ public final class MergeRequestDiff {
      * @param response the response record the object is built from
      * @throws NullPointerException if {@code response} is {@code null}
      */
-    public MergeRequestDiff(final GitLabMergeRequestDiffFull response) {
+    public DiffVersionDetail(final GitLabMergeRequestDiffFull response) {
         this.response = requireNonNull(response, "response");
     }
 

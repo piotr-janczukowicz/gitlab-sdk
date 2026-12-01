@@ -148,7 +148,7 @@ public final class MergeRequestUpdate {
      * @param removeSourceBranch {@code true} to remove the source branch
      * @return this update
      */
-    public MergeRequestUpdate removeSourceBranch(final boolean removeSourceBranch) {
+    public MergeRequestUpdate removeSourceBranchOnMerge(final boolean removeSourceBranch) {
         payload.removeSourceBranch(removeSourceBranch);
         return changed();
     }

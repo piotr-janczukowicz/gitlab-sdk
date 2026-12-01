@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * One file of a snippet, as listed in the snippet's {@code files}: its path and the URL of its raw content. The content
- * itself is read with {@code fileContent(ref, path)} on the snippet.
+ * itself is read with {@code fetchFileContent(path, ref)} on the snippet.
  */
 public final class SnippetFile {
 

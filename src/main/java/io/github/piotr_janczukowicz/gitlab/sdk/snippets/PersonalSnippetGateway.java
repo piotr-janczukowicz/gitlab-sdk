@@ -29,7 +29,7 @@ final class PersonalSnippetGateway {
      * components as {@code GitLabPersonalSnippet}; each is copied component by component, without a request.
      */
     Stream<GitLabPersonalSnippet> list() throws IOException {
-        return api().list().stream().map(PersonalSnippetGateway::personal);
+        return api().list().stream().map(PersonalSnippetGateway::toPersonal);
     }
 
     Optional<GitLabPersonalSnippet> get(final long snippetId) throws IOException {
@@ -73,7 +73,7 @@ final class PersonalSnippetGateway {
         return api().getFilesRaw(String.valueOf(snippetId), ref, filePath);
     }
 
-    private static GitLabPersonalSnippet personal(final GitLabSnippet listed) {
+    private static GitLabPersonalSnippet toPersonal(final GitLabSnippet listed) {
         return GitLabPersonalSnippetBuilder.builder()
                 .id(listed.id())
                 .title(listed.title())

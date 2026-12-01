@@ -21,7 +21,7 @@ import java.util.Optional;
 public final class Member {
 
     static {
-        Internals.registerAllMembersAccess(member -> new Member(member.project, member.response, true));
+        Internals.registerInheritedMemberMarker(member -> new Member(member.project, member.response, true));
     }
 
     private final Project project;
@@ -81,7 +81,7 @@ public final class Member {
      *     still gives the number
      */
     public AccessLevel accessLevel() {
-        return AccessLevel.from(accessLevelValue());
+        return AccessLevel.of(accessLevelValue());
     }
 
     /**

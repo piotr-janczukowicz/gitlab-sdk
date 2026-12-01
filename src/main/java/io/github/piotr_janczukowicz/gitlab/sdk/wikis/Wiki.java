@@ -100,7 +100,7 @@ public final class Wiki {
      * @throws IOException if the transport fails
      */
     public WikiPage create(final String title, final String content) throws IOException {
-        return created(title, content, null);
+        return createPage(title, content, null);
     }
 
     /**
@@ -115,7 +115,7 @@ public final class Wiki {
      * @throws IOException if the transport fails
      */
     public WikiPage create(final String title, final String content, final WikiFormat format) throws IOException {
-        return created(title, content, requireNonNull(format, "format"));
+        return createPage(title, content, requireNonNull(format, "format"));
     }
 
     /**
@@ -158,7 +158,7 @@ public final class Wiki {
         return gateway;
     }
 
-    private WikiPage created(final String title, final String content, final @Nullable WikiFormat format)
+    private WikiPage createPage(final String title, final String content, final @Nullable WikiFormat format)
             throws IOException {
         final String checkedTitle = requireNotBlank(title, "title");
         final String checkedContent = requireNonNull(content, "content");

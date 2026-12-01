@@ -84,7 +84,7 @@ public final class ReleaseLink {
      *     raw name
      */
     public Optional<ReleaseLinkType> type() {
-        return Optional.ofNullable(response.linkType()).map(ReleaseLinkType::from);
+        return Optional.ofNullable(response.linkType()).map(ReleaseLinkType::of);
     }
 
     /**

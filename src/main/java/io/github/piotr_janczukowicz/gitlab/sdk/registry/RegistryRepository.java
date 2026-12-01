@@ -123,7 +123,7 @@ public final class RegistryRepository {
     /**
      * Returns the project the repository belongs to; no request is made. A repository that came from
      * {@link Project#registryRepositories()} answers that project. A repository that came from a group list answers a
-     * handle of the project named by its {@code project_id}; call {@link Project#fetch()} on it to load the project.
+     * handle of the project named by its {@code project_id}; call {@link Project#find()} on it to load the project.
      *
      * @return the project
      * @throws IllegalStateException if the repository has no owner and the response names no project id

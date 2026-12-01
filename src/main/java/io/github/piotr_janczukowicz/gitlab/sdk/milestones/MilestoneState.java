@@ -31,7 +31,7 @@ public enum MilestoneState {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if {@code value} is neither {@code active} nor {@code closed}
      */
-    public static MilestoneState from(final String value) {
+    public static MilestoneState of(final String value) {
         return switch (requireNonNull(value, "value")) {
             case "active" -> ACTIVE;
             case "closed" -> CLOSED;

@@ -125,7 +125,7 @@ public final class RemoteMirror {
      *
      * @return {@code true} when the response says so; a missing flag counts as {@code false}
      */
-    public boolean onlyProtectedBranches() {
+    public boolean mirrorsOnlyProtectedBranches() {
         return Boolean.TRUE.equals(response.onlyProtectedBranches());
     }
 
@@ -134,12 +134,12 @@ public final class RemoteMirror {
      *
      * @return {@code true} when the response says so; a missing flag counts as {@code false}
      */
-    public boolean keepDivergentRefs() {
+    public boolean keepsDivergentRefs() {
         return Boolean.TRUE.equals(response.keepDivergentRefs());
     }
 
     /**
-     * Returns how GitLab authenticates to the target, as GitLab spells it. Use {@link MirrorAuthMethod#from(String)} to
+     * Returns how GitLab authenticates to the target, as GitLab spells it. Use {@link MirrorAuthMethod#of(String)} to
      * turn it into a value.
      *
      * @return the method, or empty when the response has none

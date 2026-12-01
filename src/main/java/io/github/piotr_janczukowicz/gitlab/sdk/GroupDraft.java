@@ -63,6 +63,6 @@ public final class GroupDraft {
     public Group send() throws IOException {
         final String created = String.valueOf(
                 requireNonNull(sdk.gitLab().groups().create(form.build()).id(), "id"));
-        return sdk.group(created).fetch().orElseThrow(() -> new IllegalStateException("Group " + created + " is gone"));
+        return sdk.group(created).find().orElseThrow(() -> new IllegalStateException("Group " + created + " is gone"));
     }
 }

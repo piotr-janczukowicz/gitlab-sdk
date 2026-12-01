@@ -80,7 +80,7 @@ public final class GroupUpdate {
         state.requireChange();
         final String updated = String.valueOf(
                 requireNonNull(sdk.gitLab().groups().update(id, form.build()).id(), "id"));
-        return sdk.group(updated).fetch().orElseThrow(() -> new IllegalStateException("Group " + updated + " is gone"));
+        return sdk.group(updated).find().orElseThrow(() -> new IllegalStateException("Group " + updated + " is gone"));
     }
 
     private GroupUpdate put(final String field, final String value) {

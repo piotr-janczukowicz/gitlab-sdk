@@ -13,7 +13,6 @@ import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupGroupsListFilte
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabInstanceIssuesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabInstanceMergeRequestsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccess;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersListFilter;
@@ -81,7 +80,7 @@ public final class GitLabSdk {
     }
 
     /**
-     * Returns a handle to a project. No request is made until {@link Project#fetch()}.
+     * Returns a handle to a project. No request is made until {@link Project#find()}.
      *
      * @param id the numeric id or the plain full path of the project, for example {@code my-group/my-project}; the core
      *     encodes the path, so do not encode it yourself
@@ -94,7 +93,7 @@ public final class GitLabSdk {
     }
 
     /**
-     * Returns a handle to a group. No request is made until {@link Group#fetch()}.
+     * Returns a handle to a group. No request is made until {@link Group#find()}.
      *
      * @param id the numeric id or the plain full path of the group, for example {@code my-group}; the core encodes the
      *     path
@@ -114,7 +113,7 @@ public final class GitLabSdk {
      * @throws NullPointerException if {@code name} is {@code null}
      * @throws IllegalArgumentException if {@code name} is blank
      */
-    public ProjectDraft createProject(final String name) {
+    public ProjectDraft newProject(final String name) {
         return new ProjectDraft(this, name);
     }
 
@@ -127,7 +126,7 @@ public final class GitLabSdk {
      * @throws NullPointerException if {@code name} or {@code path} is {@code null}
      * @throws IllegalArgumentException if {@code name} or {@code path} is blank
      */
-    public GroupDraft createGroup(final String name, final String path) {
+    public GroupDraft newGroup(final String name, final String path) {
         return new GroupDraft(this, name, path);
     }
 
@@ -257,38 +256,6 @@ public final class GitLabSdk {
     }
 
     /**
-     * Lists the personal projects of a user ({@code GET /users/{user_id}/projects}): per GitLab's API description only
-     * the projects in the user's personal namespace, not group projects, and a private profile gives an empty list.
-     * They are loaded one by one as described at {@link #projects()}. The filter's {@code owned}, {@code starred} and
-     * {@code membership} flags have the meaning they have for {@link #projects()}; GitLab's API description does not
-     * say here whether they refer to the user or to the account of the client, and that is not verified live.
-     *
-     * @param userId the id of the user
-     * @param filter the query parameters of the core
-     * @return the projects
-     * @throws NullPointerException if {@code filter} is {@code null}
-     * @throws IOException if the first page cannot be loaded
-     */
-    public Stream<Project> userProjects(final long userId, final GitLabInstanceProjectsListFilter filter)
-            throws IOException {
-        return loadedProjects(
-                gitlab.projects().instance().list(String.valueOf(userId), requireNonNull(filter, FILTER)).stream());
-    }
-
-    /**
-     * Lists the projects a user starred ({@code GET /users/{user_id}/starred_projects}), loaded one by one as described
-     * at {@link #projects()}. The GitLab documentation page for this call was not read, so its default order is not
-     * stated here.
-     *
-     * @param userId the id of the user
-     * @return the projects
-     * @throws IOException if the first page cannot be loaded
-     */
-    public Stream<Project> starredProjects(final long userId) throws IOException {
-        return loadedProjects(gitlab.projects().instance().listUsersStarredProjects(String.valueOf(userId)).stream());
-    }
-
-    /**
      * Lists the groups the account can see ({@code GET /groups}). Per GitLab's API description, for a user who is not
      * an administrator {@code all_available} defaults to {@code false}, so only the groups the account is a member of
      * are listed, ordered by name ascending; for an administrator it defaults to {@code true}. GitLab lists a summary
@@ -413,7 +380,7 @@ public final class GitLabSdk {
      */
     Stream<Project> loadedProjects(final Stream<GitLabProjectWithAccess> listed) {
         return listed.map(item -> String.valueOf(requireNonNull(item.id(), "id")))
-                .flatMap(projectId -> Lookups.find(() -> project(projectId).fetch()).stream());
+                .flatMap(projectId -> Lookups.find(() -> project(projectId).find()).stream());
     }
 
     /**
@@ -424,7 +391,7 @@ public final class GitLabSdk {
      */
     Stream<Group> loadedGroups(final Stream<GitLabGroup> listed) {
         return listed.map(item -> String.valueOf(requireNonNull(item.id(), "id")))
-                .flatMap(groupId -> Lookups.find(() -> group(groupId).fetch()).stream());
+                .flatMap(groupId -> Lookups.find(() -> group(groupId).find()).stream());
     }
 
     /**

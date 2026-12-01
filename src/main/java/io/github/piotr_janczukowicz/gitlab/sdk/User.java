@@ -2,10 +2,12 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabInstanceProjectsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserAssociationsCount;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserProfile;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * A GitLab user, as GitLab returned it. The object is immutable, and {@link #response()} gives the complete response
@@ -69,6 +71,43 @@ public final class User {
      */
     public Optional<GitLabUserAssociationsCount> associationsCount() throws IOException {
         return sdk.gitLab().users().getAssociationsCount(id());
+    }
+
+    /**
+     * Lists the personal projects of the user ({@code GET /users/{user_id}/projects}): per GitLab's API description
+     * only the projects in the user's personal namespace, not group projects, and a private profile gives an empty
+     * list. Each project is loaded ({@code GET /projects/{id}}) as the stream reaches it, and one that is gone by then
+     * is skipped. The filter's {@code owned}, {@code starred} and {@code membership} flags have the meaning they have
+     * for {@link GitLabSdk#projects()}; GitLab's API description does not say here whether they refer to the user or to
+     * the account of the client, and that is not verified live. Pages are fetched only as the stream is consumed;
+     * transport failures during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     *
+     * @param filter the query parameters of the core
+     * @return the projects
+     * @throws NullPointerException if {@code filter} is {@code null}
+     * @throws IOException if the first page cannot be loaded
+     */
+    public Stream<Project> projects(final GitLabInstanceProjectsListFilter filter) throws IOException {
+        return sdk.loadedProjects(
+                sdk
+                        .gitLab()
+                        .projects()
+                        .instance()
+                        .list(String.valueOf(id()), requireNonNull(filter, "filter"))
+                        .stream());
+    }
+
+    /**
+     * Lists the projects the user starred ({@code GET /users/{user_id}/starred_projects}), loaded one by one as
+     * described at {@link #projects(GitLabInstanceProjectsListFilter)}. The GitLab documentation page for this call was
+     * not read, so its default order is not stated here.
+     *
+     * @return the projects
+     * @throws IOException if the first page cannot be loaded
+     */
+    public Stream<Project> starredProjects() throws IOException {
+        return sdk.loadedProjects(
+                sdk.gitLab().projects().instance().listUsersStarredProjects(String.valueOf(id())).stream());
     }
 
     /**

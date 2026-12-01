@@ -112,7 +112,7 @@ public final class Issue {
      *     {@link #stateName()} still returns it
      */
     public IssueState state() {
-        return IssueState.from(stateName());
+        return IssueState.of(stateName());
     }
 
     /**

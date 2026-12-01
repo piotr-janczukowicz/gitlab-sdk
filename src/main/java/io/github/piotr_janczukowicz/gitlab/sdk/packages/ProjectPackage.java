@@ -103,7 +103,7 @@ public final class ProjectPackage {
      * @throws IllegalArgumentException if the SDK does not know the type; {@link #typeName()} gives the raw name
      */
     public PackageType type() {
-        return PackageType.from(typeName());
+        return PackageType.of(typeName());
     }
 
     /**
@@ -146,7 +146,7 @@ public final class ProjectPackage {
     /**
      * Returns the project the package belongs to; no request is made. A package that came from
      * {@link Project#packages()} answers that project. A package that came from a group list answers a handle of the
-     * project named by its {@code project_id}; call {@link Project#fetch()} on it to load the project.
+     * project named by its {@code project_id}; call {@link Project#find()} on it to load the project.
      *
      * @return the project
      * @throws IllegalStateException if the package has no owner and the response names no project id

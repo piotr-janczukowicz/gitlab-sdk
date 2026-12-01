@@ -82,7 +82,7 @@ public final class ProtectedBranch {
      *     still gives the numbers
      */
     public List<ProtectedAccess> pushAccess() {
-        return ProtectedAccesses.levels(response.pushAccessLevels());
+        return ProtectedAccesses.accesses(response.pushAccessLevels());
     }
 
     /**
@@ -93,7 +93,7 @@ public final class ProtectedBranch {
      * @return the numbers, empty when GitLab returned none
      */
     public List<Integer> pushAccessValues() {
-        return ProtectedAccesses.values(response.pushAccessLevels());
+        return ProtectedAccesses.accessValues(response.pushAccessLevels());
     }
 
     /**
@@ -105,7 +105,7 @@ public final class ProtectedBranch {
      *     still gives the numbers
      */
     public List<ProtectedAccess> mergeAccess() {
-        return ProtectedAccesses.levels(response.mergeAccessLevels());
+        return ProtectedAccesses.accesses(response.mergeAccessLevels());
     }
 
     /**
@@ -116,7 +116,7 @@ public final class ProtectedBranch {
      * @return the numbers, empty when GitLab returned none
      */
     public List<Integer> mergeAccessValues() {
-        return ProtectedAccesses.values(response.mergeAccessLevels());
+        return ProtectedAccesses.accessValues(response.mergeAccessLevels());
     }
 
     /**

@@ -63,7 +63,7 @@ public final class Pipeline {
      *     returns it
      */
     public PipelineStatus status() {
-        return PipelineStatus.from(statusName());
+        return PipelineStatus.of(statusName());
     }
 
     /**

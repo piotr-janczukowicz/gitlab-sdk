@@ -76,7 +76,7 @@ public final class Job {
      *     returns it
      */
     public JobStatus status() {
-        return JobStatus.from(statusName());
+        return JobStatus.of(statusName());
     }
 
     /**

@@ -130,8 +130,18 @@ public final class Internals {
      *
      * @param access the function that returns a copy of a member marked as listed with the inherited members
      */
-    public static void registerAllMembersAccess(final UnaryOperator<Member> access) {
+    public static void registerInheritedMemberMarker(final UnaryOperator<Member> access) {
         ALL_MEMBERS_ACCESS.compareAndSet(null, access);
+    }
+
+    /**
+     * Registers how to mark a group member as listed by {@code GET /groups/{id}/members/all}. Called by
+     * {@link GroupMember} when it is initialized. Only the first registration counts.
+     *
+     * @param access the function that returns a copy of a member marked as listed with the inherited members
+     */
+    public static void registerInheritedGroupMemberMarker(final UnaryOperator<GroupMember> access) {
+        ALL_GROUP_MEMBERS_ACCESS.compareAndSet(null, access);
     }
 
     /**
@@ -143,18 +153,8 @@ public final class Internals {
      * @return the marked copy
      * @throws NullPointerException if the access was never registered
      */
-    public static Member fromAllMembers(final Member member) {
+    public static Member markInherited(final Member member) {
         return requireNonNull(ALL_MEMBERS_ACCESS.get(), "allMembersAccess").apply(member);
-    }
-
-    /**
-     * Registers how to mark a group member as listed by {@code GET /groups/{id}/members/all}. Called by
-     * {@link GroupMember} when it is initialized. Only the first registration counts.
-     *
-     * @param access the function that returns a copy of a member marked as listed with the inherited members
-     */
-    public static void registerAllGroupMembersAccess(final UnaryOperator<GroupMember> access) {
-        ALL_GROUP_MEMBERS_ACCESS.compareAndSet(null, access);
     }
 
     /**
@@ -166,7 +166,7 @@ public final class Internals {
      * @return the marked copy
      * @throws NullPointerException if the access was never registered
      */
-    public static GroupMember fromAllGroupMembers(final GroupMember member) {
+    public static GroupMember markInherited(final GroupMember member) {
         return requireNonNull(ALL_GROUP_MEMBERS_ACCESS.get(), "allGroupMembersAccess")
                 .apply(member);
     }

@@ -125,7 +125,7 @@ public final class MergeRequest {
      *     {@code locked} or {@code merged}; {@link #stateName()} still returns it
      */
     public MergeRequestState state() {
-        return MergeRequestState.from(stateName());
+        return MergeRequestState.of(stateName());
     }
 
     /**
@@ -638,7 +638,7 @@ public final class MergeRequest {
      * @return the versions
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<DiffVersion> versions() throws IOException {
+    public Stream<DiffVersion> diffVersions() throws IOException {
         return gitLab().mergerequests().project().listVersions(project.id(), iid()).stream()
                 .map(DiffVersion::new);
     }
@@ -651,11 +651,11 @@ public final class MergeRequest {
      * @return the version, or empty when GitLab answers 404
      * @throws IOException if the transport fails
      */
-    public Optional<MergeRequestDiff> version(final long versionId) throws IOException {
+    public Optional<DiffVersionDetail> diffVersion(final long versionId) throws IOException {
         return gitLab().mergerequests()
                 .project()
                 .getVersion(project.id(), iid(), versionId)
-                .map(MergeRequestDiff::new);
+                .map(DiffVersionDetail::new);
     }
 
     /**

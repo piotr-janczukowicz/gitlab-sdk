@@ -44,7 +44,7 @@ final class SnippetValues {
     }
 
     static Optional<SnippetVisibility> visibility(final @Nullable String name) {
-        return Optional.ofNullable(name).map(SnippetVisibility::from);
+        return Optional.ofNullable(name).map(SnippetVisibility::of);
     }
 
     /**
@@ -90,7 +90,7 @@ final class SnippetValues {
             state.mark();
         }
 
-        void addFile(final String path, final String content) {
+        void createFile(final String path, final String content) {
             file(new FileChange("create", requireNotBlank(path, PATH), null, requireNonNull(content, CONTENT)));
         }
 

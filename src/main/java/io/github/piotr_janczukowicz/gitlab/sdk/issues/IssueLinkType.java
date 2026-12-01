@@ -30,7 +30,7 @@ public enum IssueLinkType {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if {@code value} is not a type GitLab knows
      */
-    public static IssueLinkType from(final String value) {
+    public static IssueLinkType of(final String value) {
         return switch (requireNonNull(value, "value")) {
             case "relates_to" -> RELATES_TO;
             case "blocks" -> BLOCKS;

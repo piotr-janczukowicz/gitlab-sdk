@@ -40,7 +40,7 @@ public enum ReleaseLinkType {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static ReleaseLinkType from(final String value) {
+    public static ReleaseLinkType of(final String value) {
         requireNonNull(value, "value");
         for (final ReleaseLinkType type : values()) {
             if (type.value.equals(value)) {

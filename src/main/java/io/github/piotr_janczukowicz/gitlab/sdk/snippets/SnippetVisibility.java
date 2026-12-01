@@ -38,7 +38,7 @@ public enum SnippetVisibility {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static SnippetVisibility from(final String value) {
+    public static SnippetVisibility of(final String value) {
         requireNonNull(value, "value");
         for (final SnippetVisibility visibility : values()) {
             if (visibility.value.equals(value)) {

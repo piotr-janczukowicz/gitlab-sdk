@@ -54,7 +54,7 @@ public final class IssueLink {
      *     returns it
      */
     public IssueLinkType type() {
-        return IssueLinkType.from(typeName());
+        return IssueLinkType.of(typeName());
     }
 
     /**

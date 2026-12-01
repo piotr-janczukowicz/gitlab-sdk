@@ -16,7 +16,7 @@ final class ProtectedAccesses {
      * The access level numbers of the plain role rules. A rule of a user, group, deploy key or member role is skipped,
      * although GitLab sends a level with it, and so is an entry without a level. Never throws.
      */
-    static List<Integer> values(final @Nullable List<GitLabProtectedRefAccess> entries) {
+    static List<Integer> accessValues(final @Nullable List<GitLabProtectedRefAccess> entries) {
         if (entries == null) {
             return List.of();
         }
@@ -30,8 +30,8 @@ final class ProtectedAccesses {
     /**
      * The levels of the entries; throws {@link IllegalArgumentException} for a number {@link ProtectedAccess} lacks.
      */
-    static List<ProtectedAccess> levels(final @Nullable List<GitLabProtectedRefAccess> entries) {
-        return values(entries).stream().map(ProtectedAccess::from).toList();
+    static List<ProtectedAccess> accesses(final @Nullable List<GitLabProtectedRefAccess> entries) {
+        return accessValues(entries).stream().map(ProtectedAccess::of).toList();
     }
 
     private static boolean isPlainRole(final GitLabProtectedRefAccess entry) {

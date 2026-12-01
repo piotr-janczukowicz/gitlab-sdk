@@ -62,7 +62,7 @@ public final class ProtectedTag {
      *     still gives the numbers
      */
     public List<ProtectedAccess> createAccess() {
-        return ProtectedAccesses.levels(response.createAccessLevels());
+        return ProtectedAccesses.accesses(response.createAccessLevels());
     }
 
     /**
@@ -73,7 +73,7 @@ public final class ProtectedTag {
      * @return the numbers, empty when GitLab returned none
      */
     public List<Integer> createAccessValues() {
-        return ProtectedAccesses.values(response.createAccessLevels());
+        return ProtectedAccesses.accessValues(response.createAccessLevels());
     }
 
     /**

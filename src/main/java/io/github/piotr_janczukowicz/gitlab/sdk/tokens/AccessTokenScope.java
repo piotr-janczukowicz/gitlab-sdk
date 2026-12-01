@@ -69,7 +69,7 @@ public enum AccessTokenScope {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static AccessTokenScope from(final String value) {
+    public static AccessTokenScope of(final String value) {
         requireNonNull(value, "value");
         for (final AccessTokenScope scope : values()) {
             if (scope.value.equals(value)) {

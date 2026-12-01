@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.FILTER;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.IS_GONE;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.NAME;
-import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadedRunners;
+import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadRunners;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -100,7 +100,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A group, identified by its numeric id or plain full path (the core encodes it); it may be nested. A handle from
- * {@link GitLabSdk#group(String)} holds no data from GitLab; {@link #fetch()} returns a loaded group. The object is
+ * {@link GitLabSdk#group(String)} holds no data from GitLab; {@link #find()} returns a loaded group. The object is
  * immutable: every operation returns a new group built from GitLab's answer.
  */
 public final class Group {
@@ -138,7 +138,7 @@ public final class Group {
      * @return the loaded group, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
      */
-    public Optional<Group> fetch() throws IOException {
+    public Optional<Group> find() throws IOException {
         return sdk.gitLab().groups().get(id).map(loaded -> new Group(sdk, id, loaded));
     }
 
@@ -150,18 +150,18 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Group refresh() throws IOException {
-        return fetch().orElseThrow(() -> new IllegalStateException("Group " + id + IS_GONE));
+        return find().orElseThrow(() -> new IllegalStateException("Group " + id + IS_GONE));
     }
 
     /**
      * Returns the complete response of a loaded group.
      *
      * @return the response record
-     * @throws IllegalStateException if this is a handle that was not loaded with {@link #fetch()}
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
      */
     public GitLabGroupDetail response() {
         if (response == null) {
-            throw new IllegalStateException("Group " + id + " is not loaded; call fetch()");
+            throw new IllegalStateException("Group " + id + " is not loaded; call find()");
         }
         return response;
     }
@@ -228,7 +228,7 @@ public final class Group {
                 requireNonNull((response != null ? this : refresh()).response().id(), "id");
         sdk.gitLab().groups().transfer(id, new GitLabGroupGroupsTransferPayload(newParentGroupId));
         final String movedId = String.valueOf(numericId);
-        return sdk.group(movedId).fetch().orElseThrow(() -> new IllegalStateException("Group " + movedId + IS_GONE));
+        return sdk.group(movedId).find().orElseThrow(() -> new IllegalStateException("Group " + movedId + IS_GONE));
     }
 
     /**
@@ -286,7 +286,7 @@ public final class Group {
      */
     public Stream<GroupMember> allMembers() throws IOException {
         return sdk.gitLab().members().group().listAll(id).stream()
-                .map(listed -> Internals.fromAllGroupMembers(new GroupMember(this, listed)));
+                .map(listed -> Internals.markInherited(new GroupMember(this, listed)));
     }
 
     /**
@@ -362,7 +362,7 @@ public final class Group {
     public Stream<Project> projects() throws IOException {
         return sdk.gitLab().groups().listProjects(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
-                .flatMap(projectId -> Lookups.find(() -> sdk.project(projectId).fetch()).stream());
+                .flatMap(projectId -> Lookups.find(() -> sdk.project(projectId).find()).stream());
     }
 
     /**
@@ -378,7 +378,7 @@ public final class Group {
     public Stream<Group> subgroups() throws IOException {
         return sdk.gitLab().groups().listGroup(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
-                .flatMap(groupId -> Lookups.find(() -> sdk.group(groupId).fetch()).stream());
+                .flatMap(groupId -> Lookups.find(() -> sdk.group(groupId).find()).stream());
     }
 
     /**
@@ -404,21 +404,20 @@ public final class Group {
      * unauthenticated requests get only public groups. GitLab lists a summary of each group, so each one is loaded
      * ({@code GET /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. Pages
      * are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}. The stream is single-use. An earlier version called this method
-     * {@code sharedGroups()}, which on {@link Project} means the opposite relation.
+     * {@link java.io.UncheckedIOException}. The stream is single-use.
      *
      * @return the loaded groups
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<Group> invitedToGroups() throws IOException {
+    public Stream<Group> invitingGroups() throws IOException {
         return sdk.loadedGroups(sdk.gitLab().groups().listShared(id).stream());
     }
 
     /**
      * Lists the groups invited into this group ({@code GET /groups/{id}/invited_groups}): the groups that were shared
-     * with this group, the same relation {@link Project#sharedGroups()} lists for a project. Per
+     * with this group, the same relation {@link Project#invitedGroups()} lists for a project. Per
      * docs.gitlab.com/api/groups (read for this method), the endpoint lists "invited groups in a group"; the opposite
-     * direction is {@link #invitedToGroups()}. GitLab lists a summary of each group, so each one is loaded ({@code GET
+     * direction is {@link #invitingGroups()}. GitLab lists a summary of each group, so each one is loaded ({@code GET
      * /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. Pages are fetched
      * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The
      * stream is single-use.
@@ -803,7 +802,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Runner> runners() throws IOException {
-        return loadedRunners(sdk, sdk.gitLab().groups().listRunners(id).stream());
+        return loadRunners(sdk, sdk.gitLab().groups().listRunners(id).stream());
     }
 
     /**
@@ -817,7 +816,7 @@ public final class Group {
      */
     public Stream<Runner> runners(final GitLabGroupGroupsListRunnersFilter filter) throws IOException {
         final GitLabGroupGroupsListRunnersFilter checked = requireNonNull(filter, FILTER);
-        return loadedRunners(sdk, sdk.gitLab().groups().listRunners(id, checked).stream());
+        return loadRunners(sdk, sdk.gitLab().groups().listRunners(id, checked).stream());
     }
 
     /**
@@ -982,8 +981,8 @@ public final class Group {
      * @throws IllegalArgumentException if an argument is blank
      * @throws IOException if the transport fails
      */
-    public GroupBadge addBadge(final String linkUrl, final String imageUrl) throws IOException {
-        return createBadge(linkUrl, imageUrl, null);
+    public GroupBadge createBadge(final String linkUrl, final String imageUrl) throws IOException {
+        return postBadge(linkUrl, imageUrl, null);
     }
 
     /**
@@ -997,8 +996,8 @@ public final class Group {
      * @throws IllegalArgumentException if an argument is blank
      * @throws IOException if the transport fails
      */
-    public GroupBadge addBadge(final String linkUrl, final String imageUrl, final String name) throws IOException {
-        return createBadge(linkUrl, imageUrl, requireNotBlank(name, NAME));
+    public GroupBadge createBadge(final String linkUrl, final String imageUrl, final String name) throws IOException {
+        return postBadge(linkUrl, imageUrl, requireNotBlank(name, NAME));
     }
 
     /**
@@ -1198,7 +1197,7 @@ public final class Group {
      * @throws NullPointerException if {@code out} is {@code null}
      * @throws IOException if the transport fails or writing fails
      */
-    public long avatar(final OutputStream out) throws IOException {
+    public long downloadAvatar(final OutputStream out) throws IOException {
         final OutputStream checked = requireNonNull(out, "out");
         return sdk.gitLab().groups().getAvatar(id, checked);
     }
@@ -1211,7 +1210,7 @@ public final class Group {
      * @throws NullPointerException if {@code target} is {@code null}
      * @throws IOException if the transport fails or writing fails
      */
-    public Path avatar(final Path target) throws IOException {
+    public Path downloadAvatar(final Path target) throws IOException {
         final Path checked = requireNonNull(target, "target");
         return sdk.gitLab().groups().getAvatar(id, checked);
     }
@@ -1420,7 +1419,7 @@ public final class Group {
         sdk.gitLab().saml().delete(id, checkedName, filter);
     }
 
-    private GroupBadge createBadge(final String linkUrl, final String imageUrl, final @Nullable String name)
+    private GroupBadge postBadge(final String linkUrl, final String imageUrl, final @Nullable String name)
             throws IOException {
         final GitLabGroupGroupBadgesCreatePayloadBuilder payload = GitLabGroupGroupBadgesCreatePayloadBuilder.builder()
                 .linkUrl(requireNotBlank(linkUrl, "linkUrl"))

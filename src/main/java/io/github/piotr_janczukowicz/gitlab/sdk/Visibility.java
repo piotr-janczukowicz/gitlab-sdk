@@ -33,7 +33,7 @@ public enum Visibility {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static Visibility from(final String value) {
+    public static Visibility of(final String value) {
         requireNonNull(value, "value");
         for (final Visibility visibility : values()) {
             if (visibility.value().equals(value)) {

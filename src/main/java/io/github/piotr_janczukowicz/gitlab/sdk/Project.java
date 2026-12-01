@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.FILTER;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.IS_GONE;
 import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.NAME;
-import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadedRunners;
+import static io.github.piotr_janczukowicz.gitlab.sdk.OwnerValues.loadRunners;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
@@ -180,7 +180,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A project, identified by its numeric id or plain full path, such as {@code my-group/my-project} (the core encodes
- * it). A handle from {@link GitLabSdk#project(String)} holds no data from GitLab; {@link #fetch()} returns a loaded
+ * it). A handle from {@link GitLabSdk#project(String)} holds no data from GitLab; {@link #find()} returns a loaded
  * project. It is the starting point for the operations that belong to a project. The object is immutable: every
  * operation returns a new project built from GitLab's answer.
  */
@@ -225,7 +225,7 @@ public final class Project {
      * @return the loaded project, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
      */
-    public Optional<Project> fetch() throws IOException {
+    public Optional<Project> find() throws IOException {
         return sdk.gitLab().projects().project().get(id).map(loaded -> new Project(sdk, id, loaded));
     }
 
@@ -237,18 +237,18 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Project refresh() throws IOException {
-        return fetch().orElseThrow(() -> new IllegalStateException("Project " + id + IS_GONE));
+        return find().orElseThrow(() -> new IllegalStateException("Project " + id + IS_GONE));
     }
 
     /**
      * Returns the complete response of a loaded project.
      *
      * @return the response record
-     * @throws IllegalStateException if this is a handle that was not loaded with {@link #fetch()}
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
      */
     public GitLabProjectWithAccessAndCatalog response() {
         if (response == null) {
-            throw new IllegalStateException("Project " + id + " is not loaded; call fetch()");
+            throw new IllegalStateException("Project " + id + " is not loaded; call find()");
         }
         return response;
     }
@@ -348,7 +348,7 @@ public final class Project {
     public Stream<Project> forks() throws IOException {
         return sdk.gitLab().projectforks().list(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
-                .flatMap(forkId -> Lookups.find(() -> sdk.project(forkId).fetch()).stream());
+                .flatMap(forkId -> Lookups.find(() -> sdk.project(forkId).find()).stream());
     }
 
     /**
@@ -395,13 +395,13 @@ public final class Project {
      * /projects/{id}/invited_groups}; the same relation as {@link Group#invitedGroups()} for a group); these are the
      * records of the core, which carry the group's id, name and path. Per GitLab's API description, unauthenticated
      * requests get only public groups. Pages are fetched only as the stream is consumed; transport failures during
-     * iteration are {@link java.io.UncheckedIOException}. The stream is single-use. Earlier versions of this method
-     * called {@code GET /projects/{id}/groups}, which lists the ancestor groups; {@link #groups()} lists those now.
+     * iteration are {@link java.io.UncheckedIOException}. The stream is single-use. The ancestor groups are listed by
+     * {@link #ancestorGroups()}.
      *
      * @return the groups, as the core returns them
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<GitLabPublicGroupDetails> sharedGroups() throws IOException {
+    public Stream<GitLabPublicGroupDetails> invitedGroups() throws IOException {
         return sdk.gitLab().projects().project().listInvitedGroups(id).stream();
     }
 
@@ -425,7 +425,7 @@ public final class Project {
      * @return the groups, as the core returns them
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<GitLabPublicGroupDetails> groups() throws IOException {
+    public Stream<GitLabPublicGroupDetails> ancestorGroups() throws IOException {
         return sdk.gitLab().projects().project().listGroups(id).stream();
     }
 
@@ -500,8 +500,8 @@ public final class Project {
      *
      * @throws IOException if the transport fails
      */
-    public void housekeeping() throws IOException {
-        housekeeping(null);
+    public void startHousekeeping() throws IOException {
+        startHousekeeping(null);
     }
 
     /**
@@ -511,7 +511,7 @@ public final class Project {
      * @param task the task ({@code EAGER} or {@code PRUNE}), or {@code null} for GitLab's default
      * @throws IOException if the transport fails
      */
-    public void housekeeping(final @Nullable GitLabProjectProjectsHousekeepingTask task) throws IOException {
+    public void startHousekeeping(final @Nullable GitLabProjectProjectsHousekeepingTask task) throws IOException {
         sdk.gitLab().projects().project().housekeeping(id, new GitLabProjectProjectsHousekeepingPayload(task));
     }
 
@@ -576,7 +576,7 @@ public final class Project {
      */
     public Stream<Member> allMembers() throws IOException {
         return sdk.gitLab().members().project().listAll(id).stream()
-                .map(listed -> Internals.fromAllMembers(new Member(this, listed)));
+                .map(listed -> Internals.markInherited(new Member(this, listed)));
     }
 
     /**
@@ -825,7 +825,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Pipeline> pipelines() throws IOException {
-        return loaded(sdk.gitLab().pipelines().listProject(id).stream());
+        return loadPipelines(sdk.gitLab().pipelines().listProject(id).stream());
     }
 
     /**
@@ -840,7 +840,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Pipeline> pipelines(final GitLabProjectPipelinesListProjectFilter filter) throws IOException {
-        return loaded(sdk.gitLab().pipelines().listProject(id, requireNonNull(filter, FILTER)).stream());
+        return loadPipelines(sdk.gitLab().pipelines().listProject(id, requireNonNull(filter, FILTER)).stream());
     }
 
     /**
@@ -903,7 +903,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Pipeline triggerPipeline(final String token, final String ref) throws IOException {
-        return startTriggered(token, ref, null);
+        return trigger(token, ref, null);
     }
 
     /**
@@ -930,7 +930,7 @@ public final class Project {
      */
     public Pipeline triggerPipeline(final String token, final String ref, final Map<String, String> variables)
             throws IOException {
-        return startTriggered(token, ref, requireNonNull(variables, "variables"));
+        return trigger(token, ref, requireNonNull(variables, "variables"));
     }
 
     /**
@@ -1039,7 +1039,7 @@ public final class Project {
      * @throws NullPointerException if {@code out} is {@code null}
      * @throws IOException if the transport fails or the stream cannot be written
      */
-    public long rawFile(final String path, final String ref, final OutputStream out) throws IOException {
+    public long downloadFile(final String path, final String ref, final OutputStream out) throws IOException {
         requireNotBlank(path, "path");
         requireNotBlank(ref, REF);
         requireNonNull(out, "out");
@@ -1068,7 +1068,7 @@ public final class Project {
      * @throws NullPointerException if {@code target} is {@code null}
      * @throws IOException if the transport fails or the file cannot be written
      */
-    public Path rawFile(final String path, final String ref, final Path target) throws IOException {
+    public Path downloadFile(final String path, final String ref, final Path target) throws IOException {
         requireNotBlank(path, "path");
         requireNotBlank(ref, REF);
         requireNonNull(target, "target");
@@ -1107,16 +1107,16 @@ public final class Project {
      * smaller record.
      *
      * @param path the path of the new file within the repository
-     * @param branch the branch to commit to
      * @param content the content, sent as UTF-8 text; may be empty
      * @param message the commit message
+     * @param branch the branch to commit to
      * @return the created file, read at {@code branch}
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if an argument other than {@code content} is blank
      * @throws IllegalStateException if GitLab no longer has the file after creating it
      * @throws IOException if the transport fails
      */
-    public RepositoryFile createFile(final String path, final String branch, final String content, final String message)
+    public RepositoryFile createFile(final String path, final String content, final String message, final String branch)
             throws IOException {
         sdk.gitLab().repositoryfiles().create(id, path, FileForms.of(branch, content, message));
         return file(path, branch).orElseThrow(() -> new IllegalStateException("File " + path + IS_GONE));
@@ -1129,16 +1129,16 @@ public final class Project {
      * smaller record.
      *
      * @param path the path of the new file within the repository
-     * @param branch the branch to commit to
      * @param content the content; may be empty
      * @param message the commit message
+     * @param branch the branch to commit to
      * @return the created file, read at {@code branch}
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if an argument other than {@code content} is blank
      * @throws IllegalStateException if GitLab no longer has the file after creating it
      * @throws IOException if the transport fails
      */
-    public RepositoryFile createFile(final String path, final String branch, final byte[] content, final String message)
+    public RepositoryFile createFile(final String path, final byte[] content, final String message, final String branch)
             throws IOException {
         sdk.gitLab().repositoryfiles().create(id, path, FileForms.of(branch, content, message));
         return file(path, branch).orElseThrow(() -> new IllegalStateException("File " + path + IS_GONE));
@@ -1228,7 +1228,7 @@ public final class Project {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if an argument is blank
      */
-    public CommitDraft createCommit(final String branch, final String message) {
+    public CommitDraft newCommit(final String branch, final String message) {
         return new CommitDraft(this, branch, message);
     }
 
@@ -1277,6 +1277,22 @@ public final class Project {
             throws IOException {
         return sdk.gitLab().repositories().listTree(id, RepositoryRequests.treeFilter(path, ref, recursive)).stream()
                 .map(TreeEntry::new);
+    }
+
+    /**
+     * Compares two refs from their merge base ({@code GET /projects/{id}/repository/compare}): the merge base of
+     * {@code from} and {@code to} against {@code to}. The same as {@link #compare(String, String, boolean)} with
+     * {@code straight} {@code false}.
+     *
+     * @param from the branch, tag or commit to compare from
+     * @param to the branch, tag or commit to compare to
+     * @return the comparison
+     * @throws NullPointerException if an argument is {@code null}
+     * @throws IllegalArgumentException if an argument is blank
+     * @throws IOException if the transport fails
+     */
+    public Comparison compare(final String from, final String to) throws IOException {
+        return compare(from, to, false);
     }
 
     /**
@@ -2062,7 +2078,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Deployment> deployments() throws IOException {
-        return loadedDeployments(sdk.gitLab().deployments().list(id).stream());
+        return loadDeployments(sdk.gitLab().deployments().list(id).stream());
     }
 
     /**
@@ -2075,7 +2091,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Deployment> deployments(final GitLabProjectDeploymentsListFilter filter) throws IOException {
-        return loadedDeployments(sdk.gitLab().deployments().list(id, requireNonNull(filter, FILTER)).stream());
+        return loadDeployments(sdk.gitLab().deployments().list(id, requireNonNull(filter, FILTER)).stream());
     }
 
     /**
@@ -2138,7 +2154,7 @@ public final class Project {
      */
     public Stream<PipelineSchedule> pipelineSchedules() throws IOException {
         return sdk.gitLab().pipelineschedules().list(id).stream()
-                .map(this::loadedSchedule)
+                .map(this::loadSchedule)
                 .flatMap(Optional::stream);
     }
 
@@ -2257,7 +2273,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Runner> runners() throws IOException {
-        return loadedRunners(sdk, sdk.gitLab().runners().project().list(id).stream());
+        return loadRunners(sdk, sdk.gitLab().runners().project().list(id).stream());
     }
 
     /**
@@ -2271,13 +2287,13 @@ public final class Project {
      */
     public Stream<Runner> runners(final GitLabProjectRunnersListFilter filter) throws IOException {
         final GitLabProjectRunnersListFilter checked = requireNonNull(filter, FILTER);
-        return loadedRunners(sdk, sdk.gitLab().runners().project().list(id, checked).stream());
+        return loadRunners(sdk, sdk.gitLab().runners().project().list(id, checked).stream());
     }
 
     /**
      * Enables an existing runner in the project ({@code POST /projects/{id}/runners}) and loads it ({@code GET
      * /runners/{id}}), because the answer of the enabling is a summary. The runner must already exist; to stop using it
-     * in the project again, use {@link Runner#disable(Project)}.
+     * in the project again, use {@link #disableRunner(long)}.
      *
      * @param runnerId the id of the runner
      * @return the runner
@@ -2296,6 +2312,18 @@ public final class Project {
         return sdk.runner(runnerId)
                 .orElseThrow(
                         () -> new IllegalStateException("Runner " + runnerId + " was enabled but could not be loaded"));
+    }
+
+    /**
+     * Disables a runner for the project ({@code DELETE /projects/{id}/runners/{runner_id}}). The runner itself stays.
+     * This is only valid for a runner that is enabled in the project; GitLab refuses it for a runner that belongs to
+     * the project alone.
+     *
+     * @param runnerId the id of the runner
+     * @throws IOException if the transport fails
+     */
+    public void disableRunner(final long runnerId) throws IOException {
+        sdk.gitLab().runners().project().delete(id, runnerId);
     }
 
     /**
@@ -2453,8 +2481,8 @@ public final class Project {
      * @throws IllegalArgumentException if an argument is blank
      * @throws IOException if the transport fails
      */
-    public Badge addBadge(final String linkUrl, final String imageUrl) throws IOException {
-        return createBadge(linkUrl, imageUrl, null);
+    public Badge createBadge(final String linkUrl, final String imageUrl) throws IOException {
+        return postBadge(linkUrl, imageUrl, null);
     }
 
     /**
@@ -2468,8 +2496,8 @@ public final class Project {
      * @throws IllegalArgumentException if an argument is blank
      * @throws IOException if the transport fails
      */
-    public Badge addBadge(final String linkUrl, final String imageUrl, final String name) throws IOException {
-        return createBadge(linkUrl, imageUrl, requireNotBlank(name, NAME));
+    public Badge createBadge(final String linkUrl, final String imageUrl, final String name) throws IOException {
+        return postBadge(linkUrl, imageUrl, requireNotBlank(name, NAME));
     }
 
     /**
@@ -2687,7 +2715,7 @@ public final class Project {
      * @throws IllegalArgumentException if {@code url} is blank
      * @throws IOException if the transport fails
      */
-    public PullMirror configurePullMirror(final String url) throws IOException {
+    public PullMirror updatePullMirror(final String url) throws IOException {
         final GitLabProjectPullMirroringUpdatePayload payload = GitLabProjectPullMirroringUpdatePayloadBuilder.builder()
                 .url(requireNotBlank(url, "url"))
                 .build();
@@ -2810,7 +2838,7 @@ public final class Project {
      * @throws NullPointerException if {@code out} is {@code null}
      * @throws IOException if the transport fails or writing fails
      */
-    public long avatar(final OutputStream out) throws IOException {
+    public long downloadAvatar(final OutputStream out) throws IOException {
         final OutputStream checked = requireNonNull(out, "out");
         return sdk.gitLab().projects().project().getAvatar(id, checked);
     }
@@ -2823,7 +2851,7 @@ public final class Project {
      * @throws NullPointerException if {@code target} is {@code null}
      * @throws IOException if the transport fails or writing fails
      */
-    public Path avatar(final Path target) throws IOException {
+    public Path downloadAvatar(final Path target) throws IOException {
         final Path checked = requireNonNull(target, "target");
         return sdk.gitLab().projects().project().getAvatar(id, checked);
     }
@@ -2839,7 +2867,7 @@ public final class Project {
      * @throws NullPointerException if {@code file} is {@code null}
      * @throws IOException if the file cannot be read or the transport fails
      */
-    public String upload(final Path file) throws IOException {
+    public String uploadFile(final Path file) throws IOException {
         final Path name = requireNonNull(file, "file").getFileName();
         final MultipartFormData form = MultipartFormData.builder()
                 .file("file", String.valueOf(name), "application/octet-stream", Files.readAllBytes(file))
@@ -2847,7 +2875,7 @@ public final class Project {
         return requireNonNull(sdk.gitLab().markdownuploads().create(id, form).markdown(), "markdown");
     }
 
-    private Pipeline startTriggered(final String token, final String ref, final @Nullable Map<String, String> variables)
+    private Pipeline trigger(final String token, final String ref, final @Nullable Map<String, String> variables)
             throws IOException {
         requireNotBlank(token, "token");
         requireNotBlank(ref, REF);
@@ -2870,7 +2898,7 @@ public final class Project {
                         + " was started by the trigger but cannot be loaded with this client's credentials"));
     }
 
-    private Badge createBadge(final String linkUrl, final String imageUrl, final @Nullable String name)
+    private Badge postBadge(final String linkUrl, final String imageUrl, final @Nullable String name)
             throws IOException {
         final GitLabProjectProjectBadgesCreatePayloadBuilder payload =
                 GitLabProjectProjectBadgesCreatePayloadBuilder.builder()
@@ -2891,15 +2919,15 @@ public final class Project {
 
     private Project loadById(final @Nullable Long newId) throws IOException {
         final String loadId = String.valueOf(requireNonNull(newId, "id"));
-        return sdk.project(loadId).fetch().orElseThrow(() -> new IllegalStateException("Project " + loadId + IS_GONE));
+        return sdk.project(loadId).find().orElseThrow(() -> new IllegalStateException("Project " + loadId + IS_GONE));
     }
 
-    private Stream<Pipeline> loaded(final Stream<GitLabCiPipelineBasic> listed) {
+    private Stream<Pipeline> loadPipelines(final Stream<GitLabCiPipelineBasic> listed) {
         return listed.map(item -> Lookups.find(() -> pipeline(requireNonNull(item.id(), "id"))))
                 .flatMap(Optional::stream);
     }
 
-    private Stream<Deployment> loadedDeployments(final Stream<GitLabDeployment> listed) {
+    private Stream<Deployment> loadDeployments(final Stream<GitLabDeployment> listed) {
         return listed.map(item -> Lookups.find(() -> deployment(requireNonNull(item.id(), "id"))))
                 .flatMap(Optional::stream);
     }
@@ -2908,7 +2936,7 @@ public final class Project {
         return new PipelineTrigger(this, sdk.gitLab().pipelinetriggers().create(id, payload));
     }
 
-    private Optional<PipelineSchedule> loadedSchedule(final GitLabCiPipelineSchedule listed) {
+    private Optional<PipelineSchedule> loadSchedule(final GitLabCiPipelineSchedule listed) {
         return Lookups.find(() -> pipelineSchedule(requireNonNull(listed.id(), "id")));
     }
 

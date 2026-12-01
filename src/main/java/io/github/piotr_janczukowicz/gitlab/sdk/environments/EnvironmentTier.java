@@ -42,7 +42,7 @@ public enum EnvironmentTier {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static EnvironmentTier from(final String value) {
+    public static EnvironmentTier of(final String value) {
         requireNonNull(value, "value");
         for (final EnvironmentTier tier : values()) {
             if (tier.value.equals(value)) {

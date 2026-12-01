@@ -94,7 +94,7 @@ public final class Deployment {
      * @throws IllegalArgumentException if GitLab sent a status the SDK does not know; {@link #statusName()} still works
      */
     public DeploymentStatus status() {
-        return DeploymentStatus.from(statusName());
+        return DeploymentStatus.of(statusName());
     }
 
     /**
@@ -142,7 +142,7 @@ public final class Deployment {
      * @throws IOException if the transport fails
      */
     public GitLabDeploymentApproval approve(final @Nullable String comment) throws IOException {
-        return decide(GitLabProjectDeploymentsApprovalStatus.APPROVED, comment);
+        return submitApproval(GitLabProjectDeploymentsApprovalStatus.APPROVED, comment);
     }
 
     /**
@@ -155,7 +155,7 @@ public final class Deployment {
      * @throws IOException if the transport fails
      */
     public GitLabDeploymentApproval reject(final @Nullable String comment) throws IOException {
-        return decide(GitLabProjectDeploymentsApprovalStatus.REJECTED, comment);
+        return submitApproval(GitLabProjectDeploymentsApprovalStatus.REJECTED, comment);
     }
 
     /**
@@ -205,7 +205,7 @@ public final class Deployment {
         return response;
     }
 
-    private GitLabDeploymentApproval decide(
+    private GitLabDeploymentApproval submitApproval(
             final GitLabProjectDeploymentsApprovalStatus status, final @Nullable String comment) throws IOException {
         final GitLabProjectDeploymentsApprovalPayloadBuilder payload =
                 GitLabProjectDeploymentsApprovalPayloadBuilder.builder().status(status);

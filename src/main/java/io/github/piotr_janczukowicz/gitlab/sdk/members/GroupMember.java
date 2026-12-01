@@ -21,7 +21,7 @@ import java.util.Optional;
 public final class GroupMember {
 
     static {
-        Internals.registerAllGroupMembersAccess(member -> new GroupMember(member.group, member.response, true));
+        Internals.registerInheritedGroupMemberMarker(member -> new GroupMember(member.group, member.response, true));
     }
 
     private final Group group;
@@ -81,7 +81,7 @@ public final class GroupMember {
      *     still gives the number
      */
     public AccessLevel accessLevel() {
-        return AccessLevel.from(accessLevelValue());
+        return AccessLevel.of(accessLevelValue());
     }
 
     /**

@@ -55,7 +55,7 @@ public final class SamlGroupLink {
      * @throws IllegalArgumentException if the response holds a level the SDK does not know; use {@link #response()}
      */
     public AccessLevel accessLevel() {
-        return AccessLevel.from(requireNonNull(response.accessLevel(), "accessLevel"));
+        return AccessLevel.of(requireNonNull(response.accessLevel(), "accessLevel"));
     }
 
     /**

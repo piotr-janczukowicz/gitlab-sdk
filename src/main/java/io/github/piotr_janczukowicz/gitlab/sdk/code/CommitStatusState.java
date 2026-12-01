@@ -4,8 +4,8 @@ import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreat
 import java.util.Locale;
 
 /**
- * The state of a status that {@link Commit#addStatus(CommitStatusState)} sets: exactly the six states the core accepts
- * for it.
+ * The state of a status that {@link Commit#createStatus(CommitStatusState)} sets: exactly the six states the core
+ * accepts for it.
  */
 public enum CommitStatusState {
     /** The status is pending. */

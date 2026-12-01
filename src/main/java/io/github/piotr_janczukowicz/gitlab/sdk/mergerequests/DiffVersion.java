@@ -9,7 +9,7 @@ import java.util.Optional;
 /**
  * One version of the diff of a {@link MergeRequest}, as GitLab lists it: GitLab makes a new version whenever the source
  * branch changes. The object is immutable, and {@link #response()} gives the complete response. The files and commits
- * of a version come from {@link MergeRequest#version(long)}.
+ * of a version come from {@link MergeRequest#diffVersion(long)}.
  */
 public final class DiffVersion {
 

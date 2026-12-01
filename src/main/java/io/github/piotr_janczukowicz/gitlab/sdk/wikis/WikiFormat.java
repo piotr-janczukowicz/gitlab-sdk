@@ -40,7 +40,7 @@ public enum WikiFormat {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static WikiFormat from(final String value) {
+    public static WikiFormat of(final String value) {
         requireNonNull(value, "value");
         for (final WikiFormat format : values()) {
             if (format.value.equals(value)) {

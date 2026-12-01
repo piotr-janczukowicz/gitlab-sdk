@@ -117,7 +117,7 @@ public final class EnvironmentUpdate {
     }
 
     /**
-     * Sets the cluster agent. The last call of this method or of {@link #clearClusterAgent()} wins.
+     * Sets the cluster agent. The last call of this method or of {@link #clearClusterAgentId()} wins.
      *
      * @param clusterAgentId the id of the cluster agent
      * @return this update
@@ -133,7 +133,7 @@ public final class EnvironmentUpdate {
      *
      * @return this update
      */
-    public EnvironmentUpdate clearClusterAgent() {
+    public EnvironmentUpdate clearClusterAgentId() {
         payload.clusterAgentId(OptionalNull.ofNull());
         return changed();
     }

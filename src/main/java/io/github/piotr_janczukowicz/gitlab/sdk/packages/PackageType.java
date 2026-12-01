@@ -64,7 +64,7 @@ public enum PackageType {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static PackageType from(final String value) {
+    public static PackageType of(final String value) {
         requireNonNull(value, "value");
         for (final PackageType type : values()) {
             if (type.value.equals(value)) {

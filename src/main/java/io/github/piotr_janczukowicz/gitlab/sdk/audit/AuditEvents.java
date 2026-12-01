@@ -73,7 +73,7 @@ public final class AuditEvents {
      * @throws IOException if the list cannot be loaded
      */
     public Stream<AuditEvent> all() throws IOException {
-        return wrapped(gateway.events(null, null));
+        return wrap(gateway.events(null, null));
     }
 
     /**
@@ -98,7 +98,7 @@ public final class AuditEvents {
         if (after.isAfter(before)) {
             throw new IllegalArgumentException("after must not be later than before");
         }
-        return wrapped(gateway.events(after.truncatedTo(ChronoUnit.SECONDS), roundedUp(before)));
+        return wrap(gateway.events(after.truncatedTo(ChronoUnit.SECONDS), roundedUp(before)));
     }
 
     /**
@@ -114,7 +114,7 @@ public final class AuditEvents {
         return gateway.event(id).map(loaded -> new AuditEvent(this, loaded));
     }
 
-    private Stream<AuditEvent> wrapped(final Stream<GitLabAuditEvent> listed) {
+    private Stream<AuditEvent> wrap(final Stream<GitLabAuditEvent> listed) {
         return listed.map(event -> new AuditEvent(this, event));
     }
 

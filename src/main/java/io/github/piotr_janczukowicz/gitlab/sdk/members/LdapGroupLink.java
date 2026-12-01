@@ -74,7 +74,7 @@ public final class LdapGroupLink {
      * @throws IllegalArgumentException if the response holds a level the SDK does not know; use {@link #response()}
      */
     public AccessLevel accessLevel() {
-        return AccessLevel.from(requireNonNull(response.groupAccess(), "groupAccess"));
+        return AccessLevel.of(requireNonNull(response.groupAccess(), "groupAccess"));
     }
 
     /**

@@ -90,7 +90,7 @@ public final class Environment {
      * @throws IllegalArgumentException if GitLab sent a tier the SDK does not know; {@link #tierName()} still works
      */
     public Optional<EnvironmentTier> tier() {
-        return tierName().map(EnvironmentTier::from);
+        return tierName().map(EnvironmentTier::of);
     }
 
     /**

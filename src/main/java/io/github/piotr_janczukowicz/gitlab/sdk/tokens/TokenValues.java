@@ -24,13 +24,13 @@ final class TokenValues {
     }
 
     static List<AccessTokenScope> scopes(final GitLabResourceAccessToken response) {
-        return scopeNames(response).stream().map(AccessTokenScope::from).toList();
+        return scopeNames(response).stream().map(AccessTokenScope::of).toList();
     }
 
     static Optional<AccessLevel> level(final GitLabResourceAccessToken response) {
         return Optional.ofNullable(response.accessLevel())
                 .filter(level -> level != GitLabResourceAccessTokenAccessLevel.UNRECOGNIZED)
-                .map(level -> AccessLevel.from(level.value()));
+                .map(level -> AccessLevel.of(level.value()));
     }
 
     static GitLabResourceAccessToken withoutSecret(final GitLabResourceAccessTokenWithToken created) {

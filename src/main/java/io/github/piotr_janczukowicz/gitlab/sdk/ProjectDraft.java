@@ -101,7 +101,7 @@ public final class ProjectDraft {
         final String created = String.valueOf(requireNonNull(
                 sdk.gitLab().projects().project().create(form.build()).id(), "id"));
         return sdk.project(created)
-                .fetch()
+                .find()
                 .orElseThrow(() -> new IllegalStateException("Project " + created + " is gone"));
     }
 }

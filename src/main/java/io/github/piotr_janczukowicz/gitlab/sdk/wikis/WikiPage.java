@@ -66,7 +66,7 @@ public final class WikiPage {
      * @throws IllegalArgumentException if the SDK does not know the format; {@link #formatName()} gives the raw name
      */
     public Optional<WikiFormat> format() {
-        return formatName().map(WikiFormat::from);
+        return formatName().map(WikiFormat::of);
     }
 
     /**

@@ -152,8 +152,8 @@ public final class Release {
      * @throws IllegalArgumentException if an argument is blank
      * @throws IOException if the transport fails
      */
-    public ReleaseLink addLink(final String name, final String url) throws IOException {
-        return addLink(GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
+    public ReleaseLink createLink(final String name, final String url) throws IOException {
+        return createLink(GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
                 .name(requireNotBlank(name, "name"))
                 .url(requireNotBlank(url, "url"))
                 .build());
@@ -169,7 +169,7 @@ public final class Release {
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
-    public ReleaseLink addLink(final GitLabProjectReleaseLinksCreatePayload payload) throws IOException {
+    public ReleaseLink createLink(final GitLabProjectReleaseLinksCreatePayload payload) throws IOException {
         return new ReleaseLink(
                 this, gitLab().releaselinks().create(project.id(), tagName(), requireNonNull(payload, "payload")));
     }

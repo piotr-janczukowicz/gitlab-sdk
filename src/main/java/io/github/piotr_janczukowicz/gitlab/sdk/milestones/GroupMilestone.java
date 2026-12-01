@@ -152,7 +152,7 @@ public final class GroupMilestone {
      * @throws IOException if the transport fails
      */
     public GroupMilestone close() throws IOException {
-        return stateEvent(GitLabGroupGroupMilestonesUpdateStateEvent.CLOSE);
+        return changeState(GitLabGroupGroupMilestonesUpdateStateEvent.CLOSE);
     }
 
     /**
@@ -162,7 +162,7 @@ public final class GroupMilestone {
      * @throws IOException if the transport fails
      */
     public GroupMilestone reopen() throws IOException {
-        return stateEvent(GitLabGroupGroupMilestonesUpdateStateEvent.ACTIVATE);
+        return changeState(GitLabGroupGroupMilestonesUpdateStateEvent.ACTIVATE);
     }
 
     /**
@@ -230,7 +230,7 @@ public final class GroupMilestone {
         return new GroupMilestone(group, gitLab().groupmilestones().update(group.id(), id(), payload));
     }
 
-    private GroupMilestone stateEvent(final GitLabGroupGroupMilestonesUpdateStateEvent event) throws IOException {
+    private GroupMilestone changeState(final GitLabGroupGroupMilestonesUpdateStateEvent event) throws IOException {
         return apply(GitLabGroupGroupMilestonesUpdatePayloadBuilder.builder()
                 .stateEvent(event)
                 .build());

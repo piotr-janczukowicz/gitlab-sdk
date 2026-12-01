@@ -32,7 +32,7 @@ public enum MergeRequestState {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if {@code value} is none of the four states
      */
-    public static MergeRequestState from(final String value) {
+    public static MergeRequestState of(final String value) {
         return switch (requireNonNull(value, "value")) {
             case "opened" -> OPENED;
             case "closed" -> CLOSED;

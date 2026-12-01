@@ -72,7 +72,7 @@ public final class GroupVariable {
      * @throws IllegalArgumentException if GitLab sent a type the SDK does not know; {@link #typeName()} still works
      */
     public VariableType type() {
-        return VariableType.from(typeName());
+        return VariableType.of(typeName());
     }
 
     /**

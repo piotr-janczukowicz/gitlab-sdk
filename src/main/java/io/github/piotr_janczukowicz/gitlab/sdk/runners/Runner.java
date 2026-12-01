@@ -81,7 +81,7 @@ public final class Runner {
      * @throws IllegalArgumentException if the SDK does not know the type; {@link #typeName()} gives the raw name
      */
     public Optional<RunnerType> type() {
-        return typeName().map(RunnerType::from);
+        return typeName().map(RunnerType::of);
     }
 
     /**
@@ -136,7 +136,7 @@ public final class Runner {
      *
      * @return the tags as an immutable list, empty when GitLab sent none
      */
-    public List<String> tagList() {
+    public List<String> tags() {
         return Optional.ofNullable(response.tagList()).map(List::copyOf).orElse(List.of());
     }
 
@@ -181,26 +181,12 @@ public final class Runner {
 
     /**
      * Deletes the runner ({@code DELETE /runners/{id}}). This removes the runner everywhere, from every project and
-     * group it is enabled in; to stop one project from using it, use {@link #disable(Project)}.
+     * group it is enabled in; to stop one project from using it, use {@link Project#disableRunner(long)}.
      *
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
         gitLab().runners().instance().deleteById(id());
-    }
-
-    /**
-     * Disables the runner for a project ({@code DELETE /projects/{id}/runners/{runner_id}}). The runner itself stays.
-     * This is only valid for a runner that is enabled in that project; GitLab refuses it for a runner that belongs to
-     * the project alone.
-     *
-     * @param project the project to disable the runner for
-     * @throws NullPointerException if {@code project} is {@code null}
-     * @throws IOException if the transport fails
-     */
-    public void disable(final Project project) throws IOException {
-        final Project target = requireNonNull(project, "project");
-        Internals.gitLab(target).runners().project().delete(target.id(), id());
     }
 
     /**

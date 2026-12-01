@@ -57,7 +57,7 @@ public enum DeploymentStatus {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static DeploymentStatus from(final String value) {
+    public static DeploymentStatus of(final String value) {
         requireNonNull(value, "value");
         for (final DeploymentStatus status : values()) {
             if (status.value.equals(value)) {

@@ -197,7 +197,7 @@ public final class PipelineSchedule {
      * @throws IllegalArgumentException if {@code key} is blank
      * @throws IOException if the transport fails
      */
-    public ScheduleVariable addVariable(final String key, final String value) throws IOException {
+    public ScheduleVariable createVariable(final String key, final String value) throws IOException {
         return create(GitLabProjectPipelineSchedulesCreateVariablePayloadBuilder.builder()
                 .key(requireNotBlank(key, "key"))
                 .value(requireNonNull(value, "value")));
@@ -215,7 +215,7 @@ public final class PipelineSchedule {
      * @throws IllegalArgumentException if {@code key} is blank
      * @throws IOException if the transport fails
      */
-    public ScheduleVariable addVariable(final String key, final String value, final VariableType type)
+    public ScheduleVariable createVariable(final String key, final String value, final VariableType type)
             throws IOException {
         return create(GitLabProjectPipelineSchedulesCreateVariablePayloadBuilder.builder()
                 .key(requireNotBlank(key, "key"))

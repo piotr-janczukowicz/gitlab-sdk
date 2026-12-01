@@ -122,7 +122,7 @@ public final class PullMirror {
      *
      * @return {@code true} when the response says so; a missing flag counts as {@code false}
      */
-    public boolean mirrorTriggerBuilds() {
+    public boolean triggersBuilds() {
         return Boolean.TRUE.equals(response.mirrorTriggerBuilds());
     }
 
@@ -131,7 +131,7 @@ public final class PullMirror {
      *
      * @return {@code true} when the response says so; a missing flag counts as {@code false}
      */
-    public boolean onlyMirrorProtectedBranches() {
+    public boolean mirrorsOnlyProtectedBranches() {
         return Boolean.TRUE.equals(response.onlyMirrorProtectedBranches());
     }
 

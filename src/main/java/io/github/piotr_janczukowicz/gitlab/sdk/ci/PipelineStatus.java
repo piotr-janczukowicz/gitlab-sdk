@@ -53,7 +53,7 @@ public enum PipelineStatus {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if {@code value} is none of the documented statuses
      */
-    public static PipelineStatus from(final String value) {
+    public static PipelineStatus of(final String value) {
         return switch (requireNonNull(value, "value")) {
             case "created" -> CREATED;
             case "waiting_for_resource" -> WAITING_FOR_RESOURCE;

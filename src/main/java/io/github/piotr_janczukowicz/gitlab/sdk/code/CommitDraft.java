@@ -26,7 +26,7 @@ public final class CommitDraft {
     private final List<CommitAction> actions = new ArrayList<>();
 
     /**
-     * Starts a commit. Applications normally call {@link Project#createCommit(String, String)}.
+     * Starts a commit. Applications normally call {@link Project#newCommit(String, String)}.
      *
      * @param project the project to commit to
      * @param branch the branch to commit to
@@ -49,7 +49,7 @@ public final class CommitDraft {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if {@code path} is blank
      */
-    public CommitDraft create(final String path, final String content) {
+    public CommitDraft createFile(final String path, final String content) {
         actions.add(CommitAction.create(path, content));
         return this;
     }
@@ -63,7 +63,7 @@ public final class CommitDraft {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if {@code path} is blank
      */
-    public CommitDraft create(final String path, final byte[] content) {
+    public CommitDraft createFile(final String path, final byte[] content) {
         actions.add(CommitAction.create(path, content));
         return this;
     }
@@ -77,7 +77,7 @@ public final class CommitDraft {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if {@code path} is blank
      */
-    public CommitDraft update(final String path, final String content) {
+    public CommitDraft updateFile(final String path, final String content) {
         actions.add(CommitAction.update(path, content));
         return this;
     }
@@ -91,7 +91,7 @@ public final class CommitDraft {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if {@code path} is blank
      */
-    public CommitDraft update(final String path, final byte[] content) {
+    public CommitDraft updateFile(final String path, final byte[] content) {
         actions.add(CommitAction.update(path, content));
         return this;
     }
@@ -104,7 +104,7 @@ public final class CommitDraft {
      * @throws NullPointerException if {@code path} is {@code null}
      * @throws IllegalArgumentException if {@code path} is blank
      */
-    public CommitDraft delete(final String path) {
+    public CommitDraft deleteFile(final String path) {
         actions.add(CommitAction.delete(path));
         return this;
     }
@@ -118,7 +118,7 @@ public final class CommitDraft {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if an argument is blank
      */
-    public CommitDraft move(final String previousPath, final String path) {
+    public CommitDraft moveFile(final String previousPath, final String path) {
         actions.add(CommitAction.move(previousPath, path));
         return this;
     }

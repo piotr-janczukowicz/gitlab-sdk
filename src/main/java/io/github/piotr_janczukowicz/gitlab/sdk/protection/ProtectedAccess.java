@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.protection;
 
 /**
  * Who may push to, merge into or create a protected branch or tag: the access levels the core client documents for the
- * create requests. GitLab may also report other numbers (for example 10 or 20); {@link #from(int)} throws for them, and
+ * create requests. GitLab may also report other numbers (for example 10 or 20); {@link #of(int)} throws for them, and
  * the raw numbers stay available from the {@code ...AccessValues()} methods of the protected branch and tag objects.
  */
 public enum ProtectedAccess {
@@ -37,7 +37,7 @@ public enum ProtectedAccess {
      * @return the level
      * @throws IllegalArgumentException if no level has the number
      */
-    public static ProtectedAccess from(final int value) {
+    public static ProtectedAccess of(final int value) {
         for (final ProtectedAccess level : values()) {
             if (level.value == value) {
                 return level;

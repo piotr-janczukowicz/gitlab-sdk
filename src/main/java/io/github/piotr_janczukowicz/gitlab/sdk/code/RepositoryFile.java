@@ -240,7 +240,7 @@ public final class RepositoryFile {
     }
 
     /**
-     * Streams the raw content of this file at its ref into a stream; see {@link Project#rawFile(String, String,
+     * Streams the raw content of this file at its ref into a stream; see {@link Project#downloadFile(String, String,
      * OutputStream)}.
      *
      * @param out the stream to write to
@@ -248,12 +248,12 @@ public final class RepositoryFile {
      * @throws NullPointerException if {@code out} is {@code null}
      * @throws IOException if the transport fails or the stream cannot be written
      */
-    public long raw(final OutputStream out) throws IOException {
-        return project.rawFile(path(), ref, out);
+    public long download(final OutputStream out) throws IOException {
+        return project.downloadFile(path(), ref, out);
     }
 
     /**
-     * Writes the raw content of this file at its ref to a local file; see {@link Project#rawFile(String, String,
+     * Writes the raw content of this file at its ref to a local file; see {@link Project#downloadFile(String, String,
      * Path)}.
      *
      * @param target the local file to write
@@ -261,8 +261,8 @@ public final class RepositoryFile {
      * @throws NullPointerException if {@code target} is {@code null}
      * @throws IOException if the transport fails or the file cannot be written
      */
-    public Path raw(final Path target) throws IOException {
-        return project.rawFile(path(), ref, target);
+    public Path download(final Path target) throws IOException {
+        return project.downloadFile(path(), ref, target);
     }
 
     /**

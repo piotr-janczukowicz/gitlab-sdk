@@ -152,7 +152,7 @@ public final class Milestone {
      * @throws IOException if the transport fails
      */
     public Milestone close() throws IOException {
-        return stateEvent(GitLabProjectProjectMilestonesUpdateStateEvent.CLOSE);
+        return changeState(GitLabProjectProjectMilestonesUpdateStateEvent.CLOSE);
     }
 
     /**
@@ -162,7 +162,7 @@ public final class Milestone {
      * @throws IOException if the transport fails
      */
     public Milestone reopen() throws IOException {
-        return stateEvent(GitLabProjectProjectMilestonesUpdateStateEvent.ACTIVATE);
+        return changeState(GitLabProjectProjectMilestonesUpdateStateEvent.ACTIVATE);
     }
 
     /**
@@ -242,7 +242,7 @@ public final class Milestone {
         return new Milestone(project, gitLab().projectmilestones().update(project.id(), id(), payload));
     }
 
-    private Milestone stateEvent(final GitLabProjectProjectMilestonesUpdateStateEvent event) throws IOException {
+    private Milestone changeState(final GitLabProjectProjectMilestonesUpdateStateEvent event) throws IOException {
         return apply(GitLabProjectProjectMilestonesUpdatePayloadBuilder.builder()
                 .stateEvent(event)
                 .build());

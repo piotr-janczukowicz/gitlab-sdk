@@ -48,7 +48,7 @@ public final class ApprovalConfiguration {
      *
      * @return {@code true} when the response says so
      */
-    public boolean resetApprovalsOnPush() {
+    public boolean resetsApprovalsOnPush() {
         return Boolean.TRUE.equals(response.resetApprovalsOnPush());
     }
 
@@ -57,7 +57,7 @@ public final class ApprovalConfiguration {
      *
      * @return {@code true} when the response says so
      */
-    public boolean selectiveCodeOwnerRemovals() {
+    public boolean usesSelectiveCodeOwnerRemovals() {
         return Boolean.TRUE.equals(response.selectiveCodeOwnerRemovals());
     }
 
@@ -66,7 +66,7 @@ public final class ApprovalConfiguration {
      *
      * @return {@code true} when the response says so
      */
-    public boolean disableOverridingApproversPerMergeRequest() {
+    public boolean disablesOverridingApproversPerMergeRequest() {
         return Boolean.TRUE.equals(response.disableOverridingApproversPerMergeRequest());
     }
 
@@ -75,7 +75,7 @@ public final class ApprovalConfiguration {
      *
      * @return {@code true} when the response says so
      */
-    public boolean mergeRequestsAuthorApproval() {
+    public boolean allowsAuthorApproval() {
         return Boolean.TRUE.equals(response.mergeRequestsAuthorApproval());
     }
 
@@ -84,7 +84,7 @@ public final class ApprovalConfiguration {
      *
      * @return {@code true} when the response says so
      */
-    public boolean mergeRequestsDisableCommittersApproval() {
+    public boolean disablesCommittersApproval() {
         return Boolean.TRUE.equals(response.mergeRequestsDisableCommittersApproval());
     }
 
@@ -93,7 +93,7 @@ public final class ApprovalConfiguration {
      *
      * @return {@code true} when the response says so
      */
-    public boolean requireReauthenticationToApprove() {
+    public boolean requiresReauthenticationToApprove() {
         return Boolean.TRUE.equals(response.requireReauthenticationToApprove());
     }
 

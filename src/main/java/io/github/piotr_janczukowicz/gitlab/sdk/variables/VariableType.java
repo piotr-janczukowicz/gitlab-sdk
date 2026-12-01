@@ -36,7 +36,7 @@ public enum VariableType {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static VariableType from(final String value) {
+    public static VariableType of(final String value) {
         requireNonNull(value, "value");
         for (final VariableType type : values()) {
             if (type.value.equals(value)) {

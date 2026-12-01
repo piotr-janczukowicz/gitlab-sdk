@@ -15,7 +15,7 @@ final class DeployValues {
     }
 
     static List<DeployTokenScope> scopes(final GitLabDeployToken response) {
-        return scopeNames(response).stream().map(DeployTokenScope::from).toList();
+        return scopeNames(response).stream().map(DeployTokenScope::of).toList();
     }
 
     static List<String> scopeNames(final GitLabDeployToken response) {

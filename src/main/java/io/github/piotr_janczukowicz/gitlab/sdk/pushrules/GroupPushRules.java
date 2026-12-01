@@ -121,7 +121,7 @@ public final class GroupPushRules {
      *
      * @return {@code true} when the response says so
      */
-    public boolean denyDeleteTag() {
+    public boolean deniesTagDeletion() {
         return Boolean.TRUE.equals(response.denyDeleteTag());
     }
 
@@ -130,7 +130,7 @@ public final class GroupPushRules {
      *
      * @return {@code true} when the response says so
      */
-    public boolean memberCheck() {
+    public boolean checksMembers() {
         return Boolean.TRUE.equals(response.memberCheck());
     }
 
@@ -139,7 +139,7 @@ public final class GroupPushRules {
      *
      * @return {@code true} when the response says so
      */
-    public boolean preventSecrets() {
+    public boolean preventsSecrets() {
         return Boolean.TRUE.equals(response.preventSecrets());
     }
 
@@ -148,7 +148,7 @@ public final class GroupPushRules {
      *
      * @return {@code true} when the response says so
      */
-    public boolean commitCommitterCheck() {
+    public boolean checksCommitter() {
         return Boolean.TRUE.equals(response.commitCommitterCheck());
     }
 
@@ -157,7 +157,7 @@ public final class GroupPushRules {
      *
      * @return {@code true} when the response says so
      */
-    public boolean commitCommitterNameCheck() {
+    public boolean checksCommitterName() {
         return Boolean.TRUE.equals(response.commitCommitterNameCheck());
     }
 
@@ -166,7 +166,7 @@ public final class GroupPushRules {
      *
      * @return {@code true} when the response says so
      */
-    public boolean rejectUnsignedCommits() {
+    public boolean rejectsUnsignedCommits() {
         return Boolean.TRUE.equals(response.rejectUnsignedCommits());
     }
 
@@ -175,7 +175,7 @@ public final class GroupPushRules {
      *
      * @return {@code true} when the response says so
      */
-    public boolean rejectNonDcoCommits() {
+    public boolean rejectsNonDcoCommits() {
         return Boolean.TRUE.equals(response.rejectNonDcoCommits());
     }
 

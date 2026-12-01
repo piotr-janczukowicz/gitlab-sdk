@@ -32,7 +32,7 @@ final class OwnerValues {
      * @param listed the listed runners
      * @return the loaded runners
      */
-    static Stream<Runner> loadedRunners(final GitLabSdk sdk, final Stream<GitLabCiRunnerWithUuid> listed) {
+    static Stream<Runner> loadRunners(final GitLabSdk sdk, final Stream<GitLabCiRunnerWithUuid> listed) {
         return listed.map(item -> Lookups.find(() -> sdk.runner(requireNonNull(item.id(), "id"))))
                 .flatMap(Optional::stream);
     }

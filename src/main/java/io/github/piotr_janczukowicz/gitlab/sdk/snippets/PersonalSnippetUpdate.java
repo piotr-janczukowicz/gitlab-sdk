@@ -72,8 +72,8 @@ public final class PersonalSnippetUpdate {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if {@code path} is blank
      */
-    public PersonalSnippetUpdate addFile(final String path, final String content) {
-        changes.addFile(path, content);
+    public PersonalSnippetUpdate createFile(final String path, final String content) {
+        changes.createFile(path, content);
         return this;
     }
 

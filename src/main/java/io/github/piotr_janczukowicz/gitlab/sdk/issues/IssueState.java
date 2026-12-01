@@ -28,7 +28,7 @@ public enum IssueState {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if {@code value} is neither {@code opened} nor {@code closed}
      */
-    public static IssueState from(final String value) {
+    public static IssueState of(final String value) {
         return switch (requireNonNull(value, "value")) {
             case "opened" -> OPENED;
             case "closed" -> CLOSED;

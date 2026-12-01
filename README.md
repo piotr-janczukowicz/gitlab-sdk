@@ -15,7 +15,7 @@ carry methods which call the GitLab REST API, such as `project.createIssue(...)`
 - **What GitLab holds, not a copy.** Every operation returns a new object built from GitLab's answer. Objects are
   immutable, and `refresh()` reloads one.
 - **No hidden requests.** A `Project` from `sdk.project("my-group/my-project")` and a `Group` from
-  `sdk.group("my-group")` are handles and make no request until you call `fetch()`; `Me` from `sdk.me()` is a handle
+  `sdk.group("my-group")` are handles and make no request until you call `find()`; `Me` from `sdk.me()` is a handle
   too, loaded by `profile()`. Every other object is loaded, and every network call is a visible method call.
 - **The client stays within reach.** Every object has `response()`, the complete `gitlab-rest-client` response, and you
   keep the `GitLab` client you passed in for everything the objects do not cover.
@@ -199,7 +199,7 @@ v.delete();
 
 `project.createEnvironment("staging")` sends a name; the URL, the tier and the auto-stop setting go through
 `createEnvironment(payload)`. `update()` changes the fields it sets, and the `clear...()` methods
-(`clearKubernetesNamespace()`, `clearFluxResourcePath()`, `clearClusterAgent()`) send JSON `null` through the core's
+(`clearKubernetesNamespace()`, `clearFluxResourcePath()`, `clearClusterAgentId()`) send JSON `null` through the core's
 `OptionalNull`; the last call for a field wins. `environment.deployments()` filters by the environment name and loads
 each deployment again, because GitLab lists a summary. GitLab accepts only `RUNNING`, `SUCCESS`, `FAILED` and `CANCELED`
 when you create a deployment or set its status; any other `DeploymentStatus` throws `IllegalArgumentException` before a
@@ -226,7 +226,7 @@ someone else GitLab may return a shortened token (not verified).
 ```java
 PipelineSchedule schedule = project.createPipelineSchedule("nightly", "main", "0 1 * * *");
 schedule = schedule.update().cronTimezone("Europe/Warsaw").active(true).send();
-schedule.addVariable("DEPLOY_ENV", "staging");
+schedule.createVariable("DEPLOY_ENV", "staging");
 PipelineTrigger trigger = project.createPipelineTrigger("deploy hook");
 String token = trigger.token();                                         // secret, do not log it
 ```
@@ -237,8 +237,8 @@ String token = trigger.token();                                         // secre
 lists a smaller record than a single load, so each listed runner is loaded again (one request per item) and one that is
 gone is skipped; each load is `GET /runners/{id}`, which GitLab may refuse with 403 for a token that is not an
 administrator (not verified). `project.enableRunner(id)` enables an existing runner in the project, and
-`runner.disable(project)` stops the project from using it (`enableRunner` then loads the runner by the id you passed);
-`runner.delete()` removes it everywhere. `tagList()` returns the tags of the response and `update().tags(...)` takes a
+`project.disableRunner(id)` stops the project from using it (`enableRunner` then loads the runner by the id you passed);
+`runner.delete()` removes it everywhere. `tags()` returns the tags of the response and `update().tags(...)` takes a
 list, which it copies. The registration token of a project or group and the authentication token of a runner come back
 as a `RunnerToken`, whose `token()` is a secret and whose `toString()` never prints it. A runner type the core
 does not know reads as `unrecognized` in `typeName()` (a limitation of the core's enum), and `type()` then throws
@@ -247,7 +247,7 @@ does not know reads as `unrecognized` in `typeName()` (a limitation of the core'
 ```java
 Runner runner = project.enableRunner(7);
 runner = runner.update().paused(true).tags(List.of("docker", "linux")).send();
-runner.disable(project);
+project.disableRunner(runner.id());
 String token = project.resetRunnerRegistrationToken().token();         // secret, do not log it
 ```
 
@@ -355,7 +355,7 @@ The update builder takes a value, never `null`; an empty description is sent as 
 ```java
 Release release = project.createRelease("v1.0", "main");
 release = release.update().name("One point oh").description("Notes").send();
-ReleaseLink link = release.addLink("binary", "https://dl.example/app.zip");
+ReleaseLink link = release.createLink("binary", "https://dl.example/app.zip");
 link = link.update().type(ReleaseLinkType.PACKAGE).send();
 Optional<Release> tagged = project.tag("v1.0").orElseThrow().release();
 ```
@@ -475,19 +475,19 @@ snippet with one file; `create(payload)` passes the core's payload through for s
 always sends files as the `files` array, never the `content` and `file_name` parameters, which GitLab deprecates. A
 `Snippet` (project) and a `PersonalSnippet` give `title()`, `description()`, `visibility()` (a strict
 `SnippetVisibility`; `visibilityName()` gives the raw name), `author()`, `webUrl()` and `files()` (a `SnippetFile` per
-entry: `path()` and `rawUrl()`; empty for a legacy single-file snippet). `content()` reads the snippet as text; for a
+entry: `path()` and `rawUrl()`; empty for a legacy single-file snippet). `fetchContent()` reads the snippet as text; for a
 snippet with several files GitLab is expected to return one file only (which one is unchecked), so read each file with
-`files()` and `fileContent(ref, path)`. The ref is any branch, tag or commit; usually the default branch, which the
+`files()` and `fetchFileContent(path, ref)`. The ref is any branch, tag or commit; usually the default branch, which the
 `rawUrl()` of a file shows (as in `.../-/snippets/1/raw/main/add.rb`). Both reads decode binary content as UTF-8,
 and a 404 is the core's `GitLabNotFoundException`, not empty. `update()` collects the title, description, visibility
-and file changes (`addFile`, `updateFile`, `deleteFile`, `moveFile(previousPath, path)`), sent in call order by
+and file changes (`createFile`, `updateFile`, `deleteFile`, `moveFile(previousPath, path)`), sent in call order by
 `send()`. A `Snippet` returns its project from `project()`; a `PersonalSnippet` has no parent navigation. Snippet
 content can hold anything the user wrote, so no SDK `toString()` prints it.
 
 ```java
 Snippet snippet = project.snippets().create("setup", SnippetVisibility.PRIVATE, "setup.sh", "./configure");
-snippet = snippet.update().addFile("docs/README.md", "# Setup").moveFile("setup.sh", "bin/setup.sh").send();
-System.out.println(snippet.fileContent("main", "bin/setup.sh")); // branch name expected, unchecked live
+snippet = snippet.update().createFile("docs/README.md", "# Setup").moveFile("setup.sh", "bin/setup.sh").send();
+System.out.println(snippet.fetchFileContent("bin/setup.sh", "main")); // branch name expected, unchecked live
 sdk.snippets().all().forEach(mine -> System.out.println(mine.title()));
 snippet.delete();
 ```
@@ -627,18 +627,18 @@ All objects behave the same way, so you learn them once:
 - A **state or status** is an enum (`issue.state()`, `pipeline.status()`, `job.status()`) and throws
   `IllegalArgumentException` for a value this SDK does not know yet. `issue.stateName()`, `pipeline.statusName()` and
   `job.statusName()` return the raw value GitLab sent, for that case. Each such enum has `value()`, the name as GitLab
-  spells it, and `from(String)`.
+  spells it, and `of(String)`.
 - **Raw escape hatches** stand next to the typed accessors and never fail on a value the SDK does not know:
   `statusName()` (pipelines, jobs, deployments), `stateName()` (issues, merge requests, milestones), `typeName()`
   (release links, variables, schedule variables, runners, packages), `tierName()` (environments), `formatName()` (wiki
   pages), `visibilityName()` (snippets and personal snippets), `accessLevelValue()` (members), `scopeNames()` (deploy
   tokens) and the `*AccessValues()` methods (`pushAccessValues()`, `mergeAccessValues()`, `createAccessValues()` of
   protected branches and tags).
-- **Text content** of a file is sent and read as UTF-8: `project.createFile(path, branch, content, message)` and
+- **Text content** of a file is sent and read as UTF-8: `project.createFile(path, content, message, branch)` and
   `file.text()`. `file.bytes()` returns the exact bytes, including those of a binary file.
 - **Clearing a field** is a separate `clear...()` method where the core's payloads distinguish an omitted field from a
   cleared one: the update builders use its tri-state `OptionalNull` to send JSON `null` (`clearExpiresAt()` on member
-  updates, `clearKubernetesNamespace()`, `clearFluxResourcePath()` and `clearClusterAgent()` on environment updates).
+  updates, `clearKubernetesNamespace()`, `clearFluxResourcePath()` and `clearClusterAgentId()` on environment updates).
   A `clear...()` call counts as a change, and for one field the last call wins. Elsewhere `null` cannot be sent, so a
   milestone date or a draft-note position cannot be cleared. That GitLab then clears the value is not verified live.
 - **An empty string is sent as given** (`description("")` on an update builder, and `clearDescription()` on issue and
@@ -659,7 +659,7 @@ All objects behave the same way, so you learn them once:
   call. Close it when the application stops. The SDK never closes a client you passed in.
 - **Keep the object an operation returns.** The object you called it on is not updated; use the result, and call
   `refresh()` only when something else may have changed the object.
-- **Use handles, load when you need data.** `sdk.project("my-group/my-project")` costs nothing; call `fetch()` only for
+- **Use handles, load when you need data.** `sdk.project("my-group/my-project")` costs nothing; call `find()` only for
   the fields the handle does not hold, and read them with `response()`.
 - **Always bound a list you read from a large project.** Add `limit(...)` or stop the stream early, and avoid `toList()`
   on a list that can grow, especially one that loads an item per request.

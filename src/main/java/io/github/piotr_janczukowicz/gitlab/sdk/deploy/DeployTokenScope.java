@@ -46,7 +46,7 @@ public enum DeployTokenScope {
      * @throws NullPointerException if {@code value} is {@code null}
      * @throws IllegalArgumentException if the SDK does not know the name
      */
-    public static DeployTokenScope from(final String value) {
+    public static DeployTokenScope of(final String value) {
         requireNonNull(value, "value");
         for (final DeployTokenScope scope : values()) {
             if (scope.value.equals(value)) {
