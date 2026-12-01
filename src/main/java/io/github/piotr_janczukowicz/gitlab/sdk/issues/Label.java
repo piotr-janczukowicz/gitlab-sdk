@@ -145,7 +145,7 @@ public final class Label {
     }
 
     private static @Nullable String groupId(final @Nullable GitLabNamespaceBasic namespace) {
-        if (namespace == null || namespace.kind() != null && !"group".equalsIgnoreCase(namespace.kind())) {
+        if (namespace == null || (namespace.kind() != null && !"group".equalsIgnoreCase(namespace.kind()))) {
             return null;
         }
         if (namespace.id() != null) {
