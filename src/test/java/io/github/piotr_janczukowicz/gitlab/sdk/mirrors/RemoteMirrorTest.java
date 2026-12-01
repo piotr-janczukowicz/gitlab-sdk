@@ -116,6 +116,15 @@ class RemoteMirrorTest {
     }
 
     @Test
+    void mirrorBranchRegex_shouldSendTheRegex_whenGiven() throws IOException {
+        stubUpdate();
+
+        sut(remote(5L)).update().mirrorBranchRegex("^release/").send();
+
+        assertThat(sentUpdate().mirrorBranchRegex()).isEqualTo("^release/");
+    }
+
+    @Test
     void send_shouldSendEveryField_whenAllAreSet() throws IOException {
         stubUpdate();
 
