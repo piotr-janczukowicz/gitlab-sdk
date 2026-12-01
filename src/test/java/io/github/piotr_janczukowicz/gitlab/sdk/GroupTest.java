@@ -123,7 +123,7 @@ class GroupTest {
     }
 
     @Test
-    void projects_shouldMapGroupProjectsLazily() throws IOException {
+    void projects_shouldMapGroupProjectsLazily_whenListed() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
         when(gitLab.groups().listProjects(any(String.class)).stream())
                 .thenReturn(Stream.of(1L, 2L).map(id -> {
@@ -254,7 +254,7 @@ class GroupTest {
     }
 
     @Test
-    void mergeRequests_shouldLoadEachMergeRequestThroughItsProject_andSkipOneThatIsGone() throws IOException {
+    void mergeRequests_shouldLoadEachMergeRequestThroughItsProjectAndSkipOneThatIsGone_whenListed() throws IOException {
         when(gitLab.mergerequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
                 .thenReturn(
                         Stream.of(listedMergeRequest(1L, 5L), listedMergeRequest(2L, 5L), listedMergeRequest(3L, 6L)));
@@ -351,7 +351,7 @@ class GroupTest {
     }
 
     @Test
-    void internals_shouldReachTheClient_whenGivenAGroup() {
+    void gitLab_shouldReturnTheClient_whenGivenAGroup() {
         assertThat(Internals.gitLab(sut)).isSameAs(gitLab);
     }
 }

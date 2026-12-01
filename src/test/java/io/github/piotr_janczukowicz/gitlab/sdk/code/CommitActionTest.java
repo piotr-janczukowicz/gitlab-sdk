@@ -105,7 +105,7 @@ class CommitActionTest {
     }
 
     @Test
-    void factories_shouldThrowNullPointerException_whenContentIsNull() {
+    void create_shouldThrowNullPointerException_whenContentIsNull() {
         final Throwable text = catchThrowable(() -> CommitAction.create("a.txt", (String) null));
         final Throwable bytes = catchThrowable(() -> CommitAction.create("a.txt", (byte[]) null));
         final Throwable updateText = catchThrowable(() -> CommitAction.update("a.txt", (String) null));
@@ -120,7 +120,7 @@ class CommitActionTest {
     }
 
     @Test
-    void factories_shouldThrowIllegalArgumentException_whenPathIsBlank() {
+    void create_shouldThrowIllegalArgumentException_whenPathIsBlank() {
         final Throwable create = catchThrowable(() -> CommitAction.create(" ", "x"));
         final Throwable createBytes = catchThrowable(() -> CommitAction.create(" ", new byte[0]));
         final Throwable update = catchThrowable(() -> CommitAction.update(" ", "x"));
@@ -141,7 +141,7 @@ class CommitActionTest {
     }
 
     @Test
-    void factories_shouldThrowNullPointerException_whenPathIsNull() {
+    void delete_shouldThrowNullPointerException_whenPathIsNull() {
         final Throwable delete = catchThrowable(() -> CommitAction.delete(null));
         final Throwable move = catchThrowable(() -> CommitAction.move("a", null));
 

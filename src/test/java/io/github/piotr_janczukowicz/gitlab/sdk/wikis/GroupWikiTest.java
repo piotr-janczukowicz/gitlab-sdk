@@ -117,7 +117,7 @@ class GroupWikiTest {
     }
 
     @Test
-    void create_shouldSendTitleContentAndFormat() throws IOException {
+    void create_shouldSendTitleContentAndFormat_whenCalled() throws IOException {
         final GitLabGroupGroupWikisCreatePayload expected = GitLabGroupGroupWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content(CONTENT)
@@ -145,7 +145,7 @@ class GroupWikiTest {
     }
 
     @Test
-    void update_shouldSendOnlySetFields() throws IOException {
+    void update_shouldSendOnlySetFields_whenSomeAreSet() throws IOException {
         final GitLabGroupGroupWikisUpdatePayload expected = GitLabGroupGroupWikisUpdatePayloadBuilder.builder()
                 .title("dir/renamed")
                 .build();
@@ -178,14 +178,14 @@ class GroupWikiTest {
     }
 
     @Test
-    void delete_shouldCallCoreWithSlug() throws IOException {
+    void delete_shouldCallCoreWithSlug_whenCalled() throws IOException {
         new WikiPage(sut, page("dir/page")).delete();
 
         verify(gitLab.groupwikis()).delete(ID, "dir/page");
     }
 
     @Test
-    void uploadAttachment_shouldSendFilePartAndBranch() throws IOException {
+    void uploadAttachment_shouldSendFilePartAndBranch_whenCalled() throws IOException {
         final GitLabWikiAttachment response = attachment();
         when(gitLab.groupwikis().createAttachment(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(response);

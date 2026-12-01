@@ -72,7 +72,7 @@ class GroupMembersTest {
     }
 
     @Test
-    void addMember_shouldSendUserIdAndLevelValue() throws IOException {
+    void addMember_shouldSendUserIdAndLevelValue_whenCalled() throws IOException {
         when(gitLab.members().group().create(eq(ID), any(GitLabGroupMembersCreatePayload.class)))
                 .thenReturn(member(5L, "ann", 30));
 
@@ -123,7 +123,7 @@ class GroupMembersTest {
     }
 
     @Test
-    void share_shouldSendGroupAccess_andBuildGroupFromAnswer_whenCalled() throws IOException {
+    void share_shouldSendGroupAccessAndBuildGroupFromAnswer_whenCalled() throws IOException {
         when(gitLab.groups().share(eq(ID), any(GitLabGroupGroupsSharePayload.class)))
                 .thenReturn(GitLabGroupDetailBuilder.builder()
                         .id(7L)

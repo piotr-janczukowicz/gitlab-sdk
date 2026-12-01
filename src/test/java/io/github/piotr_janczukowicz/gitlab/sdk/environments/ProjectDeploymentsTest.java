@@ -138,7 +138,7 @@ class ProjectDeploymentsTest {
     }
 
     @Test
-    void createDeployment_shouldRejectUnsupportedStatus_withoutCoreCall() {
+    void createDeployment_shouldThrowIllegalArgumentException_whenStatusIsUnsupported() {
         final Throwable thrown = catchThrowable(
                 () -> project.createDeployment("production", "abc123", "main", DeploymentStatus.BLOCKED));
 

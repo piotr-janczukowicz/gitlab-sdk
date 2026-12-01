@@ -172,7 +172,7 @@ class RunnerUpdateTest {
     }
 
     @Test
-    void textSetters_shouldThrowNullPointerException_whenNull() {
+    void setters_shouldThrowNullPointerException_whenNull() {
         final RunnerUpdate sut = runner.update();
 
         final Throwable description = catchThrowable(() -> sut.description(null));

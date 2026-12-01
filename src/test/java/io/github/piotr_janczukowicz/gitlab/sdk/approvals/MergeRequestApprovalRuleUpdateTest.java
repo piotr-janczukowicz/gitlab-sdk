@@ -142,7 +142,7 @@ class MergeRequestApprovalRuleUpdateTest {
     }
 
     @Test
-    void setters_shouldRejectBadArguments_whenGivenBlankOrNullOrNegativeValues() {
+    void setters_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenGivenBlankOrNullOrNegativeValues() {
         final MergeRequestApprovalRuleUpdate update = rule.update();
 
         assertSoftly(softly -> {

@@ -74,7 +74,7 @@ class PersonalSnippetUpdateTest {
     }
 
     @Test
-    void update_shouldSendFileActionsInCallOrder() throws IOException {
+    void update_shouldSendFileActionsInCallOrder_whenSeveralAreChained() throws IOException {
         when(gitLab.codesnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
 
         snippet.update()
@@ -105,7 +105,7 @@ class PersonalSnippetUpdateTest {
     }
 
     @Test
-    void moveFile_shouldSendPreviousPath() throws IOException {
+    void moveFile_shouldSendPreviousPath_whenCalled() throws IOException {
         when(gitLab.codesnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
 
         snippet.update().moveFile("dir/a.rb", "dir/b.rb").send();
@@ -120,7 +120,7 @@ class PersonalSnippetUpdateTest {
     }
 
     @Test
-    void moveFile_shouldRejectBlankPreviousPath_withoutCoreCall() throws IOException {
+    void moveFile_shouldThrowIllegalArgumentException_whenPreviousPathIsBlank() throws IOException {
         final PersonalSnippetUpdate sut = snippet.update();
 
         assertSoftly(softly -> {
@@ -134,7 +134,8 @@ class PersonalSnippetUpdateTest {
     }
 
     @Test
-    void createFile_shouldRejectNullContent_withoutCoreCall() throws IOException {
+    void createFile_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenAnArgumentIsInvalid()
+            throws IOException {
         final PersonalSnippetUpdate sut = snippet.update();
 
         assertSoftly(softly -> {

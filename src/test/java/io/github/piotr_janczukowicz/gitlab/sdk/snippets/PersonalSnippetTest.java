@@ -111,7 +111,7 @@ class PersonalSnippetTest {
     }
 
     @Test
-    void fetchContent_shouldReturnCoreText() throws IOException {
+    void fetchContent_shouldReturnCoreText_whenCalled() throws IOException {
         when(gitLab.codesnippets().getRaw(42L)).thenReturn(CONTENT);
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
@@ -133,7 +133,7 @@ class PersonalSnippetTest {
     }
 
     @Test
-    void fetchFileContent_shouldRejectBlankArguments_withoutCoreCall() throws IOException {
+    void fetchFileContent_shouldThrowIllegalArgumentException_whenAnArgumentIsBlank() throws IOException {
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         assertSoftly(softly -> {

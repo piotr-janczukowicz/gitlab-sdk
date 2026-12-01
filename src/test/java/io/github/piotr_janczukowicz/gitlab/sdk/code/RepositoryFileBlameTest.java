@@ -73,7 +73,7 @@ class RepositoryFileBlameTest {
     }
 
     @Test
-    void blame_shouldRefuseRange_whenStartIsBelowOneOrEndBeforeStart() {
+    void blame_shouldThrowIllegalArgumentException_whenStartIsBelowOneOrEndBeforeStart() {
         final RepositoryFile sut = fileOf("a\n");
 
         assertSoftly(softly -> {

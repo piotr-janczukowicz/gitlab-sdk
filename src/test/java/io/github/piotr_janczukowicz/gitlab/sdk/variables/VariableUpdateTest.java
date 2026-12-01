@@ -80,7 +80,7 @@ class VariableUpdateTest {
     }
 
     @Test
-    void update_shouldTargetByOwnScope_andSendNewScope() throws IOException {
+    void update_shouldTargetByOwnScopeAndSendNewScope_whenScopeChanges() throws IOException {
         stubUpdate(scoped("K", "v", "staging"));
 
         final Variable result =

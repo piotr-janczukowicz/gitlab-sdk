@@ -117,7 +117,7 @@ class MergeRequestTest {
     }
 
     @Test
-    void close_shouldSendStateEventClose_andReturnNewMergeRequest() throws IOException {
+    void close_shouldSendStateEventCloseAndReturnNewMergeRequest_whenCalled() throws IOException {
         final GitLabMergeRequest closed = mergeRequest(IID, "Fix", "closed");
         when(gitLab.mergerequests()
                         .project()

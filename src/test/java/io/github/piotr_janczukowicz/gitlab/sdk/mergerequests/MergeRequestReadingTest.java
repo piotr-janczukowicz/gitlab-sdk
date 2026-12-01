@@ -130,7 +130,7 @@ class MergeRequestReadingTest {
     }
 
     @Test
-    void closesIssues_shouldLoadEachIssue_andSkipOneThatIsGone() throws IOException {
+    void closesIssues_shouldLoadEachIssueAndSkipOneThatIsGone_whenListed() throws IOException {
         when(gitLab.mergerequests().project().listClosesIssues(ID, IID).stream())
                 .thenReturn(Stream.of(basicIssue(1L, null), basicIssue(2L, null), basicIssue(3L, 99L)));
         when(gitLab.issues().project().get(ID, 1L))

@@ -35,7 +35,7 @@ class ProtectedRuleFilteringTest {
 
     @ParameterizedTest
     @MethodSource("notPlainRoleRules")
-    void pushAndMergeAccess_shouldSkipEntry_whenProjectBranchRuleIsNotPlainRole(final GitLabProtectedRefAccess rule) {
+    void pushAccess_shouldSkipEntry_whenProjectBranchRuleIsNotPlainRole(final GitLabProtectedRefAccess rule) {
         final ProtectedBranch sut = new ProtectedBranch(
                 GitLabSdk.of(gitLab).project("my-group/demo"), branchWithRules(rule, rule(30, null, null, null, null)));
 
@@ -49,7 +49,7 @@ class ProtectedRuleFilteringTest {
 
     @ParameterizedTest
     @MethodSource("notPlainRoleRules")
-    void pushAndMergeAccess_shouldSkipEntry_whenGroupBranchRuleIsNotPlainRole(final GitLabProtectedRefAccess rule) {
+    void pushAccess_shouldSkipEntry_whenGroupBranchRuleIsNotPlainRole(final GitLabProtectedRefAccess rule) {
         final GroupProtectedBranch sut = new GroupProtectedBranch(
                 GitLabSdk.of(gitLab).group("my-group"), groupBranchWithRules(rule, rule(30, null, null, null, null)));
 
@@ -74,7 +74,7 @@ class ProtectedRuleFilteringTest {
     }
 
     @Test
-    void access_shouldKeepEntry_whenRuleIsPlainRoleOnly() {
+    void pushAccess_shouldKeepEntry_whenRuleIsPlainRoleOnly() {
         final ProtectedBranch sut = new ProtectedBranch(
                 GitLabSdk.of(gitLab).project("my-group/demo"), branchWithRules(rule(40, null, null, null, null)));
 

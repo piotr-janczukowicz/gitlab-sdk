@@ -97,7 +97,7 @@ class ProjectTest {
     }
 
     @Test
-    void archive_shouldReturnNewProject_andLeaveOldUnchanged() throws IOException {
+    void archive_shouldReturnNewProjectAndLeaveOldUnchanged_whenCalled() throws IOException {
         final GitLabProjectWithAccessAndCatalog before = loadedProject(42L, "my-project");
         final GitLabProjectWithAccessAndCatalog after = loadedProject(42L, "my-project-archived");
         when(gitLab.projects().project().get(ID)).thenReturn(Optional.of(before), Optional.of(after));
@@ -141,7 +141,7 @@ class ProjectTest {
     }
 
     @Test
-    void internals_shouldReachTheClient_whenGivenAProject() {
+    void gitLab_shouldReturnTheClient_whenGivenAProject() {
         assertThat(Internals.gitLab(sut)).isSameAs(gitLab);
     }
 }

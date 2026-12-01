@@ -60,7 +60,7 @@ class ProtectedBranchTest {
     }
 
     @Test
-    void flags_shouldBeFalse_whenAbsentInResponse() {
+    void accessors_shouldBeFalse_whenFlagsAreAbsentInResponse() {
         final ProtectedBranch sut = sut(branch("main"));
 
         assertSoftly(softly -> {
@@ -70,7 +70,7 @@ class ProtectedBranchTest {
     }
 
     @Test
-    void access_shouldBeEmpty_whenAbsentInResponse() {
+    void pushAccess_shouldBeEmpty_whenAbsentInResponse() {
         final ProtectedBranch sut = sut(branch("main"));
 
         assertSoftly(softly -> {

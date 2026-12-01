@@ -111,7 +111,7 @@ class VariableTest {
     }
 
     @Test
-    void objects_shouldNotExposeValueInToString_whenValueIsSet() {
+    void toString_shouldNotExposeValue_whenValueIsSet() {
         final Variable sut = sut(variable("K", SECRET));
 
         assertSoftly(softly -> {

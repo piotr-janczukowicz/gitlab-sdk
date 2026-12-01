@@ -67,7 +67,7 @@ class DiffVersionDetailTest {
     }
 
     @Test
-    void lists_shouldReturnUnmodifiableCopies_whenTheResponseListsAreMutable() {
+    void accessors_shouldReturnUnmodifiableCopies_whenTheResponseListsAreMutable() {
         final List<GitLabDiff> diffs =
                 new ArrayList<>(List.of(GitLabDiffBuilder.builder().build()));
         final List<GitLabCommit> commits =

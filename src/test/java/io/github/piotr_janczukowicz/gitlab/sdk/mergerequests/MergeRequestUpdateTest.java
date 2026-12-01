@@ -141,7 +141,7 @@ class MergeRequestUpdateTest {
     }
 
     @Test
-    void assigneesAndReviewers_shouldThrowNullPointerException_whenListIsNull() {
+    void setters_shouldThrowNullPointerException_whenListIsNull() {
         final MergeRequestUpdate update = mergeRequest.update();
 
         assertSoftly(softly -> {

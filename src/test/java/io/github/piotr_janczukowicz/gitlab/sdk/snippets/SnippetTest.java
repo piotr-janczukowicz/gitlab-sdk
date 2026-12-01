@@ -145,7 +145,7 @@ class SnippetTest {
     }
 
     @Test
-    void fetchContent_shouldReturnCoreText() throws IOException {
+    void fetchContent_shouldReturnCoreText_whenCalled() throws IOException {
         when(gitLab.projectsnippets().getRaw(ID, 5L)).thenReturn(CONTENT);
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
 
@@ -168,7 +168,7 @@ class SnippetTest {
     }
 
     @Test
-    void fetchFileContent_shouldRejectBlankArguments_withoutCoreCall() throws IOException {
+    void fetchFileContent_shouldThrowIllegalArgumentException_whenAnArgumentIsBlank() throws IOException {
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
 
         assertSoftly(softly -> {
@@ -205,7 +205,7 @@ class SnippetTest {
     }
 
     @Test
-    void delete_shouldCallCoreWithId() throws IOException {
+    void delete_shouldCallCoreWithId_whenCalled() throws IOException {
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
 
         sut.delete();

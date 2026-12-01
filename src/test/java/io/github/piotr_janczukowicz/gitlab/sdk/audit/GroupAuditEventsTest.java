@@ -138,7 +138,7 @@ class GroupAuditEventsTest {
     }
 
     @Test
-    void createdBetween_shouldSendBounds() throws IOException {
+    void createdBetween_shouldSendBounds_whenGiven() throws IOException {
         when(gitLab.groups().listAuditEvents(eq(ID), any(GitLabGroupGroupsListAuditEventsFilter.class), any()))
                 .thenReturn(page(walk, event(2L)));
 
@@ -205,7 +205,7 @@ class GroupAuditEventsTest {
     }
 
     @Test
-    void createdBetween_shouldRejectNullBounds_withoutCoreCall() {
+    void createdBetween_shouldThrowNullPointerException_whenBoundIsNull() {
         final GitLab untouched = mock(GitLab.class);
         final AuditEvents guarded = GitLabSdk.of(untouched).group(ID).auditEvents();
 
@@ -232,7 +232,7 @@ class GroupAuditEventsTest {
     }
 
     @Test
-    void createdBetween_shouldRejectReversedBounds_withoutCoreCall() {
+    void createdBetween_shouldThrowIllegalArgumentException_whenBoundsAreReversed() {
         final GitLab untouched = mock(GitLab.class);
         final AuditEvents guarded = GitLabSdk.of(untouched).group(ID).auditEvents();
 

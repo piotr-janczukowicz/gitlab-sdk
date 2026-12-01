@@ -188,7 +188,7 @@ class ProjectMirrorsTest {
     }
 
     @Test
-    void configurePullMirror_shouldSendOnlyTheUrl_whenCalled() throws IOException {
+    void updatePullMirror_shouldSendOnlyTheUrl_whenCalled() throws IOException {
         when(gitLab.pullmirroring().update(eq(ID), any(GitLabProjectPullMirroringUpdatePayload.class)))
                 .thenReturn(fullPull(9L));
 
@@ -208,7 +208,7 @@ class ProjectMirrorsTest {
     }
 
     @Test
-    void configurePullMirror_shouldThrowOnBadArguments_whenNullOrBlank() {
+    void updatePullMirror_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenNullOrBlank() {
         final Throwable blank = catchThrowable(() -> project.updatePullMirror(" "));
         final Throwable nullUrl = catchThrowable(() -> project.updatePullMirror(null));
 

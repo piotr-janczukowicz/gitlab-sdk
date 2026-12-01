@@ -60,7 +60,7 @@ class GroupProtectedBranchTest {
     }
 
     @Test
-    void flags_shouldBeFalse_whenAbsentInResponse() {
+    void accessors_shouldBeFalse_whenFlagsAreAbsentInResponse() {
         final GroupProtectedBranch sut = sut(groupBranch("main"));
 
         assertSoftly(softly -> {

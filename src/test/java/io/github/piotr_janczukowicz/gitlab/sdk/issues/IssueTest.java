@@ -114,7 +114,7 @@ class IssueTest {
     }
 
     @Test
-    void close_shouldSendStateEventClose_andReturnNewIssue() throws IOException {
+    void close_shouldSendStateEventCloseAndReturnNewIssue_whenCalled() throws IOException {
         final GitLabIssue closed = issue(IID, "Broken", "closed");
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
                 .thenReturn(closed);
@@ -172,7 +172,7 @@ class IssueTest {
     }
 
     @Test
-    void notes_shouldMapEachNoteToItsIssue() throws IOException {
+    void notes_shouldMapEachNoteToItsIssue_whenListed() throws IOException {
         when(gitLab.notes().project().listIssuesNotes(ID, IID).stream())
                 .thenReturn(Stream.of(note(1L, "a"), note(2L, "b")));
 
@@ -182,7 +182,7 @@ class IssueTest {
     }
 
     @Test
-    void notes_shouldBeLazy_andStopAtLimit() throws IOException {
+    void notes_shouldBeLazyAndStopAtLimit_whenLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
         when(gitLab.notes().project().listIssuesNotes(ID, IID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
@@ -323,7 +323,7 @@ class IssueTest {
     }
 
     @Test
-    void links_shouldLoadEachLink_andSkipOneThatIsGone() throws IOException {
+    void links_shouldLoadEachLinkAndSkipOneThatIsGone_whenListed() throws IOException {
         when(gitLab.issuelinks().list(ID, IID).stream())
                 .thenReturn(Stream.of(relatedIssue(11L), relatedIssue(12L), relatedIssue(13L)));
         when(gitLab.issuelinks().get(ID, IID, "11")).thenReturn(Optional.of(issueLink(11L, "relates_to")));
@@ -492,7 +492,7 @@ class IssueTest {
     }
 
     @Test
-    void closedByMergeRequests_shouldLoadEachMergeRequest_andSkipOneThatIsGone() throws IOException {
+    void closedByMergeRequests_shouldLoadEachMergeRequestAndSkipOneThatIsGone_whenListed() throws IOException {
         when(gitLab.issues().project().listClosedBy(ID, IID))
                 .thenReturn(
                         List.of(mergeRequestBasic(1L, null), mergeRequestBasic(2L, null), mergeRequestBasic(3L, 99L)));

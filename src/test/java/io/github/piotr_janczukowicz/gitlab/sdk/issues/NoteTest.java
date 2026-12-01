@@ -45,7 +45,7 @@ class NoteTest {
     }
 
     @Test
-    void update_shouldSendBodyOnIidAndNoteId_andReturnNewNote() throws IOException {
+    void update_shouldSendBodyOnIidAndNoteIdAndReturnNewNote_whenCalled() throws IOException {
         final GitLabNote changed = note(NOTE_ID, "New");
         when(gitLab.notes()
                         .project()

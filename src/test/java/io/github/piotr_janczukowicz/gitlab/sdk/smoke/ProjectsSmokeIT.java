@@ -66,7 +66,7 @@ class ProjectsSmokeIT {
     }
 
     @Test
-    void me_shouldReturnTheSignedInUser_andUserLookupFindsThem() throws IOException {
+    void me_shouldReturnTheSignedInUserAndUserLookupFindsThem_whenAuthenticated() throws IOException {
         final Me me = ENV.sdk().me();
 
         final User current = me.profile();

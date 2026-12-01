@@ -24,7 +24,7 @@ class ProtectedAccessesTest {
     }
 
     @Test
-    void values_shouldReturnEmpty_whenListIsNull() {
+    void accessValues_shouldReturnEmpty_whenListIsNull() {
         assertSoftly(softly -> {
             softly.assertThat(ProtectedAccesses.accessValues(null)).isEmpty();
             softly.assertThat(ProtectedAccesses.accesses(null)).isEmpty();
@@ -32,7 +32,7 @@ class ProtectedAccessesTest {
     }
 
     @Test
-    void levels_shouldMapEveryEntry_whenLevelsAreKnown() {
+    void accesses_shouldMapEveryEntry_whenLevelsAreKnown() {
         final List<ProtectedAccess> levels = ProtectedAccesses.accesses(List.of(access(30), access(60)));
 
         assertThat(levels).containsExactly(ProtectedAccess.DEVELOPER, ProtectedAccess.ADMINISTRATOR);

@@ -171,7 +171,7 @@ class CommitDraftTest {
     }
 
     @Test
-    void create_shouldThrowNullPointerException_whenContentIsNull() {
+    void createFile_shouldThrowNullPointerException_whenContentIsNull() {
         final Throwable text = catchThrowable(() -> sut.createFile("a.txt", (String) null));
         final Throwable bytes = catchThrowable(() -> sut.createFile("a.txt", (byte[]) null));
         final Throwable updateText = catchThrowable(() -> sut.updateFile("a.txt", (String) null));
@@ -186,7 +186,7 @@ class CommitDraftTest {
     }
 
     @Test
-    void send_shouldRefuseDraft_whenOnlyInvalidActionsWereTried() throws IOException {
+    void send_shouldThrowIllegalStateException_whenOnlyInvalidActionsWereTried() throws IOException {
         catchThrowable(() -> sut.createFile("a.txt", (String) null));
 
         final Throwable thrown = catchThrowable(sut::send);
@@ -196,7 +196,7 @@ class CommitDraftTest {
     }
 
     @Test
-    void actions_shouldThrowIllegalArgumentException_whenPathIsBlank() {
+    void createFile_shouldThrowIllegalArgumentException_whenPathIsBlank() {
         final Throwable create = catchThrowable(() -> sut.createFile(" ", "x"));
         final Throwable delete = catchThrowable(() -> sut.deleteFile(" "));
         final Throwable move = catchThrowable(() -> sut.moveFile(" ", "b"));

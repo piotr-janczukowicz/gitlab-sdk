@@ -69,7 +69,7 @@ class RawFileTest {
     }
 
     @Test
-    void downloadFile_shouldRefuseBeforeAnyRequest_whenArgumentsAreBad() {
+    void downloadFile_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenArgumentsAreBad() {
         final Throwable blankPath =
                 catchThrowable(() -> project.downloadFile(" ", "main", new ByteArrayOutputStream()));
         final Throwable blankRef = catchThrowable(() -> project.downloadFile(PATH, "", new ByteArrayOutputStream()));

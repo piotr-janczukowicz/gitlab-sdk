@@ -131,7 +131,7 @@ class DeploymentTest {
     }
 
     @Test
-    void updateStatus_shouldRejectUnsupportedStatus_withoutCoreCall() {
+    void updateStatus_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenStatusIsNullOrUnsupported() {
         final Throwable created = catchThrowable(() -> sut.updateStatus(DeploymentStatus.CREATED));
         final Throwable skipped = catchThrowable(() -> sut.updateStatus(DeploymentStatus.SKIPPED));
         final Throwable blocked = catchThrowable(() -> sut.updateStatus(DeploymentStatus.BLOCKED));

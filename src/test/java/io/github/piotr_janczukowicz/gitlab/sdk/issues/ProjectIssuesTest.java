@@ -62,7 +62,7 @@ class ProjectIssuesTest {
     }
 
     @Test
-    void issues_shouldBeLazy_andStopAtLimit() throws IOException {
+    void issues_shouldBeLazyAndStopAtLimit_whenLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
         when(gitLab.issues().project().list(eq(ID), any(GitLabProjectIssuesListFilter.class)).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(iid -> {
@@ -138,7 +138,7 @@ class ProjectIssuesTest {
     }
 
     @Test
-    void labels_shouldMapEachLabelToProject() throws IOException {
+    void labels_shouldMapEachLabelToProject_whenListed() throws IOException {
         when(gitLab.labels().list(ID).stream()).thenReturn(Stream.of(label("bug", "#FF0000"), label("ux", "#00FF00")));
 
         final List<Label> labels = sut.labels().toList();

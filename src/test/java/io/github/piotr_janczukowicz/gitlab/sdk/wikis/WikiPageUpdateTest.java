@@ -44,7 +44,8 @@ class WikiPageUpdateTest {
     }
 
     @Test
-    void setters_shouldRejectInvalidArguments_withoutMarkingUpdate() throws IOException {
+    void setters_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenAnArgumentIsInvalid()
+            throws IOException {
         final WikiPageUpdate sut = page.update();
 
         final Throwable blankTitle = catchThrowable(() -> sut.title(" "));

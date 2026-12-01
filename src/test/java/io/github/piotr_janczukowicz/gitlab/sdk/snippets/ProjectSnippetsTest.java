@@ -134,7 +134,7 @@ class ProjectSnippetsTest {
     }
 
     @Test
-    void create_shouldSendVisibility() throws IOException {
+    void create_shouldSendVisibility_whenGiven() throws IOException {
         final ArgumentCaptor<GitLabProjectProjectSnippetsCreatePayload> sent =
                 ArgumentCaptor.forClass(GitLabProjectProjectSnippetsCreatePayload.class);
         when(gitLab.projectsnippets().create(eq(ID), sent.capture())).thenReturn(projectSnippet(3L));
@@ -152,7 +152,7 @@ class ProjectSnippetsTest {
     }
 
     @Test
-    void create_shouldRejectInvalidArguments_withoutCoreCall() {
+    void create_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenAnArgumentIsInvalid() {
         assertSoftly(softly -> {
             softly.assertThat(catchThrowable(() -> sut.create(" ", SnippetVisibility.PRIVATE, "add.rb", CONTENT)))
                     .isInstanceOf(IllegalArgumentException.class);

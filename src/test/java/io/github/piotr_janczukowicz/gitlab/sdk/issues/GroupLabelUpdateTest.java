@@ -86,7 +86,7 @@ class GroupLabelUpdateTest {
     }
 
     @Test
-    void setters_shouldRejectInvalidValues_whenBlankOrNull() {
+    void setters_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenBlankOrNull() {
         final GroupLabelUpdate update = label.update();
 
         assertSoftly(softly -> {

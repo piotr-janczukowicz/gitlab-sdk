@@ -59,7 +59,7 @@ class BadgeTest {
     }
 
     @Test
-    void optionalAccessors_shouldBeEmpty_whenResponseLeavesThemOut() {
+    void accessors_shouldBeEmpty_whenResponseLeavesOptionalsOut() {
         final Badge sut = sut(badge(7L));
 
         assertSoftly(softly -> {

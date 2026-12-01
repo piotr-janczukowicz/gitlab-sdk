@@ -135,7 +135,7 @@ class DependenciesTest {
     }
 
     @Test
-    void all_shouldRejectNullPackageManager_withoutCoreCall() {
+    void all_shouldThrowNullPointerException_whenPackageManagerIsNull() {
         final GitLab untouched = mock(GitLab.class);
         final Dependencies guarded = GitLabSdk.of(untouched).project(ID).dependencies();
 

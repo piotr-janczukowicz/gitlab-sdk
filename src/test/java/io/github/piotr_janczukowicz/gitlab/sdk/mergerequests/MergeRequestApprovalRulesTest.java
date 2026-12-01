@@ -201,7 +201,8 @@ class MergeRequestApprovalRulesTest {
     }
 
     @Test
-    void createApprovalRule_shouldRefuseBeforeAnyRequest_whenTheListsAreNullOrTheCountIsNegative() {
+    void
+            createApprovalRule_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenTheListsAreNullOrTheCountIsNegative() {
         final Throwable nullUsers = catchThrowable(() -> sut.createApprovalRule("Security", 1, null, List.of()));
         final Throwable nullGroups = catchThrowable(() -> sut.createApprovalRule("Security", 1, List.of(), null));
         final Throwable negative = catchThrowable(() -> sut.createApprovalRule("Security", -1, List.of(), List.of()));

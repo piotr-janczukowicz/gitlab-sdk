@@ -110,7 +110,7 @@ class ProjectRepositoryTest {
     }
 
     @Test
-    void tree_shouldRefuseBlankPathAndRef_whenBlank() {
+    void tree_shouldThrowIllegalArgumentException_whenPathOrRefIsBlank() {
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> sut.tree(" ", null, false)).isInstanceOf(IllegalArgumentException.class);
             softly.assertThatThrownBy(() -> sut.tree(null, " ", false)).isInstanceOf(IllegalArgumentException.class);
@@ -173,7 +173,7 @@ class ProjectRepositoryTest {
     }
 
     @Test
-    void compare_shouldRefuseBlankRef_whenBlank() {
+    void compare_shouldThrowIllegalArgumentException_whenRefIsBlank() {
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> sut.compare(" ", "b", false)).isInstanceOf(IllegalArgumentException.class);
             softly.assertThatThrownBy(() -> sut.compare("a", " ", false)).isInstanceOf(IllegalArgumentException.class);
@@ -244,7 +244,8 @@ class ProjectRepositoryTest {
     }
 
     @Test
-    void mergeBase_shouldRefuseBadRefs_whenFewerThanTwoBlankOrNull() throws IOException {
+    void mergeBase_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenFewerThanTwoBlankOrNull()
+            throws IOException {
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> sut.mergeBase("main")).isInstanceOf(IllegalArgumentException.class);
             softly.assertThatThrownBy(() -> sut.mergeBase("main", " ")).isInstanceOf(IllegalArgumentException.class);
@@ -295,7 +296,8 @@ class ProjectRepositoryTest {
     }
 
     @Test
-    void changelog_shouldRefuseVersion_whenBlankOrNull() throws IOException {
+    void changelog_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenVersionIsBlankOrNull()
+            throws IOException {
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> sut.changelog(" ")).isInstanceOf(IllegalArgumentException.class);
             softly.assertThatThrownBy(() -> sut.changelog((String) null)).isInstanceOf(NullPointerException.class);
@@ -304,7 +306,7 @@ class ProjectRepositoryTest {
     }
 
     @Test
-    void changelog_shouldRefuseNullFilter_whenFilterIsNull() {
+    void changelog_shouldThrowNullPointerException_whenFilterIsNull() {
         assertThatThrownBy(() -> sut.changelog((GitLabProjectRepositoriesGetChangelogFilter) null))
                 .isInstanceOf(NullPointerException.class);
     }

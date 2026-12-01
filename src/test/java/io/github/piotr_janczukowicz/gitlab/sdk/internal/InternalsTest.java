@@ -95,7 +95,7 @@ class InternalsTest {
     }
 
     @Test
-    void registerInheritedMemberMarker_shouldKeepTheFirstAccess_whenAnotherOneIsRegisteredLater() {
+    void registerInheritedMemberMarker_shouldKeepTheFirstMarker_whenAnotherOneIsRegisteredLater() {
         final Project project = GitLabSdk.of(mock(GitLab.class)).project("my-group/my-project");
         final Member member = new Member(project, MEMBER);
         final Member sentinel = new Member(project, MEMBER);
@@ -111,7 +111,7 @@ class InternalsTest {
     }
 
     @Test
-    void registerAllGroupMembersAccess_shouldKeepTheFirstAccess_whenAnotherOneIsRegisteredLater() {
+    void registerInheritedGroupMemberMarker_shouldKeepTheFirstMarker_whenAnotherOneIsRegisteredLater() {
         final Group group = GitLabSdk.of(mock(GitLab.class)).group("my-group");
         final GroupMember member = new GroupMember(group, MEMBER);
         final GroupMember sentinel = new GroupMember(group, MEMBER);

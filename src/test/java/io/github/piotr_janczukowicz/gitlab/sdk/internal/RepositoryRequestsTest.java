@@ -31,7 +31,7 @@ class RepositoryRequestsTest {
     }
 
     @Test
-    void mergeBaseRefs_shouldRefuse_whenFewerThanTwoOrBlankOrNull() {
+    void mergeBaseRefs_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenFewerThanTwoOrBlankOrNull() {
         assertSoftly(softly -> {
             softly.assertThatThrownBy(() -> RepositoryRequests.mergeBaseRefs("a"))
                     .isInstanceOf(IllegalArgumentException.class);

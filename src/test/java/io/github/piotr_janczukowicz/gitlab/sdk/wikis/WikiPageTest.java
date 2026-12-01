@@ -163,7 +163,7 @@ class WikiPageTest {
     }
 
     @Test
-    void update_shouldSendOnlySetFields() throws IOException {
+    void update_shouldSendOnlySetFields_whenSomeAreSet() throws IOException {
         final GitLabProjectProjectWikisUpdatePayload expected = GitLabProjectProjectWikisUpdatePayloadBuilder.builder()
                 .content("new text")
                 .build();
@@ -212,7 +212,7 @@ class WikiPageTest {
     }
 
     @Test
-    void delete_shouldCallCoreWithSlug() throws IOException {
+    void delete_shouldCallCoreWithSlug_whenCalled() throws IOException {
         new WikiPage(wiki, page("dir/page")).delete();
 
         verify(gitLab.projectwikis()).delete(ID, "dir/page");

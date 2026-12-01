@@ -111,7 +111,7 @@ class EnvironmentUpdateTest {
     }
 
     @Test
-    void clearClusterAgent_shouldSendJsonNull_whenCalled() throws IOException {
+    void clearClusterAgentId_shouldSendJsonNull_whenCalled() throws IOException {
         final GitLabProjectEnvironmentsUpdatePayload payload = send(EnvironmentUpdate::clearClusterAgentId);
 
         assertSoftly(softly -> {
@@ -121,7 +121,7 @@ class EnvironmentUpdateTest {
     }
 
     @Test
-    void wire_shouldContainValues_whenFieldsAreSet() throws IOException {
+    void send_shouldContainValues_whenFieldsAreSet() throws IOException {
         final String json = json(send(u -> u.kubernetesNamespace("ns").clusterAgentId(5L)));
 
         assertThat(json).contains("\"kubernetes_namespace\":\"ns\"").contains("\"cluster_agent_id\":5");
@@ -168,7 +168,7 @@ class EnvironmentUpdateTest {
     }
 
     @Test
-    void clearClusterAgent_shouldWin_whenCalledAfterSet() throws IOException {
+    void clearClusterAgentId_shouldWin_whenCalledAfterSet() throws IOException {
         final GitLabProjectEnvironmentsUpdatePayload payload =
                 send(u -> u.clusterAgentId(9L).clearClusterAgentId());
 
@@ -176,7 +176,7 @@ class EnvironmentUpdateTest {
     }
 
     @Test
-    void wire_shouldOmitClearableKeys_whenOnlyDescriptionIsSet() throws IOException {
+    void send_shouldOmitClearableKeys_whenOnlyDescriptionIsSet() throws IOException {
         final String json = json(send(u -> u.description("d")));
 
         assertThat(json)
@@ -185,7 +185,7 @@ class EnvironmentUpdateTest {
     }
 
     @Test
-    void methods_shouldThrowNullPointerException_whenArgumentIsNull() {
+    void setters_shouldThrowNullPointerException_whenArgumentIsNull() {
         final EnvironmentUpdate update = sut.update();
 
         assertSoftly(softly -> {

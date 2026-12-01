@@ -72,7 +72,7 @@ class GitLabSdkTest {
     }
 
     @Test
-    void of_shouldBuildFromCaller() {
+    void of_shouldBuildTheSdk_whenGivenACaller() {
         try (GitLabClient client =
                 GitLabClients.create(GitLabAuthenticationProviders.personalToken("token-for-a-test"), "my-app/1.0")) {
 
@@ -83,7 +83,7 @@ class GitLabSdkTest {
     }
 
     @Test
-    void of_shouldBuildFromClient() {
+    void of_shouldBuildTheSdk_whenGivenAClient() {
         try (GitLabClient client =
                 GitLabClients.create(GitLabAuthenticationProviders.personalToken("token-for-a-test"), "my-app/1.0")) {
 
@@ -164,7 +164,7 @@ class GitLabSdkTest {
     }
 
     @Test
-    void mergeRequests_shouldLoadEachMergeRequestThroughItsProject_andSkipOneThatIsGone() throws IOException {
+    void mergeRequests_shouldLoadEachMergeRequestThroughItsProjectAndSkipOneThatIsGone_whenListed() throws IOException {
         final GitLab gitlab = mock(GitLab.class, RETURNS_DEEP_STUBS);
         when(gitlab.mergerequests().instance().list(any(GitLabInstanceMergeRequestsListFilter.class)).stream())
                 .thenReturn(

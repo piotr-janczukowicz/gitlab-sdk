@@ -159,7 +159,7 @@ class GroupAccessTokensTest {
     }
 
     @Test
-    void createAccessToken_shouldRefuseBeforeTheRequest_whenLevelIsNotOneATokenCanHave() {
+    void createAccessToken_shouldThrowIllegalArgumentException_whenLevelIsNotOneATokenCanHave() {
         final Throwable minimal = catchThrowable(
                 () -> group.createAccessToken("ci", List.of(AccessTokenScope.API), null, AccessLevel.MINIMAL_ACCESS));
 

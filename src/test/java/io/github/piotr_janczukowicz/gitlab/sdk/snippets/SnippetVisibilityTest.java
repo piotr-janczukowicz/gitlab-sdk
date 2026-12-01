@@ -23,7 +23,7 @@ class SnippetVisibilityTest {
     }
 
     @Test
-    void visibility_shouldThrowIllegalArgumentException_whenUnknown() {
+    void of_shouldThrowIllegalArgumentException_whenUnknown() {
         assertThatThrownBy(() -> SnippetVisibility.of("secret"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("secret");

@@ -197,7 +197,7 @@ class MemberUpdateTest {
     }
 
     @Test
-    void clearExpiresAt_shouldMarkUpdate_soSendIsNotEmpty() throws IOException {
+    void clearExpiresAt_shouldMarkUpdateSoSendIsNotEmpty_whenCalled() throws IOException {
         final GitLabProjectMembersUpdatePayload project = sendProject(MemberUpdate::clearExpiresAt);
         final GitLabGroupMembersUpdatePayload group = sendGroup(GroupMemberUpdate::clearExpiresAt);
 
@@ -234,7 +234,7 @@ class MemberUpdateTest {
     }
 
     @Test
-    void wire_shouldContainJsonNull_whenExpiryIsCleared() throws IOException {
+    void send_shouldContainJsonNull_whenExpiryIsCleared() throws IOException {
         final String project = json(sendProject(MemberUpdate::clearExpiresAt));
         final String group = json(sendGroup(GroupMemberUpdate::clearExpiresAt));
 
@@ -245,7 +245,7 @@ class MemberUpdateTest {
     }
 
     @Test
-    void wire_shouldOmitExpiry_whenOnlyAccessLevelIsSet() throws IOException {
+    void send_shouldOmitExpiry_whenOnlyAccessLevelIsSet() throws IOException {
         final String project = json(sendProject(u -> u.accessLevel(AccessLevel.REPORTER)));
         final String group = json(sendGroup(u -> u.accessLevel(AccessLevel.REPORTER)));
 
@@ -256,7 +256,7 @@ class MemberUpdateTest {
     }
 
     @Test
-    void wire_shouldContainIsoValue_whenExpiryIsSet() throws IOException {
+    void send_shouldContainIsoValue_whenExpiryIsSet() throws IOException {
         final String project = json(sendProject(u -> u.expiresAt(DATE)));
         final String group = json(sendGroup(u -> u.expiresAt(DATE)));
 

@@ -167,7 +167,7 @@ class WikiTest {
     }
 
     @Test
-    void create_shouldSendTitleContentAndFormat() throws IOException {
+    void create_shouldSendTitleContentAndFormat_whenCalled() throws IOException {
         final GitLabProjectProjectWikisCreatePayload expected = GitLabProjectProjectWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content(CONTENT)
@@ -199,7 +199,7 @@ class WikiTest {
     }
 
     @Test
-    void create_shouldRejectInvalidArguments_withoutCoreCall() throws IOException {
+    void create_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenAnArgumentIsInvalid() throws IOException {
         final Throwable blankTitle = catchThrowable(() -> sut.create(" ", CONTENT));
         final Throwable nullContent = catchThrowable(() -> sut.create("Guide", null));
         final Throwable nullFormat = catchThrowable(() -> sut.create("Guide", CONTENT, null));
@@ -213,7 +213,7 @@ class WikiTest {
     }
 
     @Test
-    void uploadAttachment_shouldSendFilePartAndBranch() throws IOException {
+    void uploadAttachment_shouldSendFilePartAndBranch_whenCalled() throws IOException {
         final GitLabWikiAttachment response = attachment();
         when(gitLab.projectwikis().createAttachment(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(response);
@@ -250,7 +250,8 @@ class WikiTest {
     }
 
     @Test
-    void uploadAttachment_shouldRejectBlankFileName_withoutCoreCall() throws IOException {
+    void uploadAttachment_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenFileNameIsBlankOrNull()
+            throws IOException {
         final Throwable blankName = catchThrowable(() -> sut.uploadAttachment(" ", PNG));
         final Throwable nullContent = catchThrowable(() -> sut.uploadAttachment("dk.png", null));
         final Throwable blankBranch = catchThrowable(() -> sut.uploadAttachment("dk.png", PNG, " "));

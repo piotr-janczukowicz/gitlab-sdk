@@ -105,7 +105,7 @@ class GroupVariableTest {
     }
 
     @Test
-    void objects_shouldNotExposeValueInToString_whenValueIsSet() {
+    void toString_shouldNotExposeValue_whenValueIsSet() {
         final GroupVariable sut = sut(variable("K", SECRET));
 
         assertSoftly(softly -> {

@@ -122,7 +122,7 @@ class ProjectMergeRequestsTest {
     }
 
     @Test
-    void mergeRequests_shouldBeLazy_andLoadOnlyConsumedItems() throws IOException {
+    void mergeRequests_shouldBeLazyAndLoadOnlyConsumedItems_whenLimited() throws IOException {
         final GitLabProjectMergeRequestsListFilter filter = GitLabProjectMergeRequestsListFilter.empty();
         final AtomicInteger consumed = new AtomicInteger();
         when(gitLab.mergerequests().project().list(ID, filter).stream())

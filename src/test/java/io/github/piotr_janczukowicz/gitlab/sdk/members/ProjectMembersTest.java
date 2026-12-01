@@ -84,7 +84,7 @@ class ProjectMembersTest {
     }
 
     @Test
-    void addMember_shouldSendUserIdAndLevelValue() throws IOException {
+    void addMember_shouldSendUserIdAndLevelValue_whenCalled() throws IOException {
         when(gitLab.members().project().create(eq(ID), any(GitLabProjectMembersCreatePayload.class)))
                 .thenReturn(member(5L, "ann", 30));
 

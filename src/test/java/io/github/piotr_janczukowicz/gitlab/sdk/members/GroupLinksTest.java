@@ -133,7 +133,7 @@ class GroupLinksTest {
     }
 
     @Test
-    void ldapMethods_shouldThrowOnBadArguments_whenNullOrBlank() {
+    void addLdapLink_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenNullOrBlank() {
         final Throwable blankProvider = catchThrowable(() -> group.addLdapLink(" ", "devs", AccessLevel.GUEST));
         final Throwable blankCn = catchThrowable(() -> group.addLdapLink("p", " ", AccessLevel.GUEST));
         final Throwable nullLevel = catchThrowable(() -> group.addLdapLink("p", "devs", null));
@@ -236,7 +236,7 @@ class GroupLinksTest {
     }
 
     @Test
-    void samlMethods_shouldThrowOnBadArguments_whenNullOrBlank() {
+    void addSamlLink_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenNullOrBlank() {
         final Throwable blank = catchThrowable(() -> group.addSamlLink(" ", AccessLevel.GUEST));
         final Throwable nullLevel = catchThrowable(() -> group.addSamlLink("eng", null));
         final Throwable blankProvider = catchThrowable(() -> group.addSamlLink("eng", AccessLevel.GUEST, " "));
