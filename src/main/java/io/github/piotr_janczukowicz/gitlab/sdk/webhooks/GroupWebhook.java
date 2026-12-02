@@ -100,7 +100,7 @@ public final class GroupWebhook {
      * @throws IOException if the transport fails
      */
     public void test(final WebhookEvent event) throws IOException {
-        gitLab().groupwebhooks()
+        gitLab().groupWebhooks()
                 .createTest(group.id(), id(), requireNonNull(event, "event").groupTrigger());
     }
 
@@ -110,7 +110,7 @@ public final class GroupWebhook {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().groupwebhooks().delete(group.id(), id());
+        gitLab().groupWebhooks().delete(group.id(), id());
     }
 
     /**
@@ -134,7 +134,7 @@ public final class GroupWebhook {
     }
 
     GroupWebhook apply(final GitLabGroupWebhooksUpdatePayload payload) throws IOException {
-        return new GroupWebhook(group, gitLab().groupwebhooks().update(group.id(), id(), payload));
+        return new GroupWebhook(group, gitLab().groupWebhooks().update(group.id(), id(), payload));
     }
 
     private GitLab gitLab() {

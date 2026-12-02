@@ -189,7 +189,7 @@ public final class RemoteMirror {
      * @throws IOException if the transport fails
      */
     public void sync() throws IOException {
-        gitLab().remotemirrors().sync(project.id(), String.valueOf(id()));
+        gitLab().remoteMirrors().sync(project.id(), String.valueOf(id()));
     }
 
     /**
@@ -198,7 +198,7 @@ public final class RemoteMirror {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().remotemirrors().delete(project.id(), String.valueOf(id()));
+        gitLab().remoteMirrors().delete(project.id(), String.valueOf(id()));
     }
 
     /**
@@ -223,7 +223,7 @@ public final class RemoteMirror {
     }
 
     RemoteMirror apply(final GitLabProjectRemoteMirrorsUpdatePayload payload) throws IOException {
-        return new RemoteMirror(project, gitLab().remotemirrors().update(project.id(), String.valueOf(id()), payload));
+        return new RemoteMirror(project, gitLab().remoteMirrors().update(project.id(), String.valueOf(id()), payload));
     }
 
     private GitLab gitLab() {

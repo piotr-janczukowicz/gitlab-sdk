@@ -44,7 +44,7 @@ class AccessTokenTest {
     private GitLabProjectAccessTokensRotatePayload sentRotate() throws IOException {
         final ArgumentCaptor<GitLabProjectAccessTokensRotatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectAccessTokensRotatePayload.class);
-        verify(gitLab.accesstokens().project()).rotate(eq(ID), eq("7"), payload.capture());
+        verify(gitLab.accessTokens().project()).rotate(eq(ID), eq("7"), payload.capture());
         return payload.getValue();
     }
 
@@ -99,7 +99,7 @@ class AccessTokenTest {
 
     @Test
     void rotate_shouldSendNoExpiry_whenNoDateIsGiven() throws IOException {
-        when(gitLab.accesstokens().project().rotate(eq(ID), eq("7"), any(GitLabProjectAccessTokensRotatePayload.class)))
+        when(gitLab.accessTokens().project().rotate(eq(ID), eq("7"), any(GitLabProjectAccessTokensRotatePayload.class)))
                 .thenReturn(created(8L, "ci"));
 
         final CreatedAccessToken result = sut(token(7L, "ci")).rotate();
@@ -114,7 +114,7 @@ class AccessTokenTest {
 
     @Test
     void rotate_shouldSendExpiry_whenDateIsGiven() throws IOException {
-        when(gitLab.accesstokens().project().rotate(eq(ID), eq("7"), any(GitLabProjectAccessTokensRotatePayload.class)))
+        when(gitLab.accessTokens().project().rotate(eq(ID), eq("7"), any(GitLabProjectAccessTokensRotatePayload.class)))
                 .thenReturn(created(8L, "ci"));
 
         sut(token(7L, "ci")).rotate(LocalDate.of(2027, 1, 31));
@@ -135,12 +135,12 @@ class AccessTokenTest {
     void revoke_shouldDeleteByStringId_whenCalled() throws IOException {
         sut(token(7L, "ci")).revoke();
 
-        verify(gitLab.accesstokens().project()).delete(ID, "7");
+        verify(gitLab.accessTokens().project()).delete(ID, "7");
     }
 
     @Test
     void refresh_shouldReturnLoadedToken_whenPresent() throws IOException {
-        when(gitLab.accesstokens().project().get(ID, "7")).thenReturn(Optional.of(fullToken(7L, "fresh")));
+        when(gitLab.accessTokens().project().get(ID, "7")).thenReturn(Optional.of(fullToken(7L, "fresh")));
 
         final AccessToken refreshed = sut(token(7L, "old")).refresh();
 
@@ -149,7 +149,7 @@ class AccessTokenTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.accesstokens().project().get(ID, "7")).thenReturn(Optional.empty());
+        when(gitLab.accessTokens().project().get(ID, "7")).thenReturn(Optional.empty());
         final AccessToken sut = sut(token(7L, "ci"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

@@ -37,7 +37,7 @@ class ApprovalConfigurationTest {
     private GitLabProjectMergeRequestApprovalsCreateApprovalsPayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabProjectMergeRequestApprovalsCreateApprovalsPayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestApprovalsCreateApprovalsPayload.class);
-        verify(gitLab.mergerequestapprovals()).createApprovals(eq(ID), payload.capture());
+        verify(gitLab.mergeRequestApprovals()).createApprovals(eq(ID), payload.capture());
         return payload.getValue();
     }
 
@@ -58,7 +58,7 @@ class ApprovalConfigurationTest {
 
     @Test
     void send_shouldSendOnlySetFieldsAndNeverTheDeprecatedOnes_whenOneFlagIsSet() throws IOException {
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .createApprovals(eq(ID), any(GitLabProjectMergeRequestApprovalsCreateApprovalsPayload.class)))
                 .thenReturn(fullSettings());
 
@@ -82,7 +82,7 @@ class ApprovalConfigurationTest {
 
     @Test
     void send_shouldSendEveryFlag_whenAllAreSet() throws IOException {
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .createApprovals(eq(ID), any(GitLabProjectMergeRequestApprovalsCreateApprovalsPayload.class)))
                 .thenReturn(settings());
 
@@ -120,7 +120,7 @@ class ApprovalConfigurationTest {
 
     @Test
     void refresh_shouldReturnLoadedConfiguration_whenPresent() throws IOException {
-        when(gitLab.mergerequestapprovals().getApprovals(ID)).thenReturn(fullSettings());
+        when(gitLab.mergeRequestApprovals().getApprovals(ID)).thenReturn(fullSettings());
 
         final ApprovalConfiguration refreshed = sut(settings()).refresh();
 
@@ -129,7 +129,7 @@ class ApprovalConfigurationTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.mergerequestapprovals().getApprovals(ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.mergeRequestApprovals().getApprovals(ID)).thenThrow(mock(GitLabNotFoundException.class));
         final ApprovalConfiguration sut = sut(settings());
 
         final Throwable thrown = catchThrowable(sut::refresh);

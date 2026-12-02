@@ -65,9 +65,9 @@ class GroupWikiTest {
 
     @Test
     void all_shouldLoadEachItem_whenListReturnsBasicRecords() throws IOException {
-        when(gitLab.groupwikis().list(ID)).thenReturn(List.of(listed("gone"), listed("dir/page")));
-        when(gitLab.groupwikis().get(ID, "gone")).thenReturn(Optional.empty());
-        when(gitLab.groupwikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
+        when(gitLab.groupWikis().list(ID)).thenReturn(List.of(listed("gone"), listed("dir/page")));
+        when(gitLab.groupWikis().get(ID, "gone")).thenReturn(Optional.empty());
+        when(gitLab.groupWikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
 
         final List<WikiPage> result = sut.all().toList();
 
@@ -81,7 +81,7 @@ class GroupWikiTest {
     void all_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier =
                 new GitLabTierException("getApiV4GroupsIdWikis", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.groupwikis().list(ID)).thenThrow(tier);
+        when(gitLab.groupWikis().list(ID)).thenThrow(tier);
 
         final Throwable thrown = catchThrowable(sut::all);
 
@@ -91,7 +91,7 @@ class GroupWikiTest {
     @Test
     void all_shouldPassForbiddenException_whenTierMissing() throws IOException {
         final GitLabForbiddenException forbidden = mock(GitLabForbiddenException.class);
-        when(gitLab.groupwikis().list(ID)).thenThrow(forbidden);
+        when(gitLab.groupWikis().list(ID)).thenThrow(forbidden);
 
         final Throwable thrown = catchThrowable(sut::all);
 
@@ -100,7 +100,7 @@ class GroupWikiTest {
 
     @Test
     void find_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.groupwikis().get(ID, "missing")).thenReturn(Optional.empty());
+        when(gitLab.groupWikis().get(ID, "missing")).thenReturn(Optional.empty());
 
         final Optional<WikiPage> result = sut.find("missing");
 
@@ -109,7 +109,7 @@ class GroupWikiTest {
 
     @Test
     void find_shouldPassSlugUnchanged_whenSlugHasSlash() throws IOException {
-        when(gitLab.groupwikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
+        when(gitLab.groupWikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
 
         final Optional<WikiPage> result = sut.find("dir/page");
 
@@ -123,12 +123,12 @@ class GroupWikiTest {
                 .content(CONTENT)
                 .format(GitLabGroupWikisCreateFormat.ORG)
                 .build();
-        when(gitLab.groupwikis().create(ID, expected)).thenReturn(page("Guide"));
+        when(gitLab.groupWikis().create(ID, expected)).thenReturn(page("Guide"));
 
         final WikiPage created = sut.create("Guide", CONTENT, WikiFormat.ORG);
 
         assertThat(created.slug()).isEqualTo("Guide");
-        verify(gitLab.groupwikis()).create(ID, expected);
+        verify(gitLab.groupWikis()).create(ID, expected);
     }
 
     @Test
@@ -137,11 +137,11 @@ class GroupWikiTest {
                 .title("Guide")
                 .content(CONTENT)
                 .build();
-        when(gitLab.groupwikis().create(ID, expected)).thenReturn(page("Guide"));
+        when(gitLab.groupWikis().create(ID, expected)).thenReturn(page("Guide"));
 
         sut.create("Guide", CONTENT);
 
-        verify(gitLab.groupwikis()).create(ID, expected);
+        verify(gitLab.groupWikis()).create(ID, expected);
     }
 
     @Test
@@ -149,7 +149,7 @@ class GroupWikiTest {
         final GitLabGroupWikisUpdatePayload expected = GitLabGroupWikisUpdatePayloadBuilder.builder()
                 .title("dir/renamed")
                 .build();
-        when(gitLab.groupwikis().update(ID, "dir/page", expected)).thenReturn(page("dir/renamed"));
+        when(gitLab.groupWikis().update(ID, "dir/page", expected)).thenReturn(page("dir/renamed"));
 
         final WikiPage result = new WikiPage(sut, page("dir/page"))
                 .update()
@@ -157,7 +157,7 @@ class GroupWikiTest {
                 .send();
 
         assertThat(result.slug()).isEqualTo("dir/renamed");
-        verify(gitLab.groupwikis()).update(ID, "dir/page", expected);
+        verify(gitLab.groupWikis()).update(ID, "dir/page", expected);
     }
 
     @Test
@@ -166,7 +166,7 @@ class GroupWikiTest {
                 .content("* Org")
                 .format(GitLabGroupWikisUpdateFormat.ORG)
                 .build();
-        when(gitLab.groupwikis().update(ID, "home", expected)).thenReturn(page("home"));
+        when(gitLab.groupWikis().update(ID, "home", expected)).thenReturn(page("home"));
 
         new WikiPage(sut, page("home"))
                 .update()
@@ -174,26 +174,26 @@ class GroupWikiTest {
                 .format(WikiFormat.ORG)
                 .send();
 
-        verify(gitLab.groupwikis()).update(ID, "home", expected);
+        verify(gitLab.groupWikis()).update(ID, "home", expected);
     }
 
     @Test
     void delete_shouldCallCoreWithSlug_whenCalled() throws IOException {
         new WikiPage(sut, page("dir/page")).delete();
 
-        verify(gitLab.groupwikis()).delete(ID, "dir/page");
+        verify(gitLab.groupWikis()).delete(ID, "dir/page");
     }
 
     @Test
     void uploadAttachment_shouldSendFilePartAndBranch_whenCalled() throws IOException {
         final GitLabWikiAttachment response = attachment();
-        when(gitLab.groupwikis().createAttachment(eq(ID), any(MultipartFormData.class)))
+        when(gitLab.groupWikis().createAttachment(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(response);
 
         final GitLabWikiAttachment result = sut.uploadAttachment("notes.txt", PNG, "main");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
-        verify(gitLab.groupwikis()).createAttachment(eq(ID), form.capture());
+        verify(gitLab.groupWikis()).createAttachment(eq(ID), form.capture());
         final String body = bodyOf(form.getValue());
         assertSoftly(softly -> {
             softly.assertThat(result).isSameAs(response);

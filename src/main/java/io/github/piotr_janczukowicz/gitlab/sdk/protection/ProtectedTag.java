@@ -83,7 +83,7 @@ public final class ProtectedTag {
      * @throws IOException if the transport fails
      */
     public void unprotect() throws IOException {
-        gitLab().protectedtags().delete(project.id(), name());
+        gitLab().protectedTags().delete(project.id(), name());
     }
 
     /**

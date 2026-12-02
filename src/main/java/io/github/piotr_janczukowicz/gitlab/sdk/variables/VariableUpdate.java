@@ -53,7 +53,7 @@ public final class VariableUpdate {
      * @return this update
      */
     public VariableUpdate protectedValue(final boolean enabled) {
-        payload.protectedValue(enabled);
+        payload.isProtected(enabled);
         return changed();
     }
 

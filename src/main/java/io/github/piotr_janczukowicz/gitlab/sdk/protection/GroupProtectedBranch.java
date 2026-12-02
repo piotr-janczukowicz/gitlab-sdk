@@ -154,7 +154,7 @@ public final class GroupProtectedBranch {
      * @throws IOException if the transport fails
      */
     public void unprotect() throws IOException {
-        gitLab().grouplevelprotectedbranches().delete(group.id(), name());
+        gitLab().groupLevelProtectedBranches().delete(group.id(), name());
     }
 
     /**
@@ -181,7 +181,7 @@ public final class GroupProtectedBranch {
     private GroupProtectedBranch update(final GitLabGroupLevelProtectedBranchesUpdatePayload payload)
             throws IOException {
         return new GroupProtectedBranch(
-                group, gitLab().grouplevelprotectedbranches().update(group.id(), name(), payload));
+                group, gitLab().groupLevelProtectedBranches().update(group.id(), name(), payload));
     }
 
     private GitLab gitLab() {

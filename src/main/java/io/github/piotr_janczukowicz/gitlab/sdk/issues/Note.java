@@ -95,7 +95,7 @@ public final class Note {
      */
     public Stream<Reaction> reactions() throws IOException {
         return gitLab()
-                .emojireactions()
+                .emojiReactions()
                 .listIssuesNotesAwardEmoji(issue.project().id(), issue.iid(), id())
                 .stream()
                 .map(reaction -> new Reaction(this, reaction));
@@ -118,7 +118,7 @@ public final class Note {
                         .build();
         return new Reaction(
                 this,
-                gitLab().emojireactions()
+                gitLab().emojiReactions()
                         .createIssuesNotesAwardEmoji(issue.project().id(), issue.iid(), id(), payload));
     }
 

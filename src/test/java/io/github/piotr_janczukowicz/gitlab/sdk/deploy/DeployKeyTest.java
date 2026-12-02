@@ -70,18 +70,18 @@ class DeployKeyTest {
 
     @Test
     void update_shouldReloadViaGet_whenCoreReturnsDifferentRecord() throws IOException {
-        when(gitLab.deploykeys().project().update(eq(ID), eq(5L), any(GitLabProjectDeployKeysUpdatePayload.class)))
+        when(gitLab.deployKeys().project().update(eq(ID), eq(5L), any(GitLabProjectDeployKeysUpdatePayload.class)))
                 .thenReturn(otherRecord(5L, "new"));
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.of(keyWithPush(5L, "new", true)));
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.of(keyWithPush(5L, "new", true)));
 
         final DeployKey result =
                 sut(key(5L, "ci")).update().title("new").canPush(true).send();
 
         final ArgumentCaptor<GitLabProjectDeployKeysUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDeployKeysUpdatePayload.class);
-        final InOrder order = inOrder(gitLab.deploykeys().project());
-        order.verify(gitLab.deploykeys().project()).update(eq(ID), eq(5L), payload.capture());
-        order.verify(gitLab.deploykeys().project()).get(ID, 5L);
+        final InOrder order = inOrder(gitLab.deployKeys().project());
+        order.verify(gitLab.deployKeys().project()).update(eq(ID), eq(5L), payload.capture());
+        order.verify(gitLab.deployKeys().project()).get(ID, 5L);
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().title()).isEqualTo("new");
             softly.assertThat(payload.getValue().canPush()).isTrue();
@@ -92,13 +92,13 @@ class DeployKeyTest {
 
     @Test
     void update_shouldSendOnlySetFields_whenOnlyTitleIsSet() throws IOException {
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.of(key(5L, "new")));
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.of(key(5L, "new")));
 
         sut(key(5L, "ci")).update().title("new").send();
 
         final ArgumentCaptor<GitLabProjectDeployKeysUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDeployKeysUpdatePayload.class);
-        verify(gitLab.deploykeys().project()).update(eq(ID), eq(5L), payload.capture());
+        verify(gitLab.deployKeys().project()).update(eq(ID), eq(5L), payload.capture());
         assertThat(payload.getValue().canPush()).isNull();
     }
 
@@ -114,7 +114,7 @@ class DeployKeyTest {
 
     @Test
     void update_shouldThrowIllegalStateException_whenKeyIsGoneAfterUpdate() throws IOException {
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.empty());
         final DeployKeyUpdate update = sut(key(5L, "ci")).update().canPush(false);
 
         final Throwable thrown = catchThrowable(update::send);
@@ -144,12 +144,12 @@ class DeployKeyTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(key(5L, "ci")).delete();
 
-        verify(gitLab.deploykeys().project()).delete(ID, 5L);
+        verify(gitLab.deployKeys().project()).delete(ID, 5L);
     }
 
     @Test
     void refresh_shouldReturnLoadedKey_whenPresent() throws IOException {
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.of(key(5L, "renamed")));
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.of(key(5L, "renamed")));
 
         final DeployKey refreshed = sut(key(5L, "ci")).refresh();
 
@@ -158,7 +158,7 @@ class DeployKeyTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.empty());
         final DeployKey sut = sut(key(5L, "ci"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

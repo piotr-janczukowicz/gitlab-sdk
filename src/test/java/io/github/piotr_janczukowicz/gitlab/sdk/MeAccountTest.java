@@ -12,13 +12,13 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEmail;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEmailBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSSHKey;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSSHKeyBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKey;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKeyBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.keys.GitLabGpgKey;
 import io.github.piotr_janczukowicz.gitlab.api.keys.GitLabGpgKeyBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.keys.GitLabKeysCreateUserGpgKeyPayload;
 import io.github.piotr_janczukowicz.gitlab.api.useremailaddresses.GitLabUserEmailAddressesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.usersshandgpgkeys.GitLabUserSSHAndGPGKeysCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.usersshandgpgkeys.GitLabUserSshAndGpgKeysCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.Email;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.GpgKey;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.SshKey;
@@ -41,9 +41,9 @@ class MeAccountTest {
 
     @Test
     void sshKeys_shouldWrapEachKey_whenListed() throws IOException {
-        final GitLabSSHKey key =
-                GitLabSSHKeyBuilder.builder().id(3L).title("laptop").build();
-        when(gitLab.usersshandgpgkeys().list().stream()).thenReturn(Stream.of(key));
+        final GitLabSshKey key =
+                GitLabSshKeyBuilder.builder().id(3L).title("laptop").build();
+        when(gitLab.userSshAndGpgKeys().list().stream()).thenReturn(Stream.of(key));
 
         final List<SshKey> keys = sut.sshKeys().toList();
 
@@ -56,10 +56,10 @@ class MeAccountTest {
     @Test
     void sshKeys_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.usersshandgpgkeys().list().stream())
+        when(gitLab.userSshAndGpgKeys().list().stream())
                 .thenReturn(Stream.of(1L, 2L).map(id -> {
                     consumed.incrementAndGet();
-                    return GitLabSSHKeyBuilder.builder().id(id).build();
+                    return GitLabSshKeyBuilder.builder().id(id).build();
                 }));
 
         final Stream<SshKey> keys = sut.sshKeys();
@@ -75,7 +75,7 @@ class MeAccountTest {
 
     @Test
     void sshKeys_shouldThrowIllegalStateException_whenStreamIsConsumedTwice() throws IOException {
-        when(gitLab.usersshandgpgkeys().list().stream()).thenReturn(Stream.empty());
+        when(gitLab.userSshAndGpgKeys().list().stream()).thenReturn(Stream.empty());
         final Stream<SshKey> keys = sut.sshKeys();
         keys.toList();
 
@@ -87,18 +87,18 @@ class MeAccountTest {
     @Test
     void addSshKey_shouldSendTitleKeyAndExpiry_whenCalled() throws IOException {
         final Instant expiresAt = Instant.parse("2027-01-01T00:00:00Z");
-        final GitLabSSHKey created = GitLabSSHKeyBuilder.builder()
+        final GitLabSshKey created = GitLabSshKeyBuilder.builder()
                 .id(4L)
                 .title("smoke")
                 .key(PUBLIC_KEY)
                 .build();
-        when(gitLab.usersshandgpgkeys().create(any())).thenReturn(created);
+        when(gitLab.userSshAndGpgKeys().create(any())).thenReturn(created);
 
         final SshKey key = sut.addSshKey("smoke", PUBLIC_KEY, expiresAt);
 
-        final ArgumentCaptor<GitLabUserSSHAndGPGKeysCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabUserSSHAndGPGKeysCreatePayload.class);
-        verify(gitLab.usersshandgpgkeys()).create(payload.capture());
+        final ArgumentCaptor<GitLabUserSshAndGpgKeysCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabUserSshAndGpgKeysCreatePayload.class);
+        verify(gitLab.userSshAndGpgKeys()).create(payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().title()).isEqualTo("smoke");
             softly.assertThat(payload.getValue().key()).isEqualTo(PUBLIC_KEY);
@@ -109,21 +109,21 @@ class MeAccountTest {
 
     @Test
     void addSshKey_shouldAcceptNoExpiry_whenExpiryIsNull() throws IOException {
-        when(gitLab.usersshandgpgkeys().create(any()))
-                .thenReturn(GitLabSSHKeyBuilder.builder().id(4L).build());
+        when(gitLab.userSshAndGpgKeys().create(any()))
+                .thenReturn(GitLabSshKeyBuilder.builder().id(4L).build());
 
         sut.addSshKey("smoke", PUBLIC_KEY, null);
 
-        final ArgumentCaptor<GitLabUserSSHAndGPGKeysCreatePayload> payload =
-                ArgumentCaptor.forClass(GitLabUserSSHAndGPGKeysCreatePayload.class);
-        verify(gitLab.usersshandgpgkeys()).create(payload.capture());
+        final ArgumentCaptor<GitLabUserSshAndGpgKeysCreatePayload> payload =
+                ArgumentCaptor.forClass(GitLabUserSshAndGpgKeysCreatePayload.class);
+        verify(gitLab.userSshAndGpgKeys()).create(payload.capture());
         assertThat(payload.getValue().expiresAt()).isNull();
     }
 
     @Test
     void addSshKey_shouldHideTheKeyFromToString_whenKeyIsCreated() throws IOException {
-        when(gitLab.usersshandgpgkeys().create(any()))
-                .thenReturn(GitLabSSHKeyBuilder.builder()
+        when(gitLab.userSshAndGpgKeys().create(any()))
+                .thenReturn(GitLabSshKeyBuilder.builder()
                         .id(4L)
                         .title("smoke")
                         .key(PUBLIC_KEY)
@@ -163,7 +163,7 @@ class MeAccountTest {
     void emails_shouldWrapEachAddress_whenListed() throws IOException {
         final GitLabEmail email =
                 GitLabEmailBuilder.builder().id(5L).email("a@example.com").build();
-        when(gitLab.useremailaddresses().list().stream()).thenReturn(Stream.of(email));
+        when(gitLab.userEmailAddresses().list().stream()).thenReturn(Stream.of(email));
 
         final List<Email> emails = sut.emails().toList();
 
@@ -174,7 +174,7 @@ class MeAccountTest {
 
     @Test
     void addEmail_shouldSendAddress_whenCalled() throws IOException {
-        when(gitLab.useremailaddresses().create(any()))
+        when(gitLab.userEmailAddresses().create(any()))
                 .thenReturn(GitLabEmailBuilder.builder()
                         .id(5L)
                         .email("a@example.com")
@@ -184,7 +184,7 @@ class MeAccountTest {
 
         final ArgumentCaptor<GitLabUserEmailAddressesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabUserEmailAddressesCreatePayload.class);
-        verify(gitLab.useremailaddresses()).create(payload.capture());
+        verify(gitLab.userEmailAddresses()).create(payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().email()).isEqualTo("a@example.com");
             softly.assertThat(created.id()).isEqualTo(5L);

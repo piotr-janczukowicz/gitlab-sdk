@@ -166,21 +166,21 @@ class GitLabSdkTest {
     @Test
     void mergeRequests_shouldLoadEachMergeRequestThroughItsProjectAndSkipOneThatIsGone_whenListed() throws IOException {
         final GitLab gitlab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-        when(gitlab.mergerequests().instance().list(any(GitLabInstanceMergeRequestsListFilter.class)).stream())
+        when(gitlab.mergeRequests().instance().list(any(GitLabInstanceMergeRequestsListFilter.class)).stream())
                 .thenReturn(
                         Stream.of(listedMergeRequest(1L, 5L), listedMergeRequest(2L, 5L), listedMergeRequest(3L, 6L)));
-        when(gitlab.mergerequests().project().get(eq("5"), eq(1L), any()))
+        when(gitlab.mergeRequests().project().get(eq("5"), eq(1L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(1L).build()));
-        when(gitlab.mergerequests().project().get(eq("5"), eq(2L), any())).thenReturn(Optional.empty());
-        when(gitlab.mergerequests().project().get(eq("6"), eq(3L), any()))
+        when(gitlab.mergeRequests().project().get(eq("5"), eq(2L), any())).thenReturn(Optional.empty());
+        when(gitlab.mergeRequests().project().get(eq("6"), eq(3L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(3L).build()));
         final GitLabSdk sut = GitLabSdk.of(gitlab);
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
 
-        verify(gitlab.mergerequests().instance()).list(GitLabInstanceMergeRequestsListFilter.empty());
+        verify(gitlab.mergeRequests().instance()).list(GitLabInstanceMergeRequestsListFilter.empty());
 
         assertSoftly(softly -> {
             softly.assertThat(result).extracting(MergeRequest::iid).containsExactly(1L, 3L);
@@ -194,8 +194,8 @@ class GitLabSdkTest {
         final GitLabInstanceMergeRequestsListFilter filter = GitLabInstanceMergeRequestsListFilterBuilder.builder()
                 .scope(GitLabInstanceMergeRequestsListScope.ALL)
                 .build();
-        when(gitlab.mergerequests().instance().list(filter).stream()).thenReturn(Stream.of(listedMergeRequest(1L, 5L)));
-        when(gitlab.mergerequests().project().get(eq("5"), eq(1L), any()))
+        when(gitlab.mergeRequests().instance().list(filter).stream()).thenReturn(Stream.of(listedMergeRequest(1L, 5L)));
+        when(gitlab.mergeRequests().project().get(eq("5"), eq(1L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(1L).build()));
         final GitLabSdk sut = GitLabSdk.of(gitlab);
@@ -209,12 +209,12 @@ class GitLabSdkTest {
     void mergeRequests_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final GitLab gitlab = mock(GitLab.class, RETURNS_DEEP_STUBS);
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitlab.mergerequests().instance().list(any(GitLabInstanceMergeRequestsListFilter.class)).stream())
+        when(gitlab.mergeRequests().instance().list(any(GitLabInstanceMergeRequestsListFilter.class)).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(iid -> {
                     consumed.incrementAndGet();
                     return listedMergeRequest(iid, 5L);
                 }));
-        when(gitlab.mergerequests().project().get(eq("5"), eq(1L), any()))
+        when(gitlab.mergeRequests().project().get(eq("5"), eq(1L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(1L).build()));
         final GitLabSdk sut = GitLabSdk.of(gitlab);

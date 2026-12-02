@@ -45,7 +45,7 @@ class MergeRequestReadingTest {
     void diffs_shouldReturnTheCoreRecordsUnwrapped_whenTheMergeRequestHasChanges() throws IOException {
         final GitLabDiff first = GitLabDiffBuilder.builder().newPath("a.txt").build();
         final GitLabDiff second = GitLabDiffBuilder.builder().newPath("b.txt").build();
-        when(gitLab.mergerequests().project().listDiffs(ID, IID).stream()).thenReturn(Stream.of(first, second));
+        when(gitLab.mergeRequests().project().listDiffs(ID, IID).stream()).thenReturn(Stream.of(first, second));
 
         final List<GitLabDiff> diffs = sut.diffs().toList();
 
@@ -56,7 +56,7 @@ class MergeRequestReadingTest {
     void diffs_shouldPassTheFilter_whenFilterIsGiven() throws IOException {
         final GitLabProjectMergeRequestsListDiffsFilter filter = GitLabProjectMergeRequestsListDiffsFilter.empty();
         final GitLabDiff diff = GitLabDiffBuilder.builder().newPath("a.txt").build();
-        when(gitLab.mergerequests().project().listDiffs(ID, IID, filter).stream())
+        when(gitLab.mergeRequests().project().listDiffs(ID, IID, filter).stream())
                 .thenReturn(Stream.of(diff));
 
         final List<GitLabDiff> diffs = sut.diffs(filter).toList();
@@ -74,7 +74,7 @@ class MergeRequestReadingTest {
     @Test
     void diffs_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.mergerequests().project().listDiffs(ID, IID).stream())
+        when(gitLab.mergeRequests().project().listDiffs(ID, IID).stream())
                 .thenReturn(Stream.of("a", "b", "c").map(path -> {
                     consumed.incrementAndGet();
                     return GitLabDiffBuilder.builder().newPath(path).build();
@@ -89,7 +89,7 @@ class MergeRequestReadingTest {
 
     @Test
     void diffVersions_shouldWrapEachVersion_whenTheMergeRequestHasVersions() throws IOException {
-        when(gitLab.mergerequests().project().listVersions(ID, IID).stream())
+        when(gitLab.mergeRequests().project().listVersions(ID, IID).stream())
                 .thenReturn(Stream.of(
                         GitLabMergeRequestDiffBuilder.builder().id(1L).build(),
                         GitLabMergeRequestDiffBuilder.builder().id(2L).build()));
@@ -101,7 +101,7 @@ class MergeRequestReadingTest {
 
     @Test
     void diffVersion_shouldWrapTheFullVersion_whenGitLabHasIt() throws IOException {
-        when(gitLab.mergerequests().project().getVersion(ID, IID, 3L))
+        when(gitLab.mergeRequests().project().getVersion(ID, IID, 3L))
                 .thenReturn(Optional.of(
                         GitLabMergeRequestDiffFullBuilder.builder().id(3L).build()));
 
@@ -112,7 +112,7 @@ class MergeRequestReadingTest {
 
     @Test
     void diffVersion_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.mergerequests().project().getVersion(ID, IID, 3L)).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().getVersion(ID, IID, 3L)).thenReturn(Optional.empty());
 
         final Optional<DiffVersionDetail> found = sut.diffVersion(3L);
 
@@ -122,7 +122,7 @@ class MergeRequestReadingTest {
     @Test
     void participants_shouldReturnTheCoreRecordsUnwrapped_whenUsersTakePart() throws IOException {
         final GitLabUserBasic user = GitLabUserBasicBuilder.builder().id(1L).build();
-        when(gitLab.mergerequests().project().listParticipants(ID, IID)).thenReturn(List.of(user));
+        when(gitLab.mergeRequests().project().listParticipants(ID, IID)).thenReturn(List.of(user));
 
         final List<GitLabUserBasic> participants = sut.participants().toList();
 
@@ -131,7 +131,7 @@ class MergeRequestReadingTest {
 
     @Test
     void closesIssues_shouldLoadEachIssueAndSkipOneThatIsGone_whenListed() throws IOException {
-        when(gitLab.mergerequests().project().listClosesIssues(ID, IID).stream())
+        when(gitLab.mergeRequests().project().listClosesIssues(ID, IID).stream())
                 .thenReturn(Stream.of(basicIssue(1L, null), basicIssue(2L, null), basicIssue(3L, 99L)));
         when(gitLab.issues().project().get(ID, 1L))
                 .thenReturn(Optional.of(GitLabIssueBuilder.builder().iid(1L).build()));
@@ -152,7 +152,7 @@ class MergeRequestReadingTest {
     void closesIssues_shouldKeepTheProject_whenTheSummaryNamesTheProjectById() throws IOException {
         final Project numeric = GitLabSdk.of(gitLab).project("42");
         final MergeRequest inNumeric = new MergeRequest(numeric, mergeRequest(IID, "Fix", "opened"));
-        when(gitLab.mergerequests().project().listClosesIssues("42", IID).stream())
+        when(gitLab.mergeRequests().project().listClosesIssues("42", IID).stream())
                 .thenReturn(Stream.of(basicIssue(5L, 42L)));
         when(gitLab.issues().project().get("42", 5L))
                 .thenReturn(Optional.of(GitLabIssueBuilder.builder().iid(5L).build()));
@@ -167,7 +167,7 @@ class MergeRequestReadingTest {
     @Test
     void closesIssues_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.mergerequests().project().listClosesIssues(ID, IID).stream())
+        when(gitLab.mergeRequests().project().listClosesIssues(ID, IID).stream())
                 .thenReturn(Stream.of(1L, 2L).map(iid -> {
                     consumed.incrementAndGet();
                     return basicIssue(iid, null);

@@ -133,7 +133,7 @@ class WikiPageTest {
     @Test
     void refresh_shouldReturnLoadedPage_whenGitLabHasIt() throws IOException {
         final GitLabWikiPage reloaded = page("home");
-        when(gitLab.projectwikis().get(ID, "home")).thenReturn(Optional.of(reloaded));
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.of(reloaded));
 
         final WikiPage result = new WikiPage(wiki, bare("home")).refresh();
 
@@ -145,7 +145,7 @@ class WikiPageTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.projectwikis().get(ID, "home")).thenReturn(Optional.empty());
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.empty());
         final WikiPage sut = new WikiPage(wiki, page("home"));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -158,13 +158,13 @@ class WikiPageTest {
         final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
                 .content("new text")
                 .build();
-        when(gitLab.projectwikis().update(ID, "home", expected)).thenReturn(page("home"));
+        when(gitLab.projectWikis().update(ID, "home", expected)).thenReturn(page("home"));
 
         final WikiPage result =
                 new WikiPage(wiki, page("home")).update().content("new text").send();
 
         assertThat(result.slug()).isEqualTo("home");
-        verify(gitLab.projectwikis()).update(ID, "home", expected);
+        verify(gitLab.projectWikis()).update(ID, "home", expected);
     }
 
     @Test
@@ -173,7 +173,7 @@ class WikiPageTest {
                 .content("= Title")
                 .format(GitLabProjectWikisUpdateFormat.ASCIIDOC)
                 .build();
-        when(gitLab.projectwikis().update(ID, "home", expected)).thenReturn(page("home"));
+        when(gitLab.projectWikis().update(ID, "home", expected)).thenReturn(page("home"));
 
         new WikiPage(wiki, page("home"))
                 .update()
@@ -181,7 +181,7 @@ class WikiPageTest {
                 .format(WikiFormat.ASCIIDOC)
                 .send();
 
-        verify(gitLab.projectwikis()).update(ID, "home", expected);
+        verify(gitLab.projectWikis()).update(ID, "home", expected);
     }
 
     @Test
@@ -189,7 +189,7 @@ class WikiPageTest {
         final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
                 .title("dir/renamed")
                 .build();
-        when(gitLab.projectwikis().update(ID, "dir/page", expected)).thenReturn(page("dir/renamed"));
+        when(gitLab.projectWikis().update(ID, "dir/page", expected)).thenReturn(page("dir/renamed"));
         final WikiPage sut = new WikiPage(wiki, page("dir/page"));
 
         final WikiPage result = sut.update().title("dir/renamed").send();
@@ -199,13 +199,13 @@ class WikiPageTest {
             softly.assertThat(result.wiki()).isSameAs(wiki);
             softly.assertThat(sut.slug()).isEqualTo("dir/page");
         });
-        verify(gitLab.projectwikis()).update(ID, "dir/page", expected);
+        verify(gitLab.projectWikis()).update(ID, "dir/page", expected);
     }
 
     @Test
     void delete_shouldCallCoreWithSlug_whenCalled() throws IOException {
         new WikiPage(wiki, page("dir/page")).delete();
 
-        verify(gitLab.projectwikis()).delete(ID, "dir/page");
+        verify(gitLab.projectWikis()).delete(ID, "dir/page");
     }
 }

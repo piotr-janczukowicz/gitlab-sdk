@@ -79,13 +79,13 @@ class GroupLabelTest {
     void delete_shouldCallDeleteByName_whenCalled() throws IOException {
         sut.delete();
 
-        verify(gitLab.grouplabels()).deleteByName(ID, "bug");
+        verify(gitLab.groupLabels()).deleteByName(ID, "bug");
     }
 
     @Test
     void subscribe_shouldReturnLabelFromAnswer_whenCalled() throws IOException {
         final GitLabGroupLabel answer = groupLabel("bug", "#FF0000");
-        when(gitLab.grouplabels().subscribe(ID, "bug")).thenReturn(answer);
+        when(gitLab.groupLabels().subscribe(ID, "bug")).thenReturn(answer);
 
         final GroupLabel result = sut.subscribe();
 
@@ -98,7 +98,7 @@ class GroupLabelTest {
     @Test
     void unsubscribe_shouldReturnLabelFromAnswer_whenCalled() throws IOException {
         final GitLabGroupLabel answer = groupLabel("bug", "#FF0000");
-        when(gitLab.grouplabels().unsubscribe(ID, "bug")).thenReturn(answer);
+        when(gitLab.groupLabels().unsubscribe(ID, "bug")).thenReturn(answer);
 
         final GroupLabel result = sut.unsubscribe();
 
@@ -108,7 +108,7 @@ class GroupLabelTest {
     @Test
     void refresh_shouldReturnNewLabel_whenGitLabHasIt() throws IOException {
         final GitLabGroupLabel reloaded = groupLabel("bug", "#0000FF");
-        when(gitLab.grouplabels().get(ID, "bug")).thenReturn(Optional.of(reloaded));
+        when(gitLab.groupLabels().get(ID, "bug")).thenReturn(Optional.of(reloaded));
 
         final GroupLabel refreshed = sut.refresh();
 
@@ -117,7 +117,7 @@ class GroupLabelTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.grouplabels().get(ID, "bug")).thenReturn(Optional.empty());
+        when(gitLab.groupLabels().get(ID, "bug")).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(sut::refresh);
 
@@ -127,7 +127,7 @@ class GroupLabelTest {
     @Test
     void refresh_shouldPassNameWithSlashUnchanged_whenNameContainsSlashAndSpace() throws IOException {
         final GroupLabel slashed = new GroupLabel(group, groupLabel("team/a b", "#FF0000"));
-        when(gitLab.grouplabels().get(ID, "team/a b")).thenReturn(Optional.of(groupLabel("team/a b", "#0000FF")));
+        when(gitLab.groupLabels().get(ID, "team/a b")).thenReturn(Optional.of(groupLabel("team/a b", "#0000FF")));
 
         final GroupLabel refreshed = slashed.refresh();
 
@@ -138,13 +138,13 @@ class GroupLabelTest {
     void delete_shouldPassNameWithSlashUnchanged_whenNameContainsSlashAndSpace() throws IOException {
         new GroupLabel(group, groupLabel("team/a b", "#FF0000")).delete();
 
-        verify(gitLab.grouplabels()).deleteByName(ID, "team/a b");
+        verify(gitLab.groupLabels()).deleteByName(ID, "team/a b");
     }
 
     @Test
     void subscribe_shouldPassNameWithSlashUnchanged_whenNameContainsSlashAndSpace() throws IOException {
         final GitLabGroupLabel answer = groupLabel("team/a b", "#FF0000");
-        when(gitLab.grouplabels().subscribe(ID, "team/a b")).thenReturn(answer);
+        when(gitLab.groupLabels().subscribe(ID, "team/a b")).thenReturn(answer);
 
         final GroupLabel result = new GroupLabel(group, groupLabel("team/a b", "#FF0000")).subscribe();
 

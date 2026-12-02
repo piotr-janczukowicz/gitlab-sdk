@@ -141,7 +141,7 @@ class PipelineScheduleTest {
 
     @Test
     void takeOwnership_shouldReturnScheduleFromAnswer_whenCalled() throws IOException {
-        when(gitLab.pipelineschedules().takeOwnership(ID, 7L)).thenReturn(fullSchedule(7));
+        when(gitLab.pipelineSchedules().takeOwnership(ID, 7L)).thenReturn(fullSchedule(7));
 
         final PipelineSchedule result = sut(schedule(7)).takeOwnership();
 
@@ -155,19 +155,19 @@ class PipelineScheduleTest {
     void play_shouldCallCore_whenCalled() throws IOException {
         sut(schedule(7)).play();
 
-        verify(gitLab.pipelineschedules()).play(ID, 7L);
+        verify(gitLab.pipelineSchedules()).play(ID, 7L);
     }
 
     @Test
     void delete_shouldCallCore_whenCalled() throws IOException {
         sut(schedule(7)).delete();
 
-        verify(gitLab.pipelineschedules()).delete(ID, 7L);
+        verify(gitLab.pipelineSchedules()).delete(ID, 7L);
     }
 
     @Test
     void refresh_shouldReloadSchedule_whenPresent() throws IOException {
-        when(gitLab.pipelineschedules().get(ID, 7L)).thenReturn(Optional.of(fullSchedule(7)));
+        when(gitLab.pipelineSchedules().get(ID, 7L)).thenReturn(Optional.of(fullSchedule(7)));
 
         final PipelineSchedule result = sut(schedule(7)).refresh();
 
@@ -176,7 +176,7 @@ class PipelineScheduleTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.pipelineschedules().get(ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.pipelineSchedules().get(ID, 7L)).thenReturn(Optional.empty());
         final PipelineSchedule sut = sut(schedule(7));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -186,13 +186,13 @@ class PipelineScheduleTest {
 
     @Test
     void createVariable_shouldSendKeyValueAndType_whenTypeGiven() throws IOException {
-        when(gitLab.pipelineschedules().createVariable(eq(ID), eq(7L), any())).thenReturn(variable("K", SECRET));
+        when(gitLab.pipelineSchedules().createVariable(eq(ID), eq(7L), any())).thenReturn(variable("K", SECRET));
 
         final ScheduleVariable result = sut(schedule(7)).createVariable("K", SECRET, VariableType.FILE);
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesCreateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesCreateVariablePayload.class);
-        verify(gitLab.pipelineschedules()).createVariable(eq(ID), eq(7L), payload.capture());
+        verify(gitLab.pipelineSchedules()).createVariable(eq(ID), eq(7L), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().key()).isEqualTo("K");
             softly.assertThat(payload.getValue().value()).isEqualTo(SECRET);
@@ -204,13 +204,13 @@ class PipelineScheduleTest {
 
     @Test
     void createVariable_shouldSendNoType_whenTypeOmitted() throws IOException {
-        when(gitLab.pipelineschedules().createVariable(eq(ID), eq(7L), any())).thenReturn(variable("K", ""));
+        when(gitLab.pipelineSchedules().createVariable(eq(ID), eq(7L), any())).thenReturn(variable("K", ""));
 
         sut(schedule(7)).createVariable("K", "");
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesCreateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesCreateVariablePayload.class);
-        verify(gitLab.pipelineschedules()).createVariable(eq(ID), eq(7L), payload.capture());
+        verify(gitLab.pipelineSchedules()).createVariable(eq(ID), eq(7L), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().value()).isEmpty();
             softly.assertThat(payload.getValue().variableType()).isNull();
@@ -232,12 +232,12 @@ class PipelineScheduleTest {
             softly.assertThat(nullValue).isInstanceOf(NullPointerException.class);
             softly.assertThat(nullType).isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.pipelineschedules());
+        verifyNoInteractions(gitLab.pipelineSchedules());
     }
 
     @Test
     void variable_shouldReturnVariable_whenPresent() throws IOException {
-        when(gitLab.pipelineschedules().getVariable(ID, 7L, "K")).thenReturn(Optional.of(variable("K", "v")));
+        when(gitLab.pipelineSchedules().getVariable(ID, 7L, "K")).thenReturn(Optional.of(variable("K", "v")));
 
         assertThat(sut(schedule(7)).variable("K"))
                 .get()
@@ -246,7 +246,7 @@ class PipelineScheduleTest {
 
     @Test
     void variable_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.pipelineschedules().getVariable(ID, 7L, "K")).thenReturn(Optional.empty());
+        when(gitLab.pipelineSchedules().getVariable(ID, 7L, "K")).thenReturn(Optional.empty());
 
         assertThat(sut(schedule(7)).variable("K")).isEmpty();
     }
@@ -258,7 +258,7 @@ class PipelineScheduleTest {
         final Throwable thrown = catchThrowable(() -> sut.variable(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.pipelineschedules());
+        verifyNoInteractions(gitLab.pipelineSchedules());
     }
 
     @Test

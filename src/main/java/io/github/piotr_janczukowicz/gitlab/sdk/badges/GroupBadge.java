@@ -111,7 +111,7 @@ public final class GroupBadge {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().groupbadges().delete(group.id(), id());
+        gitLab().groupBadges().delete(group.id(), id());
     }
 
     /**
@@ -135,7 +135,7 @@ public final class GroupBadge {
     }
 
     GroupBadge apply(final GitLabGroupBadgesUpdatePayload payload) throws IOException {
-        return new GroupBadge(group, gitLab().groupbadges().update(group.id(), id(), payload));
+        return new GroupBadge(group, gitLab().groupBadges().update(group.id(), id(), payload));
     }
 
     private GitLab gitLab() {

@@ -182,7 +182,7 @@ public final class AccessToken {
      * @throws IOException if the transport fails
      */
     public void revoke() throws IOException {
-        gitLab().accesstokens().project().delete(project.id(), String.valueOf(id()));
+        gitLab().accessTokens().project().delete(project.id(), String.valueOf(id()));
     }
 
     /**
@@ -207,7 +207,7 @@ public final class AccessToken {
 
     private CreatedAccessToken rotateWith(final GitLabProjectAccessTokensRotatePayload payload) throws IOException {
         return new CreatedAccessToken(
-                project, gitLab().accesstokens().project().rotate(project.id(), String.valueOf(id()), payload));
+                project, gitLab().accessTokens().project().rotate(project.id(), String.valueOf(id()), payload));
     }
 
     private GitLab gitLab() {

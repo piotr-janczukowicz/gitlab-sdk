@@ -108,14 +108,14 @@ class GroupMembersTest {
 
     @Test
     void requestAccess_shouldReturnAccessRequest_whenCalled() throws IOException {
-        when(gitLab.accessrequests().group().create(ID)).thenReturn(requester(5L, "me"));
+        when(gitLab.accessRequests().group().create(ID)).thenReturn(requester(5L, "me"));
 
         assertThat(sut.requestAccess().username()).isEqualTo("me");
     }
 
     @Test
     void accessRequests_shouldListRequesters_whenCalled() throws IOException {
-        when(gitLab.accessrequests().group().list(ID).stream()).thenReturn(Stream.of(requester(5L, "ann")));
+        when(gitLab.accessRequests().group().list(ID).stream()).thenReturn(Stream.of(requester(5L, "ann")));
 
         assertThat(sut.accessRequests().toList())
                 .singleElement()

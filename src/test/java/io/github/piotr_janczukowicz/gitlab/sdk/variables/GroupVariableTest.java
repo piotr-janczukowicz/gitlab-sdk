@@ -38,7 +38,7 @@ class GroupVariableTest {
                 .key("K")
                 .value(SECRET)
                 .variableType("file")
-                .protectedValue(true)
+                .isProtected(true)
                 .masked(true)
                 .raw(true)
                 .hidden(true)
@@ -119,21 +119,21 @@ class GroupVariableTest {
     void delete_shouldIgnoreScope_whenScopeIsSet() throws IOException {
         sut(scoped("K", "v", "prod")).delete();
 
-        verify(gitLab.grouplevelvariables()).delete(ID, "K");
+        verify(gitLab.groupLevelVariables()).delete(ID, "K");
     }
 
     @Test
     void delete_shouldReturnVoid_whenCoreReturnsOptional() throws IOException {
-        when(gitLab.grouplevelvariables().delete(ID, "K")).thenReturn(Optional.of(variable("K", "v")));
+        when(gitLab.groupLevelVariables().delete(ID, "K")).thenReturn(Optional.of(variable("K", "v")));
 
         sut(variable("K", "v")).delete();
 
-        verify(gitLab.grouplevelvariables()).delete(ID, "K");
+        verify(gitLab.groupLevelVariables()).delete(ID, "K");
     }
 
     @Test
     void refresh_shouldLoadByKey_whenScopeIsSet() throws IOException {
-        when(gitLab.grouplevelvariables().get(ID, "K")).thenReturn(Optional.of(scoped("K", "new", "prod")));
+        when(gitLab.groupLevelVariables().get(ID, "K")).thenReturn(Optional.of(scoped("K", "new", "prod")));
 
         final GroupVariable refreshed = sut(scoped("K", "old", "prod")).refresh();
 
@@ -142,7 +142,7 @@ class GroupVariableTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.grouplevelvariables().get(ID, "K")).thenReturn(Optional.empty());
+        when(gitLab.groupLevelVariables().get(ID, "K")).thenReturn(Optional.empty());
         final GroupVariable sut = sut(variable("K", "v"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

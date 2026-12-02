@@ -39,7 +39,7 @@ class MergeRequestTimeTrackingTest {
     @Test
     void timeStats_shouldWrapResponse_whenGitLabHasIt() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(3600, 1800);
-        when(gitLab.mergerequests().project().getTimeStats(ID, IID)).thenReturn(Optional.of(stats));
+        when(gitLab.mergeRequests().project().getTimeStats(ID, IID)).thenReturn(Optional.of(stats));
 
         final Optional<TimeStats> found = sut.timeStats();
 
@@ -49,7 +49,7 @@ class MergeRequestTimeTrackingTest {
 
     @Test
     void timeStats_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.mergerequests().project().getTimeStats(ID, IID)).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().getTimeStats(ID, IID)).thenReturn(Optional.empty());
 
         final Optional<TimeStats> found = sut.timeStats();
 
@@ -59,7 +59,7 @@ class MergeRequestTimeTrackingTest {
     @Test
     void estimateTime_shouldSendWholeSeconds_whenDurationIsGiven() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(5400, 0);
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .timeEstimate(eq(ID), eq(IID), any(GitLabProjectMergeRequestsTimeEstimatePayload.class)))
                 .thenReturn(stats);
@@ -68,7 +68,7 @@ class MergeRequestTimeTrackingTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsTimeEstimatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsTimeEstimatePayload.class);
-        verify(gitLab.mergerequests().project()).timeEstimate(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).timeEstimate(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().duration()).isEqualTo("5400s");
             softly.assertThat(result.response()).isSameAs(stats);
@@ -95,7 +95,7 @@ class MergeRequestTimeTrackingTest {
 
     @Test
     void estimateTime_shouldSendZeroSeconds_whenDurationIsZero() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .timeEstimate(eq(ID), eq(IID), any(GitLabProjectMergeRequestsTimeEstimatePayload.class)))
                 .thenReturn(timeStats(0, 0));
@@ -104,14 +104,14 @@ class MergeRequestTimeTrackingTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsTimeEstimatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsTimeEstimatePayload.class);
-        verify(gitLab.mergerequests().project()).timeEstimate(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).timeEstimate(eq(ID), eq(IID), payload.capture());
         assertThat(payload.getValue().duration()).isEqualTo("0s");
     }
 
     @Test
     void resetEstimate_shouldWrapResponse_whenCalled() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(0, 0);
-        when(gitLab.mergerequests().project().resetTimeEstimate(ID, IID)).thenReturn(stats);
+        when(gitLab.mergeRequests().project().resetTimeEstimate(ID, IID)).thenReturn(stats);
 
         final TimeStats result = sut.resetEstimate();
 
@@ -121,7 +121,7 @@ class MergeRequestTimeTrackingTest {
     @Test
     void addSpentTime_shouldSendWholeSeconds_whenDurationIsGiven() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(0, 1800);
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .addSpentTime(eq(ID), eq(IID), any(GitLabProjectMergeRequestsAddSpentTimePayload.class)))
                 .thenReturn(stats);
@@ -130,7 +130,7 @@ class MergeRequestTimeTrackingTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsAddSpentTimePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsAddSpentTimePayload.class);
-        verify(gitLab.mergerequests().project()).addSpentTime(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).addSpentTime(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().duration()).isEqualTo("1800s");
             softly.assertThat(result.response()).isSameAs(stats);
@@ -158,7 +158,7 @@ class MergeRequestTimeTrackingTest {
     @Test
     void resetSpentTime_shouldWrapResponse_whenCalled() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(3600, 0);
-        when(gitLab.mergerequests().project().resetSpentTime(ID, IID)).thenReturn(stats);
+        when(gitLab.mergeRequests().project().resetSpentTime(ID, IID)).thenReturn(stats);
 
         final TimeStats result = sut.resetSpentTime();
 

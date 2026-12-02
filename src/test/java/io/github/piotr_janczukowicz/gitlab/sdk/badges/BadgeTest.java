@@ -39,7 +39,7 @@ class BadgeTest {
     private GitLabProjectBadgesUpdatePayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabProjectBadgesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectBadgesUpdatePayload.class);
-        verify(gitLab.projectbadges()).update(eq(ID), eq(7L), payload.capture());
+        verify(gitLab.projectBadges()).update(eq(ID), eq(7L), payload.capture());
         return payload.getValue();
     }
 
@@ -71,7 +71,7 @@ class BadgeTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenNameIsSet() throws IOException {
-        when(gitLab.projectbadges().update(eq(ID), eq(7L), any(GitLabProjectBadgesUpdatePayload.class)))
+        when(gitLab.projectBadges().update(eq(ID), eq(7L), any(GitLabProjectBadgesUpdatePayload.class)))
                 .thenReturn(namedBadge(7L, "renamed"));
 
         final Badge result = sut(badge(7L)).update().name("renamed").send();
@@ -87,7 +87,7 @@ class BadgeTest {
 
     @Test
     void send_shouldSendLinkAndImage_whenBothAreSet() throws IOException {
-        when(gitLab.projectbadges().update(eq(ID), eq(7L), any(GitLabProjectBadgesUpdatePayload.class)))
+        when(gitLab.projectBadges().update(eq(ID), eq(7L), any(GitLabProjectBadgesUpdatePayload.class)))
                 .thenReturn(badge(7L));
 
         sut(badge(7L))
@@ -142,12 +142,12 @@ class BadgeTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(badge(7L)).delete();
 
-        verify(gitLab.projectbadges()).delete(ID, 7L);
+        verify(gitLab.projectBadges()).delete(ID, 7L);
     }
 
     @Test
     void refresh_shouldReturnLoadedBadge_whenPresent() throws IOException {
-        when(gitLab.projectbadges().get(ID, 7L)).thenReturn(Optional.of(namedBadge(7L, "fresh")));
+        when(gitLab.projectBadges().get(ID, 7L)).thenReturn(Optional.of(namedBadge(7L, "fresh")));
 
         final Badge refreshed = sut(badge(7L)).refresh();
 
@@ -156,7 +156,7 @@ class BadgeTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.projectbadges().get(ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.projectBadges().get(ID, 7L)).thenReturn(Optional.empty());
         final Badge sut = sut(badge(7L));
 
         final Throwable thrown = catchThrowable(sut::refresh);

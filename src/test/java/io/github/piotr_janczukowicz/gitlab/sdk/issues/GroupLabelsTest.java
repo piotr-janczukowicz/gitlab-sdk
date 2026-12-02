@@ -37,7 +37,7 @@ class GroupLabelsTest {
 
     @Test
     void labels_shouldListLabels_whenGitLabReturnsThem() throws IOException {
-        when(gitLab.grouplabels().list(ID).stream())
+        when(gitLab.groupLabels().list(ID).stream())
                 .thenReturn(Stream.of(groupLabel("a", "#111"), groupLabel("b", "#222")));
 
         final List<GroupLabel> result = sut.labels().toList();
@@ -48,7 +48,7 @@ class GroupLabelsTest {
     @Test
     void labels_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.grouplabels().list(ID).stream())
+        when(gitLab.groupLabels().list(ID).stream())
                 .thenReturn(Stream.of(1, 2, 3).map(i -> {
                     consumed.incrementAndGet();
                     return groupLabel("l" + i, "#111");
@@ -65,7 +65,7 @@ class GroupLabelsTest {
     void labels_shouldPassFilter_whenGiven() throws IOException {
         final GitLabGroupLabelsListFilter filter =
                 GitLabGroupLabelsListFilterBuilder.builder().search("bug").build();
-        when(gitLab.grouplabels().list(ID, filter).stream()).thenReturn(Stream.of(groupLabel("bug", "#111")));
+        when(gitLab.groupLabels().list(ID, filter).stream()).thenReturn(Stream.of(groupLabel("bug", "#111")));
 
         final List<GroupLabel> result = sut.labels(filter).toList();
 
@@ -77,12 +77,12 @@ class GroupLabelsTest {
         final Throwable thrown = catchThrowable(() -> sut.labels(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.grouplabels());
+        verifyNoInteractions(gitLab.groupLabels());
     }
 
     @Test
     void label_shouldReturnLabel_whenGitLabHasIt() throws IOException {
-        when(gitLab.grouplabels().get(ID, "bug")).thenReturn(Optional.of(groupLabel("bug", "#111")));
+        when(gitLab.groupLabels().get(ID, "bug")).thenReturn(Optional.of(groupLabel("bug", "#111")));
 
         final Optional<GroupLabel> result = sut.label("bug");
 
@@ -94,7 +94,7 @@ class GroupLabelsTest {
 
     @Test
     void label_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.grouplabels().get(ID, "bug")).thenReturn(Optional.empty());
+        when(gitLab.groupLabels().get(ID, "bug")).thenReturn(Optional.empty());
 
         final Optional<GroupLabel> result = sut.label("bug");
 
@@ -103,7 +103,7 @@ class GroupLabelsTest {
 
     @Test
     void label_shouldPassNameWithSlashUnchanged_whenNameContainsSlashAndSpace() throws IOException {
-        when(gitLab.grouplabels().get(ID, "team/a b")).thenReturn(Optional.of(groupLabel("team/a b", "#111")));
+        when(gitLab.groupLabels().get(ID, "team/a b")).thenReturn(Optional.of(groupLabel("team/a b", "#111")));
 
         final Optional<GroupLabel> result = sut.label("team/a b");
 
@@ -119,19 +119,19 @@ class GroupLabelsTest {
             softly.assertThat(blank).isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(absent).isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.grouplabels());
+        verifyNoInteractions(gitLab.groupLabels());
     }
 
     @Test
     void createLabel_shouldSendNameAndColor_whenCalled() throws IOException {
-        when(gitLab.grouplabels().create(any(), any(GitLabGroupLabelsCreatePayload.class)))
+        when(gitLab.groupLabels().create(any(), any(GitLabGroupLabelsCreatePayload.class)))
                 .thenReturn(groupLabel("bug", "#FF0000"));
 
         final GroupLabel result = sut.createLabel("bug", "#FF0000");
 
         final ArgumentCaptor<GitLabGroupLabelsCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLabelsCreatePayload.class);
-        verify(gitLab.grouplabels()).create(eq(ID), payload.capture());
+        verify(gitLab.groupLabels()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("bug");
             softly.assertThat(payload.getValue().color()).isEqualTo("#FF0000");
@@ -149,6 +149,6 @@ class GroupLabelsTest {
             softly.assertThat(blankName).isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(nullColor).isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.grouplabels());
+        verifyNoInteractions(gitLab.groupLabels());
     }
 }

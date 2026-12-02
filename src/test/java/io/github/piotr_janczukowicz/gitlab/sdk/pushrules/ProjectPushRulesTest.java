@@ -32,7 +32,7 @@ class ProjectPushRulesTest {
 
     @Test
     void pushRules_shouldReturnRules_whenPresent() throws IOException {
-        when(gitLab.projectpushrules().get(ID)).thenReturn(fullRule(3L));
+        when(gitLab.projectPushRules().get(ID)).thenReturn(fullRule(3L));
 
         final Optional<PushRules> result = project.pushRules();
 
@@ -45,7 +45,7 @@ class ProjectPushRulesTest {
 
     @Test
     void pushRules_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projectpushrules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.projectPushRules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
 
         assertThat(project.pushRules()).isEmpty();
     }
@@ -53,7 +53,7 @@ class ProjectPushRulesTest {
     @Test
     void pushRules_shouldPassOtherExceptionsThrough_whenGitLabRefuses() throws IOException {
         final GitLabForbiddenException refused = mock(GitLabForbiddenException.class);
-        when(gitLab.projectpushrules().get(ID)).thenThrow(refused);
+        when(gitLab.projectPushRules().get(ID)).thenThrow(refused);
 
         final Throwable thrown = catchThrowable(project::pushRules);
 
@@ -63,7 +63,7 @@ class ProjectPushRulesTest {
     @Test
     void pushRules_shouldPassTheTierErrorThrough_whenTierIsTooLow() throws IOException {
         final GitLabTierException tier = new GitLabTierException("op", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.projectpushrules().get(ID)).thenThrow(tier);
+        when(gitLab.projectPushRules().get(ID)).thenThrow(tier);
 
         final Throwable thrown = catchThrowable(project::pushRules);
 
@@ -75,7 +75,7 @@ class ProjectPushRulesTest {
         final GitLabProjectPushRulesCreatePayload payload = GitLabProjectPushRulesCreatePayloadBuilder.builder()
                 .commitMessageRegex("^JIRA-")
                 .build();
-        when(gitLab.projectpushrules().create(ID, payload)).thenReturn(fullRule(3L));
+        when(gitLab.projectPushRules().create(ID, payload)).thenReturn(fullRule(3L));
 
         final PushRules result = project.createPushRules(payload);
 

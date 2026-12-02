@@ -36,13 +36,13 @@ class GroupVariableUpdateTest {
     private GitLabGroupLevelVariablesUpdatePayload payload() throws IOException {
         final ArgumentCaptor<GitLabGroupLevelVariablesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelVariablesUpdatePayload.class);
-        verify(gitLab.grouplevelvariables()).update(eq(ID), eq("K"), payload.capture());
+        verify(gitLab.groupLevelVariables()).update(eq(ID), eq("K"), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate(final io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable answer)
             throws IOException {
-        when(gitLab.grouplevelvariables().update(eq(ID), eq("K"), any(GitLabGroupLevelVariablesUpdatePayload.class)))
+        when(gitLab.groupLevelVariables().update(eq(ID), eq("K"), any(GitLabGroupLevelVariablesUpdatePayload.class)))
                 .thenReturn(answer);
     }
 
@@ -54,7 +54,7 @@ class GroupVariableUpdateTest {
 
         assertSoftly(softly -> {
             softly.assertThat(thrown).isInstanceOf(IllegalStateException.class);
-            verifyNoInteractions(gitLab.grouplevelvariables());
+            verifyNoInteractions(gitLab.groupLevelVariables());
         });
     }
 
@@ -67,7 +67,7 @@ class GroupVariableUpdateTest {
         final GitLabGroupLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
             softly.assertThat(sent.value()).isEqualTo("n");
-            softly.assertThat(sent.protectedValue()).isNull();
+            softly.assertThat(sent.isProtected()).isNull();
             softly.assertThat(sent.masked()).isNull();
             softly.assertThat(sent.raw()).isNull();
             softly.assertThat(sent.variableType()).isNull();
@@ -107,7 +107,7 @@ class GroupVariableUpdateTest {
 
         final GitLabGroupLevelVariablesUpdatePayload sent = payload();
         assertSoftly(softly -> {
-            softly.assertThat(sent.protectedValue()).isTrue();
+            softly.assertThat(sent.isProtected()).isTrue();
             softly.assertThat(sent.masked()).isTrue();
             softly.assertThat(sent.raw()).isTrue();
             softly.assertThat(sent.variableType()).isEqualTo(GitLabGroupLevelVariablesUpdateVariableType.FILE);

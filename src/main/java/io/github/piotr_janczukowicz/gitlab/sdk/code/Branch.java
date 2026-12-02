@@ -56,7 +56,7 @@ public final class Branch {
      * @return {@code true} if GitLab reports the branch as protected
      */
     public boolean isProtected() {
-        return Boolean.TRUE.equals(response.protectedValue());
+        return Boolean.TRUE.equals(response.isProtected());
     }
 
     /**
@@ -65,7 +65,7 @@ public final class Branch {
      * @return {@code true} if GitLab reports the branch as the default branch
      */
     public boolean isDefault() {
-        return Boolean.TRUE.equals(response.defaultValue());
+        return Boolean.TRUE.equals(response.isDefault());
     }
 
     /**

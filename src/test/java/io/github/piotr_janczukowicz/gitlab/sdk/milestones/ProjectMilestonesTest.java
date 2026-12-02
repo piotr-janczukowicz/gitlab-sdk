@@ -36,7 +36,7 @@ class ProjectMilestonesTest {
 
     @Test
     void milestones_shouldListMilestones_whenGitLabReturnsThem() throws IOException {
-        when(gitLab.projectmilestones().list(ID).stream()).thenReturn(Stream.of(milestone(1, "a"), milestone(2, "b")));
+        when(gitLab.projectMilestones().list(ID).stream()).thenReturn(Stream.of(milestone(1, "a"), milestone(2, "b")));
 
         final List<Milestone> result = sut.milestones().toList();
 
@@ -46,7 +46,7 @@ class ProjectMilestonesTest {
     @Test
     void milestones_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectmilestones().list(ID).stream())
+        when(gitLab.projectMilestones().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return milestone(id, "m");
@@ -64,7 +64,7 @@ class ProjectMilestonesTest {
         final GitLabProjectMilestonesListFilter filter = GitLabProjectMilestonesListFilterBuilder.builder()
                 .state(GitLabProjectMilestonesListState.CLOSED)
                 .build();
-        when(gitLab.projectmilestones().list(ID, filter).stream()).thenReturn(Stream.of(milestone(1, "a")));
+        when(gitLab.projectMilestones().list(ID, filter).stream()).thenReturn(Stream.of(milestone(1, "a")));
 
         final List<Milestone> result = sut.milestones(filter).toList();
 
@@ -74,13 +74,13 @@ class ProjectMilestonesTest {
     @Test
     void milestones_shouldThrowNullPointerException_whenFilterIsNull() {
         assertThatThrownBy(() -> sut.milestones(null)).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.projectmilestones());
+        verifyNoInteractions(gitLab.projectMilestones());
     }
 
     @Test
     void milestone_shouldReturnLoadedMilestone_whenGitLabHasIt() throws IOException {
         final GitLabMilestone response = milestone(7, "v1");
-        when(gitLab.projectmilestones().get(ID, 7L)).thenReturn(Optional.of(response));
+        when(gitLab.projectMilestones().get(ID, 7L)).thenReturn(Optional.of(response));
 
         final Optional<Milestone> found = sut.milestone(7);
 
@@ -93,7 +93,7 @@ class ProjectMilestonesTest {
 
     @Test
     void milestone_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projectmilestones().get(ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.projectMilestones().get(ID, 7L)).thenReturn(Optional.empty());
 
         final Optional<Milestone> found = sut.milestone(7);
 
@@ -106,7 +106,7 @@ class ProjectMilestonesTest {
         final GitLabProjectMilestonesCreatePayload payload = GitLabProjectMilestonesCreatePayloadBuilder.builder()
                 .title("v1")
                 .build();
-        when(gitLab.projectmilestones().create(ID, payload)).thenReturn(created);
+        when(gitLab.projectMilestones().create(ID, payload)).thenReturn(created);
 
         final Milestone result = sut.createMilestone("v1");
 
@@ -123,7 +123,7 @@ class ProjectMilestonesTest {
                 .title("v1")
                 .dueDate("2026-12-31")
                 .build();
-        when(gitLab.projectmilestones().create(ID, payload)).thenReturn(created);
+        when(gitLab.projectMilestones().create(ID, payload)).thenReturn(created);
 
         final Milestone result = sut.createMilestone(payload);
 
@@ -133,7 +133,7 @@ class ProjectMilestonesTest {
     @Test
     void createMilestone_shouldThrowIllegalArgumentException_whenTitleIsBlank() {
         assertThatThrownBy(() -> sut.createMilestone(" ")).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.projectmilestones());
+        verifyNoInteractions(gitLab.projectMilestones());
     }
 
     @Test
@@ -144,6 +144,6 @@ class ProjectMilestonesTest {
             softly.assertThatThrownBy(() -> sut.createMilestone((GitLabProjectMilestonesCreatePayload) null))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.projectmilestones());
+        verifyNoInteractions(gitLab.projectMilestones());
     }
 }

@@ -48,7 +48,7 @@ class MergeRequestApprovalRulesTest {
     void approvalState_shouldWrapResponse_whenGitLabHasIt() throws IOException {
         final GitLabMergeRequestApprovalState state =
                 GitLabMergeRequestApprovalStateBuilder.builder().build();
-        when(gitLab.mergerequests().project().getApprovalState(ID, IID)).thenReturn(Optional.of(state));
+        when(gitLab.mergeRequests().project().getApprovalState(ID, IID)).thenReturn(Optional.of(state));
 
         final Optional<ApprovalState> found = sut.approvalState();
 
@@ -61,7 +61,7 @@ class MergeRequestApprovalRulesTest {
 
     @Test
     void approvalState_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.mergerequests().project().getApprovalState(ID, IID)).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().getApprovalState(ID, IID)).thenReturn(Optional.empty());
 
         final Optional<ApprovalState> found = sut.approvalState();
 
@@ -71,7 +71,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void approvalState_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier = tierException();
-        when(gitLab.mergerequests().project().getApprovalState(ID, IID)).thenThrow(tier);
+        when(gitLab.mergeRequests().project().getApprovalState(ID, IID)).thenThrow(tier);
 
         final Throwable thrown = catchThrowable(sut::approvalState);
 
@@ -80,7 +80,7 @@ class MergeRequestApprovalRulesTest {
 
     @Test
     void approvalRules_shouldWrapEachRuleWithItsMergeRequest_whenRulesExist() throws IOException {
-        when(gitLab.mergerequestapprovals().listMergeRequestsApprovalRules(ID, IID).stream())
+        when(gitLab.mergeRequestApprovals().listMergeRequestsApprovalRules(ID, IID).stream())
                 .thenReturn(Stream.of(rule(1L, "a"), rule(2L, "b")));
 
         final List<MergeRequestApprovalRule> rules = sut.approvalRules().toList();
@@ -96,7 +96,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void approvalRules_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.mergerequestapprovals().listMergeRequestsApprovalRules(ID, IID).stream())
+        when(gitLab.mergeRequestApprovals().listMergeRequestsApprovalRules(ID, IID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return rule(id, "r");
@@ -112,7 +112,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void approvalRules_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier = tierException();
-        when(gitLab.mergerequestapprovals().listMergeRequestsApprovalRules(ID, IID))
+        when(gitLab.mergeRequestApprovals().listMergeRequestsApprovalRules(ID, IID))
                 .thenThrow(tier);
 
         final Throwable thrown = catchThrowable(sut::approvalRules);
@@ -123,7 +123,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void approvalRule_shouldWrapResponse_whenGitLabHasIt() throws IOException {
         final GitLabMergeRequestApprovalRule rule = rule(5L, "a");
-        when(gitLab.mergerequestapprovals().getMergeRequestsApprovalRule(ID, IID, 5L))
+        when(gitLab.mergeRequestApprovals().getMergeRequestsApprovalRule(ID, IID, 5L))
                 .thenReturn(Optional.of(rule));
 
         final Optional<MergeRequestApprovalRule> found = sut.approvalRule(5L);
@@ -134,7 +134,7 @@ class MergeRequestApprovalRulesTest {
 
     @Test
     void approvalRule_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.mergerequestapprovals().getMergeRequestsApprovalRule(ID, IID, 5L))
+        when(gitLab.mergeRequestApprovals().getMergeRequestsApprovalRule(ID, IID, 5L))
                 .thenReturn(Optional.empty());
 
         final Optional<MergeRequestApprovalRule> found = sut.approvalRule(5L);
@@ -145,7 +145,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void approvalRule_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier = tierException();
-        when(gitLab.mergerequestapprovals().getMergeRequestsApprovalRule(ID, IID, 5L))
+        when(gitLab.mergeRequestApprovals().getMergeRequestsApprovalRule(ID, IID, 5L))
                 .thenThrow(tier);
 
         final Throwable thrown = catchThrowable(() -> sut.approvalRule(5L));
@@ -156,7 +156,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void createApprovalRule_shouldSendNameAndApprovalsRequired_whenGivenBoth() throws IOException {
         final GitLabMergeRequestApprovalRule created = rule(9L, "Security");
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .createMergeRequestsApprovalRule(
                                 eq(ID),
                                 eq(IID),
@@ -167,7 +167,7 @@ class MergeRequestApprovalRulesTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload.class);
-        verify(gitLab.mergerequestapprovals()).createMergeRequestsApprovalRule(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequestApprovals()).createMergeRequestsApprovalRule(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("Security");
             softly.assertThat(payload.getValue().approvalsRequired()).isEqualTo(2);
@@ -179,7 +179,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void createApprovalRule_shouldSendTheApproverIds_whenGivenUsersAndGroups() throws IOException {
         final GitLabMergeRequestApprovalRule created = rule(9L, "Security");
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .createMergeRequestsApprovalRule(
                                 eq(ID),
                                 eq(IID),
@@ -190,7 +190,7 @@ class MergeRequestApprovalRulesTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload.class);
-        verify(gitLab.mergerequestapprovals()).createMergeRequestsApprovalRule(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequestApprovals()).createMergeRequestsApprovalRule(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("Security");
             softly.assertThat(payload.getValue().approvalsRequired()).isEqualTo(2);
@@ -216,7 +216,7 @@ class MergeRequestApprovalRulesTest {
                     .hasMessageContaining("groupIds");
             softly.assertThat(negative).isInstanceOf(IllegalArgumentException.class);
         });
-        verifyNoInteractions(gitLab.mergerequestapprovals());
+        verifyNoInteractions(gitLab.mergeRequestApprovals());
     }
 
     @Test
@@ -242,7 +242,7 @@ class MergeRequestApprovalRulesTest {
                         .userIds(List.of(3L))
                         .build();
         final GitLabMergeRequestApprovalRule created = rule(9L, "Security");
-        when(gitLab.mergerequestapprovals().createMergeRequestsApprovalRule(ID, IID, payload))
+        when(gitLab.mergeRequestApprovals().createMergeRequestsApprovalRule(ID, IID, payload))
                 .thenReturn(created);
 
         final MergeRequestApprovalRule result = sut.createApprovalRule(payload);
@@ -261,7 +261,7 @@ class MergeRequestApprovalRulesTest {
     @Test
     void createApprovalRule_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier = tierException();
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .createMergeRequestsApprovalRule(
                                 eq(ID),
                                 eq(IID),

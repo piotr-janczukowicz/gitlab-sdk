@@ -6,8 +6,8 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.keys.GitLabKeysCreateUserGpgKeyPayload;
 import io.github.piotr_janczukowicz.gitlab.api.useremailaddresses.GitLabUserEmailAddressesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.usersshandgpgkeys.GitLabUserSSHAndGPGKeysCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.usersshandgpgkeys.GitLabUserSSHAndGPGKeysCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.usersshandgpgkeys.GitLabUserSshAndGpgKeysCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.usersshandgpgkeys.GitLabUserSshAndGpgKeysCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.Email;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.GpgKey;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.SshKey;
@@ -56,7 +56,7 @@ public final class Me {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<SshKey> sshKeys() throws IOException {
-        return sdk.gitLab().usersshandgpgkeys().list().stream().map(item -> new SshKey(sdk, item));
+        return sdk.gitLab().userSshAndGpgKeys().list().stream().map(item -> new SshKey(sdk, item));
     }
 
     /**
@@ -72,12 +72,12 @@ public final class Me {
      */
     public SshKey addSshKey(final String title, final String key, final @Nullable Instant expiresAt)
             throws IOException {
-        final GitLabUserSSHAndGPGKeysCreatePayload payload = GitLabUserSSHAndGPGKeysCreatePayloadBuilder.builder()
+        final GitLabUserSshAndGpgKeysCreatePayload payload = GitLabUserSshAndGpgKeysCreatePayloadBuilder.builder()
                 .title(requireNotBlank(title, "title"))
                 .key(requireNotBlank(key, "key"))
                 .expiresAt(expiresAt)
                 .build();
-        return new SshKey(sdk, sdk.gitLab().usersshandgpgkeys().create(payload));
+        return new SshKey(sdk, sdk.gitLab().userSshAndGpgKeys().create(payload));
     }
 
     /**
@@ -88,7 +88,7 @@ public final class Me {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Email> emails() throws IOException {
-        return sdk.gitLab().useremailaddresses().list().stream().map(item -> new Email(sdk, item));
+        return sdk.gitLab().userEmailAddresses().list().stream().map(item -> new Email(sdk, item));
     }
 
     /**
@@ -104,7 +104,7 @@ public final class Me {
     public Email addEmail(final String email) throws IOException {
         final GitLabUserEmailAddressesCreatePayload payload =
                 new GitLabUserEmailAddressesCreatePayload(requireNotBlank(email, "email"));
-        return new Email(sdk, sdk.gitLab().useremailaddresses().create(payload));
+        return new Email(sdk, sdk.gitLab().userEmailAddresses().create(payload));
     }
 
     /**

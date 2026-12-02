@@ -38,7 +38,7 @@ class ProtectedBranchTest {
     }
 
     private void stubUpdate(final String name, final GitLabProtectedBranch answer) throws IOException {
-        when(gitLab.protectedbranches()
+        when(gitLab.protectedBranches()
                         .update(eq(ID), eq(name), any(GitLabProjectProtectedBranchesUpdatePayload.class)))
                 .thenReturn(answer);
     }
@@ -114,7 +114,7 @@ class ProtectedBranchTest {
 
         final ArgumentCaptor<GitLabProjectProtectedBranchesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProtectedBranchesUpdatePayload.class);
-        verify(gitLab.protectedbranches()).update(eq(ID), eq("main"), payload.capture());
+        verify(gitLab.protectedBranches()).update(eq(ID), eq("main"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().allowForcePush()).isTrue();
             softly.assertThat(payload.getValue().codeOwnerApprovalRequired()).isNull();
@@ -122,7 +122,7 @@ class ProtectedBranchTest {
             softly.assertThat(result.allowsForcePush()).isTrue();
             softly.assertThat(sut.allowsForcePush()).isFalse();
         });
-        verify(gitLab.protectedbranches(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.protectedBranches(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
@@ -134,7 +134,7 @@ class ProtectedBranchTest {
 
         final ArgumentCaptor<GitLabProjectProtectedBranchesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProtectedBranchesUpdatePayload.class);
-        verify(gitLab.protectedbranches()).update(eq(ID), eq("main"), payload.capture());
+        verify(gitLab.protectedBranches()).update(eq(ID), eq("main"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().codeOwnerApprovalRequired()).isTrue();
             softly.assertThat(payload.getValue().allowForcePush()).isNull();
@@ -147,12 +147,12 @@ class ProtectedBranchTest {
     void unprotect_shouldCallDelete_whenCalled() throws IOException {
         sut(branch("main")).unprotect();
 
-        verify(gitLab.protectedbranches()).delete(ID, "main");
+        verify(gitLab.protectedBranches()).delete(ID, "main");
     }
 
     @Test
     void refresh_shouldReturnLoadedBranch_whenPresent() throws IOException {
-        when(gitLab.protectedbranches().get(ID, "main")).thenReturn(Optional.of(branchWithForcePush("main", true)));
+        when(gitLab.protectedBranches().get(ID, "main")).thenReturn(Optional.of(branchWithForcePush("main", true)));
 
         final ProtectedBranch refreshed = sut(branch("main")).refresh();
 
@@ -161,7 +161,7 @@ class ProtectedBranchTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.protectedbranches().get(ID, "main")).thenReturn(Optional.empty());
+        when(gitLab.protectedBranches().get(ID, "main")).thenReturn(Optional.empty());
         final ProtectedBranch sut = sut(branch("main"));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -173,16 +173,16 @@ class ProtectedBranchTest {
     void name_shouldReachCoreUnchanged_whenItContainsSlash() throws IOException {
         final ProtectedBranch sut = sut(branch("release/1.x"));
         stubUpdate("release/1.x", branch("release/1.x"));
-        when(gitLab.protectedbranches().get(ID, "release/1.x")).thenReturn(Optional.of(branch("release/1.x")));
+        when(gitLab.protectedBranches().get(ID, "release/1.x")).thenReturn(Optional.of(branch("release/1.x")));
 
         sut.allowForcePush(true);
         sut.refresh();
         sut.unprotect();
 
-        verify(gitLab.protectedbranches())
+        verify(gitLab.protectedBranches())
                 .update(eq(ID), eq("release/1.x"), any(GitLabProjectProtectedBranchesUpdatePayload.class));
-        verify(gitLab.protectedbranches()).get(ID, "release/1.x");
-        verify(gitLab.protectedbranches()).delete(ID, "release/1.x");
+        verify(gitLab.protectedBranches()).get(ID, "release/1.x");
+        verify(gitLab.protectedBranches()).delete(ID, "release/1.x");
     }
 
     @Test

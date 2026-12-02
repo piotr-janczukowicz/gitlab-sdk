@@ -154,7 +154,7 @@ public final class ProtectedBranch {
      * @throws IOException if the transport fails
      */
     public void unprotect() throws IOException {
-        gitLab().protectedbranches().delete(project.id(), name());
+        gitLab().protectedBranches().delete(project.id(), name());
     }
 
     /**
@@ -179,7 +179,7 @@ public final class ProtectedBranch {
     }
 
     private ProtectedBranch update(final GitLabProjectProtectedBranchesUpdatePayload payload) throws IOException {
-        return new ProtectedBranch(project, gitLab().protectedbranches().update(project.id(), name(), payload));
+        return new ProtectedBranch(project, gitLab().protectedBranches().update(project.id(), name(), payload));
     }
 
     private GitLab gitLab() {

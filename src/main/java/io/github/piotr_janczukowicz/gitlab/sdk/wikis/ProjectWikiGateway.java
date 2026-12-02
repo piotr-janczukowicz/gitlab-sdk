@@ -72,6 +72,6 @@ final class ProjectWikiGateway implements WikiGateway {
     }
 
     private GitLabProjectWikisApi api() {
-        return gitLab.projectwikis();
+        return gitLab.projectWikis();
     }
 }

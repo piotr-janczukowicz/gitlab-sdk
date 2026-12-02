@@ -96,7 +96,7 @@ public final class ScheduleVariable {
      */
     public void delete() throws IOException {
         Internals.gitLab(schedule.project())
-                .pipelineschedules()
+                .pipelineSchedules()
                 .deleteVariable(schedule.project().id(), schedule.id(), key());
     }
 
@@ -126,7 +126,7 @@ public final class ScheduleVariable {
         return new ScheduleVariable(
                 schedule,
                 Internals.gitLab(schedule.project())
-                        .pipelineschedules()
+                        .pipelineSchedules()
                         .updateVariable(schedule.project().id(), schedule.id(), key(), payload));
     }
 }

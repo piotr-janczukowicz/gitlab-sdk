@@ -324,11 +324,11 @@ class IssueTest {
 
     @Test
     void links_shouldLoadEachLinkAndSkipOneThatIsGone_whenListed() throws IOException {
-        when(gitLab.issuelinks().list(ID, IID).stream())
+        when(gitLab.issueLinks().list(ID, IID).stream())
                 .thenReturn(Stream.of(relatedIssue(11L), relatedIssue(12L), relatedIssue(13L)));
-        when(gitLab.issuelinks().get(ID, IID, "11")).thenReturn(Optional.of(issueLink(11L, "relates_to")));
-        when(gitLab.issuelinks().get(ID, IID, "12")).thenReturn(Optional.empty());
-        when(gitLab.issuelinks().get(ID, IID, "13")).thenReturn(Optional.of(issueLink(13L, "blocks")));
+        when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.of(issueLink(11L, "relates_to")));
+        when(gitLab.issueLinks().get(ID, IID, "12")).thenReturn(Optional.empty());
+        when(gitLab.issueLinks().get(ID, IID, "13")).thenReturn(Optional.of(issueLink(13L, "blocks")));
 
         final List<IssueLink> links = sut.links().toList();
 
@@ -341,12 +341,12 @@ class IssueTest {
     @Test
     void links_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.issuelinks().list(ID, IID).stream())
+        when(gitLab.issueLinks().list(ID, IID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return relatedIssue(id);
                 }));
-        when(gitLab.issuelinks().get(eq(ID), eq(IID), any(String.class)))
+        when(gitLab.issueLinks().get(eq(ID), eq(IID), any(String.class)))
                 .thenReturn(Optional.of(issueLink(1L, "relates_to")));
 
         final Stream<IssueLink> links = sut.links();
@@ -358,7 +358,7 @@ class IssueTest {
 
     @Test
     void links_shouldThrowNullPointerException_whenListedLinkHasNoId() throws IOException {
-        when(gitLab.issuelinks().list(ID, IID).stream()).thenReturn(Stream.of(relatedIssue(null)));
+        when(gitLab.issueLinks().list(ID, IID).stream()).thenReturn(Stream.of(relatedIssue(null)));
         final Stream<IssueLink> links = sut.links();
 
         final Throwable thrown = catchThrowable(links::toList);
@@ -369,7 +369,7 @@ class IssueTest {
     @Test
     void link_shouldReturnLink_whenGitLabHasIt() throws IOException {
         final GitLabIssueLink loaded = issueLink(11L, "relates_to");
-        when(gitLab.issuelinks().get(ID, IID, "11")).thenReturn(Optional.of(loaded));
+        when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.of(loaded));
 
         final Optional<IssueLink> found = sut.link(11L);
 
@@ -378,7 +378,7 @@ class IssueTest {
 
     @Test
     void link_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.issuelinks().get(ID, IID, "11")).thenReturn(Optional.empty());
+        when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.empty());
 
         final Optional<IssueLink> found = sut.link(11L);
 
@@ -389,14 +389,14 @@ class IssueTest {
     void linkTo_shouldSendTargetAndType_whenTargetIsInAnotherProject() throws IOException {
         final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
         final GitLabIssueLink created = issueLink(21L, "blocks");
-        when(gitLab.issuelinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
+        when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(created);
 
         final IssueLink result = sut.linkTo(target, IssueLinkType.BLOCKS);
 
         final ArgumentCaptor<GitLabProjectIssueLinksCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectIssueLinksCreatePayload.class);
-        verify(gitLab.issuelinks()).create(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.issueLinks()).create(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().targetProjectId())
                     .isEqualTo(GitLabProjectIssueLinksCreateTargetProjectId.of("99"));
@@ -411,13 +411,13 @@ class IssueTest {
     @Test
     void linkTo_shouldMakeOneRequest_whenAnswerCarriesAnId() throws IOException {
         final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
-        when(gitLab.issuelinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
+        when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(issueLink(21L, "relates_to"));
 
         final IssueLink result = sut.linkTo(target, IssueLinkType.RELATES_TO);
 
         assertThat(result.id()).isEqualTo(21L);
-        verify(gitLab.issuelinks(), never()).list(ID, IID);
+        verify(gitLab.issueLinks(), never()).list(ID, IID);
     }
 
     @Test
@@ -425,9 +425,9 @@ class IssueTest {
         final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
         final GitLabIssueLink created =
                 GitLabIssueLinkBuilder.builder().linkType("blocks").build();
-        when(gitLab.issuelinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
+        when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(created);
-        when(gitLab.issuelinks().list(ID, IID))
+        when(gitLab.issueLinks().list(ID, IID))
                 .thenReturn(
                         List.of(relatedIssue(null, 3L, 99L), relatedIssue(30L, 9L, 99L), relatedIssue(31L, 3L, 99L)));
 
@@ -445,9 +445,9 @@ class IssueTest {
                 .projectId(99L)
                 .build();
         final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), targetResponse);
-        when(gitLab.issuelinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
+        when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(GitLabIssueLinkBuilder.builder().build());
-        when(gitLab.issuelinks().list(ID, IID))
+        when(gitLab.issueLinks().list(ID, IID))
                 .thenReturn(List.of(relatedIssue(40L, 3L, 98L), relatedIssue(41L, 3L, 99L)));
 
         final IssueLink result = sut.linkTo(target, IssueLinkType.RELATES_TO);
@@ -458,9 +458,9 @@ class IssueTest {
     @Test
     void linkTo_shouldThrowIllegalStateException_whenAnswerHasNoIdAndListDoesNotShowTheLink() throws IOException {
         final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
-        when(gitLab.issuelinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
+        when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(GitLabIssueLinkBuilder.builder().build());
-        when(gitLab.issuelinks().list(ID, IID)).thenReturn(List.of(relatedIssue(30L, 9L, 99L)));
+        when(gitLab.issueLinks().list(ID, IID)).thenReturn(List.of(relatedIssue(30L, 9L, 99L)));
 
         final Throwable thrown = catchThrowable(() -> sut.linkTo(target, IssueLinkType.RELATES_TO));
 
@@ -496,9 +496,9 @@ class IssueTest {
         when(gitLab.issues().project().listClosedBy(ID, IID))
                 .thenReturn(
                         List.of(mergeRequestBasic(1L, null), mergeRequestBasic(2L, null), mergeRequestBasic(3L, 99L)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.of(mergeRequest(1L)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.empty());
-        when(gitLab.mergerequests().project().get(eq("99"), eq(3L), any())).thenReturn(Optional.of(mergeRequest(3L)));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.of(mergeRequest(1L)));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().get(eq("99"), eq(3L), any())).thenReturn(Optional.of(mergeRequest(3L)));
 
         final List<MergeRequest> result = sut.closedByMergeRequests().toList();
 
@@ -515,7 +515,7 @@ class IssueTest {
         final Issue inNumeric = new Issue(numeric, response);
         when(gitLab.issues().project().listRelatedMergeRequests("42", IID))
                 .thenReturn(List.of(mergeRequestBasic(5L, 42L)));
-        when(gitLab.mergerequests().project().get(eq("42"), eq(5L), any())).thenReturn(Optional.of(mergeRequest(5L)));
+        when(gitLab.mergeRequests().project().get(eq("42"), eq(5L), any())).thenReturn(Optional.of(mergeRequest(5L)));
 
         final List<MergeRequest> result = inNumeric.relatedMergeRequests().toList();
 

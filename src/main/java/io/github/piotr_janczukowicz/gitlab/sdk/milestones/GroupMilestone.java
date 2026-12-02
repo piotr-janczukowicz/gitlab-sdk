@@ -177,7 +177,7 @@ public final class GroupMilestone {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Issue> issues() throws IOException {
-        return gitLab().groupmilestones().listIssues(group.id(), id()).stream()
+        return gitLab().groupMilestones().listIssues(group.id(), id()).stream()
                 .flatMap(listed -> IoUtils.uncheckedIo(() -> loadIssue(listed.projectId(), listed.iid())).stream());
     }
 
@@ -193,7 +193,7 @@ public final class GroupMilestone {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<MergeRequest> mergeRequests() throws IOException {
-        return gitLab().groupmilestones().listMergeRequests(group.id(), id()).stream()
+        return gitLab().groupMilestones().listMergeRequests(group.id(), id()).stream()
                 .flatMap(listed ->
                         IoUtils.uncheckedIo(() -> loadMergeRequest(listed.projectId(), listed.iid())).stream());
     }
@@ -204,7 +204,7 @@ public final class GroupMilestone {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().groupmilestones().delete(group.id(), id());
+        gitLab().groupMilestones().delete(group.id(), id());
     }
 
     /**
@@ -228,7 +228,7 @@ public final class GroupMilestone {
     }
 
     GroupMilestone apply(final GitLabGroupMilestonesUpdatePayload payload) throws IOException {
-        return new GroupMilestone(group, gitLab().groupmilestones().update(group.id(), id(), payload));
+        return new GroupMilestone(group, gitLab().groupMilestones().update(group.id(), id(), payload));
     }
 
     private GroupMilestone changeState(final GitLabGroupMilestonesUpdateStateEvent event) throws IOException {

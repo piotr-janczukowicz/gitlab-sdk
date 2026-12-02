@@ -95,7 +95,7 @@ public final class DeployKey {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().deploykeys().project().delete(project.id(), id());
+        gitLab().deployKeys().project().delete(project.id(), id());
     }
 
     /**
@@ -123,7 +123,7 @@ public final class DeployKey {
      * lists and loads the key.
      */
     DeployKey apply(final GitLabProjectDeployKeysUpdatePayload payload) throws IOException {
-        gitLab().deploykeys().project().update(project.id(), id(), payload);
+        gitLab().deployKeys().project().update(project.id(), id(), payload);
         return refresh();
     }
 

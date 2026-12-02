@@ -36,12 +36,12 @@ class GroupMilestoneUpdateTest {
     private GitLabGroupMilestonesUpdatePayload sent() throws IOException {
         final ArgumentCaptor<GitLabGroupMilestonesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupMilestonesUpdatePayload.class);
-        verify(gitLab.groupmilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
+        verify(gitLab.groupMilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate(final GitLabMilestone answer) throws IOException {
-        when(gitLab.groupmilestones().update(eq(ID), eq(MILESTONE_ID), any(GitLabGroupMilestonesUpdatePayload.class)))
+        when(gitLab.groupMilestones().update(eq(ID), eq(MILESTONE_ID), any(GitLabGroupMilestonesUpdatePayload.class)))
                 .thenReturn(answer);
     }
 
@@ -52,7 +52,7 @@ class GroupMilestoneUpdateTest {
         final Throwable thrown = catchThrowable(update::send);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.groupmilestones());
+        verifyNoInteractions(gitLab.groupMilestones());
     }
 
     @Test
@@ -100,7 +100,7 @@ class GroupMilestoneUpdateTest {
             softly.assertThat(result.group()).isSameAs(milestone.group());
             softly.assertThat(milestone.title()).isEqualTo("v1");
         });
-        verify(gitLab.groupmilestones(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.groupMilestones(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
@@ -109,7 +109,7 @@ class GroupMilestoneUpdateTest {
 
         assertSoftly(softly ->
                 softly.assertThatThrownBy(() -> update.title(" ")).isInstanceOf(IllegalArgumentException.class));
-        verifyNoInteractions(gitLab.groupmilestones());
+        verifyNoInteractions(gitLab.groupMilestones());
     }
 
     @Test
@@ -122,7 +122,7 @@ class GroupMilestoneUpdateTest {
             softly.assertThatThrownBy(() -> update.dueDate(null)).isInstanceOf(NullPointerException.class);
             softly.assertThatThrownBy(() -> update.startDate(null)).isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.groupmilestones());
+        verifyNoInteractions(gitLab.groupMilestones());
     }
 
     @Test

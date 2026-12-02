@@ -255,7 +255,7 @@ public final class Issue {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Reaction> reactions() throws IOException {
-        return gitLab().emojireactions().listIssuesAwardEmoji(project.id(), iid()).stream()
+        return gitLab().emojiReactions().listIssuesAwardEmoji(project.id(), iid()).stream()
                 .map(reaction -> new Reaction(this, reaction));
     }
 
@@ -274,7 +274,7 @@ public final class Issue {
                 GitLabProjectEmojiReactionsCreateIssuesAwardEmojiPayloadBuilder.builder()
                         .name(requireNotBlank(name, "name"))
                         .build();
-        return new Reaction(this, gitLab().emojireactions().createIssuesAwardEmoji(project.id(), iid(), payload));
+        return new Reaction(this, gitLab().emojiReactions().createIssuesAwardEmoji(project.id(), iid(), payload));
     }
 
     /**
@@ -351,7 +351,7 @@ public final class Issue {
      * @throws IOException if the list cannot be loaded
      */
     public Stream<IssueLink> links() throws IOException {
-        return gitLab().issuelinks().list(project.id(), iid()).stream()
+        return gitLab().issueLinks().list(project.id(), iid()).stream()
                 .map(listed -> IoUtils.uncheckedIo(() -> link(requireNonNull(listed.issueLinkId(), "issueLinkId"))))
                 .flatMap(Optional::stream);
     }
@@ -364,7 +364,7 @@ public final class Issue {
      * @throws IOException if the transport fails
      */
     public Optional<IssueLink> link(final long linkId) throws IOException {
-        return gitLab().issuelinks()
+        return gitLab().issueLinks()
                 .get(project.id(), iid(), String.valueOf(linkId))
                 .map(loaded -> new IssueLink(this, loaded));
     }
@@ -393,7 +393,7 @@ public final class Issue {
                 .linkType(GitLabProjectIssueLinksCreateLinkType.of(
                         requireNonNull(type, "type").value()))
                 .build();
-        final GitLabIssueLink created = gitLab().issuelinks().create(project.id(), iid(), payload);
+        final GitLabIssueLink created = gitLab().issueLinks().create(project.id(), iid(), payload);
         if (created.id() != null) {
             return new IssueLink(this, created);
         }
@@ -496,7 +496,7 @@ public final class Issue {
 
     private Long findLinkId(final Issue linked) throws IOException {
         final Long targetProjectId = linked.response().projectId();
-        for (final GitLabRelatedIssue related : gitLab().issuelinks().list(project.id(), iid())) {
+        for (final GitLabRelatedIssue related : gitLab().issueLinks().list(project.id(), iid())) {
             if (Objects.equals(related.iid(), linked.iid())
                     && related.issueLinkId() != null
                     && (targetProjectId == null || targetProjectId.equals(related.projectId()))) {

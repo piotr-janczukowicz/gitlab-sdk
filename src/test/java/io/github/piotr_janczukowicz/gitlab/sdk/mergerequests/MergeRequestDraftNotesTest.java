@@ -40,7 +40,7 @@ class MergeRequestDraftNotesTest {
 
     @Test
     void draftNotes_shouldMapEachItemToItsMergeRequest_whenListed() throws IOException {
-        when(gitLab.draftnotes().list(ID, IID)).thenReturn(List.of(draftNote(1L, "a"), draftNote(2L, "b")));
+        when(gitLab.draftNotes().list(ID, IID)).thenReturn(List.of(draftNote(1L, "a"), draftNote(2L, "b")));
 
         final List<DraftNote> result = sut.draftNotes().toList();
 
@@ -52,7 +52,7 @@ class MergeRequestDraftNotesTest {
 
     @Test
     void draftNote_shouldReturnDraftNote_whenGitLabHasIt() throws IOException {
-        when(gitLab.draftnotes().get(ID, IID, 5L)).thenReturn(Optional.of(draftNote(5L, "a")));
+        when(gitLab.draftNotes().get(ID, IID, 5L)).thenReturn(Optional.of(draftNote(5L, "a")));
 
         final Optional<DraftNote> result = sut.draftNote(5L);
 
@@ -61,7 +61,7 @@ class MergeRequestDraftNotesTest {
 
     @Test
     void draftNote_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.draftnotes().get(ID, IID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.draftNotes().get(ID, IID, 5L)).thenReturn(Optional.empty());
 
         final Optional<DraftNote> result = sut.draftNote(5L);
 
@@ -71,14 +71,14 @@ class MergeRequestDraftNotesTest {
     @Test
     void createDraftNote_shouldSendNote_whenNoteIsGiven() throws IOException {
         final GitLabDraftNote created = draftNote(9L, "Looks odd");
-        when(gitLab.draftnotes().create(eq(ID), eq(IID), any(GitLabProjectDraftNotesCreatePayload.class)))
+        when(gitLab.draftNotes().create(eq(ID), eq(IID), any(GitLabProjectDraftNotesCreatePayload.class)))
                 .thenReturn(created);
 
         final DraftNote result = sut.createDraftNote("Looks odd");
 
         final ArgumentCaptor<GitLabProjectDraftNotesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDraftNotesCreatePayload.class);
-        verify(gitLab.draftnotes()).create(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.draftNotes()).create(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().note()).isEqualTo("Looks odd");
             softly.assertThat(payload.getValue().position()).isNull();
@@ -92,7 +92,7 @@ class MergeRequestDraftNotesTest {
         final Throwable thrown = catchThrowable(() -> sut.createDraftNote(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.draftnotes());
+        verifyNoInteractions(gitLab.draftNotes());
     }
 
     @Test
@@ -100,7 +100,7 @@ class MergeRequestDraftNotesTest {
         final Throwable thrown = catchThrowable(() -> sut.createDraftNote((String) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.draftnotes());
+        verifyNoInteractions(gitLab.draftNotes());
     }
 
     @Test
@@ -111,7 +111,7 @@ class MergeRequestDraftNotesTest {
                 .resolveDiscussion(true)
                 .build();
         final GitLabDraftNote created = draftNote(9L, "In a thread");
-        when(gitLab.draftnotes().create(ID, IID, given)).thenReturn(created);
+        when(gitLab.draftNotes().create(ID, IID, given)).thenReturn(created);
 
         final DraftNote result = sut.createDraftNote(given);
 
@@ -123,7 +123,7 @@ class MergeRequestDraftNotesTest {
         final Throwable thrown = catchThrowable(() -> sut.createDraftNote((GitLabProjectDraftNotesCreatePayload) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.draftnotes());
+        verifyNoInteractions(gitLab.draftNotes());
     }
 
     @Test
@@ -132,7 +132,7 @@ class MergeRequestDraftNotesTest {
 
         final ArgumentCaptor<GitLabProjectDraftNotesBulkPublishPayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDraftNotesBulkPublishPayload.class);
-        verify(gitLab.draftnotes()).bulkPublish(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.draftNotes()).bulkPublish(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().reviewerState()).isNull();
             softly.assertThat(payload.getValue().note()).isNull();
@@ -150,7 +150,7 @@ class MergeRequestDraftNotesTest {
 
         sut.publishDraftNotes(given);
 
-        verify(gitLab.draftnotes()).bulkPublish(ID, IID, given);
+        verify(gitLab.draftNotes()).bulkPublish(ID, IID, given);
     }
 
     @Test
@@ -159,6 +159,6 @@ class MergeRequestDraftNotesTest {
                 catchThrowable(() -> sut.publishDraftNotes((GitLabProjectDraftNotesBulkPublishPayload) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.draftnotes());
+        verifyNoInteractions(gitLab.draftNotes());
     }
 }

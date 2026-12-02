@@ -35,7 +35,7 @@ class RawFileTest {
     @Test
     void downloadFile_shouldStreamToTheStreamAtTheRef_whenGivenAStream() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
-        when(gitLab.repositoryfiles()
+        when(gitLab.repositoryFiles()
                         .getRaw(eq(ID), eq(PATH), any(GitLabProjectRepositoryFilesGetRawFilter.class), eq(out)))
                 .thenReturn(12L);
 
@@ -43,7 +43,7 @@ class RawFileTest {
 
         final ArgumentCaptor<GitLabProjectRepositoryFilesGetRawFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectRepositoryFilesGetRawFilter.class);
-        verify(gitLab.repositoryfiles()).getRaw(eq(ID), eq(PATH), filter.capture(), eq(out));
+        verify(gitLab.repositoryFiles()).getRaw(eq(ID), eq(PATH), filter.capture(), eq(out));
         assertSoftly(softly -> {
             softly.assertThat(written).isEqualTo(12L);
             softly.assertThat(filter.getValue().ref()).isEqualTo("release/1.x");
@@ -53,7 +53,7 @@ class RawFileTest {
     @Test
     void downloadFile_shouldReturnTheTarget_whenGivenAPath() throws IOException {
         final Path target = Path.of("out", "a.bin");
-        when(gitLab.repositoryfiles()
+        when(gitLab.repositoryFiles()
                         .getRaw(eq(ID), eq(PATH), any(GitLabProjectRepositoryFilesGetRawFilter.class), eq(target)))
                 .thenReturn(target);
 
@@ -61,7 +61,7 @@ class RawFileTest {
 
         final ArgumentCaptor<GitLabProjectRepositoryFilesGetRawFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectRepositoryFilesGetRawFilter.class);
-        verify(gitLab.repositoryfiles()).getRaw(eq(ID), eq(PATH), filter.capture(), eq(target));
+        verify(gitLab.repositoryFiles()).getRaw(eq(ID), eq(PATH), filter.capture(), eq(target));
         assertSoftly(softly -> {
             softly.assertThat(written).isSameAs(target);
             softly.assertThat(filter.getValue().ref()).isEqualTo("main");
@@ -89,7 +89,7 @@ class RawFileTest {
     void download_shouldStreamThisFileAtItsRef_whenCalledOnAFile() throws IOException {
         final RepositoryFile sut = new RepositoryFile(project, "dev", file("src/App.java", new byte[] {1}));
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
-        when(gitLab.repositoryfiles()
+        when(gitLab.repositoryFiles()
                         .getRaw(
                                 eq(ID),
                                 eq("src/App.java"),
@@ -101,7 +101,7 @@ class RawFileTest {
 
         final ArgumentCaptor<GitLabProjectRepositoryFilesGetRawFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectRepositoryFilesGetRawFilter.class);
-        verify(gitLab.repositoryfiles()).getRaw(eq(ID), eq("src/App.java"), filter.capture(), eq(out));
+        verify(gitLab.repositoryFiles()).getRaw(eq(ID), eq("src/App.java"), filter.capture(), eq(out));
         assertSoftly(softly -> {
             softly.assertThat(written).isEqualTo(1L);
             softly.assertThat(filter.getValue().ref()).isEqualTo("dev");
@@ -112,7 +112,7 @@ class RawFileTest {
     void download_shouldWriteThePath_whenGivenATarget() throws IOException {
         final RepositoryFile sut = new RepositoryFile(project, "dev", file("src/App.java", new byte[] {1}));
         final Path target = Path.of("out", "App.java");
-        when(gitLab.repositoryfiles()
+        when(gitLab.repositoryFiles()
                         .getRaw(
                                 eq(ID),
                                 eq("src/App.java"),

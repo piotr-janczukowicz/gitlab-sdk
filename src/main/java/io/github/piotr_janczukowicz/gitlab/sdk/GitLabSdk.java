@@ -222,7 +222,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<MergeRequest> mergeRequests(final GitLabInstanceMergeRequestsListFilter filter) throws IOException {
-        return loadMergeRequests(gitlab.mergerequests().instance().list(requireNonNull(filter, FILTER)).stream());
+        return loadMergeRequests(gitlab.mergeRequests().instance().list(requireNonNull(filter, FILTER)).stream());
     }
 
     /**

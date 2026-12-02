@@ -66,9 +66,9 @@ class WikiTest {
 
     @Test
     void all_shouldLoadEachItem_whenListReturnsBasicRecords() throws IOException {
-        when(gitLab.projectwikis().list(ID)).thenReturn(List.of(listed("home"), listed("dir/page")));
-        when(gitLab.projectwikis().get(ID, "home")).thenReturn(Optional.of(page("home")));
-        when(gitLab.projectwikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
+        when(gitLab.projectWikis().list(ID)).thenReturn(List.of(listed("home"), listed("dir/page")));
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.of(page("home")));
+        when(gitLab.projectWikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
 
         final List<WikiPage> result = sut.all().toList();
 
@@ -77,27 +77,27 @@ class WikiTest {
             softly.assertThat(result.getFirst().content()).contains(CONTENT);
             softly.assertThat(result.getFirst().wiki()).isSameAs(sut);
         });
-        verify(gitLab.projectwikis(), times(1)).list(ID);
-        verify(gitLab.projectwikis(), times(1)).get(ID, "home");
-        verify(gitLab.projectwikis(), times(1)).get(ID, "dir/page");
+        verify(gitLab.projectWikis(), times(1)).list(ID);
+        verify(gitLab.projectWikis(), times(1)).get(ID, "home");
+        verify(gitLab.projectWikis(), times(1)).get(ID, "dir/page");
     }
 
     @Test
     void all_shouldLoadOnlyReachedItems_whenPartlyConsumed() throws IOException {
-        when(gitLab.projectwikis().list(ID)).thenReturn(List.of(listed("home"), listed("dir/page")));
-        when(gitLab.projectwikis().get(ID, "home")).thenReturn(Optional.of(page("home")));
+        when(gitLab.projectWikis().list(ID)).thenReturn(List.of(listed("home"), listed("dir/page")));
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.of(page("home")));
 
         final Optional<WikiPage> first = sut.all().findFirst();
 
         assertThat(first).map(WikiPage::slug).contains("home");
-        verify(gitLab.projectwikis(), times(1)).get(anyString(), anyString());
+        verify(gitLab.projectWikis(), times(1)).get(anyString(), anyString());
     }
 
     @Test
     void all_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
-        when(gitLab.projectwikis().list(ID)).thenReturn(List.of(listed("gone"), listed("home")));
-        when(gitLab.projectwikis().get(ID, "gone")).thenReturn(Optional.empty());
-        when(gitLab.projectwikis().get(ID, "home")).thenReturn(Optional.of(page("home")));
+        when(gitLab.projectWikis().list(ID)).thenReturn(List.of(listed("gone"), listed("home")));
+        when(gitLab.projectWikis().get(ID, "gone")).thenReturn(Optional.empty());
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.of(page("home")));
 
         final List<WikiPage> result = sut.all().toList();
 
@@ -106,20 +106,20 @@ class WikiTest {
 
     @Test
     void all_shouldBeLazy_whenNotConsumed() throws IOException {
-        when(gitLab.projectwikis().list(ID)).thenReturn(List.of(listed("home"), listed("other")));
+        when(gitLab.projectWikis().list(ID)).thenReturn(List.of(listed("home"), listed("other")));
 
         final Stream<WikiPage> result = sut.all();
 
         assertThat(result).isNotNull();
-        verify(gitLab.projectwikis()).list(ID);
-        verify(gitLab.projectwikis(), never()).get(anyString(), anyString());
+        verify(gitLab.projectWikis()).list(ID);
+        verify(gitLab.projectWikis(), never()).get(anyString(), anyString());
     }
 
     @Test
     void all_shouldThrowUncheckedIoException_whenItemLoadFails() throws IOException {
         final IOException failure = new IOException("connection reset");
-        when(gitLab.projectwikis().list(ID)).thenReturn(List.of(listed("home")));
-        when(gitLab.projectwikis().get(ID, "home")).thenThrow(failure);
+        when(gitLab.projectWikis().list(ID)).thenReturn(List.of(listed("home")));
+        when(gitLab.projectWikis().get(ID, "home")).thenThrow(failure);
 
         final Throwable thrown = catchThrowable(() -> sut.all().toList());
 
@@ -129,7 +129,7 @@ class WikiTest {
     @Test
     void find_shouldReturnPage_whenGitLabHasIt() throws IOException {
         final GitLabWikiPage response = page("home");
-        when(gitLab.projectwikis().get(ID, "home")).thenReturn(Optional.of(response));
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.of(response));
 
         final Optional<WikiPage> result = sut.find("home");
 
@@ -141,7 +141,7 @@ class WikiTest {
 
     @Test
     void find_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projectwikis().get(ID, "missing")).thenReturn(Optional.empty());
+        when(gitLab.projectWikis().get(ID, "missing")).thenReturn(Optional.empty());
 
         final Optional<WikiPage> result = sut.find("missing");
 
@@ -150,12 +150,12 @@ class WikiTest {
 
     @Test
     void find_shouldPassSlugUnchanged_whenSlugHasSlash() throws IOException {
-        when(gitLab.projectwikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
+        when(gitLab.projectWikis().get(ID, "dir/page")).thenReturn(Optional.of(page("dir/page")));
 
         final Optional<WikiPage> result = sut.find("dir/page");
 
         assertThat(result).map(WikiPage::slug).contains("dir/page");
-        verify(gitLab.projectwikis()).get(ID, "dir/page");
+        verify(gitLab.projectWikis()).get(ID, "dir/page");
     }
 
     @Test
@@ -163,7 +163,7 @@ class WikiTest {
         final Throwable thrown = catchThrowable(() -> sut.find(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verify(gitLab.projectwikis(), never()).get(anyString(), anyString());
+        verify(gitLab.projectWikis(), never()).get(anyString(), anyString());
     }
 
     @Test
@@ -173,7 +173,7 @@ class WikiTest {
                 .content(CONTENT)
                 .format(GitLabProjectWikisCreateFormat.ASCIIDOC)
                 .build();
-        when(gitLab.projectwikis().create(ID, expected)).thenReturn(page("Guide"));
+        when(gitLab.projectWikis().create(ID, expected)).thenReturn(page("Guide"));
 
         final WikiPage created = sut.create("Guide", CONTENT, WikiFormat.ASCIIDOC);
 
@@ -181,7 +181,7 @@ class WikiTest {
             softly.assertThat(created.slug()).isEqualTo("Guide");
             softly.assertThat(created.wiki()).isSameAs(sut);
         });
-        verify(gitLab.projectwikis()).create(ID, expected);
+        verify(gitLab.projectWikis()).create(ID, expected);
     }
 
     @Test
@@ -190,12 +190,12 @@ class WikiTest {
                 .title("Guide")
                 .content("")
                 .build();
-        when(gitLab.projectwikis().create(ID, expected)).thenReturn(page("Guide"));
+        when(gitLab.projectWikis().create(ID, expected)).thenReturn(page("Guide"));
 
         final WikiPage created = sut.create("Guide", "");
 
         assertThat(created.slug()).isEqualTo("Guide");
-        verify(gitLab.projectwikis()).create(ID, expected);
+        verify(gitLab.projectWikis()).create(ID, expected);
     }
 
     @Test
@@ -209,19 +209,19 @@ class WikiTest {
             softly.assertThat(nullContent).isInstanceOf(NullPointerException.class);
             softly.assertThat(nullFormat).isInstanceOf(NullPointerException.class);
         });
-        verify(gitLab.projectwikis(), never()).create(anyString(), any());
+        verify(gitLab.projectWikis(), never()).create(anyString(), any());
     }
 
     @Test
     void uploadAttachment_shouldSendFilePartAndBranch_whenCalled() throws IOException {
         final GitLabWikiAttachment response = attachment();
-        when(gitLab.projectwikis().createAttachment(eq(ID), any(MultipartFormData.class)))
+        when(gitLab.projectWikis().createAttachment(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(response);
 
         final GitLabWikiAttachment result = sut.uploadAttachment("dk.png", PNG, "main");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
-        verify(gitLab.projectwikis()).createAttachment(eq(ID), form.capture());
+        verify(gitLab.projectWikis()).createAttachment(eq(ID), form.capture());
         final String wire = new String(
                 form.getValue().body().mapBytes(bytes -> bytes, () -> new byte[0]), StandardCharsets.ISO_8859_1);
         assertSoftly(softly -> {
@@ -235,13 +235,13 @@ class WikiTest {
 
     @Test
     void uploadAttachment_shouldSendNoBranch_whenNotGiven() throws IOException {
-        when(gitLab.projectwikis().createAttachment(eq(ID), any(MultipartFormData.class)))
+        when(gitLab.projectWikis().createAttachment(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(attachment());
 
         sut.uploadAttachment("dk.png", PNG);
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
-        verify(gitLab.projectwikis()).createAttachment(eq(ID), form.capture());
+        verify(gitLab.projectWikis()).createAttachment(eq(ID), form.capture());
         final String body = bodyOf(form.getValue());
         assertSoftly(softly -> {
             softly.assertThat(body).contains("name=\"file\"; filename=\"dk.png\"");
@@ -261,6 +261,6 @@ class WikiTest {
             softly.assertThat(nullContent).isInstanceOf(NullPointerException.class);
             softly.assertThat(blankBranch).isInstanceOf(IllegalArgumentException.class);
         });
-        verify(gitLab.projectwikis(), never()).createAttachment(anyString(), any());
+        verify(gitLab.projectWikis(), never()).createAttachment(anyString(), any());
     }
 }

@@ -40,12 +40,12 @@ class RemoteMirrorTest {
     private GitLabProjectRemoteMirrorsUpdatePayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabProjectRemoteMirrorsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectRemoteMirrorsUpdatePayload.class);
-        verify(gitLab.remotemirrors()).update(eq(ID), eq("5"), payload.capture());
+        verify(gitLab.remoteMirrors()).update(eq(ID), eq("5"), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.remotemirrors().update(eq(ID), eq("5"), any(GitLabProjectRemoteMirrorsUpdatePayload.class)))
+        when(gitLab.remoteMirrors().update(eq(ID), eq("5"), any(GitLabProjectRemoteMirrorsUpdatePayload.class)))
                 .thenReturn(fullRemote(5L));
     }
 
@@ -178,19 +178,19 @@ class RemoteMirrorTest {
     void sync_shouldCallCoreSync_whenCalled() throws IOException {
         sut(remote(5L)).sync();
 
-        verify(gitLab.remotemirrors()).sync(ID, "5");
+        verify(gitLab.remoteMirrors()).sync(ID, "5");
     }
 
     @Test
     void delete_shouldCallCoreDeleteByStringId_whenCalled() throws IOException {
         sut(remote(5L)).delete();
 
-        verify(gitLab.remotemirrors()).delete(ID, "5");
+        verify(gitLab.remoteMirrors()).delete(ID, "5");
     }
 
     @Test
     void refresh_shouldReturnLoadedMirror_whenPresent() throws IOException {
-        when(gitLab.remotemirrors().get(ID, "5")).thenReturn(Optional.of(fullRemote(5L)));
+        when(gitLab.remoteMirrors().get(ID, "5")).thenReturn(Optional.of(fullRemote(5L)));
 
         final RemoteMirror refreshed = sut(remote(5L)).refresh();
 
@@ -199,7 +199,7 @@ class RemoteMirrorTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.remotemirrors().get(ID, "5")).thenReturn(Optional.empty());
+        when(gitLab.remoteMirrors().get(ID, "5")).thenReturn(Optional.empty());
         final RemoteMirror sut = sut(remote(5L));
 
         final Throwable thrown = catchThrowable(sut::refresh);

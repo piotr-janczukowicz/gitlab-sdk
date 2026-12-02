@@ -42,14 +42,14 @@ class GroupBadgesTest {
     private GitLabGroupBadgesCreatePayload sentCreate() throws IOException {
         final ArgumentCaptor<GitLabGroupBadgesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupBadgesCreatePayload.class);
-        verify(gitLab.groupbadges()).create(eq(ID), payload.capture());
+        verify(gitLab.groupBadges()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     @Test
     void badges_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.groupbadges().list(ID).stream())
+        when(gitLab.groupBadges().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return badge(id);
@@ -62,26 +62,26 @@ class GroupBadgesTest {
                 .singleElement()
                 .satisfies(b -> assertThat(b.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.groupbadges(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.groupBadges(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void badge_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.groupbadges().get(ID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.groupBadges().get(ID, 5L)).thenReturn(Optional.empty());
 
         assertThat(group.badge(5L)).isEmpty();
     }
 
     @Test
     void badge_shouldReturnBadge_whenPresent() throws IOException {
-        when(gitLab.groupbadges().get(ID, 5L)).thenReturn(Optional.of(namedBadge(5L, "ci")));
+        when(gitLab.groupBadges().get(ID, 5L)).thenReturn(Optional.of(namedBadge(5L, "ci")));
 
         assertThat(group.badge(5L)).get().satisfies(b -> assertThat(b.name()).contains("ci"));
     }
 
     @Test
     void createBadge_shouldSendLinkAndImageOnly_whenNoNameIsGiven() throws IOException {
-        when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupBadgesCreatePayload.class)))
+        when(gitLab.groupBadges().create(eq(ID), any(GitLabGroupBadgesCreatePayload.class)))
                 .thenReturn(badge(5L));
 
         final GroupBadge result = group.createBadge(LINK, IMAGE);
@@ -97,7 +97,7 @@ class GroupBadgesTest {
 
     @Test
     void createBadge_shouldSendName_whenNameIsGiven() throws IOException {
-        when(gitLab.groupbadges().create(eq(ID), any(GitLabGroupBadgesCreatePayload.class)))
+        when(gitLab.groupBadges().create(eq(ID), any(GitLabGroupBadgesCreatePayload.class)))
                 .thenReturn(namedBadge(5L, "ci"));
 
         group.createBadge(LINK, IMAGE, "ci");
@@ -136,7 +136,7 @@ class GroupBadgesTest {
         final GitLabBasicBadgeDetails rendered = GitLabBasicBadgeDetailsBuilder.builder()
                 .renderedLinkUrl("https://example.test/rendered")
                 .build();
-        when(gitLab.groupbadges().getRender(ID, GitLabGroupBadgesGetRenderFilter.of(LINK, IMAGE)))
+        when(gitLab.groupBadges().getRender(ID, GitLabGroupBadgesGetRenderFilter.of(LINK, IMAGE)))
                 .thenReturn(rendered);
 
         assertThat(group.previewBadge(LINK, IMAGE)).isSameAs(rendered);

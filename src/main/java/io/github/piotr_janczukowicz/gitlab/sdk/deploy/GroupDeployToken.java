@@ -123,7 +123,7 @@ public final class GroupDeployToken {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().deploytokens().group().delete(group.id(), id());
+        gitLab().deployTokens().group().delete(group.id(), id());
     }
 
     /**

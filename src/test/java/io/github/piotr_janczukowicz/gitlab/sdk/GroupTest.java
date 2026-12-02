@@ -255,20 +255,20 @@ class GroupTest {
 
     @Test
     void mergeRequests_shouldLoadEachMergeRequestThroughItsProjectAndSkipOneThatIsGone_whenListed() throws IOException {
-        when(gitLab.mergerequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
+        when(gitLab.mergeRequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
                 .thenReturn(
                         Stream.of(listedMergeRequest(1L, 5L), listedMergeRequest(2L, 5L), listedMergeRequest(3L, 6L)));
-        when(gitLab.mergerequests().project().get(eq("5"), eq(1L), any()))
+        when(gitLab.mergeRequests().project().get(eq("5"), eq(1L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(1L).build()));
-        when(gitLab.mergerequests().project().get(eq("5"), eq(2L), any())).thenReturn(Optional.empty());
-        when(gitLab.mergerequests().project().get(eq("6"), eq(3L), any()))
+        when(gitLab.mergeRequests().project().get(eq("5"), eq(2L), any())).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().get(eq("6"), eq(3L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(3L).build()));
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
 
-        verify(gitLab.mergerequests().group()).list(ID, GitLabGroupMergeRequestsListFilter.empty());
+        verify(gitLab.mergeRequests().group()).list(ID, GitLabGroupMergeRequestsListFilter.empty());
 
         assertSoftly(softly -> {
             softly.assertThat(result).extracting(MergeRequest::iid).containsExactly(1L, 3L);
@@ -281,9 +281,9 @@ class GroupTest {
         final GitLabGroupMergeRequestsListFilter filter = GitLabGroupMergeRequestsListFilterBuilder.builder()
                 .scope(GitLabGroupMergeRequestsListScope.ALL)
                 .build();
-        when(gitLab.mergerequests().group().list(ID, filter).stream())
+        when(gitLab.mergeRequests().group().list(ID, filter).stream())
                 .thenReturn(Stream.of(listedMergeRequest(1L, 5L)));
-        when(gitLab.mergerequests().project().get(eq("5"), eq(1L), any()))
+        when(gitLab.mergeRequests().project().get(eq("5"), eq(1L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(1L).build()));
 
@@ -295,12 +295,12 @@ class GroupTest {
     @Test
     void mergeRequests_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.mergerequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
+        when(gitLab.mergeRequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(iid -> {
                     consumed.incrementAndGet();
                     return listedMergeRequest(iid, 5L);
                 }));
-        when(gitLab.mergerequests().project().get(eq("5"), eq(1L), any()))
+        when(gitLab.mergeRequests().project().get(eq("5"), eq(1L), any()))
                 .thenReturn(
                         Optional.of(GitLabMergeRequestBuilder.builder().iid(1L).build()));
 
@@ -320,7 +320,7 @@ class GroupTest {
 
     @Test
     void mergeRequests_shouldThrowNullPointerException_whenListedMergeRequestNamesNoProject() throws IOException {
-        when(gitLab.mergerequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
+        when(gitLab.mergeRequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
                 .thenReturn(Stream.of(
                         GitLabMergeRequestBasicBuilder.builder().iid(1L).build()));
         final Stream<MergeRequest> result = sut.mergeRequests();
@@ -332,7 +332,7 @@ class GroupTest {
 
     @Test
     void mergeRequests_shouldThrowNullPointerException_whenListedMergeRequestHasNoIid() throws IOException {
-        when(gitLab.mergerequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
+        when(gitLab.mergeRequests().group().list(eq(ID), any(GitLabGroupMergeRequestsListFilter.class)).stream())
                 .thenReturn(Stream.of(
                         GitLabMergeRequestBasicBuilder.builder().projectId(5L).build()));
         final Stream<MergeRequest> result = sut.mergeRequests();

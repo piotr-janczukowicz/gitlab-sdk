@@ -67,10 +67,7 @@ final class CodeFixtures {
     }
 
     static GitLabBranch branch(final String name, final boolean isProtected) {
-        return GitLabBranchBuilder.builder()
-                .name(name)
-                .protectedValue(isProtected)
-                .build();
+        return GitLabBranchBuilder.builder().name(name).isProtected(isProtected).build();
     }
 
     static GitLabCommit listedCommit(final String sha) {
@@ -91,7 +88,7 @@ final class CodeFixtures {
                 .name(name)
                 .target("target-of-" + name)
                 .commit(listedCommit(sha))
-                .protectedValue(false)
+                .isProtected(false)
                 .build();
     }
 

@@ -123,7 +123,7 @@ public final class DeployToken {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().deploytokens().project().delete(project.id(), id());
+        gitLab().deployTokens().project().delete(project.id(), id());
     }
 
     /**

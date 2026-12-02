@@ -63,16 +63,16 @@ final class ReactionsFixtures {
      */
     static void verifyNoCreateExcept(final GitLab gitLab, final String allowed) throws IOException {
         if (!"createIssuesAwardEmoji".equals(allowed)) {
-            verify(gitLab.emojireactions(), never()).createIssuesAwardEmoji(any(), anyLong(), any());
+            verify(gitLab.emojiReactions(), never()).createIssuesAwardEmoji(any(), anyLong(), any());
         }
         if (!"createIssuesNotesAwardEmoji".equals(allowed)) {
-            verify(gitLab.emojireactions(), never()).createIssuesNotesAwardEmoji(any(), anyLong(), anyLong(), any());
+            verify(gitLab.emojiReactions(), never()).createIssuesNotesAwardEmoji(any(), anyLong(), anyLong(), any());
         }
         if (!"createRequestsAwardEmoji".equals(allowed)) {
-            verify(gitLab.emojireactions(), never()).createRequestsAwardEmoji(any(), anyLong(), any());
+            verify(gitLab.emojiReactions(), never()).createRequestsAwardEmoji(any(), anyLong(), any());
         }
         if (!"createRequestsNotesAwardEmoji".equals(allowed)) {
-            verify(gitLab.emojireactions(), never()).createRequestsNotesAwardEmoji(any(), anyLong(), anyLong(), any());
+            verify(gitLab.emojiReactions(), never()).createRequestsNotesAwardEmoji(any(), anyLong(), anyLong(), any());
         }
     }
 }

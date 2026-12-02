@@ -96,7 +96,7 @@ public final class GroupLabel {
      * @throws IOException if the transport fails
      */
     public GroupLabel subscribe() throws IOException {
-        return new GroupLabel(group, gitLab().grouplabels().subscribe(group.id(), name()));
+        return new GroupLabel(group, gitLab().groupLabels().subscribe(group.id(), name()));
     }
 
     /**
@@ -106,7 +106,7 @@ public final class GroupLabel {
      * @throws IOException if the transport fails
      */
     public GroupLabel unsubscribe() throws IOException {
-        return new GroupLabel(group, gitLab().grouplabels().unsubscribe(group.id(), name()));
+        return new GroupLabel(group, gitLab().groupLabels().unsubscribe(group.id(), name()));
     }
 
     /**
@@ -115,7 +115,7 @@ public final class GroupLabel {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().grouplabels().deleteByName(group.id(), name());
+        gitLab().groupLabels().deleteByName(group.id(), name());
     }
 
     /**
@@ -139,7 +139,7 @@ public final class GroupLabel {
     }
 
     GroupLabel apply(final GitLabGroupLabelsUpdateByNamePayload payload) throws IOException {
-        return new GroupLabel(group, gitLab().grouplabels().updateByName(group.id(), name(), payload));
+        return new GroupLabel(group, gitLab().groupLabels().updateByName(group.id(), name(), payload));
     }
 
     private GitLab gitLab() {

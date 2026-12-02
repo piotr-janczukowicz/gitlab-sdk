@@ -240,8 +240,8 @@ class CommitMetadataTest {
     void mergeRequests_shouldLoadEachOne_whenGitLabListsBasicRecords() throws IOException {
         when(gitLab.commits().listMergeRequests(ID, SHA).stream())
                 .thenReturn(Stream.of(basicMergeRequest(1L), basicMergeRequest(2L)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.of(mergeRequest(1L)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.of(mergeRequest(2L)));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.of(mergeRequest(1L)));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.of(mergeRequest(2L)));
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
 
@@ -252,8 +252,8 @@ class CommitMetadataTest {
     void mergeRequests_shouldSkipOne_whenGoneBeforeLoaded() throws IOException {
         when(gitLab.commits().listMergeRequests(ID, SHA).stream())
                 .thenReturn(Stream.of(basicMergeRequest(1L), basicMergeRequest(2L)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.empty());
-        when(gitLab.mergerequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.of(mergeRequest(2L)));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.of(mergeRequest(2L)));
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
 

@@ -79,6 +79,6 @@ final class ProjectSnippetGateway {
     }
 
     private GitLabProjectSnippetsApi api() {
-        return gitLab.projectsnippets();
+        return gitLab.projectSnippets();
     }
 }

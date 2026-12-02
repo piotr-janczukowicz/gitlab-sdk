@@ -36,7 +36,7 @@ class ProjectTriggersTest {
 
     @Test
     void pipelineTriggers_shouldWrapEachItem_whenListed() throws IOException {
-        when(gitLab.pipelinetriggers().list(ID).stream()).thenReturn(Stream.of(trigger(1), trigger(2)));
+        when(gitLab.pipelineTriggers().list(ID).stream()).thenReturn(Stream.of(trigger(1), trigger(2)));
 
         final List<PipelineTrigger> result = project.pipelineTriggers().toList();
 
@@ -46,7 +46,7 @@ class ProjectTriggersTest {
     @Test
     void pipelineTriggers_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.pipelinetriggers().list(ID).stream())
+        when(gitLab.pipelineTriggers().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return trigger(id);
@@ -61,14 +61,14 @@ class ProjectTriggersTest {
 
     @Test
     void pipelineTrigger_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.pipelinetriggers().get(ID, 9L)).thenReturn(Optional.empty());
+        when(gitLab.pipelineTriggers().get(ID, 9L)).thenReturn(Optional.empty());
 
         assertThat(project.pipelineTrigger(9L)).isEmpty();
     }
 
     @Test
     void pipelineTrigger_shouldReturnTrigger_whenPresent() throws IOException {
-        when(gitLab.pipelinetriggers().get(ID, 9L)).thenReturn(Optional.of(trigger(9)));
+        when(gitLab.pipelineTriggers().get(ID, 9L)).thenReturn(Optional.of(trigger(9)));
 
         assertThat(project.pipelineTrigger(9L)).get().satisfies(t -> {
             assertThat(t.id()).isEqualTo(9L);
@@ -78,14 +78,14 @@ class ProjectTriggersTest {
 
     @Test
     void createPipelineTrigger_shouldSendDescriptionOnly_whenNoExpiry() throws IOException {
-        when(gitLab.pipelinetriggers().create(eq(ID), any(GitLabProjectPipelineTriggersCreatePayload.class)))
+        when(gitLab.pipelineTriggers().create(eq(ID), any(GitLabProjectPipelineTriggersCreatePayload.class)))
                 .thenReturn(trigger(10));
 
         final PipelineTrigger result = project.createPipelineTrigger("deploy hook");
 
         final ArgumentCaptor<GitLabProjectPipelineTriggersCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineTriggersCreatePayload.class);
-        verify(gitLab.pipelinetriggers()).create(eq(ID), payload.capture());
+        verify(gitLab.pipelineTriggers()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().description()).isEqualTo("deploy hook");
             softly.assertThat(payload.getValue().expiresAt()).isNull();
@@ -96,14 +96,14 @@ class ProjectTriggersTest {
     @Test
     void createPipelineTrigger_shouldSendExpiresAt_whenGiven() throws IOException {
         final Instant expiry = Instant.parse("2027-01-01T00:00:00Z");
-        when(gitLab.pipelinetriggers().create(eq(ID), any(GitLabProjectPipelineTriggersCreatePayload.class)))
+        when(gitLab.pipelineTriggers().create(eq(ID), any(GitLabProjectPipelineTriggersCreatePayload.class)))
                 .thenReturn(trigger(10));
 
         project.createPipelineTrigger("deploy hook", expiry);
 
         final ArgumentCaptor<GitLabProjectPipelineTriggersCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineTriggersCreatePayload.class);
-        verify(gitLab.pipelinetriggers()).create(eq(ID), payload.capture());
+        verify(gitLab.pipelineTriggers()).create(eq(ID), payload.capture());
         assertThat(payload.getValue().expiresAt()).isEqualTo(expiry);
     }
 

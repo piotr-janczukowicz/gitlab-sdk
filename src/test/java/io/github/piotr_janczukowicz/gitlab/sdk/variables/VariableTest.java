@@ -44,7 +44,7 @@ class VariableTest {
                 .key("K")
                 .value(SECRET)
                 .variableType("file")
-                .protectedValue(true)
+                .isProtected(true)
                 .masked(true)
                 .raw(true)
                 .hidden(true)
@@ -123,7 +123,7 @@ class VariableTest {
 
     @Test
     void delete_shouldFilterByOwnScope_whenScopeIsSet() throws IOException {
-        when(gitLab.projectlevelvariables()
+        when(gitLab.projectLevelVariables()
                         .delete(
                                 any(String.class),
                                 any(String.class),
@@ -132,7 +132,7 @@ class VariableTest {
 
         sut(scoped("K", "v", "prod")).delete();
 
-        verify(gitLab.projectlevelvariables())
+        verify(gitLab.projectLevelVariables())
                 .delete(
                         ID,
                         "K",
@@ -145,7 +145,7 @@ class VariableTest {
     void delete_shouldSendNoFilter_whenScopeIsAbsent() throws IOException {
         sut(variable("K", "v")).delete();
 
-        verify(gitLab.projectlevelvariables()).delete(ID, "K");
+        verify(gitLab.projectLevelVariables()).delete(ID, "K");
     }
 
     @Test
@@ -153,7 +153,7 @@ class VariableTest {
         final GitLabProjectLevelVariablesGetFilter filter = GitLabProjectLevelVariablesGetFilterBuilder.builder()
                 .filterEnvironmentScope("prod")
                 .build();
-        when(gitLab.projectlevelvariables().get(ID, "K", filter)).thenReturn(Optional.of(scoped("K", "new", "prod")));
+        when(gitLab.projectLevelVariables().get(ID, "K", filter)).thenReturn(Optional.of(scoped("K", "new", "prod")));
 
         final Variable refreshed = sut(scoped("K", "old", "prod")).refresh();
 
@@ -162,18 +162,18 @@ class VariableTest {
 
     @Test
     void refresh_shouldUseKeyOnly_whenScopeIsAbsent() throws IOException {
-        when(gitLab.projectlevelvariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "new")));
+        when(gitLab.projectLevelVariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "new")));
 
         final Variable refreshed = sut(variable("K", "old")).refresh();
 
         assertThat(refreshed.value()).contains("new");
-        verify(gitLab.projectlevelvariables(), never())
+        verify(gitLab.projectLevelVariables(), never())
                 .get(any(String.class), any(String.class), any(GitLabProjectLevelVariablesGetFilter.class));
     }
 
     @Test
     void refresh_shouldUseKeyOnly_whenScopeIsBlank() throws IOException {
-        when(gitLab.projectlevelvariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "new")));
+        when(gitLab.projectLevelVariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "new")));
 
         final Variable refreshed = sut(scoped("K", "old", " ")).refresh();
 
@@ -184,12 +184,12 @@ class VariableTest {
     void delete_shouldSendNoFilter_whenScopeIsBlank() throws IOException {
         sut(scoped("K", "v", "")).delete();
 
-        verify(gitLab.projectlevelvariables()).delete(ID, "K");
+        verify(gitLab.projectLevelVariables()).delete(ID, "K");
     }
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.projectlevelvariables().get(ID, "K")).thenReturn(Optional.empty());
+        when(gitLab.projectLevelVariables().get(ID, "K")).thenReturn(Optional.empty());
         final Variable sut = sut(variable("K", "v"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

@@ -38,12 +38,12 @@ class PushRulesTest {
     private GitLabProjectPushRulesUpdatePayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabProjectPushRulesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPushRulesUpdatePayload.class);
-        verify(gitLab.projectpushrules()).update(eq(ID), payload.capture());
+        verify(gitLab.projectPushRules()).update(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.projectpushrules().update(eq(ID), any(GitLabProjectPushRulesUpdatePayload.class)))
+        when(gitLab.projectPushRules().update(eq(ID), any(GitLabProjectPushRulesUpdatePayload.class)))
                 .thenReturn(fullRule(3L));
     }
 
@@ -197,12 +197,12 @@ class PushRulesTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(rule(3L)).delete();
 
-        verify(gitLab.projectpushrules()).delete(ID);
+        verify(gitLab.projectPushRules()).delete(ID);
     }
 
     @Test
     void refresh_shouldReturnLoadedRules_whenPresent() throws IOException {
-        when(gitLab.projectpushrules().get(ID)).thenReturn(fullRule(3L));
+        when(gitLab.projectPushRules().get(ID)).thenReturn(fullRule(3L));
 
         final PushRules refreshed = sut(rule(3L)).refresh();
 
@@ -211,7 +211,7 @@ class PushRulesTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.projectpushrules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.projectPushRules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
         final PushRules sut = sut(rule(3L));
 
         final Throwable thrown = catchThrowable(sut::refresh);

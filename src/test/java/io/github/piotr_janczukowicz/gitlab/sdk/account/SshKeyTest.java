@@ -9,8 +9,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSSHKey;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSSHKeyBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKey;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKeyBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -26,17 +26,17 @@ class SshKeyTest {
 
     @Test
     void delete_shouldCallDeleteWithTheKeyId_whenCalled() throws IOException {
-        final SshKey sut = new SshKey(sdk, GitLabSSHKeyBuilder.builder().id(3L).build());
+        final SshKey sut = new SshKey(sdk, GitLabSshKeyBuilder.builder().id(3L).build());
 
         sut.delete();
 
-        verify(gitLab.usersshandgpgkeys()).delete(3L);
+        verify(gitLab.userSshAndGpgKeys()).delete(3L);
     }
 
     @Test
     void delete_shouldNotFail_whenKeyIsAlreadyGone() throws IOException {
-        when(gitLab.usersshandgpgkeys().delete(3L)).thenReturn(Optional.empty());
-        final SshKey sut = new SshKey(sdk, GitLabSSHKeyBuilder.builder().id(3L).build());
+        when(gitLab.userSshAndGpgKeys().delete(3L)).thenReturn(Optional.empty());
+        final SshKey sut = new SshKey(sdk, GitLabSshKeyBuilder.builder().id(3L).build());
 
         final Throwable thrown = catchThrowable(sut::delete);
 
@@ -46,7 +46,7 @@ class SshKeyTest {
     @Test
     void accessors_shouldReadTheResponse_whenCalled() {
         final Instant expires = Instant.parse("2027-01-01T00:00:00Z");
-        final GitLabSSHKey response = GitLabSSHKeyBuilder.builder()
+        final GitLabSshKey response = GitLabSshKeyBuilder.builder()
                 .id(3L)
                 .title("laptop")
                 .key("ssh-ed25519 AAAA")
@@ -66,14 +66,14 @@ class SshKeyTest {
 
     @Test
     void expiresAt_shouldBeEmpty_whenKeyDoesNotExpire() {
-        final SshKey sut = new SshKey(sdk, GitLabSSHKeyBuilder.builder().id(3L).build());
+        final SshKey sut = new SshKey(sdk, GitLabSshKeyBuilder.builder().id(3L).build());
 
         assertThat(sut.expiresAt()).isEmpty();
     }
 
     @Test
     void constructor_shouldThrowNullPointerException_whenAnArgumentIsNull() {
-        final GitLabSSHKey response = GitLabSSHKeyBuilder.builder().id(3L).build();
+        final GitLabSshKey response = GitLabSshKeyBuilder.builder().id(3L).build();
 
         assertSoftly(softly -> {
             softly.assertThat(catchThrowable(() -> new SshKey(null, response)))

@@ -99,7 +99,7 @@ public final class Webhook {
      * @throws IOException if the transport fails
      */
     public void test(final WebhookEvent event) throws IOException {
-        gitLab().projectwebhooks()
+        gitLab().projectWebhooks()
                 .createTest(project.id(), id(), requireNonNull(event, "event").projectTrigger());
     }
 
@@ -109,7 +109,7 @@ public final class Webhook {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().projectwebhooks().delete(project.id(), id());
+        gitLab().projectWebhooks().delete(project.id(), id());
     }
 
     /**
@@ -133,7 +133,7 @@ public final class Webhook {
     }
 
     Webhook apply(final GitLabProjectWebhooksUpdatePayload payload) throws IOException {
-        return new Webhook(project, gitLab().projectwebhooks().update(project.id(), id(), payload));
+        return new Webhook(project, gitLab().projectWebhooks().update(project.id(), id(), payload));
     }
 
     private GitLab gitLab() {

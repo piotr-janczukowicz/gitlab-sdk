@@ -103,7 +103,7 @@ class ProjectListsTest {
     @Test
     void templates_shouldBeLazyAndSingleUse_whenNotConsumed() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projecttemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
+        when(gitLab.projectTemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
                 .thenReturn(Stream.of("MIT", "Apache").map(key -> {
                     consumed.incrementAndGet();
                     return GitLabTemplateListBuilder.builder().key(key).build();
@@ -179,7 +179,7 @@ class ProjectListsTest {
 
         final Project starred = sut.star();
 
-        verify(gitLab.projectstarring()).createStar(ID);
+        verify(gitLab.projectStarring()).createStar(ID);
         assertThat(starred.response().path()).isEqualTo("demo");
     }
 
@@ -198,7 +198,7 @@ class ProjectListsTest {
 
         final Project unstarred = sut.unstar();
 
-        verify(gitLab.projectstarring()).createUnstar(ID);
+        verify(gitLab.projectStarring()).createUnstar(ID);
         assertThat(unstarred.response().path()).isEqualTo("demo");
     }
 
@@ -243,7 +243,7 @@ class ProjectListsTest {
     void templates_shouldListWithMatchingCoreType_whenTypeIsGiven() throws IOException {
         final GitLabTemplateList template =
                 GitLabTemplateListBuilder.builder().key("MIT").name("MIT").build();
-        when(gitLab.projecttemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
+        when(gitLab.projectTemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
                 .thenReturn(Stream.of(template));
 
         final List<GitLabTemplateList> templates =
@@ -263,7 +263,7 @@ class ProjectListsTest {
     void template_shouldLoadWithMatchingCoreType_whenFound() throws IOException {
         final GitLabTemplate template =
                 GitLabTemplateBuilder.builder().name("Java").content("*.class").build();
-        when(gitLab.projecttemplates().get(ID, GitLabProjectTemplatesGetType.GITIGNORES, "Java"))
+        when(gitLab.projectTemplates().get(ID, GitLabProjectTemplatesGetType.GITIGNORES, "Java"))
                 .thenReturn(Optional.of(template));
 
         final Optional<GitLabTemplate> found = sut.template(TemplateType.GITIGNORES, "Java");
@@ -273,11 +273,11 @@ class ProjectListsTest {
 
     @Test
     void template_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projecttemplates().get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug"))
+        when(gitLab.projectTemplates().get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug"))
                 .thenReturn(Optional.empty());
 
         assertThat(sut.template(TemplateType.ISSUES, "Bug")).isEmpty();
-        verify(gitLab.projecttemplates()).get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug");
+        verify(gitLab.projectTemplates()).get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug");
     }
 
     @Test

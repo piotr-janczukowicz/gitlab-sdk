@@ -39,7 +39,7 @@ class GroupBadgeTest {
     private GitLabGroupBadgesUpdatePayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabGroupBadgesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupBadgesUpdatePayload.class);
-        verify(gitLab.groupbadges()).update(eq(ID), eq(7L), payload.capture());
+        verify(gitLab.groupBadges()).update(eq(ID), eq(7L), payload.capture());
         return payload.getValue();
     }
 
@@ -71,7 +71,7 @@ class GroupBadgeTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenNameIsSet() throws IOException {
-        when(gitLab.groupbadges().update(eq(ID), eq(7L), any(GitLabGroupBadgesUpdatePayload.class)))
+        when(gitLab.groupBadges().update(eq(ID), eq(7L), any(GitLabGroupBadgesUpdatePayload.class)))
                 .thenReturn(namedBadge(7L, "renamed"));
 
         final GroupBadge result = sut(badge(7L)).update().name("renamed").send();
@@ -87,7 +87,7 @@ class GroupBadgeTest {
 
     @Test
     void send_shouldSendLinkAndImage_whenBothAreSet() throws IOException {
-        when(gitLab.groupbadges().update(eq(ID), eq(7L), any(GitLabGroupBadgesUpdatePayload.class)))
+        when(gitLab.groupBadges().update(eq(ID), eq(7L), any(GitLabGroupBadgesUpdatePayload.class)))
                 .thenReturn(badge(7L));
 
         sut(badge(7L))
@@ -142,12 +142,12 @@ class GroupBadgeTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(badge(7L)).delete();
 
-        verify(gitLab.groupbadges()).delete(ID, 7L);
+        verify(gitLab.groupBadges()).delete(ID, 7L);
     }
 
     @Test
     void refresh_shouldReturnLoadedBadge_whenPresent() throws IOException {
-        when(gitLab.groupbadges().get(ID, 7L)).thenReturn(Optional.of(namedBadge(7L, "fresh")));
+        when(gitLab.groupBadges().get(ID, 7L)).thenReturn(Optional.of(namedBadge(7L, "fresh")));
 
         final GroupBadge refreshed = sut(badge(7L)).refresh();
 
@@ -156,7 +156,7 @@ class GroupBadgeTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.groupbadges().get(ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.groupBadges().get(ID, 7L)).thenReturn(Optional.empty());
         final GroupBadge sut = sut(badge(7L));
 
         final Throwable thrown = catchThrowable(sut::refresh);

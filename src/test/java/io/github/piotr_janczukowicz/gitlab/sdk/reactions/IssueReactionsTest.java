@@ -39,7 +39,7 @@ class IssueReactionsTest {
     @Test
     void react_shouldSendNameThroughTheRightCoreMethod_whenNameIsGiven() throws IOException {
         final GitLabAwardEmoji created = award(AWARD_ID, "thumbsup");
-        when(gitLab.emojireactions()
+        when(gitLab.emojiReactions()
                         .createIssuesAwardEmoji(
                                 eq(ID), eq(IID), any(GitLabProjectEmojiReactionsCreateIssuesAwardEmojiPayload.class)))
                 .thenReturn(created);
@@ -48,7 +48,7 @@ class IssueReactionsTest {
 
         final ArgumentCaptor<GitLabProjectEmojiReactionsCreateIssuesAwardEmojiPayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectEmojiReactionsCreateIssuesAwardEmojiPayload.class);
-        verify(gitLab.emojireactions()).createIssuesAwardEmoji(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.emojiReactions()).createIssuesAwardEmoji(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("thumbsup");
             softly.assertThat(result.response()).isSameAs(created);
@@ -76,7 +76,7 @@ class IssueReactionsTest {
     @Test
     void react_shouldPassCoreExceptionThrough_whenGitLabRefusesTheReaction() throws IOException {
         final IOException failure = new IOException("404 Duplicate award emoji");
-        when(gitLab.emojireactions()
+        when(gitLab.emojiReactions()
                         .createIssuesAwardEmoji(
                                 eq(ID), eq(IID), any(GitLabProjectEmojiReactionsCreateIssuesAwardEmojiPayload.class)))
                 .thenThrow(failure);
@@ -89,7 +89,7 @@ class IssueReactionsTest {
     @Test
     void reactions_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.emojireactions().listIssuesAwardEmoji(ID, IID).stream())
+        when(gitLab.emojiReactions().listIssuesAwardEmoji(ID, IID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return award(id, "star");
@@ -108,13 +108,13 @@ class IssueReactionsTest {
 
         reaction.delete();
 
-        verify(gitLab.emojireactions()).deleteIssuesAwardEmoji(ID, IID, AWARD_ID);
+        verify(gitLab.emojiReactions()).deleteIssuesAwardEmoji(ID, IID, AWARD_ID);
     }
 
     @Test
     void refresh_shouldReturnLoadedReaction_whenGitLabHasIt() throws IOException {
         final GitLabAwardEmoji loaded = award(AWARD_ID, "rocket");
-        when(gitLab.emojireactions().getIssuesAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.of(loaded));
+        when(gitLab.emojiReactions().getIssuesAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.of(loaded));
         final Reaction reaction = new Reaction(sut, award(AWARD_ID, "star"));
 
         final Reaction refreshed = reaction.refresh();
@@ -124,7 +124,7 @@ class IssueReactionsTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.emojireactions().getIssuesAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.empty());
+        when(gitLab.emojiReactions().getIssuesAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.empty());
         final Reaction reaction = new Reaction(sut, award(AWARD_ID, "star"));
 
         final Throwable thrown = catchThrowable(reaction::refresh);

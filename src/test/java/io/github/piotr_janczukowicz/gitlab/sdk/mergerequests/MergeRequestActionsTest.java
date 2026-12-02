@@ -45,7 +45,7 @@ class MergeRequestActionsTest {
     @Test
     void cancelAutoMerge_shouldReturnTheMergeRequestAfterTheChange_whenCalled() throws IOException {
         final GitLabMergeRequest cancelled = mergeRequest(IID, "Fix", "opened");
-        when(gitLab.mergerequests().project().cancelAutoMerge(ID, IID)).thenReturn(cancelled);
+        when(gitLab.mergeRequests().project().cancelAutoMerge(ID, IID)).thenReturn(cancelled);
 
         final MergeRequest result = sut.cancelAutoMerge();
 
@@ -58,7 +58,7 @@ class MergeRequestActionsTest {
     @Test
     void cancelAutoMerge_shouldPassCoreException_whenGitLabRefuses() throws IOException {
         final GitLabApiException refused = mock(GitLabApiException.class);
-        when(gitLab.mergerequests().project().cancelAutoMerge(ID, IID)).thenThrow(refused);
+        when(gitLab.mergeRequests().project().cancelAutoMerge(ID, IID)).thenThrow(refused);
 
         final Throwable thrown = catchThrowable(sut::cancelAutoMerge);
 
@@ -71,7 +71,7 @@ class MergeRequestActionsTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsRebasePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsRebasePayload.class);
-        verify(gitLab.mergerequests().project()).rebase(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).rebase(eq(ID), eq(IID), payload.capture());
         assertThat(payload.getValue().skipCi()).isNull();
     }
 
@@ -83,7 +83,7 @@ class MergeRequestActionsTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsRebasePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsRebasePayload.class);
-        verify(gitLab.mergerequests().project()).rebase(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).rebase(eq(ID), eq(IID), payload.capture());
         assertThat(payload.getValue().skipCi()).isTrue();
     }
 
@@ -99,12 +99,12 @@ class MergeRequestActionsTest {
         final GitLabMergeRequest rebasing = GitLabMergeRequestBuilder.builder(response)
                 .rebaseInProgress(true)
                 .build();
-        when(gitLab.mergerequests().project().get(eq(ID), eq(IID), any())).thenReturn(Optional.of(rebasing));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(IID), any())).thenReturn(Optional.of(rebasing));
 
         sut.rebase();
 
-        verify(gitLab.mergerequests().project()).rebase(eq(ID), eq(IID), any());
-        verify(gitLab.mergerequests().project(), never()).get(any(), eq(IID), any());
+        verify(gitLab.mergeRequests().project()).rebase(eq(ID), eq(IID), any());
+        verify(gitLab.mergeRequests().project(), never()).get(any(), eq(IID), any());
         assertSoftly(softly -> {
             softly.assertThat(sut.isRebaseInProgress()).isFalse();
             softly.assertThatCode(
@@ -116,7 +116,7 @@ class MergeRequestActionsTest {
     @Test
     void rebase_shouldPassCoreException_whenGitLabRefuses() throws IOException {
         final GitLabApiException refused = mock(GitLabApiException.class);
-        final var api = gitLab.mergerequests().project();
+        final var api = gitLab.mergeRequests().project();
         doThrow(refused).when(api).rebase(eq(ID), eq(IID), any());
 
         final Throwable thrown = catchThrowable(sut::rebase);
@@ -146,7 +146,7 @@ class MergeRequestActionsTest {
 
     @Test
     void createPipeline_shouldLoadTheCreatedPipeline_whenGitLabAnswersWithItsId() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .createPipeline(eq(ID), eq(IID), any(GitLabProjectMergeRequestsCreatePipelinePayload.class)))
                 .thenReturn(GitLabCiPipelineBuilder.builder().id(5L).build());
@@ -158,17 +158,17 @@ class MergeRequestActionsTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsCreatePipelinePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsCreatePipelinePayload.class);
-        verify(gitLab.mergerequests().project()).createPipeline(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).createPipeline(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(result.id()).isEqualTo(5L);
             softly.assertThat(result.project()).isSameAs(project);
-            softly.assertThat(payload.getValue().asyncValue()).isNull();
+            softly.assertThat(payload.getValue().async()).isNull();
         });
     }
 
     @Test
     void createPipeline_shouldLoadItThroughTheProjectItRanIn_whenGitLabNamesAFork() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .createPipeline(eq(ID), eq(IID), any(GitLabProjectMergeRequestsCreatePipelinePayload.class)))
                 .thenReturn(
@@ -186,7 +186,7 @@ class MergeRequestActionsTest {
 
     @Test
     void createPipeline_shouldThrowNullPointerException_whenGitLabAnswersWithoutAnId() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .createPipeline(eq(ID), eq(IID), any(GitLabProjectMergeRequestsCreatePipelinePayload.class)))
                 .thenReturn(GitLabCiPipelineBuilder.builder().build());
@@ -198,7 +198,7 @@ class MergeRequestActionsTest {
 
     @Test
     void createPipeline_shouldThrowIllegalStateException_whenThePipelineIsGoneAfterCreation() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .createPipeline(eq(ID), eq(IID), any(GitLabProjectMergeRequestsCreatePipelinePayload.class)))
                 .thenReturn(GitLabCiPipelineBuilder.builder().id(5L).build());

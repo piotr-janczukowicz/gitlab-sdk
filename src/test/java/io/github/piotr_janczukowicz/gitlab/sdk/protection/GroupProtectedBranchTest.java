@@ -38,7 +38,7 @@ class GroupProtectedBranchTest {
     }
 
     private void stubUpdate(final String name, final GitLabGroupProtectedBranch answer) throws IOException {
-        when(gitLab.grouplevelprotectedbranches()
+        when(gitLab.groupLevelProtectedBranches()
                         .update(eq(ID), eq(name), any(GitLabGroupLevelProtectedBranchesUpdatePayload.class)))
                 .thenReturn(answer);
     }
@@ -104,7 +104,7 @@ class GroupProtectedBranchTest {
 
         final ArgumentCaptor<GitLabGroupLevelProtectedBranchesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesUpdatePayload.class);
-        verify(gitLab.grouplevelprotectedbranches()).update(eq(ID), eq("main"), payload.capture());
+        verify(gitLab.groupLevelProtectedBranches()).update(eq(ID), eq("main"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().allowForcePush()).isTrue();
             softly.assertThat(payload.getValue().codeOwnerApprovalRequired()).isNull();
@@ -112,7 +112,7 @@ class GroupProtectedBranchTest {
             softly.assertThat(result.allowsForcePush()).isTrue();
             softly.assertThat(sut.allowsForcePush()).isFalse();
         });
-        verify(gitLab.grouplevelprotectedbranches(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.groupLevelProtectedBranches(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
@@ -124,7 +124,7 @@ class GroupProtectedBranchTest {
 
         final ArgumentCaptor<GitLabGroupLevelProtectedBranchesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesUpdatePayload.class);
-        verify(gitLab.grouplevelprotectedbranches()).update(eq(ID), eq("main"), payload.capture());
+        verify(gitLab.groupLevelProtectedBranches()).update(eq(ID), eq("main"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().codeOwnerApprovalRequired()).isTrue();
             softly.assertThat(payload.getValue().allowForcePush()).isNull();
@@ -137,12 +137,12 @@ class GroupProtectedBranchTest {
     void unprotect_shouldCallDelete_whenCalled() throws IOException {
         sut(groupBranch("main")).unprotect();
 
-        verify(gitLab.grouplevelprotectedbranches()).delete(ID, "main");
+        verify(gitLab.groupLevelProtectedBranches()).delete(ID, "main");
     }
 
     @Test
     void refresh_shouldReturnLoadedBranch_whenPresent() throws IOException {
-        when(gitLab.grouplevelprotectedbranches().get(ID, "main"))
+        when(gitLab.groupLevelProtectedBranches().get(ID, "main"))
                 .thenReturn(Optional.of(groupBranchWithForcePush("main", true)));
 
         final GroupProtectedBranch refreshed = sut(groupBranch("main")).refresh();
@@ -152,7 +152,7 @@ class GroupProtectedBranchTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.grouplevelprotectedbranches().get(ID, "main")).thenReturn(Optional.empty());
+        when(gitLab.groupLevelProtectedBranches().get(ID, "main")).thenReturn(Optional.empty());
         final GroupProtectedBranch sut = sut(groupBranch("main"));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -168,9 +168,9 @@ class GroupProtectedBranchTest {
         sut.allowForcePush(true);
         sut.unprotect();
 
-        verify(gitLab.grouplevelprotectedbranches())
+        verify(gitLab.groupLevelProtectedBranches())
                 .update(eq(ID), eq("release/1.x"), any(GitLabGroupLevelProtectedBranchesUpdatePayload.class));
-        verify(gitLab.grouplevelprotectedbranches()).delete(ID, "release/1.x");
+        verify(gitLab.groupLevelProtectedBranches()).delete(ID, "release/1.x");
     }
 
     @Test

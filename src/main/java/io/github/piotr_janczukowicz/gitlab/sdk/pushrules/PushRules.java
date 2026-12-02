@@ -194,7 +194,7 @@ public final class PushRules {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().projectpushrules().delete(project.id());
+        gitLab().projectPushRules().delete(project.id());
     }
 
     /**
@@ -218,7 +218,7 @@ public final class PushRules {
     }
 
     PushRules apply(final GitLabProjectPushRulesUpdatePayload payload) throws IOException {
-        return new PushRules(project, gitLab().projectpushrules().update(project.id(), payload));
+        return new PushRules(project, gitLab().projectPushRules().update(project.id(), payload));
     }
 
     private GitLab gitLab() {

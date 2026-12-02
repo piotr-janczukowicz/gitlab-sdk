@@ -35,12 +35,12 @@ class MilestoneUpdateTest {
     private GitLabProjectMilestonesUpdatePayload sent() throws IOException {
         final ArgumentCaptor<GitLabProjectMilestonesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMilestonesUpdatePayload.class);
-        verify(gitLab.projectmilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
+        verify(gitLab.projectMilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate(final GitLabMilestone answer) throws IOException {
-        when(gitLab.projectmilestones()
+        when(gitLab.projectMilestones()
                         .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectMilestonesUpdatePayload.class)))
                 .thenReturn(answer);
     }
@@ -52,7 +52,7 @@ class MilestoneUpdateTest {
         final Throwable thrown = catchThrowable(update::send);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.projectmilestones());
+        verifyNoInteractions(gitLab.projectMilestones());
     }
 
     @Test
@@ -100,7 +100,7 @@ class MilestoneUpdateTest {
             softly.assertThat(result.project()).isSameAs(milestone.project());
             softly.assertThat(milestone.title()).isEqualTo("v1");
         });
-        verify(gitLab.projectmilestones(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.projectMilestones(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
@@ -109,7 +109,7 @@ class MilestoneUpdateTest {
 
         assertSoftly(softly ->
                 softly.assertThatThrownBy(() -> update.title(" ")).isInstanceOf(IllegalArgumentException.class));
-        verifyNoInteractions(gitLab.projectmilestones());
+        verifyNoInteractions(gitLab.projectMilestones());
     }
 
     @Test
@@ -122,7 +122,7 @@ class MilestoneUpdateTest {
             softly.assertThatThrownBy(() -> update.dueDate(null)).isInstanceOf(NullPointerException.class);
             softly.assertThatThrownBy(() -> update.startDate(null)).isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.projectmilestones());
+        verifyNoInteractions(gitLab.projectMilestones());
     }
 
     @Test

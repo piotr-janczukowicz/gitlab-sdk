@@ -43,7 +43,7 @@ class ProjectWebhooksTest {
     @Test
     void webhooks_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectwebhooks().list(PROJECT_ID).stream())
+        when(gitLab.projectWebhooks().list(PROJECT_ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return hook(id, URL);
@@ -56,33 +56,33 @@ class ProjectWebhooksTest {
                 .singleElement()
                 .satisfies(w -> assertThat(w.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.projectwebhooks(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.projectWebhooks(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void webhook_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projectwebhooks().get(PROJECT_ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.projectWebhooks().get(PROJECT_ID, 7L)).thenReturn(Optional.empty());
 
         assertThat(project.webhook(7L)).isEmpty();
     }
 
     @Test
     void webhook_shouldReturnWebhook_whenPresent() throws IOException {
-        when(gitLab.projectwebhooks().get(PROJECT_ID, 7L)).thenReturn(Optional.of(hook(7L, URL)));
+        when(gitLab.projectWebhooks().get(PROJECT_ID, 7L)).thenReturn(Optional.of(hook(7L, URL)));
 
         assertThat(project.webhook(7L)).get().satisfies(w -> assertThat(w.url()).isEqualTo(URL));
     }
 
     @Test
     void createWebhook_shouldSendUrl_whenUrlGiven() throws IOException {
-        when(gitLab.projectwebhooks().create(eq(PROJECT_ID), any(GitLabProjectWebhooksCreatePayload.class)))
+        when(gitLab.projectWebhooks().create(eq(PROJECT_ID), any(GitLabProjectWebhooksCreatePayload.class)))
                 .thenReturn(hook(7L, URL));
 
         final Webhook result = project.createWebhook(URL);
 
         final ArgumentCaptor<GitLabProjectWebhooksCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectWebhooksCreatePayload.class);
-        verify(gitLab.projectwebhooks()).create(eq(PROJECT_ID), payload.capture());
+        verify(gitLab.projectWebhooks()).create(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().url()).isEqualTo(URL);
             softly.assertThat(payload.getValue().name()).isNull();
@@ -111,7 +111,7 @@ class ProjectWebhooksTest {
                 .url(URL)
                 .pushEvents(true)
                 .build();
-        when(gitLab.projectwebhooks().create(PROJECT_ID, payload)).thenReturn(hook(7L, URL));
+        when(gitLab.projectWebhooks().create(PROJECT_ID, payload)).thenReturn(hook(7L, URL));
 
         final Webhook result = project.createWebhook(payload);
 
@@ -128,7 +128,7 @@ class ProjectWebhooksTest {
     @Test
     void webhooks_shouldBeLazy_whenGroupStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.groupwebhooks().list(GROUP_ID).stream())
+        when(gitLab.groupWebhooks().list(GROUP_ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return groupHook(id, URL);
@@ -141,33 +141,33 @@ class ProjectWebhooksTest {
                 .singleElement()
                 .satisfies(w -> assertThat(w.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.groupwebhooks(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.groupWebhooks(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void webhook_shouldReturnEmpty_whenGroupGitLabAnswers404() throws IOException {
-        when(gitLab.groupwebhooks().get(GROUP_ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.groupWebhooks().get(GROUP_ID, 7L)).thenReturn(Optional.empty());
 
         assertThat(group.webhook(7L)).isEmpty();
     }
 
     @Test
     void webhook_shouldReturnWebhook_whenGroupWebhookPresent() throws IOException {
-        when(gitLab.groupwebhooks().get(GROUP_ID, 7L)).thenReturn(Optional.of(groupHook(7L, URL)));
+        when(gitLab.groupWebhooks().get(GROUP_ID, 7L)).thenReturn(Optional.of(groupHook(7L, URL)));
 
         assertThat(group.webhook(7L)).get().satisfies(w -> assertThat(w.url()).isEqualTo(URL));
     }
 
     @Test
     void createWebhook_shouldSendUrl_whenGroupUrlGiven() throws IOException {
-        when(gitLab.groupwebhooks().create(eq(GROUP_ID), any(GitLabGroupWebhooksCreatePayload.class)))
+        when(gitLab.groupWebhooks().create(eq(GROUP_ID), any(GitLabGroupWebhooksCreatePayload.class)))
                 .thenReturn(groupHook(7L, URL));
 
         final GroupWebhook result = group.createWebhook(URL);
 
         final ArgumentCaptor<GitLabGroupWebhooksCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupWebhooksCreatePayload.class);
-        verify(gitLab.groupwebhooks()).create(eq(GROUP_ID), payload.capture());
+        verify(gitLab.groupWebhooks()).create(eq(GROUP_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().url()).isEqualTo(URL);
             softly.assertThat(payload.getValue().pushEvents()).isNull();
@@ -188,7 +188,7 @@ class ProjectWebhooksTest {
                 .url(URL)
                 .memberEvents(true)
                 .build();
-        when(gitLab.groupwebhooks().create(GROUP_ID, payload)).thenReturn(groupHook(7L, URL));
+        when(gitLab.groupWebhooks().create(GROUP_ID, payload)).thenReturn(groupHook(7L, URL));
 
         final GroupWebhook result = group.createWebhook(payload);
 

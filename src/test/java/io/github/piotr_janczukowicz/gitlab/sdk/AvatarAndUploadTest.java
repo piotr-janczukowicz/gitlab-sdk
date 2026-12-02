@@ -95,7 +95,7 @@ class AvatarAndUploadTest {
     void uploadFile_shouldSendTheFileAsMultipartAndReturnTheMarkdown_whenFileExists() throws IOException {
         final Path file = directory.resolve("diagram.txt");
         Files.writeString(file, "hello upload", StandardCharsets.UTF_8);
-        when(gitLab.markdownuploads()
+        when(gitLab.markdownUploads()
                         .create(
                                 org.mockito.ArgumentMatchers.eq(PROJECT_ID),
                                 org.mockito.ArgumentMatchers.any(MultipartFormData.class)))
@@ -106,7 +106,7 @@ class AvatarAndUploadTest {
         final String markdown = project.uploadFile(file);
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
-        verify(gitLab.markdownuploads()).create(org.mockito.ArgumentMatchers.eq(PROJECT_ID), form.capture());
+        verify(gitLab.markdownUploads()).create(org.mockito.ArgumentMatchers.eq(PROJECT_ID), form.capture());
         final String body = form.getValue().body().mapBytes(b -> new String(b, StandardCharsets.UTF_8), () -> "");
         assertSoftly(softly -> {
             softly.assertThat(markdown).isEqualTo("![diagram](/uploads/abc/diagram.txt)");

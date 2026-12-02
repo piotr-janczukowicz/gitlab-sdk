@@ -78,7 +78,7 @@ class IssueLinkTest {
     void delete_shouldCallCore_whenCalled() throws IOException {
         sut.delete();
 
-        verify(gitLab.issuelinks()).delete(ID, IID, "11");
+        verify(gitLab.issueLinks()).delete(ID, IID, "11");
     }
 
     @Test

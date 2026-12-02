@@ -31,14 +31,14 @@ class GroupLabelUpdateTest {
     private final GroupLabel label = new GroupLabel(GitLabSdk.of(gitLab).group(ID), groupLabel(NAME, "#FF0000"));
 
     private void stubUpdate(final GitLabGroupLabel answer) throws IOException {
-        when(gitLab.grouplabels().updateByName(eq(ID), eq(NAME), any(GitLabGroupLabelsUpdateByNamePayload.class)))
+        when(gitLab.groupLabels().updateByName(eq(ID), eq(NAME), any(GitLabGroupLabelsUpdateByNamePayload.class)))
                 .thenReturn(answer);
     }
 
     private GitLabGroupLabelsUpdateByNamePayload sent() throws IOException {
         final ArgumentCaptor<GitLabGroupLabelsUpdateByNamePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLabelsUpdateByNamePayload.class);
-        verify(gitLab.grouplabels()).updateByName(eq(ID), eq(NAME), payload.capture());
+        verify(gitLab.groupLabels()).updateByName(eq(ID), eq(NAME), payload.capture());
         return payload.getValue();
     }
 
@@ -49,7 +49,7 @@ class GroupLabelUpdateTest {
         final Throwable thrown = catchThrowable(update::send);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.grouplabels());
+        verifyNoInteractions(gitLab.groupLabels());
     }
 
     @Test
@@ -95,6 +95,6 @@ class GroupLabelUpdateTest {
             softly.assertThat(catchThrowable(() -> update.color(" "))).isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(catchThrowable(() -> update.description(null))).isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.grouplabels());
+        verifyNoInteractions(gitLab.groupLabels());
     }
 }

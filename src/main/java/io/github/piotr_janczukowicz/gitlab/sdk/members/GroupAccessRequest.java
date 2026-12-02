@@ -69,7 +69,7 @@ public final class GroupAccessRequest {
     public GroupMember approve(final AccessLevel level) throws IOException {
         final GitLabGroupAccessRequestsApprovePayload payload = new GitLabGroupAccessRequestsApprovePayload(
                 requireNonNull(level, "level").value());
-        return new GroupMember(group, gitLab().accessrequests().group().approve(group.id(), userId(), payload));
+        return new GroupMember(group, gitLab().accessRequests().group().approve(group.id(), userId(), payload));
     }
 
     /**
@@ -78,7 +78,7 @@ public final class GroupAccessRequest {
      * @throws IOException if the transport fails
      */
     public void deny() throws IOException {
-        gitLab().accessrequests().group().delete(group.id(), userId());
+        gitLab().accessRequests().group().delete(group.id(), userId());
     }
 
     /**

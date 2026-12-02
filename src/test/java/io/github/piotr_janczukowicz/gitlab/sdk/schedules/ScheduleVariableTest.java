@@ -98,12 +98,12 @@ class ScheduleVariableTest {
         final Throwable thrown = catchThrowable(sut::send);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.pipelineschedules());
+        verifyNoInteractions(gitLab.pipelineSchedules());
     }
 
     @Test
     void update_shouldSendOnlyValueAndKeyAsPathSegment_whenValueSet() throws IOException {
-        when(gitLab.pipelineschedules().updateVariable(eq(ID), eq(7L), eq("K"), any()))
+        when(gitLab.pipelineSchedules().updateVariable(eq(ID), eq(7L), eq("K"), any()))
                 .thenReturn(variable("K", "n"));
 
         final ScheduleVariable result =
@@ -111,7 +111,7 @@ class ScheduleVariableTest {
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesUpdateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesUpdateVariablePayload.class);
-        verify(gitLab.pipelineschedules()).updateVariable(eq(ID), eq(7L), eq("K"), payload.capture());
+        verify(gitLab.pipelineSchedules()).updateVariable(eq(ID), eq(7L), eq("K"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().value()).isEqualTo("n");
             softly.assertThat(payload.getValue().variableType()).isNull();
@@ -121,14 +121,14 @@ class ScheduleVariableTest {
 
     @Test
     void update_shouldSendTypeAndEmptyValue_whenBothSet() throws IOException {
-        when(gitLab.pipelineschedules().updateVariable(eq(ID), eq(7L), eq("K"), any()))
+        when(gitLab.pipelineSchedules().updateVariable(eq(ID), eq(7L), eq("K"), any()))
                 .thenReturn(variable("K", ""));
 
         sut(variable("K", "v")).update().value("").type(VariableType.FILE).send();
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesUpdateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesUpdateVariablePayload.class);
-        verify(gitLab.pipelineschedules()).updateVariable(eq(ID), eq(7L), eq("K"), payload.capture());
+        verify(gitLab.pipelineSchedules()).updateVariable(eq(ID), eq(7L), eq("K"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().value()).isEmpty();
             softly.assertThat(payload.getValue().variableType())
@@ -152,12 +152,12 @@ class ScheduleVariableTest {
     void delete_shouldCallCoreWithKey_whenCalled() throws IOException {
         sut(variable("K", "v")).delete();
 
-        verify(gitLab.pipelineschedules()).deleteVariable(ID, 7L, "K");
+        verify(gitLab.pipelineSchedules()).deleteVariable(ID, 7L, "K");
     }
 
     @Test
     void refresh_shouldReloadByKey_whenPresent() throws IOException {
-        when(gitLab.pipelineschedules().getVariable(ID, 7L, "K")).thenReturn(Optional.of(variable("K", "new")));
+        when(gitLab.pipelineSchedules().getVariable(ID, 7L, "K")).thenReturn(Optional.of(variable("K", "new")));
 
         final ScheduleVariable result = sut(variable("K", "v")).refresh();
 
@@ -166,7 +166,7 @@ class ScheduleVariableTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.pipelineschedules().getVariable(ID, 7L, "K")).thenReturn(Optional.empty());
+        when(gitLab.pipelineSchedules().getVariable(ID, 7L, "K")).thenReturn(Optional.empty());
         final ScheduleVariable sut = sut(variable("K", "v"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

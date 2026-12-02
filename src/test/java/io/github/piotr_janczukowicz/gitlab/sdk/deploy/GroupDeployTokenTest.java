@@ -71,7 +71,7 @@ class GroupDeployTokenTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(token(9L, "ci")).delete();
 
-        verify(gitLab.deploytokens().group()).delete(GROUP_ID, 9L);
+        verify(gitLab.deployTokens().group()).delete(GROUP_ID, 9L);
     }
 
     @Test
@@ -83,7 +83,7 @@ class GroupDeployTokenTest {
 
     @Test
     void refresh_shouldReturnLoadedToken_whenPresent() throws IOException {
-        when(gitLab.deploytokens().group().get(GROUP_ID, 9L)).thenReturn(Optional.of(token(9L, "renamed")));
+        when(gitLab.deployTokens().group().get(GROUP_ID, 9L)).thenReturn(Optional.of(token(9L, "renamed")));
 
         final GroupDeployToken refreshed = sut(token(9L, "ci")).refresh();
 
@@ -92,7 +92,7 @@ class GroupDeployTokenTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.deploytokens().group().get(GROUP_ID, 9L)).thenReturn(Optional.empty());
+        when(gitLab.deployTokens().group().get(GROUP_ID, 9L)).thenReturn(Optional.empty());
         final GroupDeployToken sut = sut(token(9L, "ci"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

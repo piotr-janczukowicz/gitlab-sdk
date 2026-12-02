@@ -91,7 +91,7 @@ public final class GroupVariable {
      * @return {@code true} if GitLab reports it as protected; {@code false} also when the flag is absent
      */
     public boolean isProtected() {
-        return Boolean.TRUE.equals(response.protectedValue());
+        return Boolean.TRUE.equals(response.isProtected());
     }
 
     /**
@@ -154,7 +154,7 @@ public final class GroupVariable {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().grouplevelvariables().delete(group.id(), key());
+        gitLab().groupLevelVariables().delete(group.id(), key());
     }
 
     /**
@@ -179,7 +179,7 @@ public final class GroupVariable {
     }
 
     GroupVariable apply(final GitLabGroupLevelVariablesUpdatePayload payload) throws IOException {
-        return new GroupVariable(group, gitLab().grouplevelvariables().update(group.id(), key(), payload));
+        return new GroupVariable(group, gitLab().groupLevelVariables().update(group.id(), key(), payload));
     }
 
     private GitLab gitLab() {

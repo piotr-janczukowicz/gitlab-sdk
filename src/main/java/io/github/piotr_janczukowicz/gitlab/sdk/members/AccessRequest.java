@@ -69,7 +69,7 @@ public final class AccessRequest {
     public Member approve(final AccessLevel level) throws IOException {
         final GitLabProjectAccessRequestsApprovePayload payload = new GitLabProjectAccessRequestsApprovePayload(
                 requireNonNull(level, "level").value());
-        return new Member(project, gitLab().accessrequests().project().approve(project.id(), userId(), payload));
+        return new Member(project, gitLab().accessRequests().project().approve(project.id(), userId(), payload));
     }
 
     /**
@@ -78,7 +78,7 @@ public final class AccessRequest {
      * @throws IOException if the transport fails
      */
     public void deny() throws IOException {
-        gitLab().accessrequests().project().delete(project.id(), userId());
+        gitLab().accessRequests().project().delete(project.id(), userId());
     }
 
     /**

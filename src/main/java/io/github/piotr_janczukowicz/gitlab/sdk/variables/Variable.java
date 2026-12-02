@@ -95,7 +95,7 @@ public final class Variable {
      * @return {@code true} if GitLab reports it as protected; {@code false} also when the flag is absent
      */
     public boolean isProtected() {
-        return Boolean.TRUE.equals(response.protectedValue());
+        return Boolean.TRUE.equals(response.isProtected());
     }
 
     /**
@@ -161,7 +161,7 @@ public final class Variable {
     public void delete() throws IOException {
         final Optional<String> scope = targetScope();
         if (scope.isPresent()) {
-            gitLab().projectlevelvariables()
+            gitLab().projectLevelVariables()
                     .delete(
                             project.id(),
                             key(),
@@ -169,7 +169,7 @@ public final class Variable {
                                     .filterEnvironmentScope(scope.get())
                                     .build());
         } else {
-            gitLab().projectlevelvariables().delete(project.id(), key());
+            gitLab().projectLevelVariables().delete(project.id(), key());
         }
     }
 
@@ -203,7 +203,7 @@ public final class Variable {
                 .ifPresent(scope -> payload.filter(GitLabProjectLevelVariablesUpdateFilterBuilder.builder()
                         .environmentScope(scope)
                         .build()));
-        return new Variable(project, gitLab().projectlevelvariables().update(project.id(), key(), payload.build()));
+        return new Variable(project, gitLab().projectLevelVariables().update(project.id(), key(), payload.build()));
     }
 
     private Optional<String> targetScope() {

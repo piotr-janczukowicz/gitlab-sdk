@@ -119,7 +119,7 @@ class RegistryRepositoryTest {
     @Test
     void refresh_shouldUseRepositoryIdNotProjectId_whenCalled() throws IOException {
         final GitLabContainerRegistryRepository fresh = fullRepository(REPOSITORY_ID);
-        when(gitLab.containerregistry().get("77")).thenReturn(Optional.of(fresh));
+        when(gitLab.containerRegistry().get("77")).thenReturn(Optional.of(fresh));
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final RegistryRepository result = sut.refresh();
@@ -130,14 +130,14 @@ class RegistryRepositoryTest {
             softly.assertThat(result.response()).isSameAs(fresh);
             softly.assertThat(owner).isSameAs(project);
         });
-        verify(gitLab.containerregistry(), never()).get(ID);
+        verify(gitLab.containerRegistry(), never()).get(ID);
     }
 
     @Test
     void refresh_shouldKeepProjectId_whenBuiltBySdkAndAnswerHasNone() throws IOException {
-        when(gitLab.containerregistry().get("77")).thenReturn(Optional.of(repository(REPOSITORY_ID)));
-        when(gitLab.containerregistry().listTags("99", REPOSITORY_ID).stream()).thenReturn(Stream.of(listedTag("v1")));
-        when(gitLab.containerregistry().getTag("99", REPOSITORY_ID, "v1")).thenReturn(Optional.of(details("v1")));
+        when(gitLab.containerRegistry().get("77")).thenReturn(Optional.of(repository(REPOSITORY_ID)));
+        when(gitLab.containerRegistry().listTags("99", REPOSITORY_ID).stream()).thenReturn(Stream.of(listedTag("v1")));
+        when(gitLab.containerRegistry().getTag("99", REPOSITORY_ID, "v1")).thenReturn(Optional.of(details("v1")));
         final RegistryRepository sut = grouped(groupRepository(REPOSITORY_ID, 99L));
 
         final List<RegistryTag> tags = sut.refresh().tags().toList();
@@ -147,7 +147,7 @@ class RegistryRepositoryTest {
 
     @Test
     void refresh_shouldTakeProjectIdFromAnswer_whenBuiltBySdkWithoutOne() throws IOException {
-        when(gitLab.containerregistry().get("77")).thenReturn(Optional.of(groupRepository(REPOSITORY_ID, 99L)));
+        when(gitLab.containerRegistry().get("77")).thenReturn(Optional.of(groupRepository(REPOSITORY_ID, 99L)));
         final RegistryRepository sut = grouped(repository(REPOSITORY_ID));
 
         final RegistryRepository result = sut.refresh();
@@ -157,7 +157,7 @@ class RegistryRepositoryTest {
 
     @Test
     void refresh_shouldStayWithoutProjectId_whenNeitherObjectNorAnswerHasOne() throws IOException {
-        when(gitLab.containerregistry().get("77")).thenReturn(Optional.of(repository(REPOSITORY_ID)));
+        when(gitLab.containerRegistry().get("77")).thenReturn(Optional.of(repository(REPOSITORY_ID)));
         final RegistryRepository sut = grouped(repository(REPOSITORY_ID));
         final RegistryRepository result = sut.refresh();
 
@@ -168,7 +168,7 @@ class RegistryRepositoryTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.containerregistry().get("77")).thenReturn(Optional.empty());
+        when(gitLab.containerRegistry().get("77")).thenReturn(Optional.empty());
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -178,10 +178,10 @@ class RegistryRepositoryTest {
 
     @Test
     void tags_shouldLoadEachItem_whenListReturnsSmallerRecord() throws IOException {
-        when(gitLab.containerregistry().listTags(ID, REPOSITORY_ID).stream())
+        when(gitLab.containerRegistry().listTags(ID, REPOSITORY_ID).stream())
                 .thenReturn(Stream.of(listedTag("v1"), listedTag("v2")));
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.of(details("v1")));
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v2")).thenReturn(Optional.of(fullDetails("v2")));
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.of(details("v1")));
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v2")).thenReturn(Optional.of(fullDetails("v2")));
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final List<RegistryTag> result = sut.tags().toList();
@@ -195,11 +195,11 @@ class RegistryRepositoryTest {
 
     @Test
     void tags_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
-        when(gitLab.containerregistry().listTags(ID, REPOSITORY_ID).stream())
+        when(gitLab.containerRegistry().listTags(ID, REPOSITORY_ID).stream())
                 .thenReturn(Stream.of(listedTag("v1"), listedTag("v2"), listedTag("v3")));
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.of(details("v1")));
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v2")).thenReturn(Optional.empty());
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v3")).thenReturn(Optional.of(details("v3")));
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.of(details("v1")));
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v2")).thenReturn(Optional.empty());
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v3")).thenReturn(Optional.of(details("v3")));
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final List<RegistryTag> result = sut.tags().toList();
@@ -210,12 +210,12 @@ class RegistryRepositoryTest {
     @Test
     void tags_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.containerregistry().listTags(ID, REPOSITORY_ID).stream())
+        when(gitLab.containerRegistry().listTags(ID, REPOSITORY_ID).stream())
                 .thenReturn(Stream.of("a", "b", "c").map(name -> {
                     consumed.incrementAndGet();
                     return listedTag(name);
                 }));
-        when(gitLab.containerregistry().getTag(any(), anyLong(), any())).thenReturn(Optional.of(details("a")));
+        when(gitLab.containerRegistry().getTag(any(), anyLong(), any())).thenReturn(Optional.of(details("a")));
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final Stream<RegistryTag> stream = sut.tags();
@@ -237,7 +237,7 @@ class RegistryRepositoryTest {
 
     @Test
     void tag_shouldReturnTag_whenFound() throws IOException {
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.of(fullDetails("v1")));
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.of(fullDetails("v1")));
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final Optional<RegistryTag> result = sut.tag("v1");
@@ -248,7 +248,7 @@ class RegistryRepositoryTest {
 
     @Test
     void tag_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.empty());
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.empty());
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final Optional<RegistryTag> result = sut.tag("v1");
@@ -258,14 +258,14 @@ class RegistryRepositoryTest {
 
     @Test
     void tag_shouldPassNameUnchanged_whenItHasSlashAndColon() throws IOException {
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "release/1:rc"))
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "release/1:rc"))
                 .thenReturn(Optional.of(details("release/1:rc")));
         final RegistryRepository sut = owned(repository(REPOSITORY_ID));
 
         final Optional<RegistryTag> result = sut.tag("release/1:rc");
 
         assertThat(result).hasValueSatisfying(found -> assertThat(found.name()).isEqualTo("release/1:rc"));
-        verify(gitLab.containerregistry()).getTag(ID, REPOSITORY_ID, "release/1:rc");
+        verify(gitLab.containerRegistry()).getTag(ID, REPOSITORY_ID, "release/1:rc");
     }
 
     @Test
@@ -276,21 +276,21 @@ class RegistryRepositoryTest {
             softly.assertThat(catchThrowable(() -> sut.tag(null))).isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(() -> sut.tag(" "))).isInstanceOf(IllegalArgumentException.class);
         });
-        verify(gitLab.containerregistry(), never()).getTag(any(), anyLong(), any());
+        verify(gitLab.containerRegistry(), never()).getTag(any(), anyLong(), any());
     }
 
     @Test
     void delete_shouldCallCore_whenBuiltByProject() throws IOException {
         owned(repository(REPOSITORY_ID)).delete();
 
-        verify(gitLab.containerregistry()).delete(ID, REPOSITORY_ID);
+        verify(gitLab.containerRegistry()).delete(ID, REPOSITORY_ID);
     }
 
     @Test
     void delete_shouldUseProjectId_whenBuiltBySdk() throws IOException {
         grouped(groupRepository(REPOSITORY_ID, 99L)).delete();
 
-        verify(gitLab.containerregistry()).delete("99", REPOSITORY_ID);
+        verify(gitLab.containerRegistry()).delete("99", REPOSITORY_ID);
     }
 
     @Test
@@ -300,7 +300,7 @@ class RegistryRepositoryTest {
         final Throwable thrown = catchThrowable(sut::delete);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verify(gitLab.containerregistry(), never()).delete(any(), anyLong());
+        verify(gitLab.containerRegistry(), never()).delete(any(), anyLong());
     }
 
     @Test
@@ -313,7 +313,7 @@ class RegistryRepositoryTest {
 
         owned(repository(REPOSITORY_ID)).deleteTags(filter);
 
-        verify(gitLab.containerregistry()).deleteTag(ID, REPOSITORY_ID, filter);
+        verify(gitLab.containerRegistry()).deleteTag(ID, REPOSITORY_ID, filter);
     }
 
     @Test
@@ -323,7 +323,7 @@ class RegistryRepositoryTest {
         final Throwable thrown = catchThrowable(() -> sut.deleteTags(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verify(gitLab.containerregistry(), never())
+        verify(gitLab.containerRegistry(), never())
                 .deleteTag(any(), anyLong(), any(GitLabProjectContainerRegistryDeleteTagFilter.class));
     }
 }

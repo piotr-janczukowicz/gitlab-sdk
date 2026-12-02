@@ -147,7 +147,7 @@ public final class RepositoryFile {
      */
     public RepositoryFile update(final String content, final String message) throws IOException {
         final MultipartFormData form = FileForms.of(ref, content, message);
-        gitLab().repositoryfiles().update(project.id(), path(), form);
+        gitLab().repositoryFiles().update(project.id(), path(), form);
         return requirePresent(project.file(path(), ref), FILE + path());
     }
 
@@ -166,7 +166,7 @@ public final class RepositoryFile {
      */
     public RepositoryFile update(final byte[] content, final String message) throws IOException {
         final MultipartFormData form = FileForms.of(ref, content, message);
-        gitLab().repositoryfiles().update(project.id(), path(), form);
+        gitLab().repositoryFiles().update(project.id(), path(), form);
         return requirePresent(project.file(path(), ref), FILE + path());
     }
 
@@ -180,7 +180,7 @@ public final class RepositoryFile {
      * @throws IOException if the transport fails
      */
     public void delete(final String message) throws IOException {
-        gitLab().repositoryfiles()
+        gitLab().repositoryFiles()
                 .delete(
                         project.id(),
                         path(),
@@ -222,7 +222,7 @@ public final class RepositoryFile {
             throw new IllegalArgumentException("The range must start at 1 or later and not end before it starts");
         }
         return gitLab()
-                .repositoryfiles()
+                .repositoryFiles()
                 .listBlame(project.id(), path(), GitLabProjectRepositoryFilesListBlameFilter.of(ref, start, end))
                 .stream()
                 .map(BlameRange::new);

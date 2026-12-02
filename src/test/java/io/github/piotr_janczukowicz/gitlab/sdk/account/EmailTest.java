@@ -30,12 +30,12 @@ class EmailTest {
 
         sut.delete();
 
-        verify(gitLab.useremailaddresses()).delete(5L);
+        verify(gitLab.userEmailAddresses()).delete(5L);
     }
 
     @Test
     void delete_shouldPropagateTheCoreException_whenTheCoreFails() throws IOException {
-        final GitLabUserEmailAddressesApi api = gitLab.useremailaddresses();
+        final GitLabUserEmailAddressesApi api = gitLab.userEmailAddresses();
         doThrow(new IOException("gone")).when(api).delete(5L);
         final Email sut = new Email(sdk, GitLabEmailBuilder.builder().id(5L).build());
 

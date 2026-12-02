@@ -135,7 +135,7 @@ class ReleaseTest {
 
     @Test
     void links_shouldListLinks_whenGitLabReturnsThem() throws IOException {
-        when(gitLab.releaselinks().list(ID, TAG).stream())
+        when(gitLab.releaseLinks().list(ID, TAG).stream())
                 .thenReturn(Stream.of(link(1, "a", "other"), link(2, "b", "package")));
 
         final List<ReleaseLink> result = sut.links().toList();
@@ -146,7 +146,7 @@ class ReleaseTest {
     @Test
     void links_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.releaselinks().list(ID, TAG).stream())
+        when(gitLab.releaseLinks().list(ID, TAG).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return link(id, "n", "other");
@@ -162,7 +162,7 @@ class ReleaseTest {
     @Test
     void link_shouldReturnLoadedLink_whenGitLabHasIt() throws IOException {
         final GitLabReleaseLink loaded = link(5, "a", "other");
-        when(gitLab.releaselinks().get(ID, TAG, 5L)).thenReturn(Optional.of(loaded));
+        when(gitLab.releaseLinks().get(ID, TAG, 5L)).thenReturn(Optional.of(loaded));
 
         final Optional<ReleaseLink> found = sut.link(5);
 
@@ -175,7 +175,7 @@ class ReleaseTest {
 
     @Test
     void link_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.releaselinks().get(ID, TAG, 5L)).thenReturn(Optional.empty());
+        when(gitLab.releaseLinks().get(ID, TAG, 5L)).thenReturn(Optional.empty());
 
         final Optional<ReleaseLink> found = sut.link(5);
 
@@ -189,7 +189,7 @@ class ReleaseTest {
                 .name("bin")
                 .url("https://dl.example/bin")
                 .build();
-        when(gitLab.releaselinks().create(ID, TAG, payload)).thenReturn(created);
+        when(gitLab.releaseLinks().create(ID, TAG, payload)).thenReturn(created);
 
         final ReleaseLink result = sut.createLink("bin", "https://dl.example/bin");
 
@@ -207,7 +207,7 @@ class ReleaseTest {
                 .url("https://dl.example/bin")
                 .linkType(GitLabProjectReleaseLinksCreateLinkType.PACKAGE)
                 .build();
-        when(gitLab.releaselinks().create(ID, TAG, payload)).thenReturn(created);
+        when(gitLab.releaseLinks().create(ID, TAG, payload)).thenReturn(created);
 
         final ReleaseLink result = sut.createLink(payload);
 
@@ -221,7 +221,7 @@ class ReleaseTest {
                     .isInstanceOf(IllegalArgumentException.class);
             softly.assertThatThrownBy(() -> sut.createLink("n", "")).isInstanceOf(IllegalArgumentException.class);
         });
-        verifyNoInteractions(gitLab.releaselinks());
+        verifyNoInteractions(gitLab.releaseLinks());
     }
 
     @Test
@@ -232,6 +232,6 @@ class ReleaseTest {
             softly.assertThatThrownBy(() -> sut.createLink((GitLabProjectReleaseLinksCreatePayload) null))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.releaselinks());
+        verifyNoInteractions(gitLab.releaseLinks());
     }
 }

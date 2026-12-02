@@ -42,18 +42,18 @@ class GroupAccessTokensTest {
     private GitLabGroupAccessTokensCreatePayload sentCreate() throws IOException {
         final ArgumentCaptor<GitLabGroupAccessTokensCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupAccessTokensCreatePayload.class);
-        verify(gitLab.accesstokens().group()).create(eq(ID), payload.capture());
+        verify(gitLab.accessTokens().group()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubCreate() throws IOException {
-        when(gitLab.accesstokens().group().create(eq(ID), any(GitLabGroupAccessTokensCreatePayload.class)))
+        when(gitLab.accessTokens().group().create(eq(ID), any(GitLabGroupAccessTokensCreatePayload.class)))
                 .thenReturn(created(8L, "ci"));
     }
 
     @Test
     void accessTokens_shouldWrapEveryToken_whenGitLabListsTwo() throws IOException {
-        when(gitLab.accesstokens().group().list(ID)).thenReturn(List.of(token(1L, "a"), token(2L, "b")));
+        when(gitLab.accessTokens().group().list(ID)).thenReturn(List.of(token(1L, "a"), token(2L, "b")));
 
         final List<GroupAccessToken> tokens = group.accessTokens().toList();
 
@@ -65,7 +65,7 @@ class GroupAccessTokensTest {
     void accessTokens_shouldPassFilterToCore_whenFilterIsGiven() throws IOException {
         final GitLabGroupAccessTokensListFilter filter =
                 GitLabGroupAccessTokensListFilterBuilder.builder().search("ci").build();
-        when(gitLab.accesstokens().group().list(ID, filter)).thenReturn(List.of(token(3L, "ci")));
+        when(gitLab.accessTokens().group().list(ID, filter)).thenReturn(List.of(token(3L, "ci")));
 
         final List<GroupAccessToken> tokens = group.accessTokens(filter).toList();
 
@@ -81,14 +81,14 @@ class GroupAccessTokensTest {
 
     @Test
     void accessToken_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.accesstokens().group().get(ID, "5")).thenReturn(Optional.empty());
+        when(gitLab.accessTokens().group().get(ID, "5")).thenReturn(Optional.empty());
 
         assertThat(group.accessToken(5L)).isEmpty();
     }
 
     @Test
     void accessToken_shouldReturnToken_whenPresent() throws IOException {
-        when(gitLab.accesstokens().group().get(ID, "5")).thenReturn(Optional.of(token(5L, "ci")));
+        when(gitLab.accessTokens().group().get(ID, "5")).thenReturn(Optional.of(token(5L, "ci")));
 
         assertThat(group.accessToken(5L))
                 .get()

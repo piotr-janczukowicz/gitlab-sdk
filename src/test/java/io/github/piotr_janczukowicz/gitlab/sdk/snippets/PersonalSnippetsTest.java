@@ -83,7 +83,7 @@ class PersonalSnippetsTest {
                 .importedFrom("none")
                 .repositoryStorage("default")
                 .build();
-        when(gitLab.codesnippets().list().stream()).thenReturn(Stream.of(listed));
+        when(gitLab.codeSnippets().list().stream()).thenReturn(Stream.of(listed));
 
         final GitLabPersonalSnippet copied = sut.all().toList().getFirst().response();
 
@@ -99,13 +99,13 @@ class PersonalSnippetsTest {
             assertThat(value).as(from[i].getName()).isNotNull();
             assertThat(to[i].getAccessor().invoke(copied)).as(to[i].getName()).isEqualTo(value);
         }
-        verify(gitLab.codesnippets(), never()).get(anyLong());
+        verify(gitLab.codeSnippets(), never()).get(anyLong());
     }
 
     @Test
     void all_shouldBeLazy_whenNotConsumed() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.codesnippets().list().stream()).thenReturn(Stream.of(1L, 2L).map(id -> {
+        when(gitLab.codeSnippets().list().stream()).thenReturn(Stream.of(1L, 2L).map(id -> {
             consumed.incrementAndGet();
             return listedSnippet(id);
         }));
@@ -114,23 +114,23 @@ class PersonalSnippetsTest {
 
         assertThat(result).isNotNull();
         assertThat(consumed).hasValue(0);
-        verify(gitLab.codesnippets(), never()).get(anyLong());
+        verify(gitLab.codeSnippets(), never()).get(anyLong());
     }
 
     @Test
     void all_shouldWrapEachListedSnippet_whenListed() throws IOException {
-        when(gitLab.codesnippets().list().stream()).thenReturn(Stream.of(listedSnippet(1L), listedSnippet(2L)));
+        when(gitLab.codeSnippets().list().stream()).thenReturn(Stream.of(listedSnippet(1L), listedSnippet(2L)));
 
         final List<PersonalSnippet> result = sut.all().toList();
 
         assertThat(result).extracting(PersonalSnippet::id).containsExactly(1L, 2L);
-        verify(gitLab.codesnippets().list(), times(1)).stream();
+        verify(gitLab.codeSnippets().list(), times(1)).stream();
     }
 
     @Test
     void find_shouldReturnSnippet_whenGitLabHasIt() throws IOException {
         final GitLabPersonalSnippet response = personalSnippet(7L);
-        when(gitLab.codesnippets().get(7L)).thenReturn(Optional.of(response));
+        when(gitLab.codeSnippets().get(7L)).thenReturn(Optional.of(response));
 
         final Optional<PersonalSnippet> result = sut.find(7L);
 
@@ -139,7 +139,7 @@ class PersonalSnippetsTest {
 
     @Test
     void find_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.codesnippets().get(7L)).thenReturn(Optional.empty());
+        when(gitLab.codeSnippets().get(7L)).thenReturn(Optional.empty());
 
         final Optional<PersonalSnippet> result = sut.find(7L);
 
@@ -150,7 +150,7 @@ class PersonalSnippetsTest {
     void create_shouldSendFilesArray_whenSingleFile() throws IOException {
         final ArgumentCaptor<GitLabCodeSnippetsCreatePayload> sent =
                 ArgumentCaptor.forClass(GitLabCodeSnippetsCreatePayload.class);
-        when(gitLab.codesnippets().create(sent.capture())).thenReturn(personalSnippet(3L));
+        when(gitLab.codeSnippets().create(sent.capture())).thenReturn(personalSnippet(3L));
 
         final PersonalSnippet result = sut.create("test", SnippetVisibility.PRIVATE, "dir/add.rb", CONTENT);
 
@@ -163,14 +163,14 @@ class PersonalSnippetsTest {
             softly.assertThat(payload.fileName()).isNull();
             softly.assertThat(payload.description()).isNull();
         });
-        verify(gitLab.codesnippets(), times(1)).create(any());
+        verify(gitLab.codeSnippets(), times(1)).create(any());
     }
 
     @Test
     void create_shouldSendVisibility_whenGiven() throws IOException {
         final ArgumentCaptor<GitLabCodeSnippetsCreatePayload> sent =
                 ArgumentCaptor.forClass(GitLabCodeSnippetsCreatePayload.class);
-        when(gitLab.codesnippets().create(sent.capture())).thenReturn(personalSnippet(3L));
+        when(gitLab.codeSnippets().create(sent.capture())).thenReturn(personalSnippet(3L));
 
         for (final SnippetVisibility visibility : SnippetVisibility.values()) {
             sut.create("test", visibility, "add.rb", CONTENT);
@@ -196,7 +196,7 @@ class PersonalSnippetsTest {
             softly.assertThat(catchThrowable(() -> sut.create("test", SnippetVisibility.PRIVATE, "add.rb", null)))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.codesnippets());
+        verifyNoInteractions(gitLab.codeSnippets());
     }
 
     @Test
@@ -206,12 +206,12 @@ class PersonalSnippetsTest {
                 .files(List.of(
                         new GitLabCodeSnippetsCreateFile("a.txt", "a"), new GitLabCodeSnippetsCreateFile("b.txt", "b")))
                 .build();
-        when(gitLab.codesnippets().create(payload)).thenReturn(personalSnippet(4L));
+        when(gitLab.codeSnippets().create(payload)).thenReturn(personalSnippet(4L));
 
         final PersonalSnippet result = sut.create(payload);
 
         assertThat(result.id()).isEqualTo(4L);
-        verify(gitLab.codesnippets(), times(1)).create(payload);
+        verify(gitLab.codeSnippets(), times(1)).create(payload);
     }
 
     @Test
@@ -219,6 +219,6 @@ class PersonalSnippetsTest {
         final Throwable thrown = catchThrowable(() -> sut.create(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.codesnippets());
+        verifyNoInteractions(gitLab.codeSnippets());
     }
 }

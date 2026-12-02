@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.account;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSSHKey;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKey;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -16,7 +16,7 @@ import java.util.Optional;
 public final class SshKey {
 
     private final GitLabSdk sdk;
-    private final GitLabSSHKey response;
+    private final GitLabSshKey response;
 
     /**
      * Wraps a response. Applications normally get this object from {@code Me.sshKeys()} or {@code Me.addSshKey}; call
@@ -26,7 +26,7 @@ public final class SshKey {
      * @param response the response record the object is built from
      * @throws NullPointerException if an argument is {@code null}
      */
-    public SshKey(final GitLabSdk sdk, final GitLabSSHKey response) {
+    public SshKey(final GitLabSdk sdk, final GitLabSshKey response) {
         this.sdk = requireNonNull(sdk, "sdk");
         this.response = requireNonNull(response, "response");
     }
@@ -74,7 +74,7 @@ public final class SshKey {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        Internals.gitLab(sdk).usersshandgpgkeys().delete(id());
+        Internals.gitLab(sdk).userSshAndGpgKeys().delete(id());
     }
 
     /**
@@ -82,7 +82,7 @@ public final class SshKey {
      *
      * @return the response record
      */
-    public GitLabSSHKey response() {
+    public GitLabSshKey response() {
         return response;
     }
 

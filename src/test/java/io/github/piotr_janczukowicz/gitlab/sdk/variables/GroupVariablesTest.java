@@ -38,7 +38,7 @@ class GroupVariablesTest {
     @Test
     void variables_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.grouplevelvariables().list(ID).stream())
+        when(gitLab.groupLevelVariables().list(ID).stream())
                 .thenReturn(Stream.of("A", "B", "C").map(key -> {
                     consumed.incrementAndGet();
                     return variable(key, "v");
@@ -51,50 +51,50 @@ class GroupVariablesTest {
                 .singleElement()
                 .satisfies(v -> assertThat(v.key()).isEqualTo("A"));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.grouplevelvariables(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.groupLevelVariables(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
     void variable_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.grouplevelvariables().get(ID, "K")).thenReturn(Optional.empty());
+        when(gitLab.groupLevelVariables().get(ID, "K")).thenReturn(Optional.empty());
 
         assertThat(group.variable("K")).isEmpty();
     }
 
     @Test
     void variable_shouldReturnVariable_whenPresent() throws IOException {
-        when(gitLab.grouplevelvariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "v")));
+        when(gitLab.groupLevelVariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "v")));
 
         assertThat(group.variable("K")).get().satisfies(v -> assertThat(v.key()).isEqualTo("K"));
     }
 
     @Test
     void variable_shouldPassKeyUnchanged_whenKeyHasSpecialCharacters() throws IOException {
-        when(gitLab.grouplevelvariables().get(ID, "a/b c")).thenReturn(Optional.empty());
+        when(gitLab.groupLevelVariables().get(ID, "a/b c")).thenReturn(Optional.empty());
 
         group.variable("a/b c");
 
-        verify(gitLab.grouplevelvariables()).get(ID, "a/b c");
+        verify(gitLab.groupLevelVariables()).get(ID, "a/b c");
     }
 
     @Test
     void variable_shouldThrowIllegalArgumentException_whenKeyIsBlank() {
         assertSoftly(softly -> {
             softly.assertThat(catchThrowable(() -> group.variable(" "))).isInstanceOf(IllegalArgumentException.class);
-            verifyNoInteractions(gitLab.grouplevelvariables());
+            verifyNoInteractions(gitLab.groupLevelVariables());
         });
     }
 
     @Test
     void createVariable_shouldSendKeyAndValue_whenGiven() throws IOException {
-        when(gitLab.grouplevelvariables().create(eq(ID), any(GitLabGroupLevelVariablesCreatePayload.class)))
+        when(gitLab.groupLevelVariables().create(eq(ID), any(GitLabGroupLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", SECRET));
 
         final GroupVariable result = group.createVariable("K", SECRET);
 
         final ArgumentCaptor<GitLabGroupLevelVariablesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelVariablesCreatePayload.class);
-        verify(gitLab.grouplevelvariables()).create(eq(ID), payload.capture());
+        verify(gitLab.groupLevelVariables()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().key()).isEqualTo("K");
             softly.assertThat(payload.getValue().value()).isEqualTo(SECRET);
@@ -106,14 +106,14 @@ class GroupVariablesTest {
 
     @Test
     void createVariable_shouldSendEmptyValue_whenValueIsEmpty() throws IOException {
-        when(gitLab.grouplevelvariables().create(eq(ID), any(GitLabGroupLevelVariablesCreatePayload.class)))
+        when(gitLab.groupLevelVariables().create(eq(ID), any(GitLabGroupLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", ""));
 
         group.createVariable("K", "");
 
         final ArgumentCaptor<GitLabGroupLevelVariablesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelVariablesCreatePayload.class);
-        verify(gitLab.grouplevelvariables()).create(eq(ID), payload.capture());
+        verify(gitLab.groupLevelVariables()).create(eq(ID), payload.capture());
         assertThat(payload.getValue().value()).isEmpty();
     }
 
@@ -126,7 +126,7 @@ class GroupVariablesTest {
                     .isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(() -> group.createVariable("K", null)))
                     .isInstanceOf(NullPointerException.class);
-            verifyNoInteractions(gitLab.grouplevelvariables());
+            verifyNoInteractions(gitLab.groupLevelVariables());
         });
     }
 
@@ -137,7 +137,7 @@ class GroupVariablesTest {
                 .value("v")
                 .maskedAndHidden(true)
                 .build();
-        when(gitLab.grouplevelvariables().create(ID, payload)).thenReturn(variable("K", null));
+        when(gitLab.groupLevelVariables().create(ID, payload)).thenReturn(variable("K", null));
 
         final GroupVariable result = group.createVariable(payload);
 

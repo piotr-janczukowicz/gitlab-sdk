@@ -95,13 +95,13 @@ class MergeRequestApprovalRuleTest {
     void delete_shouldCallCore_whenCalled() throws IOException {
         sut.delete();
 
-        verify(gitLab.mergerequestapprovals()).deleteMergeRequestsApprovalRule(ID, IID, RULE_ID);
+        verify(gitLab.mergeRequestApprovals()).deleteMergeRequestsApprovalRule(ID, IID, RULE_ID);
     }
 
     @Test
     void delete_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier = new GitLabTierException("op", GitLabTier.PREMIUM, GitLabTier.FREE);
-        final var approvals = gitLab.mergerequestapprovals();
+        final var approvals = gitLab.mergeRequestApprovals();
         doThrow(tier).when(approvals).deleteMergeRequestsApprovalRule(ID, IID, RULE_ID);
 
         final Throwable thrown = catchThrowable(sut::delete);
@@ -114,7 +114,7 @@ class MergeRequestApprovalRuleTest {
         final GitLabMergeRequestApprovalRule newer = GitLabMergeRequestApprovalRuleBuilder.builder(response)
                 .approvalsRequired(3)
                 .build();
-        when(gitLab.mergerequestapprovals().getMergeRequestsApprovalRule(ID, IID, RULE_ID))
+        when(gitLab.mergeRequestApprovals().getMergeRequestsApprovalRule(ID, IID, RULE_ID))
                 .thenReturn(Optional.of(newer));
 
         final MergeRequestApprovalRule refreshed = sut.refresh();
@@ -127,7 +127,7 @@ class MergeRequestApprovalRuleTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenTheRuleIsGone() throws IOException {
-        when(gitLab.mergerequestapprovals().getMergeRequestsApprovalRule(ID, IID, RULE_ID))
+        when(gitLab.mergeRequestApprovals().getMergeRequestsApprovalRule(ID, IID, RULE_ID))
                 .thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(sut::refresh);

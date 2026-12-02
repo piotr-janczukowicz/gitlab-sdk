@@ -11,8 +11,8 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLinkBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLDeleteFilter;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLGetFilter;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlDeleteFilter;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlGetFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -69,7 +69,7 @@ class SamlGroupLinkTest {
     void delete_shouldPassTheProvider_whenLinkHasOne() throws IOException {
         sut(link("saml-main")).delete();
 
-        verify(gitLab.saml()).delete(ID, "engineering", new GitLabGroupSAMLDeleteFilter("saml-main"));
+        verify(gitLab.saml()).delete(ID, "engineering", new GitLabGroupSamlDeleteFilter("saml-main"));
     }
 
     @Test
@@ -81,7 +81,7 @@ class SamlGroupLinkTest {
 
     @Test
     void refresh_shouldLoadByNameAndProvider_whenLinkHasOne() throws IOException {
-        when(gitLab.saml().get(ID, "engineering", new GitLabGroupSAMLGetFilter("saml-main")))
+        when(gitLab.saml().get(ID, "engineering", new GitLabGroupSamlGetFilter("saml-main")))
                 .thenReturn(Optional.of(GitLabSamlGroupLinkBuilder.builder()
                         .name("engineering")
                         .accessLevel(40)

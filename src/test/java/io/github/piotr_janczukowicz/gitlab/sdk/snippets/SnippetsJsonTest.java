@@ -153,7 +153,7 @@ class SnippetsJsonTest {
     void all_shouldReadRealShapedList_whenDocsExample() throws IOException {
         final List<GitLabSnippet> listed = Arrays.asList(decode(LIST, GitLabSnippet[].class));
         final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-        when(gitLab.codesnippets().list().stream()).thenReturn(listed.stream());
+        when(gitLab.codeSnippets().list().stream()).thenReturn(listed.stream());
 
         final List<PersonalSnippet> snippets =
                 GitLabSdk.of(gitLab).snippets().all().toList();

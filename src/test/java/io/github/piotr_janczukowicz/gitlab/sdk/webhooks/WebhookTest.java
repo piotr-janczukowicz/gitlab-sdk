@@ -85,7 +85,7 @@ class WebhookTest {
 
         sut.test(event);
 
-        verify(gitLab.projectwebhooks())
+        verify(gitLab.projectWebhooks())
                 .createTest(
                         ID,
                         7L,
@@ -106,12 +106,12 @@ class WebhookTest {
 
         sut(hook(7L, URL)).delete();
 
-        verify(gitLab.projectwebhooks()).delete(ID, 7L);
+        verify(gitLab.projectWebhooks()).delete(ID, 7L);
     }
 
     @Test
     void refresh_shouldReturnLoadedWebhook_whenPresent() throws IOException {
-        when(gitLab.projectwebhooks().get(ID, 7L)).thenReturn(Optional.of(hookNamed(7L, "https://new.example", "x")));
+        when(gitLab.projectWebhooks().get(ID, 7L)).thenReturn(Optional.of(hookNamed(7L, "https://new.example", "x")));
 
         final Webhook refreshed = sut(hook(7L, URL)).refresh();
 
@@ -120,7 +120,7 @@ class WebhookTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.projectwebhooks().get(ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.projectWebhooks().get(ID, 7L)).thenReturn(Optional.empty());
         final Webhook sut = sut(hook(7L, URL));
 
         final Throwable thrown = catchThrowable(sut::refresh);

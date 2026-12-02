@@ -35,7 +35,7 @@ class MergeRequestUpdateTest {
     @Test
     void send_shouldSendOnlySetFields_whenTitleAndLabelsAreSet() throws IOException {
         final GitLabMergeRequest updated = mergeRequest(IID, "New", "opened");
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
                 .thenReturn(updated);
@@ -45,7 +45,7 @@ class MergeRequestUpdateTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsUpdatePayload.class);
-        verify(gitLab.mergerequests().project()).update(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).update(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().title()).isEqualTo("New");
             softly.assertThat(payload.getValue().labels()).containsExactly("bug");
@@ -58,7 +58,7 @@ class MergeRequestUpdateTest {
 
     @Test
     void send_shouldSendDescriptionAndTargetBranch_whenSet() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
                 .thenReturn(mergeRequest(IID, "Old", "opened"));
@@ -67,7 +67,7 @@ class MergeRequestUpdateTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsUpdatePayload.class);
-        verify(gitLab.mergerequests().project()).update(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).update(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().description()).isEqualTo("Text");
             softly.assertThat(payload.getValue().targetBranch()).isEqualTo("release");
@@ -76,7 +76,7 @@ class MergeRequestUpdateTest {
 
     @Test
     void send_shouldSendPeopleAndMilestone_whenSet() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
                 .thenReturn(mergeRequest(IID, "Old", "opened"));
@@ -90,7 +90,7 @@ class MergeRequestUpdateTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsUpdatePayload.class);
-        verify(gitLab.mergerequests().project()).update(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).update(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().assigneeIds()).containsExactly(1L, 2L);
             softly.assertThat(payload.getValue().reviewerIds()).containsExactly(3L);
@@ -101,7 +101,7 @@ class MergeRequestUpdateTest {
 
     @Test
     void send_shouldSendMilestoneZero_whenMilestoneIsCleared() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
                 .thenReturn(mergeRequest(IID, "Old", "opened"));
@@ -110,13 +110,13 @@ class MergeRequestUpdateTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsUpdatePayload.class);
-        verify(gitLab.mergerequests().project()).update(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).update(eq(ID), eq(IID), payload.capture());
         assertThat(payload.getValue().milestoneId()).isEqualTo(0L);
     }
 
     @Test
     void send_shouldSendTheSwitches_whenSet() throws IOException {
-        when(gitLab.mergerequests()
+        when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
                 .thenReturn(mergeRequest(IID, "Old", "opened"));
@@ -131,7 +131,7 @@ class MergeRequestUpdateTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsUpdatePayload.class);
-        verify(gitLab.mergerequests().project()).update(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.mergeRequests().project()).update(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().squash()).isTrue();
             softly.assertThat(payload.getValue().removeSourceBranch()).isTrue();

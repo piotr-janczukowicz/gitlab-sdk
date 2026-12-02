@@ -89,7 +89,7 @@ class DeployTokenTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(token(9L, "ci")).delete();
 
-        verify(gitLab.deploytokens().project()).delete(PROJECT_ID, 9L);
+        verify(gitLab.deployTokens().project()).delete(PROJECT_ID, 9L);
     }
 
     @Test
@@ -101,7 +101,7 @@ class DeployTokenTest {
 
     @Test
     void refresh_shouldReturnLoadedToken_whenPresent() throws IOException {
-        when(gitLab.deploytokens().project().get(PROJECT_ID, 9L)).thenReturn(Optional.of(token(9L, "renamed")));
+        when(gitLab.deployTokens().project().get(PROJECT_ID, 9L)).thenReturn(Optional.of(token(9L, "renamed")));
 
         final DeployToken refreshed = sut(token(9L, "ci")).refresh();
 
@@ -110,7 +110,7 @@ class DeployTokenTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.deploytokens().project().get(PROJECT_ID, 9L)).thenReturn(Optional.empty());
+        when(gitLab.deployTokens().project().get(PROJECT_ID, 9L)).thenReturn(Optional.empty());
         final DeployToken sut = sut(token(9L, "ci"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

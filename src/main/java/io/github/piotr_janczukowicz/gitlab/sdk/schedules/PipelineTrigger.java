@@ -116,7 +116,7 @@ public final class PipelineTrigger {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().pipelinetriggers().delete(project.id(), id());
+        gitLab().pipelineTriggers().delete(project.id(), id());
     }
 
     /**
@@ -141,7 +141,7 @@ public final class PipelineTrigger {
     }
 
     PipelineTrigger apply(final GitLabProjectPipelineTriggersUpdatePayload payload) throws IOException {
-        return new PipelineTrigger(project, gitLab().pipelinetriggers().update(project.id(), id(), payload));
+        return new PipelineTrigger(project, gitLab().pipelineTriggers().update(project.id(), id(), payload));
     }
 
     private GitLab gitLab() {

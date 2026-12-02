@@ -37,14 +37,14 @@ class DraftNoteUpdateTest {
     @Test
     void send_shouldSendOnlyNote_whenNoteIsSet() throws IOException {
         final GitLabDraftNote updated = draftNote(DRAFT_ID, "New");
-        when(gitLab.draftnotes().update(eq(ID), eq(IID), eq(DRAFT_ID), any(GitLabProjectDraftNotesUpdatePayload.class)))
+        when(gitLab.draftNotes().update(eq(ID), eq(IID), eq(DRAFT_ID), any(GitLabProjectDraftNotesUpdatePayload.class)))
                 .thenReturn(updated);
 
         final DraftNote result = draftNote.update().note("New").send();
 
         final ArgumentCaptor<GitLabProjectDraftNotesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDraftNotesUpdatePayload.class);
-        verify(gitLab.draftnotes()).update(eq(ID), eq(IID), eq(DRAFT_ID), payload.capture());
+        verify(gitLab.draftNotes()).update(eq(ID), eq(IID), eq(DRAFT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().note()).isEqualTo("New");
             softly.assertThat(payload.getValue().position()).isNull();
@@ -59,7 +59,7 @@ class DraftNoteUpdateTest {
         final Throwable thrown = catchThrowable(() -> draftNote.update().send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.draftnotes());
+        verifyNoInteractions(gitLab.draftNotes());
     }
 
     @Test
@@ -67,7 +67,7 @@ class DraftNoteUpdateTest {
         final Throwable thrown = catchThrowable(() -> draftNote.update().note(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.draftnotes());
+        verifyNoInteractions(gitLab.draftNotes());
     }
 
     @Test

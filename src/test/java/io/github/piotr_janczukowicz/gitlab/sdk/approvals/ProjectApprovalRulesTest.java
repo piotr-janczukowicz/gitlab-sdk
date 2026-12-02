@@ -143,7 +143,7 @@ class ProjectApprovalRulesTest {
 
     @Test
     void approvalConfiguration_shouldReturnConfiguration_whenPresent() throws IOException {
-        when(gitLab.mergerequestapprovals().getApprovals(PROJECT_ID)).thenReturn(fullSettings());
+        when(gitLab.mergeRequestApprovals().getApprovals(PROJECT_ID)).thenReturn(fullSettings());
 
         final Optional<ApprovalConfiguration> result = project.approvalConfiguration();
 
@@ -156,7 +156,7 @@ class ProjectApprovalRulesTest {
 
     @Test
     void approvalConfiguration_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.mergerequestapprovals().getApprovals(PROJECT_ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.mergeRequestApprovals().getApprovals(PROJECT_ID)).thenThrow(mock(GitLabNotFoundException.class));
 
         assertThat(project.approvalConfiguration()).isEmpty();
     }
@@ -164,7 +164,7 @@ class ProjectApprovalRulesTest {
     @Test
     void approvalConfiguration_shouldPassTheTierErrorThrough_whenTierIsTooLow() throws IOException {
         final GitLabTierException tier = new GitLabTierException("op", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.mergerequestapprovals().getApprovals(PROJECT_ID)).thenThrow(tier);
+        when(gitLab.mergeRequestApprovals().getApprovals(PROJECT_ID)).thenThrow(tier);
 
         final Throwable thrown = catchThrowable(project::approvalConfiguration);
 
@@ -173,7 +173,7 @@ class ProjectApprovalRulesTest {
 
     @Test
     void approvalConfiguration_shouldReadFlagsAsFalse_whenResponseLeavesThemOut() throws IOException {
-        when(gitLab.mergerequestapprovals().getApprovals(PROJECT_ID)).thenReturn(settings());
+        when(gitLab.mergeRequestApprovals().getApprovals(PROJECT_ID)).thenReturn(settings());
 
         final ApprovalConfiguration configuration =
                 project.approvalConfiguration().orElseThrow();

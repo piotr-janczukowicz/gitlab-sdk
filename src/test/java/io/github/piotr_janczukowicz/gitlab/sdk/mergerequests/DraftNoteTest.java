@@ -72,7 +72,7 @@ class DraftNoteTest {
     @Test
     void refresh_shouldReturnNewDraftNote_whenGitLabHasIt() throws IOException {
         final GitLabDraftNote reloaded = draftNote(DRAFT_ID, "Edited elsewhere");
-        when(gitLab.draftnotes().get(ID, IID, DRAFT_ID)).thenReturn(Optional.of(reloaded));
+        when(gitLab.draftNotes().get(ID, IID, DRAFT_ID)).thenReturn(Optional.of(reloaded));
 
         final DraftNote refreshed = sut.refresh();
 
@@ -85,7 +85,7 @@ class DraftNoteTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.draftnotes().get(ID, IID, DRAFT_ID)).thenReturn(Optional.empty());
+        when(gitLab.draftNotes().get(ID, IID, DRAFT_ID)).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(sut::refresh);
 
@@ -96,13 +96,13 @@ class DraftNoteTest {
     void publish_shouldCallCoreWithDraftNoteId_whenCalled() throws IOException {
         sut.publish();
 
-        verify(gitLab.draftnotes()).publish(ID, IID, DRAFT_ID);
+        verify(gitLab.draftNotes()).publish(ID, IID, DRAFT_ID);
     }
 
     @Test
     void publish_shouldPassCoreExceptionThrough_whenCoreFails() throws IOException {
         final IOException failure = new IOException("boom");
-        final GitLabProjectDraftNotesApi api = gitLab.draftnotes();
+        final GitLabProjectDraftNotesApi api = gitLab.draftNotes();
         doThrow(failure).when(api).publish(ID, IID, DRAFT_ID);
 
         final Throwable thrown = catchThrowable(sut::publish);
@@ -114,6 +114,6 @@ class DraftNoteTest {
     void delete_shouldCallCoreWithDraftNoteId_whenCalled() throws IOException {
         sut.delete();
 
-        verify(gitLab.draftnotes()).delete(ID, IID, DRAFT_ID);
+        verify(gitLab.draftNotes()).delete(ID, IID, DRAFT_ID);
     }
 }

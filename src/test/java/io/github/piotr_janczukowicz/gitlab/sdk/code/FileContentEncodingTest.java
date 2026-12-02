@@ -57,15 +57,15 @@ class FileContentEncodingTest {
 
     @Test
     void createFile_shouldSendUtf8Bytes_whenContentIsNonAscii() throws IOException {
-        when(gitLab.repositoryfiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
+        when(gitLab.repositoryFiles().create(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(createdFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
+        when(gitLab.repositoryFiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(file(PATH, TEXT.getBytes(StandardCharsets.UTF_8))));
 
         final RepositoryFile result = project.createFile(PATH, TEXT, "Add it", "dev");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
-        verify(gitLab.repositoryfiles()).create(eq(ID), eq(PATH), form.capture());
+        verify(gitLab.repositoryFiles()).create(eq(ID), eq(PATH), form.capture());
         assertContentPartIsUtf8(form.getValue());
         assertSoftly(softly -> softly.assertThat(result.text()).isEqualTo(TEXT));
     }
@@ -73,15 +73,15 @@ class FileContentEncodingTest {
     @Test
     void update_shouldSendUtf8Bytes_whenContentIsNonAscii() throws IOException {
         final RepositoryFile sut = new RepositoryFile(project, "dev", file(PATH, new byte[0]));
-        when(gitLab.repositoryfiles().update(eq(ID), eq(PATH), any(MultipartFormData.class)))
+        when(gitLab.repositoryFiles().update(eq(ID), eq(PATH), any(MultipartFormData.class)))
                 .thenReturn(updatedFile(PATH, "dev"));
-        when(gitLab.repositoryfiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
+        when(gitLab.repositoryFiles().get(ID, PATH, GitLabProjectRepositoryFilesGetFilter.of("dev")))
                 .thenReturn(Optional.of(file(PATH, TEXT.getBytes(StandardCharsets.UTF_8))));
 
         final RepositoryFile result = sut.update(TEXT, "Change it");
 
         final ArgumentCaptor<MultipartFormData> form = ArgumentCaptor.forClass(MultipartFormData.class);
-        verify(gitLab.repositoryfiles()).update(eq(ID), eq(PATH), form.capture());
+        verify(gitLab.repositoryFiles()).update(eq(ID), eq(PATH), form.capture());
         assertContentPartIsUtf8(form.getValue());
         assertSoftly(softly -> softly.assertThat(result.text()).isEqualTo(TEXT));
     }

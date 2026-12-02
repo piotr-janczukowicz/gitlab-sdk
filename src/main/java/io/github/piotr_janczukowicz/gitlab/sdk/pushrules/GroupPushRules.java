@@ -194,7 +194,7 @@ public final class GroupPushRules {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().grouppushrules().delete(group.id());
+        gitLab().groupPushRules().delete(group.id());
     }
 
     /**
@@ -218,7 +218,7 @@ public final class GroupPushRules {
     }
 
     GroupPushRules apply(final GitLabGroupPushRulesUpdatePayload payload) throws IOException {
-        return new GroupPushRules(group, gitLab().grouppushrules().update(group.id(), payload));
+        return new GroupPushRules(group, gitLab().groupPushRules().update(group.id(), payload));
     }
 
     private GitLab gitLab() {

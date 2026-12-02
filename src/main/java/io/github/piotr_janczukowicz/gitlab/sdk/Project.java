@@ -334,7 +334,7 @@ public final class Project {
         final GitLabProjectForksCreatePayload payload = GitLabProjectForksCreatePayloadBuilder.builder()
                 .namespacePath(requireNotBlank(namespacePath, "namespacePath"))
                 .build();
-        return loadById(sdk.gitLab().projectforks().create(id, payload).id());
+        return loadById(sdk.gitLab().projectForks().create(id, payload).id());
     }
 
     /**
@@ -347,7 +347,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Project> forks() throws IOException {
-        return sdk.gitLab().projectforks().list(id).stream()
+        return sdk.gitLab().projectForks().list(id).stream()
                 .map(listed -> String.valueOf(requireNonNull(listed.id(), "id")))
                 .flatMap(forkId -> IoUtils.uncheckedIo(() -> sdk.project(forkId).find()).stream());
     }
@@ -358,7 +358,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public void removeForkRelationship() throws IOException {
-        sdk.gitLab().projectforks().delete(id);
+        sdk.gitLab().projectForks().delete(id);
     }
 
     /**
@@ -466,7 +466,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Project star() throws IOException {
-        sdk.gitLab().projectstarring().createStar(id);
+        sdk.gitLab().projectStarring().createStar(id);
         return refresh();
     }
 
@@ -480,7 +480,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Project unstar() throws IOException {
-        sdk.gitLab().projectstarring().createUnstar(id);
+        sdk.gitLab().projectStarring().createUnstar(id);
         return refresh();
     }
 
@@ -529,7 +529,7 @@ public final class Project {
     public Stream<GitLabTemplateList> templates(final TemplateType type) throws IOException {
         return sdk
                 .gitLab()
-                .projecttemplates()
+                .projectTemplates()
                 .list(id, requireNonNull(type, "type").toListType())
                 .stream();
     }
@@ -546,7 +546,7 @@ public final class Project {
      */
     public Optional<GitLabTemplate> template(final TemplateType type, final String name) throws IOException {
         return sdk.gitLab()
-                .projecttemplates()
+                .projectTemplates()
                 .get(id, requireNonNull(type, "type").toGetType(), requireNotBlank(name, "name"));
     }
 
@@ -623,7 +623,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public AccessRequest requestAccess() throws IOException {
-        return new AccessRequest(this, sdk.gitLab().accessrequests().project().create(id));
+        return new AccessRequest(this, sdk.gitLab().accessRequests().project().create(id));
     }
 
     /**
@@ -634,7 +634,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<AccessRequest> accessRequests() throws IOException {
-        return sdk.gitLab().accessrequests().project().list(id).stream().map(listed -> new AccessRequest(this, listed));
+        return sdk.gitLab().accessRequests().project().list(id).stream().map(listed -> new AccessRequest(this, listed));
     }
 
     /**
@@ -780,7 +780,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<MergeRequest> mergeRequests(final GitLabProjectMergeRequestsListFilter filter) throws IOException {
-        return sdk.gitLab().mergerequests().project().list(id, filter).stream()
+        return sdk.gitLab().mergeRequests().project().list(id, filter).stream()
                 .map(listed -> IoUtils.uncheckedIo(() -> mergeRequest(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
     }
@@ -796,7 +796,7 @@ public final class Project {
      */
     public Optional<MergeRequest> mergeRequest(final long iid) throws IOException {
         return sdk.gitLab()
-                .mergerequests()
+                .mergeRequests()
                 .project()
                 .get(id, iid, WITH_REBASE_STATE)
                 .map(loaded -> new MergeRequest(this, loaded));
@@ -811,7 +811,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public MergeRequest createMergeRequest(final GitLabProjectMergeRequestsCreatePayload payload) throws IOException {
-        return new MergeRequest(this, sdk.gitLab().mergerequests().project().create(id, payload));
+        return new MergeRequest(this, sdk.gitLab().mergeRequests().project().create(id, payload));
     }
 
     /**
@@ -1043,7 +1043,7 @@ public final class Project {
         requireNotBlank(ref, REF);
         requireNonNull(out, "out");
         return sdk.gitLab()
-                .repositoryfiles()
+                .repositoryFiles()
                 .getRaw(
                         id,
                         path,
@@ -1072,7 +1072,7 @@ public final class Project {
         requireNotBlank(ref, REF);
         requireNonNull(target, "target");
         return sdk.gitLab()
-                .repositoryfiles()
+                .repositoryFiles()
                 .getRaw(
                         id,
                         path,
@@ -1095,7 +1095,7 @@ public final class Project {
      */
     public Optional<RepositoryFile> file(final String path, final String ref) throws IOException {
         return sdk.gitLab()
-                .repositoryfiles()
+                .repositoryFiles()
                 .get(id, path, GitLabProjectRepositoryFilesGetFilter.of(ref))
                 .map(loaded -> new RepositoryFile(this, ref, loaded));
     }
@@ -1117,7 +1117,7 @@ public final class Project {
      */
     public RepositoryFile createFile(final String path, final String content, final String message, final String branch)
             throws IOException {
-        sdk.gitLab().repositoryfiles().create(id, path, FileForms.of(branch, content, message));
+        sdk.gitLab().repositoryFiles().create(id, path, FileForms.of(branch, content, message));
         return requirePresent(file(path, branch), "File " + path);
     }
 
@@ -1139,7 +1139,7 @@ public final class Project {
      */
     public RepositoryFile createFile(final String path, final byte[] content, final String message, final String branch)
             throws IOException {
-        sdk.gitLab().repositoryfiles().create(id, path, FileForms.of(branch, content, message));
+        sdk.gitLab().repositoryFiles().create(id, path, FileForms.of(branch, content, message));
         return requirePresent(file(path, branch), "File " + path);
     }
 
@@ -1313,7 +1313,7 @@ public final class Project {
                 .getCompare(
                         id,
                         GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
-                                .fromValue(requireNotBlank(from, "from"))
+                                .from(requireNotBlank(from, "from"))
                                 .to(requireNotBlank(to, "to"))
                                 .straight(straight)
                                 .build()));
@@ -1417,7 +1417,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Webhook> webhooks() throws IOException {
-        return sdk.gitLab().projectwebhooks().list(id).stream().map(listed -> new Webhook(this, listed));
+        return sdk.gitLab().projectWebhooks().list(id).stream().map(listed -> new Webhook(this, listed));
     }
 
     /**
@@ -1428,7 +1428,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<Webhook> webhook(final long hookId) throws IOException {
-        return sdk.gitLab().projectwebhooks().get(id, hookId).map(loaded -> new Webhook(this, loaded));
+        return sdk.gitLab().projectWebhooks().get(id, hookId).map(loaded -> new Webhook(this, loaded));
     }
 
     /**
@@ -1457,7 +1457,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Webhook createWebhook(final GitLabProjectWebhooksCreatePayload payload) throws IOException {
-        return new Webhook(this, sdk.gitLab().projectwebhooks().create(id, requireNonNull(payload, PAYLOAD)));
+        return new Webhook(this, sdk.gitLab().projectWebhooks().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
     /**
@@ -1468,7 +1468,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<DeployKey> deployKeys() throws IOException {
-        return sdk.gitLab().deploykeys().project().list(id).stream().map(listed -> new DeployKey(this, listed));
+        return sdk.gitLab().deployKeys().project().list(id).stream().map(listed -> new DeployKey(this, listed));
     }
 
     /**
@@ -1479,7 +1479,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<DeployKey> deployKey(final long keyId) throws IOException {
-        return sdk.gitLab().deploykeys().project().get(id, keyId).map(loaded -> new DeployKey(this, loaded));
+        return sdk.gitLab().deployKeys().project().get(id, keyId).map(loaded -> new DeployKey(this, loaded));
     }
 
     /**
@@ -1523,7 +1523,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public DeployKey enableDeployKey(final long keyId) throws IOException {
-        sdk.gitLab().deploykeys().project().enable(id, keyId);
+        sdk.gitLab().deployKeys().project().enable(id, keyId);
         return requirePresent(deployKey(keyId), "Deploy key " + keyId);
     }
 
@@ -1535,7 +1535,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<DeployToken> deployTokens() throws IOException {
-        return sdk.gitLab().deploytokens().project().list(id).stream().map(listed -> new DeployToken(this, listed));
+        return sdk.gitLab().deployTokens().project().list(id).stream().map(listed -> new DeployToken(this, listed));
     }
 
     /**
@@ -1546,7 +1546,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<DeployToken> deployToken(final long tokenId) throws IOException {
-        return sdk.gitLab().deploytokens().project().get(id, tokenId).map(loaded -> new DeployToken(this, loaded));
+        return sdk.gitLab().deployTokens().project().get(id, tokenId).map(loaded -> new DeployToken(this, loaded));
     }
 
     /**
@@ -1572,7 +1572,7 @@ public final class Project {
                         .toList())
                 .build();
         return new CreatedDeployToken(
-                this, sdk.gitLab().deploytokens().project().create(id, payload));
+                this, sdk.gitLab().deployTokens().project().create(id, payload));
     }
 
     /**
@@ -1583,7 +1583,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<ProtectedBranch> protectedBranches() throws IOException {
-        return sdk.gitLab().protectedbranches().list(id).stream().map(listed -> new ProtectedBranch(this, listed));
+        return sdk.gitLab().protectedBranches().list(id).stream().map(listed -> new ProtectedBranch(this, listed));
     }
 
     /**
@@ -1597,7 +1597,7 @@ public final class Project {
      */
     public Optional<ProtectedBranch> protectedBranch(final String name) throws IOException {
         return sdk.gitLab()
-                .protectedbranches()
+                .protectedBranches()
                 .get(id, requireNotBlank(name, NAME))
                 .map(loaded -> new ProtectedBranch(this, loaded));
     }
@@ -1615,7 +1615,7 @@ public final class Project {
     public ProtectedBranch protectBranch(final String name) throws IOException {
         final GitLabProjectProtectedBranchesCreatePayloadBuilder builder =
                 GitLabProjectProtectedBranchesCreatePayloadBuilder.builder().name(requireNotBlank(name, NAME));
-        return new ProtectedBranch(this, sdk.gitLab().protectedbranches().create(id, builder.build()));
+        return new ProtectedBranch(this, sdk.gitLab().protectedBranches().create(id, builder.build()));
     }
 
     /**
@@ -1639,7 +1639,7 @@ public final class Project {
                                 requireNonNull(push, "push").value()))
                         .mergeAccessLevel(GitLabProjectProtectedBranchesCreateMergeAccessLevel.of(
                                 requireNonNull(merge, "merge").value()));
-        return new ProtectedBranch(this, sdk.gitLab().protectedbranches().create(id, builder.build()));
+        return new ProtectedBranch(this, sdk.gitLab().protectedBranches().create(id, builder.build()));
     }
 
     /**
@@ -1650,7 +1650,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<ProtectedTag> protectedTags() throws IOException {
-        return sdk.gitLab().protectedtags().list(id).stream().map(listed -> new ProtectedTag(this, listed));
+        return sdk.gitLab().protectedTags().list(id).stream().map(listed -> new ProtectedTag(this, listed));
     }
 
     /**
@@ -1664,7 +1664,7 @@ public final class Project {
      */
     public Optional<ProtectedTag> protectedTag(final String name) throws IOException {
         return sdk.gitLab()
-                .protectedtags()
+                .protectedTags()
                 .get(id, requireNotBlank(name, NAME))
                 .map(loaded -> new ProtectedTag(this, loaded));
     }
@@ -1686,7 +1686,7 @@ public final class Project {
                         .name(name)
                         .createAccessLevel(GitLabProjectProtectedTagsCreateAccessLevel.of(
                                 requireNonNull(create, "create").value()));
-        return new ProtectedTag(this, sdk.gitLab().protectedtags().create(id, builder.build()));
+        return new ProtectedTag(this, sdk.gitLab().protectedTags().create(id, builder.build()));
     }
 
     /**
@@ -1856,7 +1856,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Milestone> milestones() throws IOException {
-        return sdk.gitLab().projectmilestones().list(id).stream().map(listed -> new Milestone(this, listed));
+        return sdk.gitLab().projectMilestones().list(id).stream().map(listed -> new Milestone(this, listed));
     }
 
     /**
@@ -1870,7 +1870,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Milestone> milestones(final GitLabProjectMilestonesListFilter filter) throws IOException {
-        return sdk.gitLab().projectmilestones().list(id, requireNonNull(filter, FILTER)).stream()
+        return sdk.gitLab().projectMilestones().list(id, requireNonNull(filter, FILTER)).stream()
                 .map(listed -> new Milestone(this, listed));
     }
 
@@ -1882,7 +1882,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<Milestone> milestone(final long milestoneId) throws IOException {
-        return sdk.gitLab().projectmilestones().get(id, milestoneId).map(loaded -> new Milestone(this, loaded));
+        return sdk.gitLab().projectMilestones().get(id, milestoneId).map(loaded -> new Milestone(this, loaded));
     }
 
     /**
@@ -1910,7 +1910,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Milestone createMilestone(final GitLabProjectMilestonesCreatePayload payload) throws IOException {
-        return new Milestone(this, sdk.gitLab().projectmilestones().create(id, requireNonNull(payload, PAYLOAD)));
+        return new Milestone(this, sdk.gitLab().projectMilestones().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
     /**
@@ -1922,7 +1922,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Variable> variables() throws IOException {
-        return sdk.gitLab().projectlevelvariables().list(id).stream().map(listed -> new Variable(this, listed));
+        return sdk.gitLab().projectLevelVariables().list(id).stream().map(listed -> new Variable(this, listed));
     }
 
     /**
@@ -1938,7 +1938,7 @@ public final class Project {
      */
     public Optional<Variable> variable(final String key) throws IOException {
         return sdk.gitLab()
-                .projectlevelvariables()
+                .projectLevelVariables()
                 .get(id, requireNotBlank(key, KEY))
                 .map(loaded -> new Variable(this, loaded));
     }
@@ -1959,7 +1959,7 @@ public final class Project {
                 .filterEnvironmentScope(requireNotBlank(environmentScope, "environmentScope"))
                 .build();
         return sdk.gitLab()
-                .projectlevelvariables()
+                .projectLevelVariables()
                 .get(id, requireNotBlank(key, KEY), filter)
                 .map(loaded -> new Variable(this, loaded));
     }
@@ -1994,7 +1994,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Variable createVariable(final GitLabProjectLevelVariablesCreatePayload payload) throws IOException {
-        return new Variable(this, sdk.gitLab().projectlevelvariables().create(id, requireNonNull(payload, PAYLOAD)));
+        return new Variable(this, sdk.gitLab().projectLevelVariables().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
     /**
@@ -2149,7 +2149,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<PipelineSchedule> pipelineSchedules() throws IOException {
-        return sdk.gitLab().pipelineschedules().list(id).stream()
+        return sdk.gitLab().pipelineSchedules().list(id).stream()
                 .map(this::loadSchedule)
                 .flatMap(Optional::stream);
     }
@@ -2162,7 +2162,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<PipelineSchedule> pipelineSchedule(final long scheduleId) throws IOException {
-        return sdk.gitLab().pipelineschedules().get(id, scheduleId).map(loaded -> new PipelineSchedule(this, loaded));
+        return sdk.gitLab().pipelineSchedules().get(id, scheduleId).map(loaded -> new PipelineSchedule(this, loaded));
     }
 
     /**
@@ -2199,7 +2199,7 @@ public final class Project {
     public PipelineSchedule createPipelineSchedule(final GitLabProjectPipelineSchedulesCreatePayload payload)
             throws IOException {
         final GitLabProjectPipelineSchedulesCreatePayload checked = requireNonNull(payload, PAYLOAD);
-        return new PipelineSchedule(this, sdk.gitLab().pipelineschedules().create(id, checked));
+        return new PipelineSchedule(this, sdk.gitLab().pipelineSchedules().create(id, checked));
     }
 
     /**
@@ -2211,7 +2211,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<PipelineTrigger> pipelineTriggers() throws IOException {
-        return sdk.gitLab().pipelinetriggers().list(id).stream().map(listed -> new PipelineTrigger(this, listed));
+        return sdk.gitLab().pipelineTriggers().list(id).stream().map(listed -> new PipelineTrigger(this, listed));
     }
 
     /**
@@ -2222,7 +2222,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<PipelineTrigger> pipelineTrigger(final long triggerId) throws IOException {
-        return sdk.gitLab().pipelinetriggers().get(id, triggerId).map(loaded -> new PipelineTrigger(this, loaded));
+        return sdk.gitLab().pipelineTriggers().get(id, triggerId).map(loaded -> new PipelineTrigger(this, loaded));
     }
 
     /**
@@ -2382,7 +2382,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<RegistryRepository> registryRepositories() throws IOException {
-        return sdk.gitLab().containerregistry().list(id).stream().map(item -> new RegistryRepository(this, item));
+        return sdk.gitLab().containerRegistry().list(id).stream().map(item -> new RegistryRepository(this, item));
     }
 
     /**
@@ -2396,7 +2396,7 @@ public final class Project {
     public Stream<RegistryRepository> registryRepositories(final boolean withTags) throws IOException {
         return sdk
                 .gitLab()
-                .containerregistry()
+                .containerRegistry()
                 .list(
                         id,
                         GitLabProjectContainerRegistryListFilterBuilder.builder()
@@ -2452,7 +2452,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Badge> badges() throws IOException {
-        return sdk.gitLab().projectbadges().list(id).stream().map(listed -> new Badge(this, listed));
+        return sdk.gitLab().projectBadges().list(id).stream().map(listed -> new Badge(this, listed));
     }
 
     /**
@@ -2463,7 +2463,7 @@ public final class Project {
      * @throws IOException if the transport fails
      */
     public Optional<Badge> badge(final long badgeId) throws IOException {
-        return sdk.gitLab().projectbadges().get(id, badgeId).map(loaded -> new Badge(this, loaded));
+        return sdk.gitLab().projectBadges().get(id, badgeId).map(loaded -> new Badge(this, loaded));
     }
 
     /**
@@ -2510,7 +2510,7 @@ public final class Project {
     public GitLabBasicBadgeDetails previewBadge(final String linkUrl, final String imageUrl) throws IOException {
         final String link = requireNotBlank(linkUrl, "linkUrl");
         final String image = requireNotBlank(imageUrl, "imageUrl");
-        return sdk.gitLab().projectbadges().getRender(id, GitLabProjectBadgesGetRenderFilter.of(link, image));
+        return sdk.gitLab().projectBadges().getRender(id, GitLabProjectBadgesGetRenderFilter.of(link, image));
     }
 
     /**
@@ -2527,7 +2527,7 @@ public final class Project {
     public Optional<PushRules> pushRules() throws IOException {
         try {
             return Optional.of(
-                    new PushRules(this, sdk.gitLab().projectpushrules().get(id)));
+                    new PushRules(this, sdk.gitLab().projectPushRules().get(id)));
         } catch (final GitLabNotFoundException e) {
             return Optional.empty();
         }
@@ -2545,7 +2545,7 @@ public final class Project {
      */
     public PushRules createPushRules(final GitLabProjectPushRulesCreatePayload payload) throws IOException {
         final GitLabProjectPushRulesCreatePayload checked = requireNonNull(payload, PAYLOAD);
-        return new PushRules(this, sdk.gitLab().projectpushrules().create(id, checked));
+        return new PushRules(this, sdk.gitLab().projectPushRules().create(id, checked));
     }
 
     /**
@@ -2557,7 +2557,7 @@ public final class Project {
      * @throws IOException if the request fails
      */
     public Stream<AccessToken> accessTokens() throws IOException {
-        return sdk.gitLab().accesstokens().project().list(id).stream().map(listed -> new AccessToken(this, listed));
+        return sdk.gitLab().accessTokens().project().list(id).stream().map(listed -> new AccessToken(this, listed));
     }
 
     /**
@@ -2569,7 +2569,7 @@ public final class Project {
      * @throws IOException if the request fails
      */
     public Stream<AccessToken> accessTokens(final GitLabProjectAccessTokensListFilter filter) throws IOException {
-        return sdk.gitLab().accesstokens().project().list(id, requireNonNull(filter, FILTER)).stream()
+        return sdk.gitLab().accessTokens().project().list(id, requireNonNull(filter, FILTER)).stream()
                 .map(listed -> new AccessToken(this, listed));
     }
 
@@ -2582,7 +2582,7 @@ public final class Project {
      */
     public Optional<AccessToken> accessToken(final long tokenId) throws IOException {
         return sdk.gitLab()
-                .accesstokens()
+                .accessTokens()
                 .project()
                 .get(id, String.valueOf(tokenId))
                 .map(loaded -> new AccessToken(this, loaded));
@@ -2618,7 +2618,7 @@ public final class Project {
                                 requireNonNull(level, "level").value()))
                         .expiresAt(expiresAt);
         return new CreatedAccessToken(
-                this, sdk.gitLab().accesstokens().project().create(id, payload.build()));
+                this, sdk.gitLab().accessTokens().project().create(id, payload.build()));
     }
 
     /**
@@ -2629,7 +2629,7 @@ public final class Project {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<RemoteMirror> remoteMirrors() throws IOException {
-        return sdk.gitLab().remotemirrors().list(id).stream().map(listed -> new RemoteMirror(this, listed));
+        return sdk.gitLab().remoteMirrors().list(id).stream().map(listed -> new RemoteMirror(this, listed));
     }
 
     /**
@@ -2641,7 +2641,7 @@ public final class Project {
      */
     public Optional<RemoteMirror> remoteMirror(final long mirrorId) throws IOException {
         return sdk.gitLab()
-                .remotemirrors()
+                .remoteMirrors()
                 .get(id, String.valueOf(mirrorId))
                 .map(loaded -> new RemoteMirror(this, loaded));
     }
@@ -2674,7 +2674,7 @@ public final class Project {
      */
     public RemoteMirror createRemoteMirror(final GitLabProjectRemoteMirrorsCreatePayload payload) throws IOException {
         final GitLabProjectRemoteMirrorsCreatePayload checked = requireNonNull(payload, PAYLOAD);
-        return new RemoteMirror(this, sdk.gitLab().remotemirrors().create(id, checked));
+        return new RemoteMirror(this, sdk.gitLab().remoteMirrors().create(id, checked));
     }
 
     /**
@@ -2688,7 +2688,7 @@ public final class Project {
      */
     public Optional<PullMirror> pullMirror() throws IOException {
         try {
-            return Optional.of(new PullMirror(this, sdk.gitLab().pullmirroring().get(id)));
+            return Optional.of(new PullMirror(this, sdk.gitLab().pullMirroring().get(id)));
         } catch (final GitLabNotFoundException e) {
             return Optional.empty();
         } catch (final GitLabApiException e) {
@@ -2715,7 +2715,7 @@ public final class Project {
         final GitLabProjectPullMirroringUpdatePayload payload = GitLabProjectPullMirroringUpdatePayloadBuilder.builder()
                 .url(requireNotBlank(url, "url"))
                 .build();
-        return new PullMirror(this, sdk.gitLab().pullmirroring().update(id, payload));
+        return new PullMirror(this, sdk.gitLab().pullMirroring().update(id, payload));
     }
 
     /**
@@ -2819,7 +2819,7 @@ public final class Project {
     public Optional<ApprovalConfiguration> approvalConfiguration() throws IOException {
         try {
             return Optional.of(new ApprovalConfiguration(
-                    this, sdk.gitLab().mergerequestapprovals().getApprovals(id)));
+                    this, sdk.gitLab().mergeRequestApprovals().getApprovals(id)));
         } catch (final GitLabNotFoundException e) {
             return Optional.empty();
         }
@@ -2868,7 +2868,7 @@ public final class Project {
         final MultipartFormData form = MultipartFormData.builder()
                 .file("file", String.valueOf(name), "application/octet-stream", Files.readAllBytes(file))
                 .build();
-        return requireNonNull(sdk.gitLab().markdownuploads().create(id, form).markdown(), "markdown");
+        return requireNonNull(sdk.gitLab().markdownUploads().create(id, form).markdown(), "markdown");
     }
 
     private Pipeline trigger(final String token, final String ref, final @Nullable Map<String, String> variables)
@@ -2900,7 +2900,7 @@ public final class Project {
                 .linkUrl(requireNotBlank(linkUrl, "linkUrl"))
                 .imageUrl(requireNotBlank(imageUrl, "imageUrl"))
                 .name(name);
-        return new Badge(this, sdk.gitLab().projectbadges().create(id, payload.build()));
+        return new Badge(this, sdk.gitLab().projectBadges().create(id, payload.build()));
     }
 
     private DeployKey createDeployKey(
@@ -2909,7 +2909,7 @@ public final class Project {
         final GitLabProjectDeployKeysCreatePayload payload = builder.title(requireNotBlank(title, "title"))
                 .key(requireNotBlank(key, KEY))
                 .build();
-        return new DeployKey(this, sdk.gitLab().deploykeys().project().create(id, payload));
+        return new DeployKey(this, sdk.gitLab().deployKeys().project().create(id, payload));
     }
 
     private Project loadById(final @Nullable Long newId) throws IOException {
@@ -2928,7 +2928,7 @@ public final class Project {
     }
 
     private PipelineTrigger createTrigger(final GitLabProjectPipelineTriggersCreatePayload payload) throws IOException {
-        return new PipelineTrigger(this, sdk.gitLab().pipelinetriggers().create(id, payload));
+        return new PipelineTrigger(this, sdk.gitLab().pipelineTriggers().create(id, payload));
     }
 
     private Optional<PipelineSchedule> loadSchedule(final GitLabCiPipelineSchedule listed) {

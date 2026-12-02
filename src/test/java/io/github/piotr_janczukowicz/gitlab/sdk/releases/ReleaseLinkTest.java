@@ -96,7 +96,7 @@ class ReleaseLinkTest {
     @Test
     void refresh_shouldReturnReloadedLink_whenGitLabHasIt() throws IOException {
         final GitLabReleaseLink reloaded = link(5, "bin", "image");
-        when(gitLab.releaselinks().get(ID, TAG, 5L)).thenReturn(Optional.of(reloaded));
+        when(gitLab.releaseLinks().get(ID, TAG, 5L)).thenReturn(Optional.of(reloaded));
 
         final ReleaseLink result = sut.refresh();
 
@@ -108,7 +108,7 @@ class ReleaseLinkTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.releaselinks().get(ID, TAG, 5L)).thenReturn(Optional.empty());
+        when(gitLab.releaseLinks().get(ID, TAG, 5L)).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(sut::refresh);
 
@@ -117,10 +117,10 @@ class ReleaseLinkTest {
 
     @Test
     void delete_shouldCallCore_whenCalled() throws IOException {
-        when(gitLab.releaselinks().delete(ID, TAG, 5L)).thenReturn(Optional.of(response));
+        when(gitLab.releaseLinks().delete(ID, TAG, 5L)).thenReturn(Optional.of(response));
 
         sut.delete();
 
-        verify(gitLab.releaselinks()).delete(ID, TAG, 5L);
+        verify(gitLab.releaseLinks()).delete(ID, TAG, 5L);
     }
 }

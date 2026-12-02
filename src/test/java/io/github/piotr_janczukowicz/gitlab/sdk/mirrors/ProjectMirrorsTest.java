@@ -47,7 +47,7 @@ class ProjectMirrorsTest {
     @Test
     void remoteMirrors_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.remotemirrors().list(ID).stream())
+        when(gitLab.remoteMirrors().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return remote(id);
@@ -60,19 +60,19 @@ class ProjectMirrorsTest {
                 .singleElement()
                 .satisfies(m -> assertThat(m.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.remotemirrors(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.remoteMirrors(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
     void remoteMirror_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.remotemirrors().get(ID, "5")).thenReturn(Optional.empty());
+        when(gitLab.remoteMirrors().get(ID, "5")).thenReturn(Optional.empty());
 
         assertThat(project.remoteMirror(5L)).isEmpty();
     }
 
     @Test
     void remoteMirror_shouldReturnMirror_whenPresent() throws IOException {
-        when(gitLab.remotemirrors().get(ID, "5")).thenReturn(Optional.of(fullRemote(5L)));
+        when(gitLab.remoteMirrors().get(ID, "5")).thenReturn(Optional.of(fullRemote(5L)));
 
         assertThat(project.remoteMirror(5L))
                 .get()
@@ -81,14 +81,14 @@ class ProjectMirrorsTest {
 
     @Test
     void createRemoteMirror_shouldSendOnlyTheUrl_whenCalled() throws IOException {
-        when(gitLab.remotemirrors().create(eq(ID), any(GitLabProjectRemoteMirrorsCreatePayload.class)))
+        when(gitLab.remoteMirrors().create(eq(ID), any(GitLabProjectRemoteMirrorsCreatePayload.class)))
                 .thenReturn(remote(5L));
 
         final RemoteMirror result = project.createRemoteMirror(URL);
 
         final ArgumentCaptor<GitLabProjectRemoteMirrorsCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectRemoteMirrorsCreatePayload.class);
-        verify(gitLab.remotemirrors()).create(eq(ID), payload.capture());
+        verify(gitLab.remoteMirrors()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().url()).isEqualTo(URL);
             softly.assertThat(payload.getValue().enabled()).isNull();
@@ -105,7 +105,7 @@ class ProjectMirrorsTest {
                 .url(URL)
                 .enabled(true)
                 .build();
-        when(gitLab.remotemirrors().create(ID, payload)).thenReturn(fullRemote(5L));
+        when(gitLab.remoteMirrors().create(ID, payload)).thenReturn(fullRemote(5L));
 
         final RemoteMirror result = project.createRemoteMirror(payload);
 
@@ -129,7 +129,7 @@ class ProjectMirrorsTest {
 
     @Test
     void pullMirror_shouldReturnMirror_whenPresent() throws IOException {
-        when(gitLab.pullmirroring().get(ID)).thenReturn(fullPull(9L));
+        when(gitLab.pullMirroring().get(ID)).thenReturn(fullPull(9L));
 
         final Optional<PullMirror> result = project.pullMirror();
 
@@ -142,7 +142,7 @@ class ProjectMirrorsTest {
 
     @Test
     void pullMirror_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.pullmirroring().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.pullMirroring().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
 
         assertThat(project.pullMirror()).isEmpty();
     }
@@ -151,7 +151,7 @@ class ProjectMirrorsTest {
     void pullMirror_shouldReturnEmpty_whenGitLabAnswers400BecauseTheProjectIsNotMirrored() throws IOException {
         final GitLabApiException notMirrored = mock(GitLabApiException.class);
         when(notMirrored.statusCode()).thenReturn(400);
-        when(gitLab.pullmirroring().get(ID)).thenThrow(notMirrored);
+        when(gitLab.pullMirroring().get(ID)).thenThrow(notMirrored);
 
         assertThat(project.pullMirror()).isEmpty();
     }
@@ -159,7 +159,7 @@ class ProjectMirrorsTest {
     @Test
     void pullMirror_shouldPassOtherErrorsThrough_whenGitLabRefusesOrFails() throws IOException {
         final GitLabForbiddenException refused = mock(GitLabForbiddenException.class);
-        when(gitLab.pullmirroring().get(ID)).thenThrow(refused);
+        when(gitLab.pullMirroring().get(ID)).thenThrow(refused);
 
         final Throwable thrown = catchThrowable(project::pullMirror);
 
@@ -170,7 +170,7 @@ class ProjectMirrorsTest {
     void pullMirror_shouldPassAServerErrorThrough_whenStatusIs500() throws IOException {
         final GitLabApiException failed = mock(GitLabApiException.class);
         when(failed.statusCode()).thenReturn(500);
-        when(gitLab.pullmirroring().get(ID)).thenThrow(failed);
+        when(gitLab.pullMirroring().get(ID)).thenThrow(failed);
 
         final Throwable thrown = catchThrowable(project::pullMirror);
 
@@ -180,7 +180,7 @@ class ProjectMirrorsTest {
     @Test
     void pullMirror_shouldPassTheTierErrorThrough_whenTierIsTooLow() throws IOException {
         final GitLabTierException tier = new GitLabTierException("op", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.pullmirroring().get(ID)).thenThrow(tier);
+        when(gitLab.pullMirroring().get(ID)).thenThrow(tier);
 
         final Throwable thrown = catchThrowable(project::pullMirror);
 
@@ -189,14 +189,14 @@ class ProjectMirrorsTest {
 
     @Test
     void updatePullMirror_shouldSendOnlyTheUrl_whenCalled() throws IOException {
-        when(gitLab.pullmirroring().update(eq(ID), any(GitLabProjectPullMirroringUpdatePayload.class)))
+        when(gitLab.pullMirroring().update(eq(ID), any(GitLabProjectPullMirroringUpdatePayload.class)))
                 .thenReturn(fullPull(9L));
 
         final PullMirror result = project.updatePullMirror(URL);
 
         final ArgumentCaptor<GitLabProjectPullMirroringUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPullMirroringUpdatePayload.class);
-        verify(gitLab.pullmirroring()).update(eq(ID), payload.capture());
+        verify(gitLab.pullMirroring()).update(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().url()).isEqualTo(URL);
             softly.assertThat(payload.getValue().enabled()).isNull();
@@ -204,7 +204,7 @@ class ProjectMirrorsTest {
             softly.assertThat(payload.getValue().authPassword()).isNull();
             softly.assertThat(result.id()).isEqualTo(9L);
         });
-        verify(gitLab.pullmirroring(), never()).create(any(String.class), any());
+        verify(gitLab.pullMirroring(), never()).create(any(String.class), any());
     }
 
     @Test

@@ -44,7 +44,7 @@ class GroupAccessTokenTest {
     private GitLabGroupAccessTokensRotatePayload sentRotate() throws IOException {
         final ArgumentCaptor<GitLabGroupAccessTokensRotatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupAccessTokensRotatePayload.class);
-        verify(gitLab.accesstokens().group()).rotate(eq(ID), eq("7"), payload.capture());
+        verify(gitLab.accessTokens().group()).rotate(eq(ID), eq("7"), payload.capture());
         return payload.getValue();
     }
 
@@ -99,7 +99,7 @@ class GroupAccessTokenTest {
 
     @Test
     void rotate_shouldSendNoExpiry_whenNoDateIsGiven() throws IOException {
-        when(gitLab.accesstokens().group().rotate(eq(ID), eq("7"), any(GitLabGroupAccessTokensRotatePayload.class)))
+        when(gitLab.accessTokens().group().rotate(eq(ID), eq("7"), any(GitLabGroupAccessTokensRotatePayload.class)))
                 .thenReturn(created(8L, "ci"));
 
         final GroupCreatedAccessToken result = sut(token(7L, "ci")).rotate();
@@ -114,7 +114,7 @@ class GroupAccessTokenTest {
 
     @Test
     void rotate_shouldSendExpiry_whenDateIsGiven() throws IOException {
-        when(gitLab.accesstokens().group().rotate(eq(ID), eq("7"), any(GitLabGroupAccessTokensRotatePayload.class)))
+        when(gitLab.accessTokens().group().rotate(eq(ID), eq("7"), any(GitLabGroupAccessTokensRotatePayload.class)))
                 .thenReturn(created(8L, "ci"));
 
         sut(token(7L, "ci")).rotate(LocalDate.of(2027, 1, 31));
@@ -135,12 +135,12 @@ class GroupAccessTokenTest {
     void revoke_shouldDeleteByStringId_whenCalled() throws IOException {
         sut(token(7L, "ci")).revoke();
 
-        verify(gitLab.accesstokens().group()).delete(ID, "7");
+        verify(gitLab.accessTokens().group()).delete(ID, "7");
     }
 
     @Test
     void refresh_shouldReturnLoadedToken_whenPresent() throws IOException {
-        when(gitLab.accesstokens().group().get(ID, "7")).thenReturn(Optional.of(fullToken(7L, "fresh")));
+        when(gitLab.accessTokens().group().get(ID, "7")).thenReturn(Optional.of(fullToken(7L, "fresh")));
 
         final GroupAccessToken refreshed = sut(token(7L, "old")).refresh();
 
@@ -149,7 +149,7 @@ class GroupAccessTokenTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.accesstokens().group().get(ID, "7")).thenReturn(Optional.empty());
+        when(gitLab.accessTokens().group().get(ID, "7")).thenReturn(Optional.empty());
         final GroupAccessToken sut = sut(token(7L, "ci"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

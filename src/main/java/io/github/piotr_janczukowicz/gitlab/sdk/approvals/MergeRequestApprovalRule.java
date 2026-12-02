@@ -94,7 +94,7 @@ public final class MergeRequestApprovalRule {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().mergerequestapprovals()
+        gitLab().mergeRequestApprovals()
                 .deleteMergeRequestsApprovalRule(mergeRequest.project().id(), mergeRequest.iid(), id());
     }
 
@@ -123,7 +123,7 @@ public final class MergeRequestApprovalRule {
             final GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayload payload) throws IOException {
         return new MergeRequestApprovalRule(
                 mergeRequest,
-                gitLab().mergerequestapprovals()
+                gitLab().mergeRequestApprovals()
                         .updateMergeRequestsApprovalRule(
                                 mergeRequest.project().id(), mergeRequest.iid(), id(), payload));
     }

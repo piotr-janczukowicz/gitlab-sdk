@@ -49,24 +49,24 @@ class WebhookUpdateTest {
     private GitLabProjectWebhooksUpdatePayload projectPayload() throws IOException {
         final ArgumentCaptor<GitLabProjectWebhooksUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectWebhooksUpdatePayload.class);
-        verify(gitLab.projectwebhooks()).update(eq(PROJECT_ID), eq(7L), payload.capture());
+        verify(gitLab.projectWebhooks()).update(eq(PROJECT_ID), eq(7L), payload.capture());
         return payload.getValue();
     }
 
     private GitLabGroupWebhooksUpdatePayload groupPayload() throws IOException {
         final ArgumentCaptor<GitLabGroupWebhooksUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupWebhooksUpdatePayload.class);
-        verify(gitLab.groupwebhooks()).update(eq(GROUP_ID), eq(7L), payload.capture());
+        verify(gitLab.groupWebhooks()).update(eq(GROUP_ID), eq(7L), payload.capture());
         return payload.getValue();
     }
 
     private void stubProjectUpdate() throws IOException {
-        when(gitLab.projectwebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
+        when(gitLab.projectWebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
                 .thenReturn(hook(7L, URL));
     }
 
     private void stubGroupUpdate() throws IOException {
-        when(gitLab.groupwebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupWebhooksUpdatePayload.class)))
+        when(gitLab.groupWebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupWebhooksUpdatePayload.class)))
                 .thenReturn(groupHook(7L, URL));
     }
 
@@ -82,7 +82,7 @@ class WebhookUpdateTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenUrlAndNameAreSet() throws IOException {
-        when(gitLab.projectwebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
+        when(gitLab.projectWebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
                 .thenReturn(hookNamed(7L, "https://new.example", "ci"));
 
         final Webhook result =
@@ -98,12 +98,12 @@ class WebhookUpdateTest {
             softly.assertThat(sent(payload)).isEmpty();
             softly.assertThat(result.url()).isEqualTo("https://new.example");
         });
-        verify(gitLab.projectwebhooks(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.projectWebhooks(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void send_shouldSendDescriptionTokenAndSslFlag_whenSet() throws IOException {
-        when(gitLab.projectwebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
+        when(gitLab.projectWebhooks().update(eq(PROJECT_ID), eq(7L), any(GitLabProjectWebhooksUpdatePayload.class)))
                 .thenReturn(hook(7L, URL));
 
         projectHook
@@ -338,7 +338,7 @@ class WebhookUpdateTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenGroupWebhookFieldsAreSet() throws IOException {
-        when(gitLab.groupwebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupWebhooksUpdatePayload.class)))
+        when(gitLab.groupWebhooks().update(eq(GROUP_ID), eq(7L), any(GitLabGroupWebhooksUpdatePayload.class)))
                 .thenReturn(groupHookNamed(7L, "https://new.example", "ci"));
 
         final GroupWebhook result = groupHook
@@ -360,7 +360,7 @@ class WebhookUpdateTest {
             softly.assertThat(sent(payload)).isEmpty();
             softly.assertThat(result.name()).contains("ci");
         });
-        verify(gitLab.groupwebhooks(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.groupWebhooks(), never()).get(any(String.class), any(Long.class));
     }
 
     @ParameterizedTest

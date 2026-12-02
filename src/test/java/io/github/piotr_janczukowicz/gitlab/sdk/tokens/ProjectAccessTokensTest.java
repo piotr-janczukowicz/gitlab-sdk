@@ -42,18 +42,18 @@ class ProjectAccessTokensTest {
     private GitLabProjectAccessTokensCreatePayload sentCreate() throws IOException {
         final ArgumentCaptor<GitLabProjectAccessTokensCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectAccessTokensCreatePayload.class);
-        verify(gitLab.accesstokens().project()).create(eq(ID), payload.capture());
+        verify(gitLab.accessTokens().project()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubCreate() throws IOException {
-        when(gitLab.accesstokens().project().create(eq(ID), any(GitLabProjectAccessTokensCreatePayload.class)))
+        when(gitLab.accessTokens().project().create(eq(ID), any(GitLabProjectAccessTokensCreatePayload.class)))
                 .thenReturn(created(8L, "ci"));
     }
 
     @Test
     void accessTokens_shouldWrapEveryToken_whenGitLabListsTwo() throws IOException {
-        when(gitLab.accesstokens().project().list(ID)).thenReturn(List.of(token(1L, "a"), token(2L, "b")));
+        when(gitLab.accessTokens().project().list(ID)).thenReturn(List.of(token(1L, "a"), token(2L, "b")));
 
         final List<AccessToken> tokens = project.accessTokens().toList();
 
@@ -66,7 +66,7 @@ class ProjectAccessTokensTest {
         final GitLabProjectAccessTokensListFilter filter = GitLabProjectAccessTokensListFilterBuilder.builder()
                 .search("ci")
                 .build();
-        when(gitLab.accesstokens().project().list(ID, filter)).thenReturn(List.of(token(3L, "ci")));
+        when(gitLab.accessTokens().project().list(ID, filter)).thenReturn(List.of(token(3L, "ci")));
 
         final List<AccessToken> tokens = project.accessTokens(filter).toList();
 
@@ -82,14 +82,14 @@ class ProjectAccessTokensTest {
 
     @Test
     void accessToken_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.accesstokens().project().get(ID, "5")).thenReturn(Optional.empty());
+        when(gitLab.accessTokens().project().get(ID, "5")).thenReturn(Optional.empty());
 
         assertThat(project.accessToken(5L)).isEmpty();
     }
 
     @Test
     void accessToken_shouldReturnToken_whenPresent() throws IOException {
-        when(gitLab.accesstokens().project().get(ID, "5")).thenReturn(Optional.of(token(5L, "ci")));
+        when(gitLab.accessTokens().project().get(ID, "5")).thenReturn(Optional.of(token(5L, "ci")));
 
         assertThat(project.accessToken(5L))
                 .get()

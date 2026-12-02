@@ -47,12 +47,12 @@ class PersonalSnippetUpdateTest {
         final Throwable thrown = catchThrowable(() -> snippet.update().send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verify(gitLab.codesnippets(), never()).update(anyLong(), any());
+        verify(gitLab.codeSnippets(), never()).update(anyLong(), any());
     }
 
     @Test
     void update_shouldSendOnlySetFields_whenTitleDescriptionAndVisibilitySet() throws IOException {
-        when(gitLab.codesnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
+        when(gitLab.codeSnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
 
         final PersonalSnippet result = snippet.update()
                 .title("renamed")
@@ -70,12 +70,12 @@ class PersonalSnippetUpdateTest {
             softly.assertThat(payload.fileName()).isNull();
             softly.assertThat(result.id()).isEqualTo(42L);
         });
-        verify(gitLab.codesnippets(), times(1)).update(eq(42L), any());
+        verify(gitLab.codeSnippets(), times(1)).update(eq(42L), any());
     }
 
     @Test
     void update_shouldSendFileActionsInCallOrder_whenSeveralAreChained() throws IOException {
-        when(gitLab.codesnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
+        when(gitLab.codeSnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
 
         snippet.update()
                 .createFile("dir/new.rb", CONTENT)
@@ -106,7 +106,7 @@ class PersonalSnippetUpdateTest {
 
     @Test
     void moveFile_shouldSendPreviousPath_whenCalled() throws IOException {
-        when(gitLab.codesnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
+        when(gitLab.codeSnippets().update(eq(42L), sent.capture())).thenReturn(personalSnippet(42L));
 
         snippet.update().moveFile("dir/a.rb", "dir/b.rb").send();
 
@@ -130,7 +130,7 @@ class PersonalSnippetUpdateTest {
                     .isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(catchThrowable(sut::send)).isInstanceOf(IllegalStateException.class);
         });
-        verify(gitLab.codesnippets(), never()).update(anyLong(), any());
+        verify(gitLab.codeSnippets(), never()).update(anyLong(), any());
     }
 
     @Test
@@ -149,7 +149,7 @@ class PersonalSnippetUpdateTest {
             softly.assertThat(catchThrowable(() -> sut.visibility(null))).isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(sut::send)).isInstanceOf(IllegalStateException.class);
         });
-        verify(gitLab.codesnippets(), never()).update(anyLong(), any());
+        verify(gitLab.codeSnippets(), never()).update(anyLong(), any());
     }
 
     @Test

@@ -42,14 +42,14 @@ class ProjectBadgesTest {
     private GitLabProjectBadgesCreatePayload sentCreate() throws IOException {
         final ArgumentCaptor<GitLabProjectBadgesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectBadgesCreatePayload.class);
-        verify(gitLab.projectbadges()).create(eq(ID), payload.capture());
+        verify(gitLab.projectBadges()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     @Test
     void badges_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectbadges().list(ID).stream())
+        when(gitLab.projectBadges().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return badge(id);
@@ -62,27 +62,27 @@ class ProjectBadgesTest {
                 .singleElement()
                 .satisfies(b -> assertThat(b.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.projectbadges(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.projectBadges(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void badge_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projectbadges().get(ID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.projectBadges().get(ID, 5L)).thenReturn(Optional.empty());
 
         assertThat(project.badge(5L)).isEmpty();
-        verify(gitLab.projectbadges()).get(ID, 5L);
+        verify(gitLab.projectBadges()).get(ID, 5L);
     }
 
     @Test
     void badge_shouldReturnBadge_whenPresent() throws IOException {
-        when(gitLab.projectbadges().get(ID, 5L)).thenReturn(Optional.of(namedBadge(5L, "ci")));
+        when(gitLab.projectBadges().get(ID, 5L)).thenReturn(Optional.of(namedBadge(5L, "ci")));
 
         assertThat(project.badge(5L)).get().satisfies(b -> assertThat(b.name()).contains("ci"));
     }
 
     @Test
     void createBadge_shouldSendLinkAndImageOnly_whenNoNameIsGiven() throws IOException {
-        when(gitLab.projectbadges().create(eq(ID), any(GitLabProjectBadgesCreatePayload.class)))
+        when(gitLab.projectBadges().create(eq(ID), any(GitLabProjectBadgesCreatePayload.class)))
                 .thenReturn(badge(5L));
 
         final Badge result = project.createBadge(LINK, IMAGE);
@@ -98,7 +98,7 @@ class ProjectBadgesTest {
 
     @Test
     void createBadge_shouldSendName_whenNameIsGiven() throws IOException {
-        when(gitLab.projectbadges().create(eq(ID), any(GitLabProjectBadgesCreatePayload.class)))
+        when(gitLab.projectBadges().create(eq(ID), any(GitLabProjectBadgesCreatePayload.class)))
                 .thenReturn(namedBadge(5L, "ci"));
 
         project.createBadge(LINK, IMAGE, "ci");
@@ -137,7 +137,7 @@ class ProjectBadgesTest {
         final GitLabBasicBadgeDetails rendered = GitLabBasicBadgeDetailsBuilder.builder()
                 .renderedLinkUrl("https://example.test/rendered")
                 .build();
-        when(gitLab.projectbadges().getRender(ID, GitLabProjectBadgesGetRenderFilter.of(LINK, IMAGE)))
+        when(gitLab.projectBadges().getRender(ID, GitLabProjectBadgesGetRenderFilter.of(LINK, IMAGE)))
                 .thenReturn(rendered);
 
         assertThat(project.previewBadge(LINK, IMAGE)).isSameAs(rendered);

@@ -34,14 +34,14 @@ class ProjectForksTest {
 
     @Test
     void fork_shouldSendNamespacePathAndReloadViaGet_whenCalled() throws IOException {
-        when(gitLab.projectforks().create(eq(ID), any())).thenReturn(listedProject(77L));
+        when(gitLab.projectForks().create(eq(ID), any())).thenReturn(listedProject(77L));
         when(gitLab.projects().project().get("77")).thenReturn(Optional.of(loadedProject(77L, "demo")));
 
         final Project fork = sut.fork("me/sandbox");
 
         final ArgumentCaptor<GitLabProjectForksCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectForksCreatePayload.class);
-        verify(gitLab.projectforks()).create(eq(ID), payload.capture());
+        verify(gitLab.projectForks()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().namespacePath()).isEqualTo("me/sandbox");
             softly.assertThat(fork.id()).isEqualTo("77");
@@ -51,7 +51,7 @@ class ProjectForksTest {
 
     @Test
     void fork_shouldThrowIllegalStateException_whenGoneAfterFork() throws IOException {
-        when(gitLab.projectforks().create(eq(ID), any())).thenReturn(listedProject(77L));
+        when(gitLab.projectForks().create(eq(ID), any())).thenReturn(listedProject(77L));
         when(gitLab.projects().project().get("77")).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(() -> sut.fork("me/sandbox"));
@@ -75,7 +75,7 @@ class ProjectForksTest {
 
     @Test
     void forks_shouldSkipForkGone_whenListedButNotLoadable() throws IOException {
-        when(gitLab.projectforks().list(ID).stream()).thenReturn(Stream.of(listedProject(1L), listedProject(2L)));
+        when(gitLab.projectForks().list(ID).stream()).thenReturn(Stream.of(listedProject(1L), listedProject(2L)));
         when(gitLab.projects().project().get("1")).thenReturn(Optional.empty());
         when(gitLab.projects().project().get("2")).thenReturn(Optional.of(loadedProject(2L, "two")));
 
@@ -87,7 +87,7 @@ class ProjectForksTest {
     @Test
     void forks_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectforks().list(ID).stream())
+        when(gitLab.projectForks().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L).map(id -> {
                     consumed.incrementAndGet();
                     return listedProject(id);
@@ -106,6 +106,6 @@ class ProjectForksTest {
     void removeForkRelationship_shouldCallDelete_whenCalled() throws IOException {
         sut.removeForkRelationship();
 
-        verify(gitLab.projectforks()).delete(ID);
+        verify(gitLab.projectForks()).delete(ID);
     }
 }

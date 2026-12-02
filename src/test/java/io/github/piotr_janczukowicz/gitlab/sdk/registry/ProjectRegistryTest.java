@@ -28,7 +28,7 @@ class ProjectRegistryTest {
 
     @Test
     void registryRepositories_shouldWrapEachItem_whenListed() throws IOException {
-        when(gitLab.containerregistry().list(ID).stream()).thenReturn(Stream.of(repository(1), repository(2)));
+        when(gitLab.containerRegistry().list(ID).stream()).thenReturn(Stream.of(repository(1), repository(2)));
 
         final List<RegistryRepository> result = project.registryRepositories().toList();
 
@@ -37,7 +37,7 @@ class ProjectRegistryTest {
 
     @Test
     void registryRepositories_shouldUseOwningProject_whenListedByProject() throws IOException {
-        when(gitLab.containerregistry().list(ID).stream()).thenReturn(Stream.of(repository(1)));
+        when(gitLab.containerRegistry().list(ID).stream()).thenReturn(Stream.of(repository(1)));
 
         final RegistryRepository result =
                 project.registryRepositories().findFirst().orElseThrow();
@@ -48,7 +48,7 @@ class ProjectRegistryTest {
     @Test
     void registryRepositories_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.containerregistry().list(ID).stream())
+        when(gitLab.containerRegistry().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return repository(id);
@@ -67,7 +67,7 @@ class ProjectRegistryTest {
                 GitLabProjectContainerRegistryListFilterBuilder.builder()
                         .tags(true)
                         .build();
-        when(gitLab.containerregistry().list(ID, expected).stream()).thenReturn(Stream.of(repository(1)));
+        when(gitLab.containerRegistry().list(ID, expected).stream()).thenReturn(Stream.of(repository(1)));
 
         final List<RegistryRepository> result =
                 project.registryRepositories(true).toList();
@@ -81,7 +81,7 @@ class ProjectRegistryTest {
                 GitLabProjectContainerRegistryListFilterBuilder.builder()
                         .tags(false)
                         .build();
-        when(gitLab.containerregistry().list(ID, expected).stream()).thenReturn(Stream.of(repository(1)));
+        when(gitLab.containerRegistry().list(ID, expected).stream()).thenReturn(Stream.of(repository(1)));
 
         final List<RegistryRepository> result =
                 project.registryRepositories(false).toList();

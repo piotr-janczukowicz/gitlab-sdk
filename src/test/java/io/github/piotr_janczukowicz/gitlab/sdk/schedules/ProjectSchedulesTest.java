@@ -37,9 +37,9 @@ class ProjectSchedulesTest {
 
     @Test
     void pipelineSchedules_shouldLoadEachItem_whenListReturnsSmallerRecord() throws IOException {
-        when(gitLab.pipelineschedules().list(ID).stream()).thenReturn(Stream.of(listed(1), listed(2)));
-        when(gitLab.pipelineschedules().get(ID, 1L)).thenReturn(Optional.of(schedule(1)));
-        when(gitLab.pipelineschedules().get(ID, 2L)).thenReturn(Optional.of(schedule(2)));
+        when(gitLab.pipelineSchedules().list(ID).stream()).thenReturn(Stream.of(listed(1), listed(2)));
+        when(gitLab.pipelineSchedules().get(ID, 1L)).thenReturn(Optional.of(schedule(1)));
+        when(gitLab.pipelineSchedules().get(ID, 2L)).thenReturn(Optional.of(schedule(2)));
 
         final List<PipelineSchedule> result = project.pipelineSchedules().toList();
 
@@ -48,10 +48,10 @@ class ProjectSchedulesTest {
 
     @Test
     void pipelineSchedules_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
-        when(gitLab.pipelineschedules().list(ID).stream()).thenReturn(Stream.of(listed(1), listed(2), listed(3)));
-        when(gitLab.pipelineschedules().get(ID, 1L)).thenReturn(Optional.of(schedule(1)));
-        when(gitLab.pipelineschedules().get(ID, 2L)).thenReturn(Optional.empty());
-        when(gitLab.pipelineschedules().get(ID, 3L)).thenReturn(Optional.of(schedule(3)));
+        when(gitLab.pipelineSchedules().list(ID).stream()).thenReturn(Stream.of(listed(1), listed(2), listed(3)));
+        when(gitLab.pipelineSchedules().get(ID, 1L)).thenReturn(Optional.of(schedule(1)));
+        when(gitLab.pipelineSchedules().get(ID, 2L)).thenReturn(Optional.empty());
+        when(gitLab.pipelineSchedules().get(ID, 3L)).thenReturn(Optional.of(schedule(3)));
 
         final List<PipelineSchedule> result = project.pipelineSchedules().toList();
 
@@ -61,12 +61,12 @@ class ProjectSchedulesTest {
     @Test
     void pipelineSchedules_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.pipelineschedules().list(ID).stream())
+        when(gitLab.pipelineSchedules().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return listed(id);
                 }));
-        when(gitLab.pipelineschedules().get(eq(ID), any(Long.class))).thenReturn(Optional.of(schedule(1)));
+        when(gitLab.pipelineSchedules().get(eq(ID), any(Long.class))).thenReturn(Optional.of(schedule(1)));
 
         final Stream<PipelineSchedule> stream = project.pipelineSchedules();
 
@@ -77,14 +77,14 @@ class ProjectSchedulesTest {
 
     @Test
     void pipelineSchedule_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.pipelineschedules().get(ID, 9L)).thenReturn(Optional.empty());
+        when(gitLab.pipelineSchedules().get(ID, 9L)).thenReturn(Optional.empty());
 
         assertThat(project.pipelineSchedule(9L)).isEmpty();
     }
 
     @Test
     void pipelineSchedule_shouldReturnSchedule_whenPresent() throws IOException {
-        when(gitLab.pipelineschedules().get(ID, 9L)).thenReturn(Optional.of(schedule(9)));
+        when(gitLab.pipelineSchedules().get(ID, 9L)).thenReturn(Optional.of(schedule(9)));
 
         assertThat(project.pipelineSchedule(9L)).get().satisfies(s -> {
             assertThat(s.id()).isEqualTo(9L);
@@ -94,14 +94,14 @@ class ProjectSchedulesTest {
 
     @Test
     void createPipelineSchedule_shouldSendDescriptionRefAndCron_whenGiven() throws IOException {
-        when(gitLab.pipelineschedules().create(eq(ID), any(GitLabProjectPipelineSchedulesCreatePayload.class)))
+        when(gitLab.pipelineSchedules().create(eq(ID), any(GitLabProjectPipelineSchedulesCreatePayload.class)))
                 .thenReturn(schedule(10));
 
         final PipelineSchedule result = project.createPipelineSchedule("nightly", "main", "0 1 * * *");
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesCreatePayload.class);
-        verify(gitLab.pipelineschedules()).create(eq(ID), payload.capture());
+        verify(gitLab.pipelineSchedules()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().description()).isEqualTo("nightly");
             softly.assertThat(payload.getValue().ref()).isEqualTo("main");
@@ -137,7 +137,7 @@ class ProjectSchedulesTest {
                         .cron("* * * * *")
                         .cronTimezone("UTC")
                         .build();
-        when(gitLab.pipelineschedules().create(ID, payload)).thenReturn(schedule(11));
+        when(gitLab.pipelineSchedules().create(ID, payload)).thenReturn(schedule(11));
 
         final PipelineSchedule result = project.createPipelineSchedule(payload);
 

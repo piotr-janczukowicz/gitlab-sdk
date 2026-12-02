@@ -134,7 +134,7 @@ class ProjectMembersTest {
 
     @Test
     void requestAccess_shouldReturnAccessRequest_whenCalled() throws IOException {
-        when(gitLab.accessrequests().project().create(ID)).thenReturn(requester(5L, "me"));
+        when(gitLab.accessRequests().project().create(ID)).thenReturn(requester(5L, "me"));
 
         final AccessRequest result = sut.requestAccess();
 
@@ -143,7 +143,7 @@ class ProjectMembersTest {
 
     @Test
     void accessRequests_shouldListRequesters_whenCalled() throws IOException {
-        when(gitLab.accessrequests().project().list(ID).stream()).thenReturn(Stream.of(requester(5L, "ann")));
+        when(gitLab.accessRequests().project().list(ID).stream()).thenReturn(Stream.of(requester(5L, "ann")));
 
         assertThat(sut.accessRequests().toList())
                 .singleElement()

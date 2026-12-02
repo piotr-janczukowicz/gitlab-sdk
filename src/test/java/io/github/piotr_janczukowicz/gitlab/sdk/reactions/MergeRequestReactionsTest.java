@@ -39,7 +39,7 @@ class MergeRequestReactionsTest {
     @Test
     void react_shouldSendNameThroughTheRightCoreMethod_whenNameIsGiven() throws IOException {
         final GitLabAwardEmoji created = award(AWARD_ID, "thumbsup");
-        when(gitLab.emojireactions()
+        when(gitLab.emojiReactions()
                         .createRequestsAwardEmoji(
                                 eq(ID), eq(IID), any(GitLabProjectEmojiReactionsCreateRequestsAwardEmojiPayload.class)))
                 .thenReturn(created);
@@ -48,7 +48,7 @@ class MergeRequestReactionsTest {
 
         final ArgumentCaptor<GitLabProjectEmojiReactionsCreateRequestsAwardEmojiPayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectEmojiReactionsCreateRequestsAwardEmojiPayload.class);
-        verify(gitLab.emojireactions()).createRequestsAwardEmoji(eq(ID), eq(IID), payload.capture());
+        verify(gitLab.emojiReactions()).createRequestsAwardEmoji(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("thumbsup");
             softly.assertThat(result.response()).isSameAs(created);
@@ -76,7 +76,7 @@ class MergeRequestReactionsTest {
     @Test
     void react_shouldPassCoreExceptionThrough_whenGitLabRefusesTheReaction() throws IOException {
         final IOException failure = new IOException("404 Duplicate award emoji");
-        when(gitLab.emojireactions()
+        when(gitLab.emojiReactions()
                         .createRequestsAwardEmoji(
                                 eq(ID), eq(IID), any(GitLabProjectEmojiReactionsCreateRequestsAwardEmojiPayload.class)))
                 .thenThrow(failure);
@@ -89,7 +89,7 @@ class MergeRequestReactionsTest {
     @Test
     void reactions_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.emojireactions().listRequestsAwardEmoji(ID, IID).stream())
+        when(gitLab.emojiReactions().listRequestsAwardEmoji(ID, IID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return award(id, "star");
@@ -108,13 +108,13 @@ class MergeRequestReactionsTest {
 
         reaction.delete();
 
-        verify(gitLab.emojireactions()).deleteRequestsAwardEmoji(ID, IID, AWARD_ID);
+        verify(gitLab.emojiReactions()).deleteRequestsAwardEmoji(ID, IID, AWARD_ID);
     }
 
     @Test
     void refresh_shouldReturnLoadedReaction_whenGitLabHasIt() throws IOException {
         final GitLabAwardEmoji loaded = award(AWARD_ID, "rocket");
-        when(gitLab.emojireactions().getRequestsAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.of(loaded));
+        when(gitLab.emojiReactions().getRequestsAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.of(loaded));
         final Reaction reaction = new Reaction(sut, award(AWARD_ID, "star"));
 
         final Reaction refreshed = reaction.refresh();
@@ -124,7 +124,7 @@ class MergeRequestReactionsTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.emojireactions().getRequestsAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.empty());
+        when(gitLab.emojiReactions().getRequestsAwardEmoji(ID, IID, AWARD_ID)).thenReturn(Optional.empty());
         final Reaction reaction = new Reaction(sut, award(AWARD_ID, "star"));
 
         final Throwable thrown = catchThrowable(reaction::refresh);

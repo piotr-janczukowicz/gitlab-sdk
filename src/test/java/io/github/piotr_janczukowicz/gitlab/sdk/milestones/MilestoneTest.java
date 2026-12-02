@@ -147,7 +147,7 @@ class MilestoneTest {
     @Test
     void refresh_shouldReturnReloadedMilestone_whenGitLabHasIt() throws IOException {
         final GitLabMilestone reloaded = milestone(MILESTONE_ID, "v1 renamed");
-        when(gitLab.projectmilestones().get(ID, MILESTONE_ID)).thenReturn(Optional.of(reloaded));
+        when(gitLab.projectMilestones().get(ID, MILESTONE_ID)).thenReturn(Optional.of(reloaded));
 
         final Milestone result = sut.refresh();
 
@@ -159,7 +159,7 @@ class MilestoneTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.projectmilestones().get(ID, MILESTONE_ID)).thenReturn(Optional.empty());
+        when(gitLab.projectMilestones().get(ID, MILESTONE_ID)).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(sut::refresh);
 
@@ -170,20 +170,20 @@ class MilestoneTest {
     void delete_shouldCallCore_whenCalled() throws IOException {
         sut.delete();
 
-        verify(gitLab.projectmilestones()).delete(ID, MILESTONE_ID);
+        verify(gitLab.projectMilestones()).delete(ID, MILESTONE_ID);
     }
 
     @Test
     void promote_shouldCallCore_whenCalled() throws IOException {
         sut.promote();
 
-        verify(gitLab.projectmilestones()).promote(ID, MILESTONE_ID);
+        verify(gitLab.projectMilestones()).promote(ID, MILESTONE_ID);
     }
 
     private GitLabProjectMilestonesUpdatePayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabProjectMilestonesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMilestonesUpdatePayload.class);
-        verify(gitLab.projectmilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
+        verify(gitLab.projectMilestones()).update(eq(ID), eq(MILESTONE_ID), payload.capture());
         return payload.getValue();
     }
 
@@ -191,7 +191,7 @@ class MilestoneTest {
     void close_shouldSendCloseStateEvent_whenCalled() throws IOException {
         final GitLabMilestone closed =
                 GitLabMilestoneBuilder.builder(response).state("closed").build();
-        when(gitLab.projectmilestones()
+        when(gitLab.projectMilestones()
                         .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectMilestonesUpdatePayload.class)))
                 .thenReturn(closed);
 
@@ -204,13 +204,13 @@ class MilestoneTest {
             softly.assertThat(result.response()).isSameAs(closed);
             softly.assertThat(sut.state()).isEqualTo(MilestoneState.ACTIVE);
         });
-        verify(gitLab.projectmilestones(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.projectMilestones(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void reopen_shouldSendActivateStateEvent_whenCalled() throws IOException {
         final GitLabMilestone reopened = milestone(MILESTONE_ID, "v1");
-        when(gitLab.projectmilestones()
+        when(gitLab.projectMilestones()
                         .update(eq(ID), eq(MILESTONE_ID), any(GitLabProjectMilestonesUpdatePayload.class)))
                 .thenReturn(reopened);
 
@@ -225,7 +225,7 @@ class MilestoneTest {
 
     @Test
     void issues_shouldLoadEachIssue_whenGitLabListsBasicRecords() throws IOException {
-        when(gitLab.projectmilestones().listIssues(ID, MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listIssues(ID, MILESTONE_ID).stream())
                 .thenReturn(Stream.of(issueBasic(1, null), issueBasic(2, null)));
         when(gitLab.issues().project().get(ID, 1L)).thenReturn(Optional.of(issue(1)));
         when(gitLab.issues().project().get(ID, 2L)).thenReturn(Optional.of(issue(2)));
@@ -237,7 +237,7 @@ class MilestoneTest {
 
     @Test
     void issues_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
-        when(gitLab.projectmilestones().listIssues(ID, MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listIssues(ID, MILESTONE_ID).stream())
                 .thenReturn(Stream.of(issueBasic(1, null), issueBasic(2, null), issueBasic(3, null)));
         when(gitLab.issues().project().get(ID, 1L)).thenReturn(Optional.of(issue(1)));
         when(gitLab.issues().project().get(ID, 2L)).thenReturn(Optional.empty());
@@ -251,7 +251,7 @@ class MilestoneTest {
     @Test
     void issues_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectmilestones().listIssues(ID, MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listIssues(ID, MILESTONE_ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(iid -> {
                     consumed.incrementAndGet();
                     return issueBasic(iid, null);
@@ -269,7 +269,7 @@ class MilestoneTest {
     void issues_shouldLoadThroughOwningProject_whenSummaryNamesIt() throws IOException {
         final Project numeric = GitLabSdk.of(gitLab).project("42");
         final Milestone inNumeric = new Milestone(numeric, response);
-        when(gitLab.projectmilestones().listIssues("42", MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listIssues("42", MILESTONE_ID).stream())
                 .thenReturn(Stream.of(issueBasic(1, 42L)));
         when(gitLab.issues().project().get("42", 1L)).thenReturn(Optional.of(issue(1)));
 
@@ -282,12 +282,12 @@ class MilestoneTest {
 
     @Test
     void mergeRequests_shouldLoadEachMergeRequestAndSkipGoneOnes_whenGitLabListsBasicRecords() throws IOException {
-        when(gitLab.projectmilestones().listMergeRequests(ID, MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listMergeRequests(ID, MILESTONE_ID).stream())
                 .thenReturn(
                         Stream.of(mergeRequestBasic(1, null), mergeRequestBasic(2, null), mergeRequestBasic(3, null)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.of(mergeRequest(1)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.empty());
-        when(gitLab.mergerequests().project().get(eq(ID), eq(3L), any())).thenReturn(Optional.of(mergeRequest(3)));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(1L), any())).thenReturn(Optional.of(mergeRequest(1)));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(3L), any())).thenReturn(Optional.of(mergeRequest(3)));
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
 
@@ -297,12 +297,12 @@ class MilestoneTest {
     @Test
     void mergeRequests_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectmilestones().listMergeRequests(ID, MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listMergeRequests(ID, MILESTONE_ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(iid -> {
                     consumed.incrementAndGet();
                     return mergeRequestBasic(iid, null);
                 }));
-        when(gitLab.mergerequests().project().get(eq(ID), any(Long.class), any()))
+        when(gitLab.mergeRequests().project().get(eq(ID), any(Long.class), any()))
                 .thenReturn(Optional.of(mergeRequest(1)));
 
         final Stream<MergeRequest> stream = sut.mergeRequests();
@@ -314,9 +314,9 @@ class MilestoneTest {
 
     @Test
     void mergeRequests_shouldLoadThroughOtherProject_whenSummaryNamesAnotherProject() throws IOException {
-        when(gitLab.projectmilestones().listMergeRequests(ID, MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listMergeRequests(ID, MILESTONE_ID).stream())
                 .thenReturn(Stream.of(mergeRequestBasic(5, 99L)));
-        when(gitLab.mergerequests().project().get(eq("99"), eq(5L), any())).thenReturn(Optional.of(mergeRequest(5)));
+        when(gitLab.mergeRequests().project().get(eq("99"), eq(5L), any())).thenReturn(Optional.of(mergeRequest(5)));
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
 
@@ -329,7 +329,7 @@ class MilestoneTest {
     void issues_shouldLoadThroughOwningProject_whenSummaryNamesTheProjectOfTheMilestone() throws IOException {
         final Milestone inProject42 = new Milestone(
                 project, GitLabMilestoneBuilder.builder(response).projectId(42L).build());
-        when(gitLab.projectmilestones().listIssues(ID, MILESTONE_ID).stream())
+        when(gitLab.projectMilestones().listIssues(ID, MILESTONE_ID).stream())
                 .thenReturn(Stream.of(issueBasic(1, 42L)));
         when(gitLab.issues().project().get(ID, 1L)).thenReturn(Optional.of(issue(1)));
 

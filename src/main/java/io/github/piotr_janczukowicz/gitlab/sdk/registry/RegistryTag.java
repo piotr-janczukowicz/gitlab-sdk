@@ -98,7 +98,7 @@ public final class RegistryTag {
      */
     public void delete() throws IOException {
         final String key = repository.address();
-        repository.gitLab().containerregistry().deleteTagByTagName(key, repository.id(), name());
+        repository.gitLab().containerRegistry().deleteTagByTagName(key, repository.id(), name());
     }
 
     /**

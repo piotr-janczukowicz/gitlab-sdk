@@ -194,7 +194,7 @@ public final class Job {
      * @throws IOException if the transport fails or the file cannot be written
      */
     public Path downloadArtifacts(final Path target) throws IOException {
-        return gitLab().jobsartifacts().get(project.id(), id(), requireNonNull(target, "target"));
+        return gitLab().jobsArtifacts().get(project.id(), id(), requireNonNull(target, "target"));
     }
 
     /**
@@ -209,7 +209,7 @@ public final class Job {
      * @throws IOException if the transport fails or the stream cannot be written
      */
     public long downloadArtifacts(final OutputStream out) throws IOException {
-        return gitLab().jobsartifacts().get(project.id(), id(), requireNonNull(out, "out"));
+        return gitLab().jobsArtifacts().get(project.id(), id(), requireNonNull(out, "out"));
     }
 
     /**
@@ -221,7 +221,7 @@ public final class Job {
      * @throws IOException if the transport fails
      */
     public Stream<GitLabCiJobArtifactEntry> artifactTree() throws IOException {
-        return gitLab().jobsartifacts().listTree(project.id(), id()).stream();
+        return gitLab().jobsArtifacts().listTree(project.id(), id()).stream();
     }
 
     /**
@@ -240,7 +240,7 @@ public final class Job {
             throws IOException {
         requireNotBlank(path, "path");
         return gitLab()
-                .jobsartifacts()
+                .jobsArtifacts()
                 .listTree(
                         project.id(),
                         id(),
@@ -259,7 +259,7 @@ public final class Job {
      * @throws IOException if the transport fails
      */
     public Job keepArtifacts() throws IOException {
-        return new Job(project, gitLab().jobsartifacts().keep(project.id(), id()));
+        return new Job(project, gitLab().jobsArtifacts().keep(project.id(), id()));
     }
 
     /**
@@ -269,7 +269,7 @@ public final class Job {
      * @throws IOException if the transport fails
      */
     public void deleteArtifacts() throws IOException {
-        gitLab().jobsartifacts().delete(project.id(), id());
+        gitLab().jobsArtifacts().delete(project.id(), id());
     }
 
     /**

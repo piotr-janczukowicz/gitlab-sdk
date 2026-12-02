@@ -111,7 +111,7 @@ public final class Badge {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().projectbadges().delete(project.id(), id());
+        gitLab().projectBadges().delete(project.id(), id());
     }
 
     /**
@@ -135,7 +135,7 @@ public final class Badge {
     }
 
     Badge apply(final GitLabProjectBadgesUpdatePayload payload) throws IOException {
-        return new Badge(project, gitLab().projectbadges().update(project.id(), id(), payload));
+        return new Badge(project, gitLab().projectBadges().update(project.id(), id(), payload));
     }
 
     private GitLab gitLab() {

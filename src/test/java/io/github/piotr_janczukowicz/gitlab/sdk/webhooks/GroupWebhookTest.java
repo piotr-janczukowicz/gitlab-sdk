@@ -76,7 +76,7 @@ class GroupWebhookTest {
 
         sut.test(event);
 
-        verify(gitLab.groupwebhooks())
+        verify(gitLab.groupWebhooks())
                 .createTest(
                         ID,
                         7L,
@@ -87,12 +87,12 @@ class GroupWebhookTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(groupHook(7L, URL)).delete();
 
-        verify(gitLab.groupwebhooks()).delete(ID, 7L);
+        verify(gitLab.groupWebhooks()).delete(ID, 7L);
     }
 
     @Test
     void refresh_shouldReturnLoadedWebhook_whenPresent() throws IOException {
-        when(gitLab.groupwebhooks().get(ID, 7L))
+        when(gitLab.groupWebhooks().get(ID, 7L))
                 .thenReturn(Optional.of(groupHookNamed(7L, "https://new.example", "x")));
 
         final GroupWebhook refreshed = sut(groupHook(7L, URL)).refresh();
@@ -102,7 +102,7 @@ class GroupWebhookTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.groupwebhooks().get(ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.groupWebhooks().get(ID, 7L)).thenReturn(Optional.empty());
         final GroupWebhook sut = sut(groupHook(7L, URL));
 
         final Throwable thrown = catchThrowable(sut::refresh);

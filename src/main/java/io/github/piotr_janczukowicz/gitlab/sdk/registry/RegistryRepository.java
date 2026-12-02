@@ -149,7 +149,7 @@ public final class RegistryRepository {
     public RegistryRepository refresh() throws IOException {
         final long repositoryId = id();
         return requirePresent(
-                gitLab().containerregistry()
+                gitLab().containerRegistry()
                         .get(String.valueOf(repositoryId))
                         .map(loaded -> new RegistryRepository(
                                 sdk, owner, projectKey != null ? projectKey : keyOf(loaded), loaded)),
@@ -169,7 +169,7 @@ public final class RegistryRepository {
      */
     public Stream<RegistryTag> tags() throws IOException {
         final String key = address();
-        return gitLab().containerregistry().listTags(key, id()).stream()
+        return gitLab().containerRegistry().listTags(key, id()).stream()
                 .map(listed -> IoUtils.uncheckedIo(() -> tag(requireNonNull(listed.name(), NAME))))
                 .flatMap(Optional::stream);
     }
@@ -188,7 +188,7 @@ public final class RegistryRepository {
     public Optional<RegistryTag> tag(final String name) throws IOException {
         requireNotBlank(name, NAME);
         final String key = address();
-        return gitLab().containerregistry().getTag(key, id(), name).map(loaded -> new RegistryTag(this, loaded));
+        return gitLab().containerRegistry().getTag(key, id(), name).map(loaded -> new RegistryTag(this, loaded));
     }
 
     /**
@@ -199,7 +199,7 @@ public final class RegistryRepository {
      */
     public void delete() throws IOException {
         final String key = address();
-        gitLab().containerregistry().delete(key, id());
+        gitLab().containerRegistry().delete(key, id());
     }
 
     /**
@@ -218,7 +218,7 @@ public final class RegistryRepository {
     public void deleteTags(final GitLabProjectContainerRegistryDeleteTagFilter filter) throws IOException {
         final GitLabProjectContainerRegistryDeleteTagFilter checked = requireNonNull(filter, "filter");
         final String key = address();
-        gitLab().containerregistry().deleteTag(key, id(), checked);
+        gitLab().containerRegistry().deleteTag(key, id(), checked);
     }
 
     /**

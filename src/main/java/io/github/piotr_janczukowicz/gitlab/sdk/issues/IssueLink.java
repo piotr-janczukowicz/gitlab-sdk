@@ -74,7 +74,7 @@ public final class IssueLink {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        Internals.gitLab(issue.project()).issuelinks().delete(issue.project().id(), issue.iid(), String.valueOf(id()));
+        Internals.gitLab(issue.project()).issueLinks().delete(issue.project().id(), issue.iid(), String.valueOf(id()));
     }
 
     /**

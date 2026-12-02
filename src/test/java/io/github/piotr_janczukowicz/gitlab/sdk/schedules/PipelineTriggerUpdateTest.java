@@ -37,12 +37,12 @@ class PipelineTriggerUpdateTest {
         final Throwable thrown = catchThrowable(sut::send);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.pipelinetriggers());
+        verifyNoInteractions(gitLab.pipelineTriggers());
     }
 
     @Test
     void send_shouldSendDescription_whenSet() throws IOException {
-        when(gitLab.pipelinetriggers().update(eq(ID), eq(4L), any(GitLabProjectPipelineTriggersUpdatePayload.class)))
+        when(gitLab.pipelineTriggers().update(eq(ID), eq(4L), any(GitLabProjectPipelineTriggersUpdatePayload.class)))
                 .thenReturn(GitLabTriggerBuilder.builder(trigger(4))
                         .description("new")
                         .build());
@@ -51,7 +51,7 @@ class PipelineTriggerUpdateTest {
 
         final ArgumentCaptor<GitLabProjectPipelineTriggersUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineTriggersUpdatePayload.class);
-        verify(gitLab.pipelinetriggers()).update(eq(ID), eq(4L), payload.capture());
+        verify(gitLab.pipelineTriggers()).update(eq(ID), eq(4L), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().description()).isEqualTo("new");
             softly.assertThat(result.description()).contains("new");
@@ -68,6 +68,6 @@ class PipelineTriggerUpdateTest {
             softly.assertThat(catchThrowable(() -> new PipelineTriggerUpdate(null)))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.pipelinetriggers());
+        verifyNoInteractions(gitLab.pipelineTriggers());
     }
 }

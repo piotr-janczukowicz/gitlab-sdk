@@ -125,7 +125,7 @@ class ProjectRepositoryTest {
                         .getCompare(
                                 ID,
                                 GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
-                                        .fromValue("main")
+                                        .from("main")
                                         .to("feature")
                                         .straight(false)
                                         .build()))
@@ -143,7 +143,7 @@ class ProjectRepositoryTest {
                         .getCompare(
                                 ID,
                                 GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
-                                        .fromValue("main")
+                                        .from("main")
                                         .to("feature")
                                         .straight(false)
                                         .build()))
@@ -161,7 +161,7 @@ class ProjectRepositoryTest {
                         .getCompare(
                                 ID,
                                 GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
-                                        .fromValue("main")
+                                        .from("main")
                                         .to("feature")
                                         .straight(true)
                                         .build()))
@@ -277,7 +277,7 @@ class ProjectRepositoryTest {
         final GitLabProjectRepositoriesGetChangelogFilter filter =
                 GitLabProjectRepositoriesGetChangelogFilterBuilder.builder()
                         .version("1.2.0")
-                        .fromValue("v1.1.0")
+                        .from("v1.1.0")
                         .build();
         when(gitLab.repositories().getChangelog(ID, filter))
                 .thenReturn(GitLabChangelogBuilder.builder().notes("x").build());

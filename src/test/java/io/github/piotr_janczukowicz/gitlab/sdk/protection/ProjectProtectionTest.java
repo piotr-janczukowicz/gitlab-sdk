@@ -47,7 +47,7 @@ class ProjectProtectionTest {
     @Test
     void protectedBranches_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.protectedbranches().list(PROJECT_ID).stream())
+        when(gitLab.protectedBranches().list(PROJECT_ID).stream())
                 .thenReturn(Stream.of("a", "b", "c").map(name -> {
                     consumed.incrementAndGet();
                     return branch(name);
@@ -60,19 +60,19 @@ class ProjectProtectionTest {
                 .singleElement()
                 .satisfies(b -> assertThat(b.name()).isEqualTo("a"));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.protectedbranches(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.protectedBranches(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
     void protectedBranch_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.protectedbranches().get(PROJECT_ID, "main")).thenReturn(Optional.empty());
+        when(gitLab.protectedBranches().get(PROJECT_ID, "main")).thenReturn(Optional.empty());
 
         assertThat(project.protectedBranch("main")).isEmpty();
     }
 
     @Test
     void protectedBranch_shouldReturnBranch_whenPresent() throws IOException {
-        when(gitLab.protectedbranches().get(PROJECT_ID, "main")).thenReturn(Optional.of(branch("main")));
+        when(gitLab.protectedBranches().get(PROJECT_ID, "main")).thenReturn(Optional.of(branch("main")));
 
         assertThat(project.protectedBranch("main"))
                 .get()
@@ -81,10 +81,10 @@ class ProjectProtectionTest {
 
     @Test
     void protectedBranch_shouldPassNameUnchanged_whenItContainsSlash() throws IOException {
-        when(gitLab.protectedbranches().get(PROJECT_ID, "release/1.x")).thenReturn(Optional.of(branch("release/1.x")));
+        when(gitLab.protectedBranches().get(PROJECT_ID, "release/1.x")).thenReturn(Optional.of(branch("release/1.x")));
 
         assertThat(project.protectedBranch("release/1.x")).isPresent();
-        verify(gitLab.protectedbranches()).get(PROJECT_ID, "release/1.x");
+        verify(gitLab.protectedBranches()).get(PROJECT_ID, "release/1.x");
     }
 
     @Test
@@ -92,19 +92,19 @@ class ProjectProtectionTest {
         final Throwable thrown = catchThrowable(() -> project.protectedBranch(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.protectedbranches());
+        verifyNoInteractions(gitLab.protectedBranches());
     }
 
     @Test
     void protectBranch_shouldSendOnlyName_whenNoLevelsGiven() throws IOException {
-        when(gitLab.protectedbranches().create(eq(PROJECT_ID), any(GitLabProjectProtectedBranchesCreatePayload.class)))
+        when(gitLab.protectedBranches().create(eq(PROJECT_ID), any(GitLabProjectProtectedBranchesCreatePayload.class)))
                 .thenReturn(branch("main"));
 
         final ProtectedBranch result = project.protectBranch("main");
 
         final ArgumentCaptor<GitLabProjectProtectedBranchesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProtectedBranchesCreatePayload.class);
-        verify(gitLab.protectedbranches()).create(eq(PROJECT_ID), payload.capture());
+        verify(gitLab.protectedBranches()).create(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("main");
             softly.assertThat(payload.getValue().pushAccessLevel()).isNull();
@@ -118,7 +118,7 @@ class ProjectProtectionTest {
 
     @Test
     void protectBranch_shouldSendNameAndLevels_whenLevelsGiven() throws IOException {
-        when(gitLab.protectedbranches().create(eq(PROJECT_ID), any(GitLabProjectProtectedBranchesCreatePayload.class)))
+        when(gitLab.protectedBranches().create(eq(PROJECT_ID), any(GitLabProjectProtectedBranchesCreatePayload.class)))
                 .thenReturn(branch("release/1.x", 40, 30));
 
         final ProtectedBranch result =
@@ -126,7 +126,7 @@ class ProjectProtectionTest {
 
         final ArgumentCaptor<GitLabProjectProtectedBranchesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProtectedBranchesCreatePayload.class);
-        verify(gitLab.protectedbranches()).create(eq(PROJECT_ID), payload.capture());
+        verify(gitLab.protectedBranches()).create(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("release/1.x");
             softly.assertThat(payload.getValue().pushAccessLevel())
@@ -142,7 +142,7 @@ class ProjectProtectionTest {
         final Throwable thrown = catchThrowable(() -> project.protectBranch(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.protectedbranches());
+        verifyNoInteractions(gitLab.protectedBranches());
     }
 
     @Test
@@ -150,7 +150,7 @@ class ProjectProtectionTest {
         final Throwable thrown = catchThrowable(() -> project.protectBranch(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.protectedbranches());
+        verifyNoInteractions(gitLab.protectedBranches());
     }
 
     @Test
@@ -161,7 +161,7 @@ class ProjectProtectionTest {
             softly.assertThat(catchThrowable(() -> project.protectBranch("main", ProtectedAccess.DEVELOPER, null)))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.protectedbranches());
+        verifyNoInteractions(gitLab.protectedBranches());
     }
 
     @Test
@@ -175,7 +175,7 @@ class ProjectProtectionTest {
     @Test
     void protectedTags_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.protectedtags().list(PROJECT_ID).stream())
+        when(gitLab.protectedTags().list(PROJECT_ID).stream())
                 .thenReturn(Stream.of("v1", "v2", "v3").map(name -> {
                     consumed.incrementAndGet();
                     return tag(name);
@@ -188,19 +188,19 @@ class ProjectProtectionTest {
                 .singleElement()
                 .satisfies(t -> assertThat(t.name()).isEqualTo("v1"));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.protectedtags(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.protectedTags(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
     void protectedTag_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.protectedtags().get(PROJECT_ID, "v*")).thenReturn(Optional.empty());
+        when(gitLab.protectedTags().get(PROJECT_ID, "v*")).thenReturn(Optional.empty());
 
         assertThat(project.protectedTag("v*")).isEmpty();
     }
 
     @Test
     void protectedTag_shouldReturnTag_whenPresent() throws IOException {
-        when(gitLab.protectedtags().get(PROJECT_ID, "v*")).thenReturn(Optional.of(tag("v*")));
+        when(gitLab.protectedTags().get(PROJECT_ID, "v*")).thenReturn(Optional.of(tag("v*")));
 
         assertThat(project.protectedTag("v*"))
                 .get()
@@ -216,14 +216,14 @@ class ProjectProtectionTest {
 
     @Test
     void protectTag_shouldSendCreateAccessLevel_whenLevelGiven() throws IOException {
-        when(gitLab.protectedtags().create(eq(PROJECT_ID), any(GitLabProjectProtectedTagsCreatePayload.class)))
+        when(gitLab.protectedTags().create(eq(PROJECT_ID), any(GitLabProjectProtectedTagsCreatePayload.class)))
                 .thenReturn(tag("v*", 40));
 
         final ProtectedTag result = project.protectTag("v*", ProtectedAccess.MAINTAINER);
 
         final ArgumentCaptor<GitLabProjectProtectedTagsCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProtectedTagsCreatePayload.class);
-        verify(gitLab.protectedtags()).create(eq(PROJECT_ID), payload.capture());
+        verify(gitLab.protectedTags()).create(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("v*");
             softly.assertThat(payload.getValue().createAccessLevel())
@@ -237,7 +237,7 @@ class ProjectProtectionTest {
         final Throwable thrown = catchThrowable(() -> project.protectTag(" ", ProtectedAccess.MAINTAINER));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.protectedtags());
+        verifyNoInteractions(gitLab.protectedTags());
     }
 
     @Test
@@ -248,13 +248,13 @@ class ProjectProtectionTest {
             softly.assertThat(catchThrowable(() -> project.protectTag("v*", null)))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.protectedtags());
+        verifyNoInteractions(gitLab.protectedTags());
     }
 
     @Test
     void protectedBranches_shouldBeLazy_whenGroupStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.grouplevelprotectedbranches().list(GROUP_ID).stream())
+        when(gitLab.groupLevelProtectedBranches().list(GROUP_ID).stream())
                 .thenReturn(Stream.of("a", "b", "c").map(name -> {
                     consumed.incrementAndGet();
                     return groupBranch(name);
@@ -267,25 +267,25 @@ class ProjectProtectionTest {
                 .singleElement()
                 .satisfies(b -> assertThat(b.name()).isEqualTo("a"));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.grouplevelprotectedbranches(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.groupLevelProtectedBranches(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
     void protectedBranch_shouldReturnEmpty_whenGroupGitLabAnswers404() throws IOException {
-        when(gitLab.grouplevelprotectedbranches().get(GROUP_ID, "main")).thenReturn(Optional.empty());
+        when(gitLab.groupLevelProtectedBranches().get(GROUP_ID, "main")).thenReturn(Optional.empty());
 
         assertThat(group.protectedBranch("main")).isEmpty();
     }
 
     @Test
     void protectedBranch_shouldReturnBranch_whenGroupBranchPresent() throws IOException {
-        when(gitLab.grouplevelprotectedbranches().get(GROUP_ID, "release/1.x"))
+        when(gitLab.groupLevelProtectedBranches().get(GROUP_ID, "release/1.x"))
                 .thenReturn(Optional.of(groupBranch("release/1.x")));
 
         assertThat(group.protectedBranch("release/1.x"))
                 .get()
                 .satisfies(b -> assertThat(b.name()).isEqualTo("release/1.x"));
-        verify(gitLab.grouplevelprotectedbranches()).get(GROUP_ID, "release/1.x");
+        verify(gitLab.groupLevelProtectedBranches()).get(GROUP_ID, "release/1.x");
     }
 
     @Test
@@ -297,7 +297,7 @@ class ProjectProtectionTest {
 
     @Test
     void protectBranch_shouldSendOnlyName_whenGroupBranchProtected() throws IOException {
-        when(gitLab.grouplevelprotectedbranches()
+        when(gitLab.groupLevelProtectedBranches()
                         .create(eq(GROUP_ID), any(GitLabGroupLevelProtectedBranchesCreatePayload.class)))
                 .thenReturn(groupBranch("main"));
 
@@ -305,7 +305,7 @@ class ProjectProtectionTest {
 
         final ArgumentCaptor<GitLabGroupLevelProtectedBranchesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesCreatePayload.class);
-        verify(gitLab.grouplevelprotectedbranches()).create(eq(GROUP_ID), payload.capture());
+        verify(gitLab.groupLevelProtectedBranches()).create(eq(GROUP_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("main");
             softly.assertThat(payload.getValue().pushAccessLevel()).isNull();
@@ -316,7 +316,7 @@ class ProjectProtectionTest {
 
     @Test
     void protectBranch_shouldSendNameAndLevels_whenGroupLevelsGiven() throws IOException {
-        when(gitLab.grouplevelprotectedbranches()
+        when(gitLab.groupLevelProtectedBranches()
                         .create(eq(GROUP_ID), any(GitLabGroupLevelProtectedBranchesCreatePayload.class)))
                 .thenReturn(groupBranch("main", 60, 40));
 
@@ -325,7 +325,7 @@ class ProjectProtectionTest {
 
         final ArgumentCaptor<GitLabGroupLevelProtectedBranchesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesCreatePayload.class);
-        verify(gitLab.grouplevelprotectedbranches()).create(eq(GROUP_ID), payload.capture());
+        verify(gitLab.groupLevelProtectedBranches()).create(eq(GROUP_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().pushAccessLevel())
                     .isEqualTo(GitLabGroupLevelProtectedBranchesCreatePushAccessLevel.ADMINISTRATOR);
@@ -339,7 +339,7 @@ class ProjectProtectionTest {
         final Throwable thrown = catchThrowable(() -> group.protectBranch(" "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.grouplevelprotectedbranches());
+        verifyNoInteractions(gitLab.groupLevelProtectedBranches());
     }
 
     @Test
@@ -349,6 +349,6 @@ class ProjectProtectionTest {
             softly.assertThat(catchThrowable(() -> group.protectBranch("main", null, ProtectedAccess.DEVELOPER)))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.grouplevelprotectedbranches());
+        verifyNoInteractions(gitLab.groupLevelProtectedBranches());
     }
 }

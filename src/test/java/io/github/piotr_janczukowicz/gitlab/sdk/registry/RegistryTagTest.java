@@ -73,7 +73,7 @@ class RegistryTagTest {
     @Test
     void refresh_shouldLoadDetails_whenCalled() throws IOException {
         final GitLabContainerRegistryTagDetails fresh = fullDetails("release/1:rc");
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "release/1:rc"))
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "release/1:rc"))
                 .thenReturn(Optional.of(fresh));
         final RegistryTag sut = wrap(details("release/1:rc"));
 
@@ -84,7 +84,7 @@ class RegistryTagTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.containerregistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.empty());
+        when(gitLab.containerRegistry().getTag(ID, REPOSITORY_ID, "v1")).thenReturn(Optional.empty());
         final RegistryTag sut = wrap(details("v1"));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -96,7 +96,7 @@ class RegistryTagTest {
     void delete_shouldPassNameUnchanged_whenItHasSlashAndColon() throws IOException {
         wrap(details("release/1:rc")).delete();
 
-        verify(gitLab.containerregistry()).deleteTagByTagName(ID, REPOSITORY_ID, "release/1:rc");
+        verify(gitLab.containerRegistry()).deleteTagByTagName(ID, REPOSITORY_ID, "release/1:rc");
     }
 
     @Test

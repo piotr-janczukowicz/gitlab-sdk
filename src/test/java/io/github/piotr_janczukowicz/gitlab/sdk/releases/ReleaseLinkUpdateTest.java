@@ -39,12 +39,12 @@ class ReleaseLinkUpdateTest {
     private GitLabProjectReleaseLinksUpdatePayload sent() throws IOException {
         final ArgumentCaptor<GitLabProjectReleaseLinksUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectReleaseLinksUpdatePayload.class);
-        verify(gitLab.releaselinks()).update(eq(ID), eq(TAG), eq(5L), payload.capture());
+        verify(gitLab.releaseLinks()).update(eq(ID), eq(TAG), eq(5L), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate(final GitLabReleaseLink answer) throws IOException {
-        when(gitLab.releaselinks().update(eq(ID), eq(TAG), eq(5L), any(GitLabProjectReleaseLinksUpdatePayload.class)))
+        when(gitLab.releaseLinks().update(eq(ID), eq(TAG), eq(5L), any(GitLabProjectReleaseLinksUpdatePayload.class)))
                 .thenReturn(answer);
     }
 
@@ -55,7 +55,7 @@ class ReleaseLinkUpdateTest {
         final Throwable thrown = catchThrowable(update::send);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.releaselinks());
+        verifyNoInteractions(gitLab.releaseLinks());
     }
 
     @Test
@@ -112,7 +112,7 @@ class ReleaseLinkUpdateTest {
             softly.assertThat(result.response()).isSameAs(answer);
             softly.assertThat(result.release()).isSameAs(release);
         });
-        verify(gitLab.releaselinks(), never()).get(any(), any(), eq(5L));
+        verify(gitLab.releaseLinks(), never()).get(any(), any(), eq(5L));
     }
 
     @Test
@@ -123,7 +123,7 @@ class ReleaseLinkUpdateTest {
             softly.assertThatThrownBy(() -> update.name(" ")).isInstanceOf(IllegalArgumentException.class);
             softly.assertThatThrownBy(() -> update.url("")).isInstanceOf(IllegalArgumentException.class);
         });
-        verifyNoInteractions(gitLab.releaselinks());
+        verifyNoInteractions(gitLab.releaseLinks());
     }
 
     @Test
@@ -135,6 +135,6 @@ class ReleaseLinkUpdateTest {
             softly.assertThatThrownBy(() -> update.url(null)).isInstanceOf(NullPointerException.class);
             softly.assertThatThrownBy(() -> update.type(null)).isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.releaselinks());
+        verifyNoInteractions(gitLab.releaseLinks());
     }
 }

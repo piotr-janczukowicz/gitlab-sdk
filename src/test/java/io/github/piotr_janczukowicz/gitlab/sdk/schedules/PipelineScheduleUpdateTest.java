@@ -34,12 +34,12 @@ class PipelineScheduleUpdateTest {
     private GitLabProjectPipelineSchedulesUpdatePayload payload() throws IOException {
         final ArgumentCaptor<GitLabProjectPipelineSchedulesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesUpdatePayload.class);
-        verify(gitLab.pipelineschedules()).update(eq(ID), eq(7L), payload.capture());
+        verify(gitLab.pipelineSchedules()).update(eq(ID), eq(7L), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.pipelineschedules().update(eq(ID), eq(7L), any(GitLabProjectPipelineSchedulesUpdatePayload.class)))
+        when(gitLab.pipelineSchedules().update(eq(ID), eq(7L), any(GitLabProjectPipelineSchedulesUpdatePayload.class)))
                 .thenReturn(fullSchedule(7));
     }
 
@@ -50,7 +50,7 @@ class PipelineScheduleUpdateTest {
         final Throwable thrown = catchThrowable(sut::send);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab.pipelineschedules());
+        verifyNoInteractions(gitLab.pipelineSchedules());
     }
 
     @Test
@@ -96,7 +96,7 @@ class PipelineScheduleUpdateTest {
     @Test
     void send_shouldAllowRefreshAfterwards_whenUpdated() throws IOException {
         stubUpdate();
-        when(gitLab.pipelineschedules().get(ID, 7L)).thenReturn(Optional.of(fullSchedule(7)));
+        when(gitLab.pipelineSchedules().get(ID, 7L)).thenReturn(Optional.of(fullSchedule(7)));
 
         final PipelineSchedule updated = schedule.update().active(true).send();
 
@@ -119,6 +119,6 @@ class PipelineScheduleUpdateTest {
             softly.assertThat(catchThrowable(() -> new PipelineScheduleUpdate(null)))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.pipelineschedules());
+        verifyNoInteractions(gitLab.pipelineSchedules());
     }
 }

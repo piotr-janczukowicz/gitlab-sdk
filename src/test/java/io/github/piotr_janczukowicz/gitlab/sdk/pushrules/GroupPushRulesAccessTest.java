@@ -32,7 +32,7 @@ class GroupPushRulesAccessTest {
 
     @Test
     void pushRules_shouldReturnRules_whenPresent() throws IOException {
-        when(gitLab.grouppushrules().get(ID)).thenReturn(fullGroupRule(3L));
+        when(gitLab.groupPushRules().get(ID)).thenReturn(fullGroupRule(3L));
 
         final Optional<GroupPushRules> result = group.pushRules();
 
@@ -45,7 +45,7 @@ class GroupPushRulesAccessTest {
 
     @Test
     void pushRules_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.grouppushrules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.groupPushRules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
 
         assertThat(group.pushRules()).isEmpty();
     }
@@ -53,7 +53,7 @@ class GroupPushRulesAccessTest {
     @Test
     void pushRules_shouldPassOtherExceptionsThrough_whenGitLabRefuses() throws IOException {
         final GitLabForbiddenException refused = mock(GitLabForbiddenException.class);
-        when(gitLab.grouppushrules().get(ID)).thenThrow(refused);
+        when(gitLab.groupPushRules().get(ID)).thenThrow(refused);
 
         final Throwable thrown = catchThrowable(group::pushRules);
 
@@ -63,7 +63,7 @@ class GroupPushRulesAccessTest {
     @Test
     void pushRules_shouldPassTheTierErrorThrough_whenTierIsTooLow() throws IOException {
         final GitLabTierException tier = new GitLabTierException("op", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.grouppushrules().get(ID)).thenThrow(tier);
+        when(gitLab.groupPushRules().get(ID)).thenThrow(tier);
 
         final Throwable thrown = catchThrowable(group::pushRules);
 
@@ -75,7 +75,7 @@ class GroupPushRulesAccessTest {
         final GitLabGroupPushRulesCreatePayload payload = GitLabGroupPushRulesCreatePayloadBuilder.builder()
                 .commitMessageRegex("^JIRA-")
                 .build();
-        when(gitLab.grouppushrules().create(ID, payload)).thenReturn(fullGroupRule(3L));
+        when(gitLab.groupPushRules().create(ID, payload)).thenReturn(fullGroupRule(3L));
 
         final GroupPushRules result = group.createPushRules(payload);
 

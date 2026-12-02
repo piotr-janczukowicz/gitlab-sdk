@@ -180,7 +180,7 @@ public final class GroupAccessToken {
      * @throws IOException if the transport fails
      */
     public void revoke() throws IOException {
-        gitLab().accesstokens().group().delete(group.id(), String.valueOf(id()));
+        gitLab().accessTokens().group().delete(group.id(), String.valueOf(id()));
     }
 
     /**
@@ -205,7 +205,7 @@ public final class GroupAccessToken {
 
     private GroupCreatedAccessToken rotateWith(final GitLabGroupAccessTokensRotatePayload payload) throws IOException {
         return new GroupCreatedAccessToken(
-                group, gitLab().accesstokens().group().rotate(group.id(), String.valueOf(id()), payload));
+                group, gitLab().accessTokens().group().rotate(group.id(), String.valueOf(id()), payload));
     }
 
     private GitLab gitLab() {

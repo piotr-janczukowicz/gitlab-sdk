@@ -173,7 +173,7 @@ public final class Milestone {
      * @throws IOException if the transport fails
      */
     public void promote() throws IOException {
-        gitLab().projectmilestones().promote(project.id(), id());
+        gitLab().projectMilestones().promote(project.id(), id());
     }
 
     /**
@@ -187,7 +187,7 @@ public final class Milestone {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Issue> issues() throws IOException {
-        return gitLab().projectmilestones().listIssues(project.id(), id()).stream()
+        return gitLab().projectMilestones().listIssues(project.id(), id()).stream()
                 .map(listed -> IoUtils.uncheckedIo(
                         () -> projectOf(listed.projectId()).issue(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
@@ -204,7 +204,7 @@ public final class Milestone {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<MergeRequest> mergeRequests() throws IOException {
-        return gitLab().projectmilestones().listMergeRequests(project.id(), id()).stream()
+        return gitLab().projectMilestones().listMergeRequests(project.id(), id()).stream()
                 .map(listed -> IoUtils.uncheckedIo(
                         () -> projectOf(listed.projectId()).mergeRequest(requireNonNull(listed.iid(), "iid"))))
                 .flatMap(Optional::stream);
@@ -216,7 +216,7 @@ public final class Milestone {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().projectmilestones().delete(project.id(), id());
+        gitLab().projectMilestones().delete(project.id(), id());
     }
 
     /**
@@ -240,7 +240,7 @@ public final class Milestone {
     }
 
     Milestone apply(final GitLabProjectMilestonesUpdatePayload payload) throws IOException {
-        return new Milestone(project, gitLab().projectmilestones().update(project.id(), id(), payload));
+        return new Milestone(project, gitLab().projectMilestones().update(project.id(), id(), payload));
     }
 
     private Milestone changeState(final GitLabProjectMilestonesUpdateStateEvent event) throws IOException {

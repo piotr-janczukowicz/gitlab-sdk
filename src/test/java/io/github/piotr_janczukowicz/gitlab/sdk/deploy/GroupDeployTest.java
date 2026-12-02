@@ -39,7 +39,7 @@ class GroupDeployTest {
     @Test
     void deployTokens_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.deploytokens().group().list(ID).stream())
+        when(gitLab.deployTokens().group().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return token(id, "t" + id);
@@ -52,19 +52,19 @@ class GroupDeployTest {
                 .singleElement()
                 .satisfies(t -> assertThat(t.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.deploytokens().group(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.deployTokens().group(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void deployToken_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.deploytokens().group().get(ID, 9L)).thenReturn(Optional.empty());
+        when(gitLab.deployTokens().group().get(ID, 9L)).thenReturn(Optional.empty());
 
         assertThat(group.deployToken(9L)).isEmpty();
     }
 
     @Test
     void deployToken_shouldReturnToken_whenPresent() throws IOException {
-        when(gitLab.deploytokens().group().get(ID, 9L)).thenReturn(Optional.of(token(9L, "ci")));
+        when(gitLab.deployTokens().group().get(ID, 9L)).thenReturn(Optional.of(token(9L, "ci")));
 
         assertThat(group.deployToken(9L))
                 .get()
@@ -73,7 +73,7 @@ class GroupDeployTest {
 
     @Test
     void createDeployToken_shouldReturnSecret_whenScopesGiven() throws IOException {
-        when(gitLab.deploytokens().group().create(eq(ID), any(GitLabGroupDeployTokensCreatePayload.class)))
+        when(gitLab.deployTokens().group().create(eq(ID), any(GitLabGroupDeployTokensCreatePayload.class)))
                 .thenReturn(created(9L, "ci"));
 
         final GroupCreatedDeployToken result =
@@ -81,7 +81,7 @@ class GroupDeployTest {
 
         final ArgumentCaptor<GitLabGroupDeployTokensCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupDeployTokensCreatePayload.class);
-        verify(gitLab.deploytokens().group()).create(eq(ID), payload.capture());
+        verify(gitLab.deployTokens().group()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(result.token()).isEqualTo(SECRET);
             softly.assertThat(result.deployToken().id()).isEqualTo(9L);

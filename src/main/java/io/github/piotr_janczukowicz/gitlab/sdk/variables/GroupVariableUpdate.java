@@ -52,7 +52,7 @@ public final class GroupVariableUpdate {
      * @return this update
      */
     public GroupVariableUpdate protectedValue(final boolean enabled) {
-        payload.protectedValue(enabled);
+        payload.isProtected(enabled);
         return changed();
     }
 

@@ -56,7 +56,7 @@ class JobArtifactsTest {
     @Test
     void downloadArtifacts_shouldWriteToPathAndReturnIt_whenTargetGiven() throws IOException {
         final Path target = Path.of("out", "artifacts.zip");
-        when(gitLab.jobsartifacts().get(ID, JOB_ID, target)).thenReturn(target);
+        when(gitLab.jobsArtifacts().get(ID, JOB_ID, target)).thenReturn(target);
 
         final Path result = sut.downloadArtifacts(target);
 
@@ -66,7 +66,7 @@ class JobArtifactsTest {
     @Test
     void downloadArtifacts_shouldReturnByteCount_whenStreamGiven() throws IOException {
         final OutputStream out = new ByteArrayOutputStream();
-        when(gitLab.jobsartifacts().get(ID, JOB_ID, out)).thenReturn(1234L);
+        when(gitLab.jobsArtifacts().get(ID, JOB_ID, out)).thenReturn(1234L);
 
         final long written = sut.downloadArtifacts(out);
 
@@ -76,7 +76,7 @@ class JobArtifactsTest {
     @Test
     void downloadArtifacts_shouldPassCoreException_whenTransportFails() throws IOException {
         final Path target = Path.of("artifacts.zip");
-        when(gitLab.jobsartifacts().get(ID, JOB_ID, target)).thenThrow(new IOException("boom"));
+        when(gitLab.jobsArtifacts().get(ID, JOB_ID, target)).thenThrow(new IOException("boom"));
 
         final Throwable thrown = catchThrowable(() -> sut.downloadArtifacts(target));
 
@@ -88,7 +88,7 @@ class JobArtifactsTest {
         final Throwable thrown = catchThrowable(() -> sut.downloadArtifacts((Path) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verify(gitLab.jobsartifacts(), never()).get(any(), anyLong(), any(Path.class));
+        verify(gitLab.jobsArtifacts(), never()).get(any(), anyLong(), any(Path.class));
     }
 
     @Test
@@ -96,13 +96,13 @@ class JobArtifactsTest {
         final Throwable thrown = catchThrowable(() -> sut.downloadArtifacts((OutputStream) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
-        verify(gitLab.jobsartifacts(), never()).get(any(), anyLong(), any(OutputStream.class));
+        verify(gitLab.jobsArtifacts(), never()).get(any(), anyLong(), any(OutputStream.class));
     }
 
     @Test
     void artifactTree_shouldBeLazy_whenOnlyOneEntryIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.jobsartifacts().listTree(ID, JOB_ID).stream())
+        when(gitLab.jobsArtifacts().listTree(ID, JOB_ID).stream())
                 .thenReturn(Stream.of("a", "b", "c").map(name -> {
                     consumed.incrementAndGet();
                     return entry(name);
@@ -121,12 +121,12 @@ class JobArtifactsTest {
 
     @Test
     void artifactTree_shouldSendNoFilter_whenCalledForTheRoot() throws IOException {
-        when(gitLab.jobsartifacts().listTree(ID, JOB_ID).stream()).thenReturn(Stream.of(entry("a")));
+        when(gitLab.jobsArtifacts().listTree(ID, JOB_ID).stream()).thenReturn(Stream.of(entry("a")));
 
         final List<GitLabCiJobArtifactEntry> result = sut.artifactTree().toList();
 
         assertThat(result).extracting(GitLabCiJobArtifactEntry::name).containsExactly("a");
-        verify(gitLab.jobsartifacts(), never())
+        verify(gitLab.jobsArtifacts(), never())
                 .listTree(any(), anyLong(), any(GitLabProjectJobsArtifactsListTreeFilter.class));
     }
 
@@ -137,7 +137,7 @@ class JobArtifactsTest {
                         .path("coverage/html")
                         .recursive(true)
                         .build();
-        when(gitLab.jobsartifacts().listTree(ID, JOB_ID, filter).stream()).thenReturn(Stream.of(entry("index.html")));
+        when(gitLab.jobsArtifacts().listTree(ID, JOB_ID, filter).stream()).thenReturn(Stream.of(entry("index.html")));
 
         final List<GitLabCiJobArtifactEntry> result =
                 sut.artifactTree("coverage/html", true).toList();
@@ -150,14 +150,14 @@ class JobArtifactsTest {
         final Throwable thrown = catchThrowable(() -> sut.artifactTree(" ", false));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        verify(gitLab.jobsartifacts(), never())
+        verify(gitLab.jobsArtifacts(), never())
                 .listTree(any(), anyLong(), any(GitLabProjectJobsArtifactsListTreeFilter.class));
     }
 
     @Test
     void keepArtifacts_shouldReturnJobFromAnswer_whenGitLabKeeps() throws IOException {
         final GitLabCiJob kept = job(JOB_ID, "build", "success");
-        when(gitLab.jobsartifacts().keep(ID, JOB_ID)).thenReturn(kept);
+        when(gitLab.jobsArtifacts().keep(ID, JOB_ID)).thenReturn(kept);
 
         final Job result = sut.keepArtifacts();
 
@@ -172,7 +172,7 @@ class JobArtifactsTest {
     void deleteArtifacts_shouldCallCore_whenCalled() throws IOException {
         sut.deleteArtifacts();
 
-        verify(gitLab.jobsartifacts()).delete(ID, JOB_ID);
+        verify(gitLab.jobsArtifacts()).delete(ID, JOB_ID);
     }
 
     @Test

@@ -31,7 +31,7 @@ class WikiPageUpdateTest {
         final Throwable thrown = catchThrowable(() -> page.update().send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verify(gitLab.projectwikis(), never()).update(anyString(), anyString(), any());
+        verify(gitLab.projectWikis(), never()).update(anyString(), anyString(), any());
     }
 
     @Test
@@ -40,7 +40,7 @@ class WikiPageUpdateTest {
                 catchThrowable(() -> page.update().format(WikiFormat.ASCIIDOC).send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("title or the content");
-        verify(gitLab.projectwikis(), never()).update(anyString(), anyString(), any());
+        verify(gitLab.projectWikis(), never()).update(anyString(), anyString(), any());
     }
 
     @Test
@@ -59,7 +59,7 @@ class WikiPageUpdateTest {
             softly.assertThat(nullFormat).isInstanceOf(NullPointerException.class);
             softly.assertThat(send).isInstanceOf(IllegalStateException.class);
         });
-        verify(gitLab.projectwikis(), never()).update(anyString(), anyString(), any());
+        verify(gitLab.projectWikis(), never()).update(anyString(), anyString(), any());
     }
 
     @Test

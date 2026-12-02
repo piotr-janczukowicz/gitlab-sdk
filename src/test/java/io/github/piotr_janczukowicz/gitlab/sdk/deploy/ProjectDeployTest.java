@@ -44,21 +44,21 @@ class ProjectDeployTest {
     private GitLabProjectDeployKeysCreatePayload keyPayload() throws IOException {
         final ArgumentCaptor<GitLabProjectDeployKeysCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDeployKeysCreatePayload.class);
-        verify(gitLab.deploykeys().project()).create(eq(ID), payload.capture());
+        verify(gitLab.deployKeys().project()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private GitLabProjectDeployTokensCreatePayload tokenPayload() throws IOException {
         final ArgumentCaptor<GitLabProjectDeployTokensCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDeployTokensCreatePayload.class);
-        verify(gitLab.deploytokens().project()).create(eq(ID), payload.capture());
+        verify(gitLab.deployTokens().project()).create(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     @Test
     void deployKeys_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.deploykeys().project().list(ID).stream())
+        when(gitLab.deployKeys().project().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return key(id, "k" + id);
@@ -71,19 +71,19 @@ class ProjectDeployTest {
                 .singleElement()
                 .satisfies(k -> assertThat(k.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.deploykeys().project(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.deployKeys().project(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void deployKey_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.empty());
 
         assertThat(project.deployKey(5L)).isEmpty();
     }
 
     @Test
     void deployKey_shouldReturnKey_whenPresent() throws IOException {
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.of(key(5L, "ci")));
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.of(key(5L, "ci")));
 
         assertThat(project.deployKey(5L))
                 .get()
@@ -92,7 +92,7 @@ class ProjectDeployTest {
 
     @Test
     void addDeployKey_shouldSendKeyTitleAndCanPush_whenCanPushGiven() throws IOException {
-        when(gitLab.deploykeys().project().create(eq(ID), any(GitLabProjectDeployKeysCreatePayload.class)))
+        when(gitLab.deployKeys().project().create(eq(ID), any(GitLabProjectDeployKeysCreatePayload.class)))
                 .thenReturn(keyWithPush(5L, "ci", true));
 
         final DeployKey result = project.addDeployKey("ci", PUBLIC_KEY, true);
@@ -106,12 +106,12 @@ class ProjectDeployTest {
             softly.assertThat(result.id()).isEqualTo(5L);
             softly.assertThat(result.canPush()).isTrue();
         });
-        verify(gitLab.deploykeys().project(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.deployKeys().project(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void addDeployKey_shouldLeaveCanPushUnset_whenCanPushIsNotGiven() throws IOException {
-        when(gitLab.deploykeys().project().create(eq(ID), any(GitLabProjectDeployKeysCreatePayload.class)))
+        when(gitLab.deployKeys().project().create(eq(ID), any(GitLabProjectDeployKeysCreatePayload.class)))
                 .thenReturn(key(5L, "ci"));
 
         project.addDeployKey("ci", PUBLIC_KEY);
@@ -149,8 +149,8 @@ class ProjectDeployTest {
 
     @Test
     void enableDeployKey_shouldReloadViaGet_whenCoreReturnsDifferentRecord() throws IOException {
-        when(gitLab.deploykeys().project().enable(ID, 5L)).thenReturn(otherRecord(5L, "ci"));
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.of(keyWithPush(5L, "ci", true)));
+        when(gitLab.deployKeys().project().enable(ID, 5L)).thenReturn(otherRecord(5L, "ci"));
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.of(keyWithPush(5L, "ci", true)));
 
         final DeployKey result = project.enableDeployKey(5L);
 
@@ -162,7 +162,7 @@ class ProjectDeployTest {
 
     @Test
     void enableDeployKey_shouldThrowIllegalStateException_whenKeyIsGoneAfterEnable() throws IOException {
-        when(gitLab.deploykeys().project().get(ID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(() -> project.enableDeployKey(5L));
 
@@ -172,7 +172,7 @@ class ProjectDeployTest {
     @Test
     void deployTokens_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.deploytokens().project().list(ID).stream())
+        when(gitLab.deployTokens().project().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return token(id, "t" + id);
@@ -185,19 +185,19 @@ class ProjectDeployTest {
                 .singleElement()
                 .satisfies(t -> assertThat(t.id()).isEqualTo(1L));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.deploytokens().project(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.deployTokens().project(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void deployToken_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.deploytokens().project().get(ID, 9L)).thenReturn(Optional.empty());
+        when(gitLab.deployTokens().project().get(ID, 9L)).thenReturn(Optional.empty());
 
         assertThat(project.deployToken(9L)).isEmpty();
     }
 
     @Test
     void deployToken_shouldReturnToken_whenPresent() throws IOException {
-        when(gitLab.deploytokens().project().get(ID, 9L)).thenReturn(Optional.of(token(9L, "ci")));
+        when(gitLab.deployTokens().project().get(ID, 9L)).thenReturn(Optional.of(token(9L, "ci")));
 
         assertThat(project.deployToken(9L))
                 .get()
@@ -206,7 +206,7 @@ class ProjectDeployTest {
 
     @Test
     void createDeployToken_shouldReturnSecret_whenScopesGiven() throws IOException {
-        when(gitLab.deploytokens().project().create(eq(ID), any(GitLabProjectDeployTokensCreatePayload.class)))
+        when(gitLab.deployTokens().project().create(eq(ID), any(GitLabProjectDeployTokensCreatePayload.class)))
                 .thenReturn(created(9L, "ci"));
 
         final CreatedDeployToken result =

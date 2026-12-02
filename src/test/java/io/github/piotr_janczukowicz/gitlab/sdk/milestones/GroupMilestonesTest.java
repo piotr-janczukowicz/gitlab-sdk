@@ -40,7 +40,7 @@ class GroupMilestonesTest {
 
     @Test
     void milestones_shouldListMilestones_whenGitLabReturnsThem() throws IOException {
-        when(gitLab.groupmilestones().list(ID).stream()).thenReturn(Stream.of(milestone(1, "a"), milestone(2, "b")));
+        when(gitLab.groupMilestones().list(ID).stream()).thenReturn(Stream.of(milestone(1, "a"), milestone(2, "b")));
 
         final List<GroupMilestone> result = sut.milestones().toList();
 
@@ -50,7 +50,7 @@ class GroupMilestonesTest {
     @Test
     void milestones_shouldBeLazy_whenOnlyOneIsTaken() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.groupmilestones().list(ID).stream())
+        when(gitLab.groupMilestones().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
                     return milestone(id, "m");
@@ -69,7 +69,7 @@ class GroupMilestonesTest {
                 .state(GitLabGroupMilestonesListState.CLOSED)
                 .includeDescendants(true)
                 .build();
-        when(gitLab.groupmilestones().list(ID, filter).stream()).thenReturn(Stream.of(milestone(1, "a")));
+        when(gitLab.groupMilestones().list(ID, filter).stream()).thenReturn(Stream.of(milestone(1, "a")));
 
         final List<GroupMilestone> result = sut.milestones(filter).toList();
 
@@ -79,13 +79,13 @@ class GroupMilestonesTest {
     @Test
     void milestones_shouldThrowNullPointerException_whenFilterIsNull() {
         assertThatThrownBy(() -> sut.milestones(null)).isInstanceOf(NullPointerException.class);
-        verifyNoInteractions(gitLab.groupmilestones());
+        verifyNoInteractions(gitLab.groupMilestones());
     }
 
     @Test
     void milestone_shouldReturnLoadedMilestone_whenGitLabHasIt() throws IOException {
         final GitLabMilestone response = milestone(7, "v1");
-        when(gitLab.groupmilestones().get(ID, 7L)).thenReturn(Optional.of(response));
+        when(gitLab.groupMilestones().get(ID, 7L)).thenReturn(Optional.of(response));
 
         final Optional<GroupMilestone> found = sut.milestone(7);
 
@@ -98,7 +98,7 @@ class GroupMilestonesTest {
 
     @Test
     void milestone_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.groupmilestones().get(ID, 7L)).thenReturn(Optional.empty());
+        when(gitLab.groupMilestones().get(ID, 7L)).thenReturn(Optional.empty());
 
         final Optional<GroupMilestone> found = sut.milestone(7);
 
@@ -110,7 +110,7 @@ class GroupMilestonesTest {
         final GitLabMilestone created = milestone(7, "v1");
         final GitLabGroupMilestonesCreatePayload payload =
                 GitLabGroupMilestonesCreatePayloadBuilder.builder().title("v1").build();
-        when(gitLab.groupmilestones().create(ID, payload)).thenReturn(created);
+        when(gitLab.groupMilestones().create(ID, payload)).thenReturn(created);
 
         final GroupMilestone result = sut.createMilestone("v1");
 
@@ -127,7 +127,7 @@ class GroupMilestonesTest {
                 .title("v1")
                 .dueDate("2026-12-31")
                 .build();
-        when(gitLab.groupmilestones().create(ID, payload)).thenReturn(created);
+        when(gitLab.groupMilestones().create(ID, payload)).thenReturn(created);
 
         final GroupMilestone result = sut.createMilestone(payload);
 
@@ -135,13 +135,13 @@ class GroupMilestonesTest {
             softly.assertThat(result.response()).isSameAs(created);
             softly.assertThat(result.group()).isSameAs(sut);
         });
-        verify(gitLab.groupmilestones(), never()).get(anyString(), anyLong());
+        verify(gitLab.groupMilestones(), never()).get(anyString(), anyLong());
     }
 
     @Test
     void createMilestone_shouldThrowIllegalArgumentException_whenTitleIsBlank() {
         assertThatThrownBy(() -> sut.createMilestone(" ")).isInstanceOf(IllegalArgumentException.class);
-        verifyNoInteractions(gitLab.groupmilestones());
+        verifyNoInteractions(gitLab.groupMilestones());
     }
 
     @Test
@@ -152,6 +152,6 @@ class GroupMilestonesTest {
             softly.assertThatThrownBy(() -> sut.createMilestone((GitLabGroupMilestonesCreatePayload) null))
                     .isInstanceOf(NullPointerException.class);
         });
-        verifyNoInteractions(gitLab.groupmilestones());
+        verifyNoInteractions(gitLab.groupMilestones());
     }
 }

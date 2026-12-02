@@ -185,7 +185,7 @@ public final class PullMirror {
     }
 
     PullMirror apply(final GitLabProjectPullMirroringUpdatePayload payload) throws IOException {
-        return new PullMirror(project, gitLab().pullmirroring().update(project.id(), payload));
+        return new PullMirror(project, gitLab().pullMirroring().update(project.id(), payload));
     }
 
     private GitLab gitLab() {

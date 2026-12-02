@@ -58,7 +58,7 @@ class MergeRequestApprovalRuleUpdateTest {
                 .id(RULE_ID)
                 .name("new")
                 .build();
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .updateMergeRequestsApprovalRule(
                                 eq(ID),
                                 eq(IID),
@@ -71,7 +71,7 @@ class MergeRequestApprovalRuleUpdateTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayload.class);
-        verify(gitLab.mergerequestapprovals())
+        verify(gitLab.mergeRequestApprovals())
                 .updateMergeRequestsApprovalRule(eq(ID), eq(IID), eq(RULE_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("new");
@@ -86,7 +86,7 @@ class MergeRequestApprovalRuleUpdateTest {
 
     @Test
     void send_shouldSendApproversAndGroups_whenSet() throws IOException {
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .updateMergeRequestsApprovalRule(
                                 eq(ID),
                                 eq(IID),
@@ -103,7 +103,7 @@ class MergeRequestApprovalRuleUpdateTest {
 
         final ArgumentCaptor<GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayload.class);
-        verify(gitLab.mergerequestapprovals())
+        verify(gitLab.mergeRequestApprovals())
                 .updateMergeRequestsApprovalRule(eq(ID), eq(IID), eq(RULE_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().userIds()).containsExactly(1L);
@@ -127,7 +127,7 @@ class MergeRequestApprovalRuleUpdateTest {
     @Test
     void send_shouldPassTierException_whenCoreRefusesTier() throws IOException {
         final GitLabTierException tier = new GitLabTierException("op", GitLabTier.PREMIUM, GitLabTier.FREE);
-        when(gitLab.mergerequestapprovals()
+        when(gitLab.mergeRequestApprovals()
                         .updateMergeRequestsApprovalRule(
                                 eq(ID),
                                 eq(IID),

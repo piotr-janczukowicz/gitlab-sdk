@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.packages;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackagesPackageType;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackageType;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabProjectPackagesListPackageType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.Arrays;
@@ -36,8 +36,7 @@ class PackageTypeTest {
         for (final PackageType type : PackageType.values()) {
             assertThat(GitLabProjectPackagesListPackageType.valueOf(type.name()).value())
                     .isEqualTo(type.value());
-            assertThat(GitLabGroupListPackagesPackageType.valueOf(type.name()).value())
-                    .isEqualTo(type.value());
+            assertThat(GitLabGroupListPackageType.valueOf(type.name()).value()).isEqualTo(type.value());
         }
     }
 
@@ -48,7 +47,7 @@ class PackageTypeTest {
 
         assertThat(Arrays.stream(GitLabProjectPackagesListPackageType.values()).map(Enum::name))
                 .containsExactlyInAnyOrder(names);
-        assertThat(Arrays.stream(GitLabGroupListPackagesPackageType.values()).map(Enum::name))
+        assertThat(Arrays.stream(GitLabGroupListPackageType.values()).map(Enum::name))
                 .containsExactlyInAnyOrder(names);
     }
 }

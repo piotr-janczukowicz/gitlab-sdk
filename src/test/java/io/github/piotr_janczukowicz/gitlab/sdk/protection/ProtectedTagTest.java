@@ -68,12 +68,12 @@ class ProtectedTagTest {
     void unprotect_shouldCallDelete_whenCalled() throws IOException {
         sut(tag("release/*")).unprotect();
 
-        verify(gitLab.protectedtags()).delete(ID, "release/*");
+        verify(gitLab.protectedTags()).delete(ID, "release/*");
     }
 
     @Test
     void refresh_shouldReturnLoadedTag_whenPresent() throws IOException {
-        when(gitLab.protectedtags().get(ID, "v*")).thenReturn(Optional.of(tag("v*", 30)));
+        when(gitLab.protectedTags().get(ID, "v*")).thenReturn(Optional.of(tag("v*", 30)));
 
         final ProtectedTag refreshed = sut(tag("v*", 40)).refresh();
 
@@ -82,7 +82,7 @@ class ProtectedTagTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.protectedtags().get(ID, "v*")).thenReturn(Optional.empty());
+        when(gitLab.protectedTags().get(ID, "v*")).thenReturn(Optional.empty());
         final ProtectedTag sut = sut(tag("v*"));
 
         final Throwable thrown = catchThrowable(sut::refresh);

@@ -40,22 +40,22 @@ import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupTransferPayload
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabGroupIssuesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksCreateGroupAccess;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksDeleteFilter;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLDAPGroupLinksDeleteFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreateGroupAccess;
+import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksDeleteFilter;
+import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksDeleteFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabGroupMergeRequestsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLCreateAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLDeleteFilter;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLDeleteFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLGetFilter;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSAMLGetFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreateAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlDeleteFilter;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlDeleteFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlGetFilter;
+import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlGetFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
 import io.github.piotr_janczukowicz.gitlab.sdk.approvals.GroupApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.sdk.audit.AuditEvents;
@@ -335,7 +335,7 @@ public final class Group {
      */
     public GroupAccessRequest requestAccess() throws IOException {
         return new GroupAccessRequest(
-                this, sdk.gitLab().accessrequests().group().create(id));
+                this, sdk.gitLab().accessRequests().group().create(id));
     }
 
     /**
@@ -346,7 +346,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupAccessRequest> accessRequests() throws IOException {
-        return sdk.gitLab().accessrequests().group().list(id).stream()
+        return sdk.gitLab().accessRequests().group().list(id).stream()
                 .map(listed -> new GroupAccessRequest(this, listed));
     }
 
@@ -438,7 +438,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupWebhook> webhooks() throws IOException {
-        return sdk.gitLab().groupwebhooks().list(id).stream().map(listed -> new GroupWebhook(this, listed));
+        return sdk.gitLab().groupWebhooks().list(id).stream().map(listed -> new GroupWebhook(this, listed));
     }
 
     /**
@@ -450,7 +450,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Optional<GroupWebhook> webhook(final long hookId) throws IOException {
-        return sdk.gitLab().groupwebhooks().get(id, hookId).map(loaded -> new GroupWebhook(this, loaded));
+        return sdk.gitLab().groupWebhooks().get(id, hookId).map(loaded -> new GroupWebhook(this, loaded));
     }
 
     /**
@@ -479,7 +479,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupWebhook createWebhook(final GitLabGroupWebhooksCreatePayload payload) throws IOException {
-        return new GroupWebhook(this, sdk.gitLab().groupwebhooks().create(id, requireNonNull(payload, PAYLOAD)));
+        return new GroupWebhook(this, sdk.gitLab().groupWebhooks().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
     /**
@@ -490,7 +490,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupDeployToken> deployTokens() throws IOException {
-        return sdk.gitLab().deploytokens().group().list(id).stream().map(listed -> new GroupDeployToken(this, listed));
+        return sdk.gitLab().deployTokens().group().list(id).stream().map(listed -> new GroupDeployToken(this, listed));
     }
 
     /**
@@ -501,7 +501,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Optional<GroupDeployToken> deployToken(final long tokenId) throws IOException {
-        return sdk.gitLab().deploytokens().group().get(id, tokenId).map(loaded -> new GroupDeployToken(this, loaded));
+        return sdk.gitLab().deployTokens().group().get(id, tokenId).map(loaded -> new GroupDeployToken(this, loaded));
     }
 
     /**
@@ -527,7 +527,7 @@ public final class Group {
                         .toList())
                 .build();
         return new GroupCreatedDeployToken(
-                this, sdk.gitLab().deploytokens().group().create(id, payload));
+                this, sdk.gitLab().deployTokens().group().create(id, payload));
     }
 
     /**
@@ -539,7 +539,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupProtectedBranch> protectedBranches() throws IOException {
-        return sdk.gitLab().grouplevelprotectedbranches().list(id).stream()
+        return sdk.gitLab().groupLevelProtectedBranches().list(id).stream()
                 .map(listed -> new GroupProtectedBranch(this, listed));
     }
 
@@ -555,7 +555,7 @@ public final class Group {
      */
     public Optional<GroupProtectedBranch> protectedBranch(final String name) throws IOException {
         return sdk.gitLab()
-                .grouplevelprotectedbranches()
+                .groupLevelProtectedBranches()
                 .get(id, requireNotBlank(name, NAME))
                 .map(loaded -> new GroupProtectedBranch(this, loaded));
     }
@@ -574,7 +574,7 @@ public final class Group {
         final GitLabGroupLevelProtectedBranchesCreatePayloadBuilder builder =
                 GitLabGroupLevelProtectedBranchesCreatePayloadBuilder.builder().name(requireNotBlank(name, NAME));
         return new GroupProtectedBranch(
-                this, sdk.gitLab().grouplevelprotectedbranches().create(id, builder.build()));
+                this, sdk.gitLab().groupLevelProtectedBranches().create(id, builder.build()));
     }
 
     /**
@@ -600,7 +600,7 @@ public final class Group {
                         .mergeAccessLevel(GitLabGroupLevelProtectedBranchesCreateMergeAccessLevel.of(
                                 requireNonNull(merge, "merge").value()));
         return new GroupProtectedBranch(
-                this, sdk.gitLab().grouplevelprotectedbranches().create(id, builder.build()));
+                this, sdk.gitLab().groupLevelProtectedBranches().create(id, builder.build()));
     }
 
     /**
@@ -611,7 +611,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupMilestone> milestones() throws IOException {
-        return sdk.gitLab().groupmilestones().list(id).stream().map(listed -> new GroupMilestone(this, listed));
+        return sdk.gitLab().groupMilestones().list(id).stream().map(listed -> new GroupMilestone(this, listed));
     }
 
     /**
@@ -624,7 +624,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupMilestone> milestones(final GitLabGroupMilestonesListFilter filter) throws IOException {
-        return sdk.gitLab().groupmilestones().list(id, requireNonNull(filter, "filter")).stream()
+        return sdk.gitLab().groupMilestones().list(id, requireNonNull(filter, "filter")).stream()
                 .map(listed -> new GroupMilestone(this, listed));
     }
 
@@ -636,7 +636,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Optional<GroupMilestone> milestone(final long milestoneId) throws IOException {
-        return sdk.gitLab().groupmilestones().get(id, milestoneId).map(loaded -> new GroupMilestone(this, loaded));
+        return sdk.gitLab().groupMilestones().get(id, milestoneId).map(loaded -> new GroupMilestone(this, loaded));
     }
 
     /**
@@ -664,7 +664,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupMilestone createMilestone(final GitLabGroupMilestonesCreatePayload payload) throws IOException {
-        return new GroupMilestone(this, sdk.gitLab().groupmilestones().create(id, requireNonNull(payload, PAYLOAD)));
+        return new GroupMilestone(this, sdk.gitLab().groupMilestones().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
     /**
@@ -675,7 +675,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupLabel> labels() throws IOException {
-        return sdk.gitLab().grouplabels().list(id).stream().map(listed -> new GroupLabel(this, listed));
+        return sdk.gitLab().groupLabels().list(id).stream().map(listed -> new GroupLabel(this, listed));
     }
 
     /**
@@ -688,7 +688,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupLabel> labels(final GitLabGroupLabelsListFilter filter) throws IOException {
-        return sdk.gitLab().grouplabels().list(id, requireNonNull(filter, FILTER)).stream()
+        return sdk.gitLab().groupLabels().list(id, requireNonNull(filter, FILTER)).stream()
                 .map(listed -> new GroupLabel(this, listed));
     }
 
@@ -704,7 +704,7 @@ public final class Group {
      */
     public Optional<GroupLabel> label(final String name) throws IOException {
         return sdk.gitLab()
-                .grouplabels()
+                .groupLabels()
                 .get(id, requireNotBlank(name, NAME))
                 .map(loaded -> new GroupLabel(this, loaded));
     }
@@ -724,7 +724,7 @@ public final class Group {
                 .name(requireNotBlank(name, NAME))
                 .color(requireNotBlank(color, "color"))
                 .build();
-        return new GroupLabel(this, sdk.gitLab().grouplabels().create(id, payload));
+        return new GroupLabel(this, sdk.gitLab().groupLabels().create(id, payload));
     }
 
     /**
@@ -736,7 +736,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupVariable> variables() throws IOException {
-        return sdk.gitLab().grouplevelvariables().list(id).stream().map(listed -> new GroupVariable(this, listed));
+        return sdk.gitLab().groupLevelVariables().list(id).stream().map(listed -> new GroupVariable(this, listed));
     }
 
     /**
@@ -752,7 +752,7 @@ public final class Group {
      */
     public Optional<GroupVariable> variable(final String key) throws IOException {
         return sdk.gitLab()
-                .grouplevelvariables()
+                .groupLevelVariables()
                 .get(id, requireNotBlank(key, "key"))
                 .map(loaded -> new GroupVariable(this, loaded));
     }
@@ -787,7 +787,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupVariable createVariable(final GitLabGroupLevelVariablesCreatePayload payload) throws IOException {
-        return new GroupVariable(this, sdk.gitLab().grouplevelvariables().create(id, requireNonNull(payload, PAYLOAD)));
+        return new GroupVariable(this, sdk.gitLab().groupLevelVariables().create(id, requireNonNull(payload, PAYLOAD)));
     }
 
     /**
@@ -944,7 +944,7 @@ public final class Group {
      */
     public Stream<MergeRequest> mergeRequests(final GitLabGroupMergeRequestsListFilter filter) throws IOException {
         return sdk.loadMergeRequests(
-                sdk.gitLab().mergerequests().group().list(id, requireNonNull(filter, FILTER)).stream());
+                sdk.gitLab().mergeRequests().group().list(id, requireNonNull(filter, FILTER)).stream());
     }
 
     /**
@@ -955,7 +955,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GroupBadge> badges() throws IOException {
-        return sdk.gitLab().groupbadges().list(id).stream().map(listed -> new GroupBadge(this, listed));
+        return sdk.gitLab().groupBadges().list(id).stream().map(listed -> new GroupBadge(this, listed));
     }
 
     /**
@@ -966,7 +966,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Optional<GroupBadge> badge(final long badgeId) throws IOException {
-        return sdk.gitLab().groupbadges().get(id, badgeId).map(loaded -> new GroupBadge(this, loaded));
+        return sdk.gitLab().groupBadges().get(id, badgeId).map(loaded -> new GroupBadge(this, loaded));
     }
 
     /**
@@ -1012,7 +1012,7 @@ public final class Group {
     public GitLabBasicBadgeDetails previewBadge(final String linkUrl, final String imageUrl) throws IOException {
         final String link = requireNotBlank(linkUrl, "linkUrl");
         final String image = requireNotBlank(imageUrl, "imageUrl");
-        return sdk.gitLab().groupbadges().getRender(id, GitLabGroupBadgesGetRenderFilter.of(link, image));
+        return sdk.gitLab().groupBadges().getRender(id, GitLabGroupBadgesGetRenderFilter.of(link, image));
     }
 
     /**
@@ -1029,7 +1029,7 @@ public final class Group {
     public Optional<GroupPushRules> pushRules() throws IOException {
         try {
             return Optional.of(
-                    new GroupPushRules(this, sdk.gitLab().grouppushrules().get(id)));
+                    new GroupPushRules(this, sdk.gitLab().groupPushRules().get(id)));
         } catch (final GitLabNotFoundException e) {
             return Optional.empty();
         }
@@ -1046,7 +1046,7 @@ public final class Group {
      */
     public GroupPushRules createPushRules(final GitLabGroupPushRulesCreatePayload payload) throws IOException {
         final GitLabGroupPushRulesCreatePayload checked = requireNonNull(payload, PAYLOAD);
-        return new GroupPushRules(this, sdk.gitLab().grouppushrules().create(id, checked));
+        return new GroupPushRules(this, sdk.gitLab().groupPushRules().create(id, checked));
     }
 
     /**
@@ -1058,7 +1058,7 @@ public final class Group {
      * @throws IOException if the request fails
      */
     public Stream<GroupAccessToken> accessTokens() throws IOException {
-        return sdk.gitLab().accesstokens().group().list(id).stream().map(listed -> new GroupAccessToken(this, listed));
+        return sdk.gitLab().accessTokens().group().list(id).stream().map(listed -> new GroupAccessToken(this, listed));
     }
 
     /**
@@ -1070,7 +1070,7 @@ public final class Group {
      * @throws IOException if the request fails
      */
     public Stream<GroupAccessToken> accessTokens(final GitLabGroupAccessTokensListFilter filter) throws IOException {
-        return sdk.gitLab().accesstokens().group().list(id, requireNonNull(filter, FILTER)).stream()
+        return sdk.gitLab().accessTokens().group().list(id, requireNonNull(filter, FILTER)).stream()
                 .map(listed -> new GroupAccessToken(this, listed));
     }
 
@@ -1083,7 +1083,7 @@ public final class Group {
      */
     public Optional<GroupAccessToken> accessToken(final long tokenId) throws IOException {
         return sdk.gitLab()
-                .accesstokens()
+                .accessTokens()
                 .group()
                 .get(id, String.valueOf(tokenId))
                 .map(loaded -> new GroupAccessToken(this, loaded));
@@ -1119,7 +1119,7 @@ public final class Group {
                                 requireNonNull(level, "level").value()))
                         .expiresAt(expiresAt);
         return new GroupCreatedAccessToken(
-                this, sdk.gitLab().accesstokens().group().create(id, payload.build()));
+                this, sdk.gitLab().accessTokens().group().create(id, payload.build()));
     }
 
     /**
@@ -1222,7 +1222,7 @@ public final class Group {
      * @throws IOException if the request fails
      */
     public Stream<LdapGroupLink> ldapLinks() throws IOException {
-        return sdk.gitLab().ldapgrouplinks().list(id).stream().map(listed -> new LdapGroupLink(this, listed));
+        return sdk.gitLab().ldapGroupLinks().list(id).stream().map(listed -> new LdapGroupLink(this, listed));
     }
 
     /**
@@ -1240,7 +1240,7 @@ public final class Group {
     public LdapGroupLink addLdapLink(final String provider, final String cn, final AccessLevel level)
             throws IOException {
         return createLdapLink(
-                GitLabGroupLDAPGroupLinksCreatePayloadBuilder.builder().cn(requireNotBlank(cn, "cn")), provider, level);
+                GitLabGroupLdapGroupLinksCreatePayloadBuilder.builder().cn(requireNotBlank(cn, "cn")), provider, level);
     }
 
     /**
@@ -1258,7 +1258,7 @@ public final class Group {
     public LdapGroupLink addLdapFilterLink(final String provider, final String filter, final AccessLevel level)
             throws IOException {
         return createLdapLink(
-                GitLabGroupLDAPGroupLinksCreatePayloadBuilder.builder().filter(requireNotBlank(filter, "filter")),
+                GitLabGroupLdapGroupLinksCreatePayloadBuilder.builder().filter(requireNotBlank(filter, "filter")),
                 provider,
                 level);
     }
@@ -1276,11 +1276,11 @@ public final class Group {
      */
     public void deleteLdapLink(final String provider, final String cn) throws IOException {
         final String checkedProvider = requireNotBlank(provider, PROVIDER);
-        final GitLabGroupLDAPGroupLinksDeleteFilter filter = GitLabGroupLDAPGroupLinksDeleteFilterBuilder.builder()
+        final GitLabGroupLdapGroupLinksDeleteFilter filter = GitLabGroupLdapGroupLinksDeleteFilterBuilder.builder()
                 .provider(checkedProvider)
                 .cn(requireNotBlank(cn, "cn"))
                 .build();
-        sdk.gitLab().ldapgrouplinks().delete(id, filter);
+        sdk.gitLab().ldapGroupLinks().delete(id, filter);
     }
 
     /**
@@ -1295,12 +1295,12 @@ public final class Group {
      */
     public void deleteLdapFilterLink(final String provider, final String filter) throws IOException {
         final String checkedProvider = requireNotBlank(provider, PROVIDER);
-        final GitLabGroupLDAPGroupLinksDeleteFilter deleteFilter =
-                GitLabGroupLDAPGroupLinksDeleteFilterBuilder.builder()
+        final GitLabGroupLdapGroupLinksDeleteFilter deleteFilter =
+                GitLabGroupLdapGroupLinksDeleteFilterBuilder.builder()
                         .provider(checkedProvider)
                         .filter(requireNotBlank(filter, "filter"))
                         .build();
-        sdk.gitLab().ldapgrouplinks().delete(id, deleteFilter);
+        sdk.gitLab().ldapGroupLinks().delete(id, deleteFilter);
     }
 
     /**
@@ -1344,7 +1344,7 @@ public final class Group {
      */
     public Optional<SamlGroupLink> samlLink(final String name, final String provider) throws IOException {
         final String checkedName = requireNotBlank(name, NAME);
-        final GitLabGroupSAMLGetFilter filter = GitLabGroupSAMLGetFilterBuilder.builder()
+        final GitLabGroupSamlGetFilter filter = GitLabGroupSamlGetFilterBuilder.builder()
                 .provider(requireNotBlank(provider, PROVIDER))
                 .build();
         return sdk.gitLab().saml().get(id, checkedName, filter).map(loaded -> new SamlGroupLink(this, loaded));
@@ -1362,7 +1362,7 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public SamlGroupLink addSamlLink(final String name, final AccessLevel level) throws IOException {
-        return createSamlLink(GitLabGroupSAMLCreatePayloadBuilder.builder(), name, level);
+        return createSamlLink(GitLabGroupSamlCreatePayloadBuilder.builder(), name, level);
     }
 
     /**
@@ -1379,7 +1379,7 @@ public final class Group {
     public SamlGroupLink addSamlLink(final String name, final AccessLevel level, final String provider)
             throws IOException {
         return createSamlLink(
-                GitLabGroupSAMLCreatePayloadBuilder.builder().provider(requireNotBlank(provider, PROVIDER)),
+                GitLabGroupSamlCreatePayloadBuilder.builder().provider(requireNotBlank(provider, PROVIDER)),
                 name,
                 level);
     }
@@ -1411,7 +1411,7 @@ public final class Group {
      */
     public void deleteSamlLink(final String name, final String provider) throws IOException {
         final String checkedName = requireNotBlank(name, NAME);
-        final GitLabGroupSAMLDeleteFilter filter = GitLabGroupSAMLDeleteFilterBuilder.builder()
+        final GitLabGroupSamlDeleteFilter filter = GitLabGroupSamlDeleteFilterBuilder.builder()
                 .provider(requireNotBlank(provider, PROVIDER))
                 .build();
         sdk.gitLab().saml().delete(id, checkedName, filter);
@@ -1423,24 +1423,24 @@ public final class Group {
                 .linkUrl(requireNotBlank(linkUrl, "linkUrl"))
                 .imageUrl(requireNotBlank(imageUrl, "imageUrl"))
                 .name(name);
-        return new GroupBadge(this, sdk.gitLab().groupbadges().create(id, payload.build()));
+        return new GroupBadge(this, sdk.gitLab().groupBadges().create(id, payload.build()));
     }
 
     private LdapGroupLink createLdapLink(
-            final GitLabGroupLDAPGroupLinksCreatePayloadBuilder builder, final String provider, final AccessLevel level)
+            final GitLabGroupLdapGroupLinksCreatePayloadBuilder builder, final String provider, final AccessLevel level)
             throws IOException {
-        final GitLabGroupLDAPGroupLinksCreatePayload payload = builder.provider(requireNotBlank(provider, PROVIDER))
-                .groupAccess(GitLabGroupLDAPGroupLinksCreateGroupAccess.of(
+        final GitLabGroupLdapGroupLinksCreatePayload payload = builder.provider(requireNotBlank(provider, PROVIDER))
+                .groupAccess(GitLabGroupLdapGroupLinksCreateGroupAccess.of(
                         requireNonNull(level, LEVEL).value()))
                 .build();
-        return new LdapGroupLink(this, sdk.gitLab().ldapgrouplinks().create(id, payload));
+        return new LdapGroupLink(this, sdk.gitLab().ldapGroupLinks().create(id, payload));
     }
 
     private SamlGroupLink createSamlLink(
-            final GitLabGroupSAMLCreatePayloadBuilder builder, final String name, final AccessLevel level)
+            final GitLabGroupSamlCreatePayloadBuilder builder, final String name, final AccessLevel level)
             throws IOException {
-        final GitLabGroupSAMLCreatePayload payload = builder.samlGroupName(requireNotBlank(name, NAME))
-                .accessLevel(GitLabGroupSAMLCreateAccessLevel.of(
+        final GitLabGroupSamlCreatePayload payload = builder.samlGroupName(requireNotBlank(name, NAME))
+                .accessLevel(GitLabGroupSamlCreateAccessLevel.of(
                         requireNonNull(level, LEVEL).value()))
                 .build();
         return new SamlGroupLink(this, sdk.gitLab().saml().create(id, payload));

@@ -89,7 +89,7 @@ public final class DraftNote {
      * @throws IOException if the transport fails
      */
     public void publish() throws IOException {
-        gitLab().draftnotes().publish(mergeRequest.project().id(), mergeRequest.iid(), id());
+        gitLab().draftNotes().publish(mergeRequest.project().id(), mergeRequest.iid(), id());
     }
 
     /**
@@ -99,7 +99,7 @@ public final class DraftNote {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().draftnotes().delete(mergeRequest.project().id(), mergeRequest.iid(), id());
+        gitLab().draftNotes().delete(mergeRequest.project().id(), mergeRequest.iid(), id());
     }
 
     /**
@@ -126,7 +126,7 @@ public final class DraftNote {
     DraftNote apply(final GitLabProjectDraftNotesUpdatePayload payload) throws IOException {
         return new DraftNote(
                 mergeRequest,
-                gitLab().draftnotes().update(mergeRequest.project().id(), mergeRequest.iid(), id(), payload));
+                gitLab().draftNotes().update(mergeRequest.project().id(), mergeRequest.iid(), id(), payload));
     }
 
     private GitLab gitLab() {

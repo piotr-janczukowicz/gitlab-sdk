@@ -121,11 +121,11 @@ class WikisJsonTest {
     void all_shouldReadRealShapedList_whenDocsExample() throws IOException {
         final List<GitLabWikiPageBasic> listed = List.of(decode(LIST, GitLabWikiPageBasic[].class));
         final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-        when(gitLab.projectwikis().list(ID)).thenReturn(listed);
-        when(gitLab.projectwikis().get(ID, "deploy")).thenReturn(Optional.empty());
-        when(gitLab.projectwikis().get(ID, "development")).thenReturn(Optional.empty());
-        when(gitLab.projectwikis().get(ID, "home")).thenReturn(Optional.of(decode(PAGE, GitLabWikiPage.class)));
-        when(gitLab.projectwikis().get(ID, "dir/page")).thenReturn(Optional.empty());
+        when(gitLab.projectWikis().list(ID)).thenReturn(listed);
+        when(gitLab.projectWikis().get(ID, "deploy")).thenReturn(Optional.empty());
+        when(gitLab.projectWikis().get(ID, "development")).thenReturn(Optional.empty());
+        when(gitLab.projectWikis().get(ID, "home")).thenReturn(Optional.of(decode(PAGE, GitLabWikiPage.class)));
+        when(gitLab.projectWikis().get(ID, "dir/page")).thenReturn(Optional.empty());
 
         final List<WikiPage> pages =
                 GitLabSdk.of(gitLab).project(ID).wiki().all().toList();

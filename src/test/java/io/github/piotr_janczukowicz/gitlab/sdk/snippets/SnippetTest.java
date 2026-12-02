@@ -146,25 +146,25 @@ class SnippetTest {
 
     @Test
     void fetchContent_shouldReturnCoreText_whenCalled() throws IOException {
-        when(gitLab.projectsnippets().getRaw(ID, 5L)).thenReturn(CONTENT);
+        when(gitLab.projectSnippets().getRaw(ID, 5L)).thenReturn(CONTENT);
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
 
         final String result = sut.fetchContent();
 
         assertThat(result).isEqualTo(CONTENT);
-        verify(gitLab.projectsnippets(), times(1)).getRaw(ID, 5L);
+        verify(gitLab.projectSnippets(), times(1)).getRaw(ID, 5L);
     }
 
     @Test
     void fetchFileContent_shouldPassRefAndPathUnchanged_whenPathHasSlash() throws IOException {
-        when(gitLab.projectsnippets().getFilesRaw(ID, 5L, "feature/x", "dir/add.rb"))
+        when(gitLab.projectSnippets().getFilesRaw(ID, 5L, "feature/x", "dir/add.rb"))
                 .thenReturn(CONTENT);
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
 
         final String result = sut.fetchFileContent("dir/add.rb", "feature/x");
 
         assertThat(result).isEqualTo(CONTENT);
-        verify(gitLab.projectsnippets(), times(1)).getFilesRaw(ID, 5L, "feature/x", "dir/add.rb");
+        verify(gitLab.projectSnippets(), times(1)).getFilesRaw(ID, 5L, "feature/x", "dir/add.rb");
     }
 
     @Test
@@ -177,13 +177,13 @@ class SnippetTest {
             softly.assertThat(catchThrowable(() -> sut.fetchFileContent(" ", "main")))
                     .isInstanceOf(IllegalArgumentException.class);
         });
-        verify(gitLab.projectsnippets(), never()).getFilesRaw(anyString(), anyLong(), anyString(), anyString());
+        verify(gitLab.projectSnippets(), never()).getFilesRaw(anyString(), anyLong(), anyString(), anyString());
     }
 
     @Test
     void refresh_shouldReturnReloadedSnippet_whenStillPresent() throws IOException {
         final GitLabProjectSnippet reloaded = projectSnippet(5L);
-        when(gitLab.projectsnippets().get(ID, 5L)).thenReturn(Optional.of(reloaded));
+        when(gitLab.projectSnippets().get(ID, 5L)).thenReturn(Optional.of(reloaded));
         final Snippet sut = new Snippet(snippets, bareProjectSnippet(5L));
 
         final Snippet result = sut.refresh();
@@ -196,7 +196,7 @@ class SnippetTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.projectsnippets().get(ID, 5L)).thenReturn(Optional.empty());
+        when(gitLab.projectSnippets().get(ID, 5L)).thenReturn(Optional.empty());
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -210,22 +210,22 @@ class SnippetTest {
 
         sut.delete();
 
-        verify(gitLab.projectsnippets(), times(1)).delete(ID, 5L);
+        verify(gitLab.projectSnippets(), times(1)).delete(ID, 5L);
     }
 
     @Test
     void update_shouldTargetThisSnippet_whenSent() throws IOException {
-        when(gitLab.projectsnippets().update(eq(ID), eq(5L), any())).thenReturn(projectSnippet(5L));
+        when(gitLab.projectSnippets().update(eq(ID), eq(5L), any())).thenReturn(projectSnippet(5L));
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
 
         sut.update().title("x").send();
 
-        verify(gitLab.projectsnippets(), times(1)).update(eq(ID), eq(5L), any());
+        verify(gitLab.projectSnippets(), times(1)).update(eq(ID), eq(5L), any());
     }
 
     @Test
     void toString_shouldNotContainContent_whenObjectPrinted() throws IOException {
-        when(gitLab.projectsnippets().getRaw(ID, 5L)).thenReturn(CONTENT);
+        when(gitLab.projectSnippets().getRaw(ID, 5L)).thenReturn(CONTENT);
         final Snippet sut = new Snippet(snippets, projectSnippet(5L));
         sut.fetchContent();
 

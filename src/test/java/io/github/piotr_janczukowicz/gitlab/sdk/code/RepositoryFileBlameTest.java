@@ -41,7 +41,7 @@ class RepositoryFileBlameTest {
 
     @Test
     void blame_shouldBlameWholeFile_whenFileHasLines() throws IOException {
-        when(gitLab.repositoryfiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 1, 3)))
+        when(gitLab.repositoryFiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 1, 3)))
                 .thenReturn(List.of(range("a", "b", "c")));
 
         final List<BlameRange> result = fileOf("a\nb\nc\n").blame().toList();
@@ -56,19 +56,19 @@ class RepositoryFileBlameTest {
 
         assertSoftly(softly -> {
             softly.assertThat(result).isEmpty();
-            verifyNoInteractions(gitLab.repositoryfiles());
+            verifyNoInteractions(gitLab.repositoryFiles());
         });
     }
 
     @Test
     void blame_shouldSendGivenRange_whenRangeIsGiven() throws IOException {
-        when(gitLab.repositoryfiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 2, 4)))
+        when(gitLab.repositoryFiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 2, 4)))
                 .thenReturn(List.of(range("b")));
 
         final List<BlameRange> result = fileOf("a\nb\n").blame(2, 4).toList();
 
         assertThat(result).hasSize(1);
-        verify(gitLab.repositoryfiles())
+        verify(gitLab.repositoryFiles())
                 .listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 2, 4));
     }
 

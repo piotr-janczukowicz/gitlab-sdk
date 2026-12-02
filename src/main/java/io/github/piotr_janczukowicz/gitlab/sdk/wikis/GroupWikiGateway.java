@@ -72,6 +72,6 @@ final class GroupWikiGateway implements WikiGateway {
     }
 
     private GitLabGroupWikisApi api() {
-        return gitLab.groupwikis();
+        return gitLab.groupWikis();
     }
 }

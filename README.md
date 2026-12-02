@@ -554,7 +554,7 @@ try (GitLabClient client = GitLabClients.create(
     project.createIssue("Found a bug");                                     // an SDK object
 
     // no SDK object for the list of uploads: use the client with the same project id
-    for (GitLabMarkdownUploadAdmin upload : gitLab.markdownuploads().list(project.id()).all()) {
+    for (GitLabMarkdownUploadAdmin upload : gitLab.markdownUploads().list(project.id()).all()) {
         System.out.println(upload.filename());
     }
 }

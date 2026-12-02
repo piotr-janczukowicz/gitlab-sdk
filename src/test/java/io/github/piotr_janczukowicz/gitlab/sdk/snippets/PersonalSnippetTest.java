@@ -112,24 +112,24 @@ class PersonalSnippetTest {
 
     @Test
     void fetchContent_shouldReturnCoreText_whenCalled() throws IOException {
-        when(gitLab.codesnippets().getRaw(42L)).thenReturn(CONTENT);
+        when(gitLab.codeSnippets().getRaw(42L)).thenReturn(CONTENT);
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         final String result = sut.fetchContent();
 
         assertThat(result).isEqualTo(CONTENT);
-        verify(gitLab.codesnippets(), times(1)).getRaw(42L);
+        verify(gitLab.codeSnippets(), times(1)).getRaw(42L);
     }
 
     @Test
     void fetchFileContent_shouldPassRefAndPathUnchanged_whenPathHasSlash() throws IOException {
-        when(gitLab.codesnippets().getFilesRaw("42", "feature/x", "dir/add.rb")).thenReturn(CONTENT);
+        when(gitLab.codeSnippets().getFilesRaw("42", "feature/x", "dir/add.rb")).thenReturn(CONTENT);
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         final String result = sut.fetchFileContent("dir/add.rb", "feature/x");
 
         assertThat(result).isEqualTo(CONTENT);
-        verify(gitLab.codesnippets(), times(1)).getFilesRaw("42", "feature/x", "dir/add.rb");
+        verify(gitLab.codeSnippets(), times(1)).getFilesRaw("42", "feature/x", "dir/add.rb");
     }
 
     @Test
@@ -142,13 +142,13 @@ class PersonalSnippetTest {
             softly.assertThat(catchThrowable(() -> sut.fetchFileContent(" ", "main")))
                     .isInstanceOf(IllegalArgumentException.class);
         });
-        verify(gitLab.codesnippets(), never()).getFilesRaw(anyString(), anyString(), anyString());
+        verify(gitLab.codeSnippets(), never()).getFilesRaw(anyString(), anyString(), anyString());
     }
 
     @Test
     void refresh_shouldReturnReloadedSnippet_whenStillPresent() throws IOException {
         final GitLabPersonalSnippet reloaded = personalSnippet(42L);
-        when(gitLab.codesnippets().get(42L)).thenReturn(Optional.of(reloaded));
+        when(gitLab.codeSnippets().get(42L)).thenReturn(Optional.of(reloaded));
         final PersonalSnippet sut = new PersonalSnippet(snippets, barePersonalSnippet(42L));
 
         final PersonalSnippet result = sut.refresh();
@@ -158,7 +158,7 @@ class PersonalSnippetTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.codesnippets().get(42L)).thenReturn(Optional.empty());
+        when(gitLab.codeSnippets().get(42L)).thenReturn(Optional.empty());
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         final Throwable thrown = catchThrowable(sut::refresh);
@@ -168,27 +168,27 @@ class PersonalSnippetTest {
 
     @Test
     void delete_shouldReturnVoid_whenCoreReturnsOptional() throws IOException {
-        when(gitLab.codesnippets().delete(42L)).thenReturn(Optional.of(personalSnippet(42L)));
+        when(gitLab.codeSnippets().delete(42L)).thenReturn(Optional.of(personalSnippet(42L)));
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         sut.delete();
 
-        verify(gitLab.codesnippets(), times(1)).delete(42L);
+        verify(gitLab.codeSnippets(), times(1)).delete(42L);
     }
 
     @Test
     void update_shouldTargetThisSnippet_whenSent() throws IOException {
-        when(gitLab.codesnippets().update(eq(42L), any())).thenReturn(personalSnippet(42L));
+        when(gitLab.codeSnippets().update(eq(42L), any())).thenReturn(personalSnippet(42L));
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         sut.update().title("x").send();
 
-        verify(gitLab.codesnippets(), times(1)).update(eq(42L), any());
+        verify(gitLab.codeSnippets(), times(1)).update(eq(42L), any());
     }
 
     @Test
     void toString_shouldNotContainContent_whenObjectPrinted() throws IOException {
-        when(gitLab.codesnippets().getRaw(42L)).thenReturn(CONTENT);
+        when(gitLab.codeSnippets().getRaw(42L)).thenReturn(CONTENT);
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
         sut.fetchContent();
 

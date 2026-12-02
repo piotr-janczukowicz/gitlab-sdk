@@ -46,7 +46,7 @@ class AccessRequestTest {
 
     @Test
     void approve_shouldReturnMember_whenProjectRequestIsApproved() throws IOException {
-        when(gitLab.accessrequests()
+        when(gitLab.accessRequests()
                         .project()
                         .approve(eq(PROJECT_ID), eq(5L), any(GitLabProjectAccessRequestsApprovePayload.class)))
                 .thenReturn(member(5L, "ann", 30));
@@ -55,7 +55,7 @@ class AccessRequestTest {
 
         final ArgumentCaptor<GitLabProjectAccessRequestsApprovePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectAccessRequestsApprovePayload.class);
-        verify(gitLab.accessrequests().project()).approve(eq(PROJECT_ID), eq(5L), payload.capture());
+        verify(gitLab.accessRequests().project()).approve(eq(PROJECT_ID), eq(5L), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().accessLevel()).isEqualTo(30);
             softly.assertThat(result.accessLevel()).isEqualTo(AccessLevel.DEVELOPER);
@@ -66,7 +66,7 @@ class AccessRequestTest {
 
     @Test
     void approve_shouldReturnGroupMember_whenGroupRequestIsApproved() throws IOException {
-        when(gitLab.accessrequests()
+        when(gitLab.accessRequests()
                         .group()
                         .approve(eq(GROUP_ID), eq(6L), any(GitLabGroupAccessRequestsApprovePayload.class)))
                 .thenReturn(member(6L, "bob", 20));
@@ -75,7 +75,7 @@ class AccessRequestTest {
 
         final ArgumentCaptor<GitLabGroupAccessRequestsApprovePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupAccessRequestsApprovePayload.class);
-        verify(gitLab.accessrequests().group()).approve(eq(GROUP_ID), eq(6L), payload.capture());
+        verify(gitLab.accessRequests().group()).approve(eq(GROUP_ID), eq(6L), payload.capture());
         assertThat(payload.getValue().accessLevel()).isEqualTo(20);
         assertThat(result.accessLevel()).isEqualTo(AccessLevel.REPORTER);
     }
@@ -84,14 +84,14 @@ class AccessRequestTest {
     void deny_shouldCallDelete_whenProjectRequestIsDenied() throws IOException {
         projectRequest.deny();
 
-        verify(gitLab.accessrequests().project()).delete(PROJECT_ID, 5L);
+        verify(gitLab.accessRequests().project()).delete(PROJECT_ID, 5L);
     }
 
     @Test
     void deny_shouldCallDelete_whenGroupRequestIsDenied() throws IOException {
         groupRequest.deny();
 
-        verify(gitLab.accessrequests().group()).delete(GROUP_ID, 6L);
+        verify(gitLab.accessRequests().group()).delete(GROUP_ID, 6L);
     }
 
     @Test

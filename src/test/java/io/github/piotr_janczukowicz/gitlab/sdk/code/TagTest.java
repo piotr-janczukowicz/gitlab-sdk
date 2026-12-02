@@ -48,7 +48,7 @@ class TagTest {
                 .name(NAME)
                 .message("Release")
                 .target("t1")
-                .protectedValue(true)
+                .isProtected(true)
                 .createdAt(created)
                 .build();
 

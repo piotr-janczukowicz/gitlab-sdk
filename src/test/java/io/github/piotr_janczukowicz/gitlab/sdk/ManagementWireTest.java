@@ -6,7 +6,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEmailBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSSHKeyBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKeyBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.keys.GitLabGpgKeyBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.Email;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.GpgKey;
@@ -82,7 +82,7 @@ class ManagementWireTest {
                         "/user/keys/9",
                         sdk -> new SshKey(
                                         sdk,
-                                        GitLabSSHKeyBuilder.builder()
+                                        GitLabSshKeyBuilder.builder()
                                                 .id(9L)
                                                 .title("title")
                                                 .key("key")

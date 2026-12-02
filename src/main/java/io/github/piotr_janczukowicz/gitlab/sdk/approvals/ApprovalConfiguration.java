@@ -130,6 +130,6 @@ public final class ApprovalConfiguration {
     ApprovalConfiguration apply(final GitLabProjectMergeRequestApprovalsCreateApprovalsPayload payload)
             throws IOException {
         return new ApprovalConfiguration(
-                project, Internals.gitLab(project).mergerequestapprovals().createApprovals(project.id(), payload));
+                project, Internals.gitLab(project).mergeRequestApprovals().createApprovals(project.id(), payload));
     }
 }

@@ -38,12 +38,12 @@ class GroupPushRulesTest {
     private GitLabGroupPushRulesUpdatePayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabGroupPushRulesUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupPushRulesUpdatePayload.class);
-        verify(gitLab.grouppushrules()).update(eq(ID), payload.capture());
+        verify(gitLab.groupPushRules()).update(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.grouppushrules().update(eq(ID), any(GitLabGroupPushRulesUpdatePayload.class)))
+        when(gitLab.groupPushRules().update(eq(ID), any(GitLabGroupPushRulesUpdatePayload.class)))
                 .thenReturn(fullGroupRule(3L));
     }
 
@@ -197,12 +197,12 @@ class GroupPushRulesTest {
     void delete_shouldCallCoreDelete_whenCalled() throws IOException {
         sut(groupRule(3L)).delete();
 
-        verify(gitLab.grouppushrules()).delete(ID);
+        verify(gitLab.groupPushRules()).delete(ID);
     }
 
     @Test
     void refresh_shouldReturnLoadedRules_whenPresent() throws IOException {
-        when(gitLab.grouppushrules().get(ID)).thenReturn(fullGroupRule(3L));
+        when(gitLab.groupPushRules().get(ID)).thenReturn(fullGroupRule(3L));
 
         final GroupPushRules refreshed = sut(groupRule(3L)).refresh();
 
@@ -211,7 +211,7 @@ class GroupPushRulesTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.grouppushrules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.groupPushRules().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
         final GroupPushRules sut = sut(groupRule(3L));
 
         final Throwable thrown = catchThrowable(sut::refresh);

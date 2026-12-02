@@ -172,7 +172,7 @@ public final class PipelineSchedule {
      * @throws IOException if the transport fails
      */
     public PipelineSchedule takeOwnership() throws IOException {
-        return new PipelineSchedule(project, gitLab().pipelineschedules().takeOwnership(project.id(), id()));
+        return new PipelineSchedule(project, gitLab().pipelineSchedules().takeOwnership(project.id(), id()));
     }
 
     /**
@@ -183,7 +183,7 @@ public final class PipelineSchedule {
      * @throws IOException if the transport fails
      */
     public void play() throws IOException {
-        gitLab().pipelineschedules().play(project.id(), id());
+        gitLab().pipelineSchedules().play(project.id(), id());
     }
 
     /**
@@ -236,7 +236,7 @@ public final class PipelineSchedule {
      * @throws IOException if the transport fails
      */
     public Optional<ScheduleVariable> variable(final String key) throws IOException {
-        return gitLab().pipelineschedules()
+        return gitLab().pipelineSchedules()
                 .getVariable(project.id(), id(), requireNotBlank(key, "key"))
                 .map(loaded -> new ScheduleVariable(this, loaded));
     }
@@ -247,7 +247,7 @@ public final class PipelineSchedule {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().pipelineschedules().delete(project.id(), id());
+        gitLab().pipelineSchedules().delete(project.id(), id());
     }
 
     /**
@@ -273,13 +273,13 @@ public final class PipelineSchedule {
     }
 
     PipelineSchedule apply(final GitLabProjectPipelineSchedulesUpdatePayload payload) throws IOException {
-        return new PipelineSchedule(project, gitLab().pipelineschedules().update(project.id(), id(), payload));
+        return new PipelineSchedule(project, gitLab().pipelineSchedules().update(project.id(), id(), payload));
     }
 
     private ScheduleVariable create(final GitLabProjectPipelineSchedulesCreateVariablePayloadBuilder payload)
             throws IOException {
         return new ScheduleVariable(
-                this, gitLab().pipelineschedules().createVariable(project.id(), id(), payload.build()));
+                this, gitLab().pipelineSchedules().createVariable(project.id(), id(), payload.build()));
     }
 
     private GitLab gitLab() {

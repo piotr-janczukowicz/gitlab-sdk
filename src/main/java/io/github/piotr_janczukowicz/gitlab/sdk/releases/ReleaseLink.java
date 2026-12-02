@@ -112,7 +112,7 @@ public final class ReleaseLink {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().releaselinks().delete(release.project().id(), release.tagName(), id());
+        gitLab().releaseLinks().delete(release.project().id(), release.tagName(), id());
     }
 
     /**
@@ -138,7 +138,7 @@ public final class ReleaseLink {
 
     ReleaseLink apply(final GitLabProjectReleaseLinksUpdatePayload payload) throws IOException {
         return new ReleaseLink(
-                release, gitLab().releaselinks().update(release.project().id(), release.tagName(), id(), payload));
+                release, gitLab().releaseLinks().update(release.project().id(), release.tagName(), id(), payload));
     }
 
     private GitLab gitLab() {

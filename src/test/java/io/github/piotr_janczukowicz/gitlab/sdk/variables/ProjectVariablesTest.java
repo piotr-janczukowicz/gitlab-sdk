@@ -40,7 +40,7 @@ class ProjectVariablesTest {
     @Test
     void variables_shouldBeLazy_whenStreamIsLimited() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectlevelvariables().list(ID).stream())
+        when(gitLab.projectLevelVariables().list(ID).stream())
                 .thenReturn(Stream.of("A", "B", "C").map(key -> {
                     consumed.incrementAndGet();
                     return variable(key, "v");
@@ -53,19 +53,19 @@ class ProjectVariablesTest {
                 .singleElement()
                 .satisfies(v -> assertThat(v.key()).isEqualTo("A"));
         assertThat(consumed).hasValue(1);
-        verify(gitLab.projectlevelvariables(), never()).get(any(String.class), any(String.class));
+        verify(gitLab.projectLevelVariables(), never()).get(any(String.class), any(String.class));
     }
 
     @Test
     void variable_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projectlevelvariables().get(ID, "K")).thenReturn(Optional.empty());
+        when(gitLab.projectLevelVariables().get(ID, "K")).thenReturn(Optional.empty());
 
         assertThat(project.variable("K")).isEmpty();
     }
 
     @Test
     void variable_shouldReturnVariable_whenPresent() throws IOException {
-        when(gitLab.projectlevelvariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "v")));
+        when(gitLab.projectLevelVariables().get(ID, "K")).thenReturn(Optional.of(variable("K", "v")));
 
         assertThat(project.variable("K"))
                 .get()
@@ -74,7 +74,7 @@ class ProjectVariablesTest {
 
     @Test
     void variable_shouldSendScopeFilter_whenScopeGiven() throws IOException {
-        when(gitLab.projectlevelvariables()
+        when(gitLab.projectLevelVariables()
                         .get(
                                 ID,
                                 "K",
@@ -90,7 +90,7 @@ class ProjectVariablesTest {
 
     @Test
     void variable_shouldReturnEmpty_whenScopedGitLabAnswers404() throws IOException {
-        when(gitLab.projectlevelvariables()
+        when(gitLab.projectLevelVariables()
                         .get(
                                 any(String.class),
                                 any(String.class),
@@ -104,11 +104,11 @@ class ProjectVariablesTest {
 
     @Test
     void variable_shouldPassKeyUnchanged_whenKeyHasSpecialCharacters() throws IOException {
-        when(gitLab.projectlevelvariables().get(ID, "a/b c")).thenReturn(Optional.empty());
+        when(gitLab.projectLevelVariables().get(ID, "a/b c")).thenReturn(Optional.empty());
 
         project.variable("a/b c");
 
-        verify(gitLab.projectlevelvariables()).get(ID, "a/b c");
+        verify(gitLab.projectLevelVariables()).get(ID, "a/b c");
     }
 
     @Test
@@ -119,20 +119,20 @@ class ProjectVariablesTest {
                     .isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(catchThrowable(() -> project.variable("K", " ")))
                     .isInstanceOf(IllegalArgumentException.class);
-            verifyNoInteractions(gitLab.projectlevelvariables());
+            verifyNoInteractions(gitLab.projectLevelVariables());
         });
     }
 
     @Test
     void createVariable_shouldSendKeyAndValue_whenGiven() throws IOException {
-        when(gitLab.projectlevelvariables().create(eq(ID), any(GitLabProjectLevelVariablesCreatePayload.class)))
+        when(gitLab.projectLevelVariables().create(eq(ID), any(GitLabProjectLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", SECRET));
 
         final Variable result = project.createVariable("K", SECRET);
 
         final ArgumentCaptor<GitLabProjectLevelVariablesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectLevelVariablesCreatePayload.class);
-        verify(gitLab.projectlevelvariables()).create(eq(ID), payload.capture());
+        verify(gitLab.projectLevelVariables()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().key()).isEqualTo("K");
             softly.assertThat(payload.getValue().value()).isEqualTo(SECRET);
@@ -144,14 +144,14 @@ class ProjectVariablesTest {
 
     @Test
     void createVariable_shouldSendEmptyValue_whenValueIsEmpty() throws IOException {
-        when(gitLab.projectlevelvariables().create(eq(ID), any(GitLabProjectLevelVariablesCreatePayload.class)))
+        when(gitLab.projectLevelVariables().create(eq(ID), any(GitLabProjectLevelVariablesCreatePayload.class)))
                 .thenReturn(variable("K", ""));
 
         project.createVariable("K", "");
 
         final ArgumentCaptor<GitLabProjectLevelVariablesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectLevelVariablesCreatePayload.class);
-        verify(gitLab.projectlevelvariables()).create(eq(ID), payload.capture());
+        verify(gitLab.projectLevelVariables()).create(eq(ID), payload.capture());
         assertThat(payload.getValue().value()).isEmpty();
     }
 
@@ -164,7 +164,7 @@ class ProjectVariablesTest {
                     .isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(() -> project.createVariable("K", null)))
                     .isInstanceOf(NullPointerException.class);
-            verifyNoInteractions(gitLab.projectlevelvariables());
+            verifyNoInteractions(gitLab.projectLevelVariables());
         });
     }
 
@@ -176,7 +176,7 @@ class ProjectVariablesTest {
                         .value("v")
                         .maskedAndHidden(true)
                         .build();
-        when(gitLab.projectlevelvariables().create(ID, payload)).thenReturn(variable("K", null));
+        when(gitLab.projectLevelVariables().create(ID, payload)).thenReturn(variable("K", null));
 
         final Variable result = project.createVariable(payload);
 

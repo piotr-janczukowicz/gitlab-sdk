@@ -88,12 +88,12 @@ class PipelineTriggerTest {
     void delete_shouldCallCore_whenCalled() throws IOException {
         new PipelineTrigger(project, trigger(4)).delete();
 
-        verify(gitLab.pipelinetriggers()).delete(ID, 4L);
+        verify(gitLab.pipelineTriggers()).delete(ID, 4L);
     }
 
     @Test
     void refresh_shouldReloadTrigger_whenPresent() throws IOException {
-        when(gitLab.pipelinetriggers().get(ID, 4L))
+        when(gitLab.pipelineTriggers().get(ID, 4L))
                 .thenReturn(Optional.of(GitLabTriggerBuilder.builder(trigger(4))
                         .description("new")
                         .build()));
@@ -105,7 +105,7 @@ class PipelineTriggerTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.pipelinetriggers().get(ID, 4L)).thenReturn(Optional.empty());
+        when(gitLab.pipelineTriggers().get(ID, 4L)).thenReturn(Optional.empty());
         final PipelineTrigger sut = new PipelineTrigger(project, trigger(4));
 
         final Throwable thrown = catchThrowable(sut::refresh);

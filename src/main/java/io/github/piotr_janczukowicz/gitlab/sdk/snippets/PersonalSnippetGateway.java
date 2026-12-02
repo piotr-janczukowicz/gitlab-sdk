@@ -104,6 +104,6 @@ final class PersonalSnippetGateway {
     }
 
     private GitLabCodeSnippetsApi api() {
-        return gitLab.codesnippets();
+        return gitLab.codeSnippets();
     }
 }

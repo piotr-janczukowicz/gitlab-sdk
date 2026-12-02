@@ -40,7 +40,7 @@ class ProjectMergeRequestsTest {
     @Test
     void mergeRequest_shouldReturnLoadedMergeRequest_whenGitLabHasIt() throws IOException {
         final GitLabMergeRequest response = mergeRequest(7L, "Fix", "opened");
-        when(gitLab.mergerequests().project().get(eq(ID), eq(7L), any())).thenReturn(Optional.of(response));
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(7L), any())).thenReturn(Optional.of(response));
 
         final Optional<MergeRequest> found = sut.mergeRequest(7L);
 
@@ -53,20 +53,20 @@ class ProjectMergeRequestsTest {
 
     @Test
     void mergeRequest_shouldAskForTheRebaseState_whenLoaded() throws IOException {
-        when(gitLab.mergerequests().project().get(eq(ID), eq(7L), any(GitLabProjectMergeRequestsGetFilter.class)))
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(7L), any(GitLabProjectMergeRequestsGetFilter.class)))
                 .thenReturn(Optional.of(mergeRequest(7L, "Fix", "opened")));
         final ArgumentCaptor<GitLabProjectMergeRequestsGetFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsGetFilter.class);
 
         sut.mergeRequest(7L);
 
-        verify(gitLab.mergerequests().project()).get(eq(ID), eq(7L), filter.capture());
+        verify(gitLab.mergeRequests().project()).get(eq(ID), eq(7L), filter.capture());
         assertThat(filter.getValue().includeRebaseInProgress()).isTrue();
     }
 
     @Test
     void mergeRequest_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.mergerequests().project().get(eq(ID), eq(7L), any())).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(7L), any())).thenReturn(Optional.empty());
 
         final Optional<MergeRequest> found = sut.mergeRequest(7L);
 
@@ -76,7 +76,7 @@ class ProjectMergeRequestsTest {
     @Test
     void mergeRequest_shouldPassNumericProjectIdUnchanged_whenProjectIsNumeric() throws IOException {
         final GitLab other = mock(GitLab.class, RETURNS_DEEP_STUBS);
-        when(other.mergerequests().project().get(eq("42"), eq(3L), any()))
+        when(other.mergeRequests().project().get(eq("42"), eq(3L), any()))
                 .thenReturn(Optional.of(mergeRequest(3L, "Fix", "opened")));
 
         final Optional<MergeRequest> found = GitLabSdk.of(other).project("42").mergeRequest(3L);
@@ -86,11 +86,11 @@ class ProjectMergeRequestsTest {
 
     @Test
     void mergeRequests_shouldLoadEachItem_whenListReturnsBasicRecords() throws IOException {
-        when(gitLab.mergerequests().project().list(eq(ID), any(GitLabProjectMergeRequestsListFilter.class)).stream())
+        when(gitLab.mergeRequests().project().list(eq(ID), any(GitLabProjectMergeRequestsListFilter.class)).stream())
                 .thenReturn(Stream.of(basic(1L), basic(2L)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(1L), any()))
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(1L), any()))
                 .thenReturn(Optional.of(mergeRequest(1L, "One", "opened")));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(2L), any()))
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(2L), any()))
                 .thenReturn(Optional.of(mergeRequest(2L, "Two", "merged")));
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
@@ -108,12 +108,12 @@ class ProjectMergeRequestsTest {
     @Test
     void mergeRequests_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
         final GitLabProjectMergeRequestsListFilter filter = GitLabProjectMergeRequestsListFilter.empty();
-        when(gitLab.mergerequests().project().list(ID, filter).stream())
+        when(gitLab.mergeRequests().project().list(ID, filter).stream())
                 .thenReturn(Stream.of(basic(1L), basic(2L), basic(3L)));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(1L), any()))
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(1L), any()))
                 .thenReturn(Optional.of(mergeRequest(1L, "One", "opened")));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.empty());
-        when(gitLab.mergerequests().project().get(eq(ID), eq(3L), any()))
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(2L), any())).thenReturn(Optional.empty());
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(3L), any()))
                 .thenReturn(Optional.of(mergeRequest(3L, "Three", "closed")));
 
         final List<MergeRequest> result = sut.mergeRequests(filter).toList();
@@ -125,12 +125,12 @@ class ProjectMergeRequestsTest {
     void mergeRequests_shouldBeLazyAndLoadOnlyConsumedItems_whenLimited() throws IOException {
         final GitLabProjectMergeRequestsListFilter filter = GitLabProjectMergeRequestsListFilter.empty();
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.mergerequests().project().list(ID, filter).stream())
+        when(gitLab.mergeRequests().project().list(ID, filter).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(iid -> {
                     consumed.incrementAndGet();
                     return basic(iid);
                 }));
-        when(gitLab.mergerequests().project().get(eq(ID), eq(1L), any()))
+        when(gitLab.mergeRequests().project().get(eq(ID), eq(1L), any()))
                 .thenReturn(Optional.of(mergeRequest(1L, "One", "opened")));
 
         final Stream<MergeRequest> stream = sut.mergeRequests(filter);
@@ -138,18 +138,18 @@ class ProjectMergeRequestsTest {
         assertThat(consumed).hasValue(0);
         assertThat(stream.limit(1).toList()).hasSize(1);
         assertThat(consumed).hasValue(1);
-        verify(gitLab.mergerequests().project(), never()).get(ID, 2L);
+        verify(gitLab.mergeRequests().project(), never()).get(ID, 2L);
     }
 
     @Test
     void mergeRequests_shouldReturnEmptyStream_whenProjectHasNoMergeRequests() throws IOException {
-        when(gitLab.mergerequests().project().list(eq(ID), any(GitLabProjectMergeRequestsListFilter.class)).stream())
+        when(gitLab.mergeRequests().project().list(eq(ID), any(GitLabProjectMergeRequestsListFilter.class)).stream())
                 .thenReturn(Stream.empty());
 
         final List<MergeRequest> result = sut.mergeRequests().toList();
 
         assertThat(result).isEmpty();
-        verify(gitLab.mergerequests().project(), never()).get(any(String.class), any(Long.class));
+        verify(gitLab.mergeRequests().project(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
@@ -160,7 +160,7 @@ class ProjectMergeRequestsTest {
                 .targetBranch("main")
                 .build();
         final GitLabMergeRequest created = mergeRequest(9L, "New", "opened");
-        when(gitLab.mergerequests().project().create(ID, payload)).thenReturn(created);
+        when(gitLab.mergeRequests().project().create(ID, payload)).thenReturn(created);
 
         final MergeRequest result = sut.createMergeRequest(payload);
 

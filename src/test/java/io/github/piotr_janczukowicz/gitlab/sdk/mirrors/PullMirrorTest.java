@@ -41,12 +41,12 @@ class PullMirrorTest {
     private GitLabProjectPullMirroringUpdatePayload sentUpdate() throws IOException {
         final ArgumentCaptor<GitLabProjectPullMirroringUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPullMirroringUpdatePayload.class);
-        verify(gitLab.pullmirroring()).update(eq(ID), payload.capture());
+        verify(gitLab.pullMirroring()).update(eq(ID), payload.capture());
         return payload.getValue();
     }
 
     private void stubUpdate() throws IOException {
-        when(gitLab.pullmirroring().update(eq(ID), any(GitLabProjectPullMirroringUpdatePayload.class)))
+        when(gitLab.pullMirroring().update(eq(ID), any(GitLabProjectPullMirroringUpdatePayload.class)))
                 .thenReturn(fullPull(9L));
     }
 
@@ -202,7 +202,7 @@ class PullMirrorTest {
 
     @Test
     void refresh_shouldReturnLoadedMirror_whenPresent() throws IOException {
-        when(gitLab.pullmirroring().get(ID)).thenReturn(fullPull(9L));
+        when(gitLab.pullMirroring().get(ID)).thenReturn(fullPull(9L));
 
         final PullMirror refreshed = sut(pull(9L)).refresh();
 
@@ -211,7 +211,7 @@ class PullMirrorTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
-        when(gitLab.pullmirroring().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
+        when(gitLab.pullMirroring().get(ID)).thenThrow(mock(GitLabNotFoundException.class));
         final PullMirror sut = sut(pull(9L));
 
         final Throwable thrown = catchThrowable(sut::refresh);

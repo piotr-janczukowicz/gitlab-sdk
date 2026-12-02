@@ -80,7 +80,7 @@ public final class Tag {
      * @return {@code true} if GitLab reports the tag as protected; {@code false} also when the flag is absent
      */
     public boolean isProtected() {
-        return Boolean.TRUE.equals(response.protectedValue());
+        return Boolean.TRUE.equals(response.isProtected());
     }
 
     /**

@@ -125,7 +125,7 @@ public final class Release {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<ReleaseLink> links() throws IOException {
-        return gitLab().releaselinks().list(project.id(), tagName()).stream()
+        return gitLab().releaseLinks().list(project.id(), tagName()).stream()
                 .map(listed -> new ReleaseLink(this, listed));
     }
 
@@ -137,7 +137,7 @@ public final class Release {
      * @throws IOException if the transport fails
      */
     public Optional<ReleaseLink> link(final long linkId) throws IOException {
-        return gitLab().releaselinks()
+        return gitLab().releaseLinks()
                 .get(project.id(), tagName(), linkId)
                 .map(loaded -> new ReleaseLink(this, loaded));
     }
@@ -172,7 +172,7 @@ public final class Release {
      */
     public ReleaseLink createLink(final GitLabProjectReleaseLinksCreatePayload payload) throws IOException {
         return new ReleaseLink(
-                this, gitLab().releaselinks().create(project.id(), tagName(), requireNonNull(payload, "payload")));
+                this, gitLab().releaseLinks().create(project.id(), tagName(), requireNonNull(payload, "payload")));
     }
 
     /**

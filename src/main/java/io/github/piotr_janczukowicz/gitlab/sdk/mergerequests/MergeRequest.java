@@ -225,7 +225,7 @@ public final class MergeRequest {
     public MergeRequest merge(final GitLabProjectMergeRequestsMergePayload options) throws IOException {
         return new MergeRequest(
                 project,
-                gitLab().mergerequests().project().merge(project.id(), iid(), requireNonNull(options, OPTIONS)));
+                gitLab().mergeRequests().project().merge(project.id(), iid(), requireNonNull(options, OPTIONS)));
     }
 
     /**
@@ -252,7 +252,7 @@ public final class MergeRequest {
     public Approvals approve(final GitLabProjectMergeRequestsApprovePayload options) throws IOException {
         return new Approvals(
                 this,
-                gitLab().mergerequests().project().approve(project.id(), iid(), requireNonNull(options, OPTIONS)));
+                gitLab().mergeRequests().project().approve(project.id(), iid(), requireNonNull(options, OPTIONS)));
     }
 
     /**
@@ -263,7 +263,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Approvals unapprove() throws IOException {
-        return new Approvals(this, gitLab().mergerequests().project().unapprove(project.id(), iid()));
+        return new Approvals(this, gitLab().mergeRequests().project().unapprove(project.id(), iid()));
     }
 
     /**
@@ -274,7 +274,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Optional<Approvals> approvals() throws IOException {
-        return gitLab().mergerequestapprovals()
+        return gitLab().mergeRequestApprovals()
                 .getRequestsApprovals(project.id(), iid())
                 .map(loaded -> new Approvals(this, loaded));
     }
@@ -384,7 +384,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Stream<DraftNote> draftNotes() throws IOException {
-        return gitLab().draftnotes().list(project.id(), iid()).stream().map(draft -> new DraftNote(this, draft));
+        return gitLab().draftNotes().list(project.id(), iid()).stream().map(draft -> new DraftNote(this, draft));
     }
 
     /**
@@ -396,7 +396,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Optional<DraftNote> draftNote(final long id) throws IOException {
-        return gitLab().draftnotes().get(project.id(), iid(), id).map(draft -> new DraftNote(this, draft));
+        return gitLab().draftNotes().get(project.id(), iid(), id).map(draft -> new DraftNote(this, draft));
     }
 
     /**
@@ -427,7 +427,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public DraftNote createDraftNote(final GitLabProjectDraftNotesCreatePayload payload) throws IOException {
-        return new DraftNote(this, gitLab().draftnotes().create(project.id(), iid(), requireNonNull(payload, PAYLOAD)));
+        return new DraftNote(this, gitLab().draftNotes().create(project.id(), iid(), requireNonNull(payload, PAYLOAD)));
     }
 
     /**
@@ -453,7 +453,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public void publishDraftNotes(final GitLabProjectDraftNotesBulkPublishPayload payload) throws IOException {
-        gitLab().draftnotes().bulkPublish(project.id(), iid(), requireNonNull(payload, PAYLOAD));
+        gitLab().draftNotes().bulkPublish(project.id(), iid(), requireNonNull(payload, PAYLOAD));
     }
 
     /**
@@ -465,7 +465,7 @@ public final class MergeRequest {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Reaction> reactions() throws IOException {
-        return gitLab().emojireactions().listRequestsAwardEmoji(project.id(), iid()).stream()
+        return gitLab().emojiReactions().listRequestsAwardEmoji(project.id(), iid()).stream()
                 .map(reaction -> new Reaction(this, reaction));
     }
 
@@ -485,7 +485,7 @@ public final class MergeRequest {
                 GitLabProjectEmojiReactionsCreateRequestsAwardEmojiPayloadBuilder.builder()
                         .name(requireNotBlank(name, "name"))
                         .build();
-        return new Reaction(this, gitLab().emojireactions().createRequestsAwardEmoji(project.id(), iid(), payload));
+        return new Reaction(this, gitLab().emojiReactions().createRequestsAwardEmoji(project.id(), iid(), payload));
     }
 
     /**
@@ -501,7 +501,7 @@ public final class MergeRequest {
      * @throws IOException if the list cannot be loaded
      */
     public Stream<Pipeline> pipelines() throws IOException {
-        return gitLab().mergerequests().project().listPipelines(project.id(), iid()).stream()
+        return gitLab().mergeRequests().project().listPipelines(project.id(), iid()).stream()
                 .map(listed -> IoUtils.uncheckedIo(
                         () -> projectOf(listed.projectId()).pipeline(requireNonNull(listed.id(), "id"))))
                 .flatMap(Optional::stream);
@@ -518,7 +518,7 @@ public final class MergeRequest {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Commit> commits() throws IOException {
-        return gitLab().mergerequests().project().listCommits(project.id(), iid()).stream()
+        return gitLab().mergeRequests().project().listCommits(project.id(), iid()).stream()
                 .map(listed -> IoUtils.uncheckedIo(() -> project.commit(requireNonNull(listed.id(), "id"))))
                 .flatMap(Optional::stream);
     }
@@ -545,7 +545,7 @@ public final class MergeRequest {
      *     example because no automatic merge is set; it passes through unchanged
      */
     public MergeRequest cancelAutoMerge() throws IOException {
-        return new MergeRequest(project, gitLab().mergerequests().project().cancelAutoMerge(project.id(), iid()));
+        return new MergeRequest(project, gitLab().mergeRequests().project().cancelAutoMerge(project.id(), iid()));
     }
 
     /**
@@ -573,7 +573,7 @@ public final class MergeRequest {
      *     passes through unchanged
      */
     public void rebase(final GitLabProjectMergeRequestsRebasePayload options) throws IOException {
-        gitLab().mergerequests().project().rebase(project.id(), iid(), requireNonNull(options, OPTIONS));
+        gitLab().mergeRequests().project().rebase(project.id(), iid(), requireNonNull(options, OPTIONS));
     }
 
     /**
@@ -588,7 +588,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Pipeline createPipeline() throws IOException {
-        final GitLabCiPipeline created = gitLab().mergerequests()
+        final GitLabCiPipeline created = gitLab().mergeRequests()
                 .project()
                 .createPipeline(
                         project.id(),
@@ -608,7 +608,7 @@ public final class MergeRequest {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabDiff> diffs() throws IOException {
-        return gitLab().mergerequests().project().listDiffs(project.id(), iid()).stream();
+        return gitLab().mergeRequests().project().listDiffs(project.id(), iid()).stream();
     }
 
     /**
@@ -624,7 +624,7 @@ public final class MergeRequest {
      */
     public Stream<GitLabDiff> diffs(final GitLabProjectMergeRequestsListDiffsFilter filter) throws IOException {
         return gitLab()
-                .mergerequests()
+                .mergeRequests()
                 .project()
                 .listDiffs(project.id(), iid(), requireNonNull(filter, "filter"))
                 .stream();
@@ -639,7 +639,7 @@ public final class MergeRequest {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<DiffVersion> diffVersions() throws IOException {
-        return gitLab().mergerequests().project().listVersions(project.id(), iid()).stream()
+        return gitLab().mergeRequests().project().listVersions(project.id(), iid()).stream()
                 .map(DiffVersion::new);
     }
 
@@ -652,7 +652,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Optional<DiffVersionDetail> diffVersion(final long versionId) throws IOException {
-        return gitLab().mergerequests()
+        return gitLab().mergeRequests()
                 .project()
                 .getVersion(project.id(), iid(), versionId)
                 .map(DiffVersionDetail::new);
@@ -667,7 +667,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Stream<GitLabUserBasic> participants() throws IOException {
-        return gitLab().mergerequests().project().listParticipants(project.id(), iid()).stream();
+        return gitLab().mergeRequests().project().listParticipants(project.id(), iid()).stream();
     }
 
     /**
@@ -681,7 +681,7 @@ public final class MergeRequest {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Issue> closesIssues() throws IOException {
-        return gitLab().mergerequests().project().listClosesIssues(project.id(), iid()).stream()
+        return gitLab().mergeRequests().project().listClosesIssues(project.id(), iid()).stream()
                 .filter(GitLabIssueBasic.class::isInstance)
                 .map(GitLabIssueBasic.class::cast)
                 .map(listed -> IoUtils.uncheckedIo(
@@ -698,7 +698,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Optional<ApprovalState> approvalState() throws IOException {
-        return gitLab().mergerequests()
+        return gitLab().mergeRequests()
                 .project()
                 .getApprovalState(project.id(), iid())
                 .map(loaded -> new ApprovalState(this, loaded));
@@ -714,7 +714,7 @@ public final class MergeRequest {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<MergeRequestApprovalRule> approvalRules() throws IOException {
-        return gitLab().mergerequestapprovals().listMergeRequestsApprovalRules(project.id(), iid()).stream()
+        return gitLab().mergeRequestApprovals().listMergeRequestsApprovalRules(project.id(), iid()).stream()
                 .map(rule -> new MergeRequestApprovalRule(this, rule));
     }
 
@@ -728,7 +728,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Optional<MergeRequestApprovalRule> approvalRule(final long id) throws IOException {
-        return gitLab().mergerequestapprovals()
+        return gitLab().mergeRequestApprovals()
                 .getMergeRequestsApprovalRule(project.id(), iid(), id)
                 .map(rule -> new MergeRequestApprovalRule(this, rule));
     }
@@ -800,7 +800,7 @@ public final class MergeRequest {
             final GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload payload) throws IOException {
         return new MergeRequestApprovalRule(
                 this,
-                gitLab().mergerequestapprovals()
+                gitLab().mergeRequestApprovals()
                         .createMergeRequestsApprovalRule(project.id(), iid(), requireNonNull(payload, PAYLOAD)));
     }
 
@@ -812,7 +812,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public Optional<TimeStats> timeStats() throws IOException {
-        return gitLab().mergerequests()
+        return gitLab().mergeRequests()
                 .project()
                 .getTimeStats(project.id(), iid())
                 .map(TimeStats::new);
@@ -834,7 +834,7 @@ public final class MergeRequest {
                 GitLabProjectMergeRequestsTimeEstimatePayloadBuilder.builder()
                         .duration(requireNonNegative(estimate, "estimate").toSeconds() + "s")
                         .build();
-        return new TimeStats(gitLab().mergerequests().project().timeEstimate(project.id(), iid(), payload));
+        return new TimeStats(gitLab().mergeRequests().project().timeEstimate(project.id(), iid(), payload));
     }
 
     /**
@@ -845,7 +845,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public TimeStats resetEstimate() throws IOException {
-        return new TimeStats(gitLab().mergerequests().project().resetTimeEstimate(project.id(), iid()));
+        return new TimeStats(gitLab().mergeRequests().project().resetTimeEstimate(project.id(), iid()));
     }
 
     /**
@@ -864,7 +864,7 @@ public final class MergeRequest {
                 GitLabProjectMergeRequestsAddSpentTimePayloadBuilder.builder()
                         .duration(requireNonNegative(spent, "spent").toSeconds() + "s")
                         .build();
-        return new TimeStats(gitLab().mergerequests().project().addSpentTime(project.id(), iid(), payload));
+        return new TimeStats(gitLab().mergeRequests().project().addSpentTime(project.id(), iid(), payload));
     }
 
     /**
@@ -875,7 +875,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public TimeStats resetSpentTime() throws IOException {
-        return new TimeStats(gitLab().mergerequests().project().resetSpentTime(project.id(), iid()));
+        return new TimeStats(gitLab().mergeRequests().project().resetSpentTime(project.id(), iid()));
     }
 
     /**
@@ -884,7 +884,7 @@ public final class MergeRequest {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        gitLab().mergerequests().project().delete(project.id(), iid());
+        gitLab().mergeRequests().project().delete(project.id(), iid());
     }
 
     /**
@@ -910,7 +910,7 @@ public final class MergeRequest {
     }
 
     MergeRequest apply(final GitLabProjectMergeRequestsUpdatePayload payload) throws IOException {
-        return new MergeRequest(project, gitLab().mergerequests().project().update(project.id(), iid(), payload));
+        return new MergeRequest(project, gitLab().mergeRequests().project().update(project.id(), iid(), payload));
     }
 
     private MergeRequest changeState(final GitLabProjectMergeRequestsUpdateStateEvent event) throws IOException {
