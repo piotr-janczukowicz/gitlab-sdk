@@ -13,6 +13,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.account.GpgKey;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.SshKey;
 import java.io.IOException;
 import java.time.Instant;
+import java.util.Optional;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
@@ -60,6 +61,17 @@ public final class Me {
     }
 
     /**
+     * Loads one SSH key of the account ({@code GET /user/keys/{key_id}}).
+     *
+     * @param id the id of the key
+     * @return the key, or empty when GitLab answers HTTP 404
+     * @throws IOException if the transport fails
+     */
+    public Optional<SshKey> sshKey(final long id) throws IOException {
+        return sdk.gitLab().userSshAndGpgKeys().get(id).map(loaded -> new SshKey(sdk, loaded));
+    }
+
+    /**
      * Adds an SSH key to the account ({@code POST /user/keys}). The usage type is left to GitLab's default.
      *
      * @param title the title of the key
@@ -92,6 +104,17 @@ public final class Me {
     }
 
     /**
+     * Loads one email address of the account ({@code GET /user/emails/{email_id}}).
+     *
+     * @param id the id of the address
+     * @return the address, or empty when GitLab answers HTTP 404
+     * @throws IOException if the transport fails
+     */
+    public Optional<Email> email(final long id) throws IOException {
+        return sdk.gitLab().userEmailAddresses().get(id).map(loaded -> new Email(sdk, loaded));
+    }
+
+    /**
      * Adds an email address to the account ({@code POST /user/emails}). GitLab may send a confirmation mail, and the
      * address then stays unconfirmed until it is confirmed.
      *
@@ -116,6 +139,17 @@ public final class Me {
      */
     public Stream<GpgKey> gpgKeys() throws IOException {
         return sdk.gitLab().keys().listUserGpgKeys().stream().map(item -> new GpgKey(sdk, item));
+    }
+
+    /**
+     * Loads one GPG key of the account ({@code GET /user/gpg_keys/{key_id}}).
+     *
+     * @param id the id of the key
+     * @return the key, or empty when GitLab answers HTTP 404
+     * @throws IOException if the transport fails
+     */
+    public Optional<GpgKey> gpgKey(final long id) throws IOException {
+        return sdk.gitLab().keys().getUserGpgKey(id).map(loaded -> new GpgKey(sdk, loaded));
     }
 
     /**

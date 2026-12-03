@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.account;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.keys.GitLabGpgKey;
@@ -56,6 +57,17 @@ public final class GpgKey {
      */
     public Optional<Instant> createdAt() {
         return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Loads the key again ({@code GET /user/gpg_keys/{key_id}}). This object is not changed.
+     *
+     * @return the key as GitLab holds it now
+     * @throws IllegalStateException if the key is gone
+     * @throws IOException if the transport fails
+     */
+    public GpgKey refresh() throws IOException {
+        return requirePresent(sdk.me().gpgKey(id()), "GPG key " + id());
     }
 
     /**

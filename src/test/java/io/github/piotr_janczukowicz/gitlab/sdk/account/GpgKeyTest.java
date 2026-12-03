@@ -7,6 +7,7 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.keys.GitLabGpgKey;
@@ -16,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.time.Instant;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -79,5 +81,29 @@ class GpgKeyTest {
                     .isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(() -> new GpgKey(sdk, null))).isInstanceOf(NullPointerException.class);
         });
+    }
+
+    @Test
+    void refresh_shouldReturnNewObject_whenKeyStillExists() throws IOException {
+        final GitLabGpgKey reloaded = GitLabGpgKeyBuilder.builder().id(6L).build();
+        when(gitLab.keys().getUserGpgKey(6L)).thenReturn(Optional.of(reloaded));
+        final GpgKey sut = new GpgKey(sdk, GitLabGpgKeyBuilder.builder().id(6L).build());
+
+        final GpgKey result = sut.refresh();
+
+        assertSoftly(softly -> {
+            softly.assertThat(result).isNotSameAs(sut);
+            softly.assertThat(result.response()).isSameAs(reloaded);
+        });
+    }
+
+    @Test
+    void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
+        when(gitLab.keys().getUserGpgKey(6L)).thenReturn(Optional.empty());
+        final GpgKey sut = new GpgKey(sdk, GitLabGpgKeyBuilder.builder().id(6L).build());
+
+        final Throwable thrown = catchThrowable(sut::refresh);
+
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("GPG key 6 is gone");
     }
 }

@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.account;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKey;
@@ -65,6 +66,17 @@ public final class SshKey {
      */
     public Optional<Instant> expiresAt() {
         return Optional.ofNullable(response.expiresAt());
+    }
+
+    /**
+     * Loads the key again ({@code GET /user/keys/{key_id}}). This object is not changed.
+     *
+     * @return the key as GitLab holds it now
+     * @throws IllegalStateException if the key is gone
+     * @throws IOException if the transport fails
+     */
+    public SshKey refresh() throws IOException {
+        return requirePresent(sdk.me().sshKey(id()), "SSH key " + id());
     }
 
     /**

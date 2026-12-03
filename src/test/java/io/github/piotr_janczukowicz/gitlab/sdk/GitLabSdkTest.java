@@ -54,7 +54,7 @@ class GitLabSdkTest {
     void of_shouldThrowNullPointerException_whenGitLabIsNull() {
         final Throwable thrown = catchThrowable(() -> GitLabSdk.of((GitLab) null));
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("gitlab");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("gitLab");
     }
 
     @Test

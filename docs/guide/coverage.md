@@ -24,7 +24,7 @@ their project with `project()`, and an `AuditEvent` to its `AuditEvents` with `a
 | `GroupDraft` | From `sdk.newGroup(name, path)`: `description(...)`, `visibility(...)`, `parentId(...)`, `send()` |
 | `GroupUpdate` | `name(...)`, `path(...)`, `description(...)`, `visibility(...)`, `send()`; `send()` with nothing set throws `IllegalStateException` |
 | `User` | Loaded. `id()`, `username()`, `refresh()`, `response()`. `projects(filter)` (the personal projects of the user, each loaded as the stream reaches it), `starredProjects()`. `associationsCount()` (`Optional` of the core's `GitLabUserAssociationsCount`; GitLab documents it for administrators and for the user themselves, and the SDK does not check; not verified live). A user has no parent navigation. |
-| `Me` | A handle. `profile()` loads the signed-in account as a `User`. The keys of the account (see `account`): `sshKeys()`, `addSshKey(title, key, expiresAt)` (`expiresAt` may be `null`), `emails()`, `addEmail(email)`, `gpgKeys()`, `addGpgKey(key)`; only the signed-in account's own keys, never another user's. |
+| `Me` | A handle. `profile()` loads the signed-in account as a `User`. The keys of the account (see `account`): `sshKeys()`, `addSshKey(title, key, expiresAt)` (`expiresAt` may be `null`), `emails()`, `addEmail(email)`, `gpgKeys()`, `addGpgKey(key)`, and the lookups `sshKey(id)`, `email(id)`, `gpgKey(id)` (each empty on 404); only the signed-in account's own keys, never another user's. |
 
 ## `issues`
 
@@ -33,7 +33,7 @@ their project with `project()`, and an `AuditEvent` to its `AuditEvents` with `a
 | `Issue` | `project()`, `iid()`, `title()`, `description()`, `state()` (`IssueState`: `OPENED`, `CLOSED`), `stateName()` (the raw value), `labels()`, `update()`, `close()`, `reopen()`, `comment(body)`, `notes()`, `discussions()`, `discussion(id)`, `startDiscussion(body)`, `reactions()`, `react(name)`, `delete()`, `refresh()`, `response()`. Time tracking: `timeStats()`, `estimateTime(Duration)`, `resetEstimate()`, `addSpentTime(Duration)`, `resetSpentTime()` (whole seconds are sent; a negative duration throws `IllegalArgumentException` before any request). Links: `links()` (GitLab lists summaries, so each link is loaded as the stream reaches it and a gone one is skipped), `link(linkId)`, `linkTo(target, type)` (the target may be in another project; one extra request when GitLab's answer carries no id, which finds the id in the link list, `IllegalStateException` when it is not there; the one exception to one core operation per method). Others: `participants()` (the core's `GitLabUserBasic` records), `closedByMergeRequests()` and `relatedMergeRequests()` (summaries again: each merge request is loaded as the stream reaches it, a gone one is skipped), `move(targetProjectId)` (the issue in the target project) |
 | `IssueUpdate` | `title(...)`, `description(...)`, `clearDescription()` (sends an empty description), `labels(names)`, `assignees(userIds)`, `confidential(boolean)`, `milestone(id)`, `clearMilestone()`, `dueDate(LocalDate)`, `send()`; `send()` with nothing set throws `IllegalStateException`. `clearMilestone()` sends `milestone_id=0`, which docs.gitlab.com/api/issues says unassigns the milestone. The core's update payload cannot clear a due date, so there is no `clearDueDate()` |
 | `TimeStats` | `estimate()` and `totalSpent()` (`Duration`, zero when GitLab leaves them out), `humanEstimate()` and `humanTotalSpent()` (each empty when GitLab leaves it out), `response()` |
-| `IssueLink` | `issue()` (the issue it was loaded from), `id()`, `type()` (`IssueLinkType`), `typeName()` (the raw value), `delete()` (removes the link, not the issues), `response()` |
+| `IssueLink` | `issue()` (the issue it was loaded from), `id()`, `type()` (`IssueLinkType`), `typeName()` (the raw value), `refresh()`, `delete()` (removes the link, not the issues), `response()` |
 | `IssueLinkType` | `RELATES_TO`, `BLOCKS`, `IS_BLOCKED_BY`; `value()` (the name as GitLab spells it), `of(String)` (an unknown name throws `IllegalArgumentException`) |
 | `IssueState` | `OPENED`, `CLOSED`; `value()` (the name as GitLab spells it), `of(String)` (an unknown name throws `IllegalArgumentException`) |
 | `Note` | `issue()`, `id()`, `body()`, `update(body)`, `reactions()`, `react(name)`, `delete()`, `refresh()`, `response()` |
@@ -319,9 +319,9 @@ public key of an `SshKey` or a `GpgKey` is not a secret, but it is never part of
 
 | Object | Methods |
 |---|---|
-| `SshKey` | `id()`, `title()`, `key()`, `expiresAt()` (empty when the key does not expire), `delete()` (HTTP 404 is ignored: the core answers empty), `response()` |
-| `Email` | `id()`, `address()`, `confirmedAt()` (empty while unconfirmed), `delete()` (the core does not map 404, so a gone address fails with the core's exception), `response()` |
-| `GpgKey` | `id()`, `key()`, `createdAt()`, `delete()` (as `Email`), `response()` |
+| `SshKey` | `id()`, `title()`, `key()`, `expiresAt()` (empty when the key does not expire), `refresh()`, `delete()` (HTTP 404 is ignored: the core answers empty), `response()` |
+| `Email` | `id()`, `address()`, `confirmedAt()` (empty while unconfirmed), `refresh()`, `delete()` (the core does not map 404, so a gone address fails with the core's exception), `response()` |
+| `GpgKey` | `id()`, `key()`, `createdAt()`, `refresh()`, `delete()` (as `Email`), `response()` |
 
 ## `repository`
 

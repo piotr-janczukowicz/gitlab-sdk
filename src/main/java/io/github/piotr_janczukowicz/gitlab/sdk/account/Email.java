@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.account;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEmail;
@@ -53,6 +54,17 @@ public final class Email {
      */
     public Optional<Instant> confirmedAt() {
         return Optional.ofNullable(response.confirmedAt());
+    }
+
+    /**
+     * Loads the address again ({@code GET /user/emails/{email_id}}). This object is not changed.
+     *
+     * @return the address as GitLab holds it now
+     * @throws IllegalStateException if the address is gone
+     * @throws IOException if the transport fails
+     */
+    public Email refresh() throws IOException {
+        return requirePresent(sdk.me().email(id()), "Email address " + id());
     }
 
     /**

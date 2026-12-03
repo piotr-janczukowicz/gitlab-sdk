@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 
+import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
@@ -66,6 +67,18 @@ public final class IssueLink {
      */
     public String typeName() {
         return requireNonNull(response.linkType(), "linkType");
+    }
+
+    /**
+     * Loads the link again ({@code GET /projects/{id}/issues/{issue_iid}/links/{issue_link_id}}). This object is not
+     * changed.
+     *
+     * @return the link as GitLab holds it now
+     * @throws IllegalStateException if the link is gone
+     * @throws IOException if the transport fails
+     */
+    public IssueLink refresh() throws IOException {
+        return requirePresent(issue.link(id()), "Issue link " + id());
     }
 
     /**

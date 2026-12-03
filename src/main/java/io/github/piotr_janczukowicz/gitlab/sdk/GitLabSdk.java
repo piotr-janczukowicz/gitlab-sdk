@@ -39,21 +39,21 @@ public final class GitLabSdk {
         Internals.registerSdkAccess(GitLabSdk::gitLab);
     }
 
-    private final GitLab gitlab;
+    private final GitLab gitLab;
 
-    private GitLabSdk(final GitLab gitlab) {
-        this.gitlab = requireNonNull(gitlab, "gitlab");
+    private GitLabSdk(final GitLab gitLab) {
+        this.gitLab = requireNonNull(gitLab, "gitLab");
     }
 
     /**
      * Wraps a client.
      *
-     * @param gitlab the client every object of this SDK calls
+     * @param gitLab the client every object of this SDK calls
      * @return the entry point
-     * @throws NullPointerException if {@code gitlab} is {@code null}
+     * @throws NullPointerException if {@code gitLab} is {@code null}
      */
-    public static GitLabSdk of(final GitLab gitlab) {
-        return new GitLabSdk(gitlab);
+    public static GitLabSdk of(final GitLab gitLab) {
+        return new GitLabSdk(gitLab);
     }
 
     /**
@@ -138,7 +138,7 @@ public final class GitLabSdk {
      * @throws IOException if the transport fails
      */
     public Optional<User> user(final long id) throws IOException {
-        return gitlab.users().get(id).map(loaded -> new User(this, loaded));
+        return gitLab.users().get(id).map(loaded -> new User(this, loaded));
     }
 
     /**
@@ -158,7 +158,7 @@ public final class GitLabSdk {
      * @throws IOException if the transport fails
      */
     public Optional<Runner> runner(final long id) throws IOException {
-        return gitlab.runners().instance().get(id).map(loaded -> new Runner(this, loaded));
+        return gitLab.runners().instance().get(id).map(loaded -> new Runner(this, loaded));
     }
 
     /**
@@ -194,7 +194,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Issue> issues(final GitLabInstanceIssuesListFilter filter) throws IOException {
-        return gitlab.issues().instance().list(requireNonNull(filter, FILTER)).stream()
+        return gitLab.issues().instance().list(requireNonNull(filter, FILTER)).stream()
                 .map(this::issueOf);
     }
 
@@ -222,7 +222,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<MergeRequest> mergeRequests(final GitLabInstanceMergeRequestsListFilter filter) throws IOException {
-        return loadMergeRequests(gitlab.mergeRequests().instance().list(requireNonNull(filter, FILTER)).stream());
+        return loadMergeRequests(gitLab.mergeRequests().instance().list(requireNonNull(filter, FILTER)).stream());
     }
 
     /**
@@ -252,7 +252,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Project> projects(final GitLabProjectListFilter filter) throws IOException {
-        return loadedProjects(gitlab.projects().project().list(requireNonNull(filter, FILTER)).stream());
+        return loadProjects(gitLab.projects().project().list(requireNonNull(filter, FILTER)).stream());
     }
 
     /**
@@ -283,7 +283,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Group> groups(final GitLabGroupListFilter filter) throws IOException {
-        return loadedGroups(gitlab.groups().list(requireNonNull(filter, FILTER)).stream());
+        return loadGroups(gitLab.groups().list(requireNonNull(filter, FILTER)).stream());
     }
 
     /**
@@ -311,7 +311,7 @@ public final class GitLabSdk {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<User> users(final GitLabUsersListFilter filter) throws IOException {
-        return loadedUsers(gitlab.users().list(requireNonNull(filter, FILTER)).stream());
+        return loadUsers(gitLab.users().list(requireNonNull(filter, FILTER)).stream());
     }
 
     /**
@@ -329,7 +329,7 @@ public final class GitLabSdk {
                 .username(requireNotBlank(username, "username"))
                 .build();
         final Optional<GitLabUserBasic> found =
-                gitlab.users().list(filter).stream().findFirst();
+                gitLab.users().list(filter).stream().findFirst();
         if (found.isEmpty()) {
             return Optional.empty();
         }
@@ -344,7 +344,7 @@ public final class GitLabSdk {
      */
     @SuppressWarnings("PMD.LawOfDemeter")
     long currentUserId() throws IOException {
-        final GitLabUserPublic current = gitlab.users().getUser();
+        final GitLabUserPublic current = gitLab.users().getUser();
         return requireNonNull(current.id(), "id");
     }
 
@@ -378,7 +378,7 @@ public final class GitLabSdk {
      * @param listed the summaries as a list returned them
      * @return the projects
      */
-    Stream<Project> loadedProjects(final Stream<GitLabProjectWithAccess> listed) {
+    Stream<Project> loadProjects(final Stream<GitLabProjectWithAccess> listed) {
         return listed.map(item -> String.valueOf(requireNonNull(item.id(), "id")))
                 .flatMap(projectId ->
                         IoUtils.uncheckedIo(() -> project(projectId).find()).stream());
@@ -390,7 +390,7 @@ public final class GitLabSdk {
      * @param listed the summaries as a list returned them
      * @return the groups
      */
-    Stream<Group> loadedGroups(final Stream<GitLabGroup> listed) {
+    Stream<Group> loadGroups(final Stream<GitLabGroup> listed) {
         return listed.map(item -> String.valueOf(requireNonNull(item.id(), "id")))
                 .flatMap(groupId -> IoUtils.uncheckedIo(() -> group(groupId).find()).stream());
     }
@@ -401,7 +401,7 @@ public final class GitLabSdk {
      * @param listed the summaries as a list returned them
      * @return the users
      */
-    Stream<User> loadedUsers(final Stream<GitLabUserBasic> listed) {
+    Stream<User> loadUsers(final Stream<GitLabUserBasic> listed) {
         return listed.map(item -> requireNonNull(item.id(), "id"))
                 .flatMap(userId -> IoUtils.uncheckedIo(() -> user(userId)).stream());
     }
@@ -412,6 +412,6 @@ public final class GitLabSdk {
      * @return the client
      */
     GitLab gitLab() {
-        return gitlab;
+        return gitLab;
     }
 }

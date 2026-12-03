@@ -81,4 +81,28 @@ class SshKeyTest {
             softly.assertThat(catchThrowable(() -> new SshKey(sdk, null))).isInstanceOf(NullPointerException.class);
         });
     }
+
+    @Test
+    void refresh_shouldReturnNewObject_whenKeyStillExists() throws IOException {
+        final GitLabSshKey reloaded = GitLabSshKeyBuilder.builder().id(3L).build();
+        when(gitLab.userSshAndGpgKeys().get(3L)).thenReturn(Optional.of(reloaded));
+        final SshKey sut = new SshKey(sdk, GitLabSshKeyBuilder.builder().id(3L).build());
+
+        final SshKey result = sut.refresh();
+
+        assertSoftly(softly -> {
+            softly.assertThat(result).isNotSameAs(sut);
+            softly.assertThat(result.response()).isSameAs(reloaded);
+        });
+    }
+
+    @Test
+    void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
+        when(gitLab.userSshAndGpgKeys().get(3L)).thenReturn(Optional.empty());
+        final SshKey sut = new SshKey(sdk, GitLabSshKeyBuilder.builder().id(3L).build());
+
+        final Throwable thrown = catchThrowable(sut::refresh);
+
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("SSH key 3 is gone");
+    }
 }

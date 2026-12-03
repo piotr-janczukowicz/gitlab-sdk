@@ -609,12 +609,11 @@ All objects behave the same way, so you learn them once:
 - **Dates** are `LocalDate`s where GitLab means a date (milestone `dueDate()` and `startDate()`, member `expiresAt()`),
   and a milestone date is sent as `yyyy-MM-dd`. A milestone date is empty when GitLab sends none or a blank one, and a
   value that is not an ISO date throws `IllegalStateException`.
-- `refresh()` reloads an object and throws `IllegalStateException` when it is gone. These have no `refresh()`: access
-  requests (`AccessRequest`, `GroupAccessRequest`), `ProjectGroupLink`, `Approvals`, `Commit`, `RepositoryFile`,
-  `PackageFile`, `CreatedDeployToken`, `GroupCreatedDeployToken`, `RunnerToken`, `AuditEvent` and `Dependency`. Where
-  the API has a lookup, load them again through it (`project.file(path, ref)`, `mergeRequest.approvals()`); it has none
-  for a single access request, package file or dependency, a commit and an audit event do not change, and the secret of
-  a created token is returned only once.
+- `refresh()` reloads an object and throws `IllegalStateException` when it is gone. An object has it when the API can
+  load that one object again by an id; a value, a response that is returned once (a created token), and a record the API
+  can only reach through its owner (an access request, a package file, a dependency) have none. A commit and an audit
+  event do not change, so they have none either. Where the API has a lookup, load these again through it
+  (`project.file(path, ref)`, `mergeRequest.approvals()`).
 - Where GitLab's list returns a smaller record than a single lookup (merge requests, pipelines, commits, the forks of a
   project, the projects and subgroups of a group, and the issues and merge requests of a milestone), the SDK loads each
   item with one more request as the stream reaches it. The Javadoc says so, and `limit(...)` bounds the cost. An item

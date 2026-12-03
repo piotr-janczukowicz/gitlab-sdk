@@ -89,7 +89,7 @@ public final class User {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Project> projects(final GitLabUserProjectsListFilter filter) throws IOException {
-        return sdk.loadedProjects(
+        return sdk.loadProjects(
                 sdk
                         .gitLab()
                         .projects()
@@ -107,7 +107,7 @@ public final class User {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Project> starredProjects() throws IOException {
-        return sdk.loadedProjects(
+        return sdk.loadProjects(
                 sdk.gitLab().projects().instance().listUsersStarredProjects(String.valueOf(id())).stream());
     }
 

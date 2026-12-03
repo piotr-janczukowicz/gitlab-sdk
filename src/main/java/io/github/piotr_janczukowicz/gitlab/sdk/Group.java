@@ -394,7 +394,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Group> descendantGroups() throws IOException {
-        return sdk.loadedGroups(sdk.gitLab().groups().listDescendantGroups(id).stream());
+        return sdk.loadGroups(sdk.gitLab().groups().listDescendantGroups(id).stream());
     }
 
     /**
@@ -411,7 +411,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Group> invitingGroups() throws IOException {
-        return sdk.loadedGroups(sdk.gitLab().groups().listShared(id).stream());
+        return sdk.loadGroups(sdk.gitLab().groups().listShared(id).stream());
     }
 
     /**
@@ -427,7 +427,7 @@ public final class Group {
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<Group> invitedGroups() throws IOException {
-        return sdk.loadedGroups(sdk.gitLab().groups().listInvitedGroups(id).stream());
+        return sdk.loadGroups(sdk.gitLab().groups().listInvitedGroups(id).stream());
     }
 
     /**

@@ -9,6 +9,7 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
@@ -16,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkBuilder
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -79,6 +81,29 @@ class IssueLinkTest {
         sut.delete();
 
         verify(gitLab.issueLinks()).delete(ID, IID, "11");
+    }
+
+    @Test
+    void refresh_shouldReturnNewObject_whenLinkStillExists() throws IOException {
+        final GitLabIssueLink reloaded = issueLink(LINK_ID, "blocks");
+        when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.of(reloaded));
+
+        final IssueLink result = sut.refresh();
+
+        assertSoftly(softly -> {
+            softly.assertThat(result).isNotSameAs(sut);
+            softly.assertThat(result.response()).isSameAs(reloaded);
+            softly.assertThat(result.issue()).isSameAs(issue);
+        });
+    }
+
+    @Test
+    void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
+        when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.empty());
+
+        final Throwable thrown = catchThrowable(sut::refresh);
+
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("Issue link 11 is gone");
     }
 
     @Test

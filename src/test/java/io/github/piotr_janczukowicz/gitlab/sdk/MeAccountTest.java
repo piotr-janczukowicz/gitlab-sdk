@@ -26,6 +26,7 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -234,5 +235,56 @@ class MeAccountTest {
         final Throwable thrown = catchThrowable(() -> sut.addGpgKey(""));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void sshKey_shouldWrapKey_whenFound() throws IOException {
+        final GitLabSshKey response = GitLabSshKeyBuilder.builder().id(3L).build();
+        when(gitLab.userSshAndGpgKeys().get(3L)).thenReturn(Optional.of(response));
+
+        final Optional<SshKey> found = sut.sshKey(3L);
+
+        assertThat(found).get().satisfies(item -> assertThat(item.response()).isSameAs(response));
+    }
+
+    @Test
+    void sshKey_shouldBeEmpty_whenGitLabAnswersNotFound() throws IOException {
+        when(gitLab.userSshAndGpgKeys().get(3L)).thenReturn(Optional.empty());
+
+        assertThat(sut.sshKey(3L)).isEmpty();
+    }
+
+    @Test
+    void email_shouldWrapKey_whenFound() throws IOException {
+        final GitLabEmail response = GitLabEmailBuilder.builder().id(5L).build();
+        when(gitLab.userEmailAddresses().get(5L)).thenReturn(Optional.of(response));
+
+        final Optional<Email> found = sut.email(5L);
+
+        assertThat(found).get().satisfies(item -> assertThat(item.response()).isSameAs(response));
+    }
+
+    @Test
+    void email_shouldBeEmpty_whenGitLabAnswersNotFound() throws IOException {
+        when(gitLab.userEmailAddresses().get(5L)).thenReturn(Optional.empty());
+
+        assertThat(sut.email(5L)).isEmpty();
+    }
+
+    @Test
+    void gpgKey_shouldWrapKey_whenFound() throws IOException {
+        final GitLabGpgKey response = GitLabGpgKeyBuilder.builder().id(6L).build();
+        when(gitLab.keys().getUserGpgKey(6L)).thenReturn(Optional.of(response));
+
+        final Optional<GpgKey> found = sut.gpgKey(6L);
+
+        assertThat(found).get().satisfies(item -> assertThat(item.response()).isSameAs(response));
+    }
+
+    @Test
+    void gpgKey_shouldBeEmpty_whenGitLabAnswersNotFound() throws IOException {
+        when(gitLab.keys().getUserGpgKey(6L)).thenReturn(Optional.empty());
+
+        assertThat(sut.gpgKey(6L)).isEmpty();
     }
 }
