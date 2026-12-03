@@ -36,6 +36,7 @@ import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackagesFil
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilter;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupShareGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupSharePayload;
+import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupSharePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupTransferPayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayloadBuilder;
@@ -243,11 +244,11 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public Group share(final long groupId, final AccessLevel level) throws IOException {
-        final GitLabGroupSharePayload payload = new GitLabGroupSharePayload(
-                groupId,
-                GitLabGroupShareGroupAccess.of(requireNonNull(level, LEVEL).value()),
-                null,
-                null);
+        final GitLabGroupSharePayload payload = GitLabGroupSharePayloadBuilder.builder()
+                .groupId(groupId)
+                .groupAccess(GitLabGroupShareGroupAccess.of(
+                        requireNonNull(level, LEVEL).value()))
+                .build();
         return new Group(sdk, id, sdk.gitLab().groups().share(id, payload));
     }
 

@@ -5,10 +5,10 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.snippets.SnippetsFixtures.
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.StubServerFixtures.API_ROOT;
 import static io.github.piotr_janczukowicz.http.HttpHeaderNames.CONTENT_TYPE;
 
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabClient;
@@ -58,8 +58,14 @@ class SnippetsCreateBodyTest {
                             .title("t")
                             .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
                             .files(List.of(
-                                    new GitLabProjectSnippetsCreateFile("a.txt", "a"),
-                                    new GitLabProjectSnippetsCreateFile("b.txt", "b")))
+                                    GitLabProjectSnippetsCreateFileBuilder.builder()
+                                            .filePath("a.txt")
+                                            .content("a")
+                                            .build(),
+                                    GitLabProjectSnippetsCreateFileBuilder.builder()
+                                            .filePath("b.txt")
+                                            .content("b")
+                                            .build()))
                             .build());
         }
 
@@ -94,8 +100,14 @@ class SnippetsCreateBodyTest {
                             .title("t")
                             .visibility(GitLabCodeSnippetsCreateVisibility.PRIVATE)
                             .files(List.of(
-                                    new GitLabCodeSnippetsCreateFile("a.txt", "a"),
-                                    new GitLabCodeSnippetsCreateFile("b.txt", "b")))
+                                    GitLabCodeSnippetsCreateFileBuilder.builder()
+                                            .filePath("a.txt")
+                                            .content("a")
+                                            .build(),
+                                    GitLabCodeSnippetsCreateFileBuilder.builder()
+                                            .filePath("b.txt")
+                                            .content("b")
+                                            .build()))
                             .build());
         }
 

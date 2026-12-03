@@ -5,6 +5,7 @@ import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsAp
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFile;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileAction;
+import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
@@ -96,11 +97,12 @@ final class PersonalSnippetGateway {
     }
 
     private static GitLabCodeSnippetsUpdateFile file(final SnippetValues.FileChange change) {
-        return new GitLabCodeSnippetsUpdateFile(
-                GitLabCodeSnippetsUpdateFileAction.of(change.action()),
-                change.content(),
-                change.path(),
-                change.previousPath());
+        return GitLabCodeSnippetsUpdateFileBuilder.builder()
+                .action(GitLabCodeSnippetsUpdateFileAction.of(change.action()))
+                .content(change.content())
+                .filePath(change.path())
+                .previousPath(change.previousPath())
+                .build();
     }
 
     private GitLabCodeSnippetsApi api() {

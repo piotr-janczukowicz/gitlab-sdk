@@ -18,6 +18,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFile;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileAction;
+import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -88,14 +89,25 @@ class PersonalSnippetUpdateTest {
         assertSoftly(softly -> {
             softly.assertThat(payload.files())
                     .containsExactly(
-                            new GitLabCodeSnippetsUpdateFile(
-                                    GitLabCodeSnippetsUpdateFileAction.CREATE, CONTENT, "dir/new.rb", null),
-                            new GitLabCodeSnippetsUpdateFile(
-                                    GitLabCodeSnippetsUpdateFileAction.MOVE, null, "b.rb", "a.rb"),
-                            new GitLabCodeSnippetsUpdateFile(
-                                    GitLabCodeSnippetsUpdateFileAction.UPDATE, "changed", "add.rb", null),
-                            new GitLabCodeSnippetsUpdateFile(
-                                    GitLabCodeSnippetsUpdateFileAction.DELETE, null, "old.rb", null));
+                            GitLabCodeSnippetsUpdateFileBuilder.builder()
+                                    .action(GitLabCodeSnippetsUpdateFileAction.CREATE)
+                                    .content(CONTENT)
+                                    .filePath("dir/new.rb")
+                                    .build(),
+                            GitLabCodeSnippetsUpdateFileBuilder.builder()
+                                    .action(GitLabCodeSnippetsUpdateFileAction.MOVE)
+                                    .filePath("b.rb")
+                                    .previousPath("a.rb")
+                                    .build(),
+                            GitLabCodeSnippetsUpdateFileBuilder.builder()
+                                    .action(GitLabCodeSnippetsUpdateFileAction.UPDATE)
+                                    .content("changed")
+                                    .filePath("add.rb")
+                                    .build(),
+                            GitLabCodeSnippetsUpdateFileBuilder.builder()
+                                    .action(GitLabCodeSnippetsUpdateFileAction.DELETE)
+                                    .filePath("old.rb")
+                                    .build());
             softly.assertThat(payload.title()).isNull();
             softly.assertThat(payload.description()).isNull();
             softly.assertThat(payload.visibility()).isNull();

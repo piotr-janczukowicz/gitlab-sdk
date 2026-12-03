@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
@@ -83,8 +84,10 @@ public final class ProjectSnippets {
         final String checkedTitle = requireNotBlank(title, SnippetValues.TITLE);
         final SnippetVisibility checkedVisibility = requireNonNull(visibility, SnippetValues.VISIBILITY);
         final String checkedPath = requireNotBlank(filePath, SnippetValues.FILE_PATH);
-        final GitLabProjectSnippetsCreateFile file =
-                new GitLabProjectSnippetsCreateFile(checkedPath, requireNonNull(content, SnippetValues.CONTENT));
+        final GitLabProjectSnippetsCreateFile file = GitLabProjectSnippetsCreateFileBuilder.builder()
+                .filePath(checkedPath)
+                .content(requireNonNull(content, SnippetValues.CONTENT))
+                .build();
         return create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                 .title(checkedTitle)
                 .visibility(GitLabProjectSnippetsCreateVisibility.of(checkedVisibility.value()))

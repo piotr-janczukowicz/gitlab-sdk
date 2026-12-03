@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnip
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFile;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileAction;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateVisibility;
 import java.io.IOException;
@@ -71,11 +72,12 @@ final class ProjectSnippetGateway {
     }
 
     private static GitLabProjectSnippetsUpdateFile file(final SnippetValues.FileChange change) {
-        return new GitLabProjectSnippetsUpdateFile(
-                GitLabProjectSnippetsUpdateFileAction.of(change.action()),
-                change.content(),
-                change.path(),
-                change.previousPath());
+        return GitLabProjectSnippetsUpdateFileBuilder.builder()
+                .action(GitLabProjectSnippetsUpdateFileAction.of(change.action()))
+                .content(change.content())
+                .filePath(change.path())
+                .previousPath(change.previousPath())
+                .build();
     }
 
     private GitLabProjectSnippetsApi api() {

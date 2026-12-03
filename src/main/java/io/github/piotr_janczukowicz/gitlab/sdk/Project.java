@@ -79,6 +79,7 @@ import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepin
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectPipelineRefTriggerPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectShareGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectSharePayload;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectSharePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectTransferPayload;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessAndCatalog;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
@@ -376,8 +377,10 @@ public final class Project {
         if (requireNonNull(level, "level") == AccessLevel.MINIMAL_ACCESS) {
             throw new IllegalArgumentException("A project cannot be shared with access level " + level);
         }
-        final GitLabProjectSharePayload payload =
-                new GitLabProjectSharePayload(groupId, GitLabProjectShareGroupAccess.of(level.value()), null, null);
+        final GitLabProjectSharePayload payload = GitLabProjectSharePayloadBuilder.builder()
+                .groupId(groupId)
+                .groupAccess(GitLabProjectShareGroupAccess.of(level.value()))
+                .build();
         return new ProjectGroupLink(this, sdk.gitLab().projects().project().share(id, payload));
     }
 

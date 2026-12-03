@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabBranch;
 import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabProjectBranchesProtectPayload;
+import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabProjectBranchesProtectPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -77,7 +78,11 @@ class BranchTest {
             softly.assertThat(result.response()).isSameAs(protectedBranch);
             softly.assertThat(sut.isProtected()).isFalse();
         });
-        verify(gitLab.branches()).protect(ID, NAME, new GitLabProjectBranchesProtectPayload(null, null));
+        verify(gitLab.branches())
+                .protect(
+                        ID,
+                        NAME,
+                        GitLabProjectBranchesProtectPayloadBuilder.builder().build());
     }
 
     @Test

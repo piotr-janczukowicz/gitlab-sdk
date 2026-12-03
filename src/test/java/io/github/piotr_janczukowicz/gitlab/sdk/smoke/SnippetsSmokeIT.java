@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
@@ -53,8 +53,14 @@ class SnippetsSmokeIT {
                 .title(title)
                 .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
                 .files(List.of(
-                        new GitLabProjectSnippetsCreateFile("first.txt", FIRST),
-                        new GitLabProjectSnippetsCreateFile("dir/second.rb", SECOND)))
+                        GitLabProjectSnippetsCreateFileBuilder.builder()
+                                .filePath("first.txt")
+                                .content(FIRST)
+                                .build(),
+                        GitLabProjectSnippetsCreateFileBuilder.builder()
+                                .filePath("dir/second.rb")
+                                .content(SECOND)
+                                .build()))
                 .build());
         SmokeCleanup.run(
                 () -> {

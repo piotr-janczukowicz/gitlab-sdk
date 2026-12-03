@@ -19,7 +19,6 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
@@ -125,7 +124,10 @@ class ProjectSnippetsTest {
             softly.assertThat(result.id()).isEqualTo(3L);
             softly.assertThat(payload.title()).isEqualTo("test");
             softly.assertThat(payload.files())
-                    .containsExactly(new GitLabProjectSnippetsCreateFile("dir/add.rb", CONTENT));
+                    .containsExactly(GitLabProjectSnippetsCreateFileBuilder.builder()
+                            .filePath("dir/add.rb")
+                            .content(CONTENT)
+                            .build());
             softly.assertThat(payload.content()).isNull();
             softly.assertThat(payload.fileName()).isNull();
             softly.assertThat(payload.description()).isNull();

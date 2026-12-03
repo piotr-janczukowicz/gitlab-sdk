@@ -19,7 +19,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFile;
+import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
@@ -158,7 +158,11 @@ class PersonalSnippetsTest {
         assertSoftly(softly -> {
             softly.assertThat(result.id()).isEqualTo(3L);
             softly.assertThat(payload.title()).isEqualTo("test");
-            softly.assertThat(payload.files()).containsExactly(new GitLabCodeSnippetsCreateFile("dir/add.rb", CONTENT));
+            softly.assertThat(payload.files())
+                    .containsExactly(GitLabCodeSnippetsCreateFileBuilder.builder()
+                            .filePath("dir/add.rb")
+                            .content(CONTENT)
+                            .build());
             softly.assertThat(payload.content()).isNull();
             softly.assertThat(payload.fileName()).isNull();
             softly.assertThat(payload.description()).isNull();
@@ -204,7 +208,14 @@ class PersonalSnippetsTest {
         final GitLabCodeSnippetsCreatePayload payload = GitLabCodeSnippetsCreatePayloadBuilder.builder()
                 .title("two files")
                 .files(List.of(
-                        new GitLabCodeSnippetsCreateFile("a.txt", "a"), new GitLabCodeSnippetsCreateFile("b.txt", "b")))
+                        GitLabCodeSnippetsCreateFileBuilder.builder()
+                                .filePath("a.txt")
+                                .content("a")
+                                .build(),
+                        GitLabCodeSnippetsCreateFileBuilder.builder()
+                                .filePath("b.txt")
+                                .content("b")
+                                .build()))
                 .build();
         when(gitLab.codeSnippets().create(payload)).thenReturn(personalSnippet(4L));
 
