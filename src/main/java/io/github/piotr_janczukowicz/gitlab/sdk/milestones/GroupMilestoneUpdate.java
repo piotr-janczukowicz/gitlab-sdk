@@ -22,13 +22,12 @@ public final class GroupMilestoneUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param milestone the milestone to change
      * @throws NullPointerException if {@code milestone} is {@code null}
      */
-    public GroupMilestoneUpdate(final GroupMilestone milestone) {
+    GroupMilestoneUpdate(final GroupMilestone milestone) {
         this.milestone = requireNonNull(milestone, "milestone");
     }
 

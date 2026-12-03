@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestApprovals;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 /**
  * The approval status of a {@link MergeRequest}, as GitLab returned it. The object is immutable: it keeps the data of
@@ -51,8 +52,9 @@ public final class Approvals {
      *
      * @return the number left, or empty when GitLab does not say
      */
-    public Optional<Integer> approvalsLeft() {
-        return Optional.ofNullable(response.approvalsLeft());
+    public OptionalInt approvalsLeft() {
+        final Integer approvalsLeft = response.approvalsLeft();
+        return approvalsLeft == null ? OptionalInt.empty() : OptionalInt.of(approvalsLeft);
     }
 
     /**
@@ -60,8 +62,9 @@ public final class Approvals {
      *
      * @return the number required, or empty when GitLab does not say
      */
-    public Optional<Integer> approvalsRequired() {
-        return Optional.ofNullable(response.approvalsRequired());
+    public OptionalInt approvalsRequired() {
+        final Integer approvalsRequired = response.approvalsRequired();
+        return approvalsRequired == null ? OptionalInt.empty() : OptionalInt.of(approvalsRequired);
     }
 
     /**

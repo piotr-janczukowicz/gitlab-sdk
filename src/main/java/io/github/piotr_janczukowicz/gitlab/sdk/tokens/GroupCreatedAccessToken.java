@@ -56,9 +56,4 @@ public final class GroupCreatedAccessToken {
     public GitLabResourceAccessTokenWithToken response() {
         return response;
     }
-
-    @Override
-    public String toString() {
-        return TokenValues.describe("GroupCreatedAccessToken", response);
-    }
 }

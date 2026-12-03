@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesUpdateP
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -21,13 +22,12 @@ public final class IssueUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param issue the issue to change
      * @throws NullPointerException if {@code issue} is {@code null}
      */
-    public IssueUpdate(final Issue issue) {
+    IssueUpdate(final Issue issue) {
         this.issue = requireNonNull(issue, "issue");
     }
 
@@ -75,7 +75,7 @@ public final class IssueUpdate {
      * @throws NullPointerException if {@code names} or a name is {@code null}
      * @throws IllegalArgumentException if a name is blank
      */
-    public IssueUpdate labels(final List<String> names) {
+    public IssueUpdate labels(final Collection<String> names) {
         payload.labels(requireNotBlankElements(names, "names"));
         return changed();
     }
@@ -87,7 +87,7 @@ public final class IssueUpdate {
      * @return this update
      * @throws NullPointerException if {@code userIds} or an id is {@code null}
      */
-    public IssueUpdate assignees(final List<Long> userIds) {
+    public IssueUpdate assignees(final Collection<Long> userIds) {
         payload.assigneeIds(List.copyOf(requireNonNull(userIds, "userIds")));
         return changed();
     }

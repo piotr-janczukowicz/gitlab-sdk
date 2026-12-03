@@ -53,9 +53,4 @@ public final class RunnerToken {
     public GitLabCiResetTokenResult response() {
         return response;
     }
-
-    @Override
-    public String toString() {
-        return "RunnerToken[token=<redacted>, expiresAt=" + response.tokenExpiresAt() + "]";
-    }
 }

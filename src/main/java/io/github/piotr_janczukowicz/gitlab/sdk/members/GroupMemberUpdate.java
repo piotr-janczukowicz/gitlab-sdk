@@ -21,13 +21,12 @@ public final class GroupMemberUpdate {
     private boolean levelSet;
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param member the member to change
      * @throws NullPointerException if {@code member} is {@code null}
      */
-    public GroupMemberUpdate(final GroupMember member) {
+    GroupMemberUpdate(final GroupMember member) {
         this.member = requireNonNull(member, "member");
     }
 

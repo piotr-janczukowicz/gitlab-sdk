@@ -36,8 +36,8 @@ class AuditEventTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(5L);
-            softly.assertThat(sut.authorId()).contains(1L);
-            softly.assertThat(sut.entityId()).contains(7L);
+            softly.assertThat(sut.authorId()).hasValue(1L);
+            softly.assertThat(sut.entityId()).hasValue(7L);
             softly.assertThat(sut.entityType()).contains("Project");
             softly.assertThat(sut.eventName()).contains(EVENT_NAME);
             softly.assertThat(sut.details())

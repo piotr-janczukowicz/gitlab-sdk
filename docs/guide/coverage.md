@@ -223,7 +223,7 @@ call that lists the variables of a schedule, so they come from the schedule's ow
 | `Runner` | `id()`, `description()`, `name()`, `type()` (an `Optional<RunnerType>`; an unknown type throws `IllegalArgumentException`), `typeName()` (the raw name; a type the core's enum does not know reads as `unrecognized`), `isOnline()`, `isPaused()`, `status()` (raw), `tags()` (the response's tag list, an immutable list; empty when absent), `contactedAt()`, `update()`, `refresh()`, `delete()` (removes the runner everywhere), `managers()` (the core's `GitLabCiRunnerManager` records, an immutable list), `jobs()` (the core's `GitLabCiJobBasicWithProject` records, lazy), `resetAuthenticationToken()` (secret), `response()` (the detail record) |
 | `RunnerUpdate` | `description(...)`, `paused(boolean)`, `tags(List)` (copied; a `null` element throws `NullPointerException`), `runUntagged(boolean)`, `locked(boolean)`, `maximumTimeout(int)`, `maintenanceNote(...)`, `send()` (an empty update throws `IllegalStateException` before a request). The access level is not offered |
 | `RunnerType` | `INSTANCE_TYPE`, `GROUP_TYPE`, `PROJECT_TYPE`; `value()` (the name as GitLab spells it), `of(String)` (an unknown name throws `IllegalArgumentException`) |
-| `RunnerToken` | `token()` (secret, do not log it), `expiresAt()`, `response()`; `toString()` prints the token as `<redacted>` |
+| `RunnerToken` | `token()` (secret, do not log it), `expiresAt()`, `response()`; `toString()` does not print the token |
 
 `GitLabSdk.runner(id)` loads a runner by its global id (`GET /runners/{id}`). A runner from a project or group list is
 loaded again, because the list holds a smaller record: one request per item. `Runner` has no parent navigation, like
@@ -358,7 +358,7 @@ or a group has one set of rules, so there is no id lookup.
 
 | Object | Methods |
 |---|---|
-| `PushRules`, `GroupPushRules` | `project()` or `group()`, `id()`, `createdAt()`, the five expressions (`commitMessageRegex()`, `commitMessageNegativeRegex()`, `branchNameRegex()`, `authorEmailRegex()`, `fileNameRegex()`, each `Optional`), `maxFileSize()` (`Optional`, in megabytes), the seven flags (`deniesTagDeletion()`, `checksMembers()`, `preventsSecrets()`, `checksCommitter()`, `checksCommitterName()`, `rejectsUnsignedCommits()`, `rejectsNonDcoCommits()`; a missing one is `false`), `update()`, `delete()`, `refresh()` (`IllegalStateException` when the rules are gone), `response()` |
+| `PushRules`, `GroupPushRules` | `project()` or `group()`, `id()`, `createdAt()`, the five expressions (`commitMessageRegex()`, `commitMessageNegativeRegex()`, `branchNameRegex()`, `authorEmailRegex()`, `fileNameRegex()`, each `Optional`), `maxFileSize()` (`OptionalLong`, in megabytes), the seven flags (`deniesTagDeletion()`, `checksMembers()`, `preventsSecrets()`, `checksCommitter()`, `checksCommitterName()`, `rejectsUnsignedCommits()`, `rejectsNonDcoCommits()`; a missing one is `false`), `update()`, `delete()`, `refresh()` (`IllegalStateException` when the rules are gone), `response()` |
 | `PushRulesUpdate`, `GroupPushRulesUpdate` | a setter for each field above, `send()`; `send()` with nothing set throws `IllegalStateException`. An expression cannot be cleared (no `clear...()`: the core's payload cannot send a null) |
 
 ## `tokens`
@@ -366,7 +366,7 @@ or a group has one set of rules, so there is no id lookup.
 | Object | Methods |
 |---|---|
 | `AccessTokenScope` | The 18 scopes the core accepts for a project or group access token (`API`, `READ_API`, `CREATE_RUNNER`, `MANAGE_RUNNER`, `K8S_PROXY`, `SELF_ROTATE`, `MCP`, `MCP_ORBIT`, `GRANULAR`, `READ_REPOSITORY`, `WRITE_REPOSITORY`, `READ_REGISTRY`, `WRITE_REGISTRY`, `READ_VIRTUAL_REGISTRY`, `WRITE_VIRTUAL_REGISTRY`, `READ_OBSERVABILITY`, `WRITE_OBSERVABILITY`, `AI_FEATURES`); `value()`, `of(String)`; unit tests compare it with both core enums |
-| `AccessToken`, `GroupAccessToken` | `project()` or `group()`, `id()`, `name()`, `description()` (`Optional`), `scopes()` (throws `IllegalArgumentException` for a scope the SDK does not know) and `scopeNames()` (never throws), `isActive()`, `isRevoked()`, `expiresAt()`, `lastUsedAt()`, `userId()` (`Optional`), `accessLevel()` (`Optional<AccessLevel>`), `rotate()` and `rotate(LocalDate)` (return the new token with its secret), `revoke()`, `refresh()`, `response()` |
+| `AccessToken`, `GroupAccessToken` | `project()` or `group()`, `id()`, `name()`, `description()` (`Optional`), `scopes()` (throws `IllegalArgumentException` for a scope the SDK does not know) and `scopeNames()` (never throws), `isActive()`, `isRevoked()`, `expiresAt()`, `lastUsedAt()`, `userId()` (`OptionalLong`), `accessLevel()` (`Optional<AccessLevel>`), `rotate()` and `rotate(LocalDate)` (return the new token with its secret), `revoke()`, `refresh()`, `response()` |
 | `CreatedAccessToken`, `GroupCreatedAccessToken` | From `createAccessToken(...)` and `rotate(...)`: `accessToken()` (without the secret), `token()` (the secret; GitLab returns it only in this answer), `response()`. `toString()` never prints the secret |
 
 `createAccessToken` accepts the roles `GUEST`, `REPORTER`, `DEVELOPER`, `MAINTAINER` and `OWNER`: the core's response

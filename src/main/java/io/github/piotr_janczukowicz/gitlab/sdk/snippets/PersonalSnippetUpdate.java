@@ -22,7 +22,7 @@ public final class PersonalSnippetUpdate {
      * @param snippet the snippet to change
      * @throws NullPointerException if {@code snippet} is {@code null}
      */
-    public PersonalSnippetUpdate(final PersonalSnippet snippet) {
+    PersonalSnippetUpdate(final PersonalSnippet snippet) {
         this.snippet = requireNonNull(snippet, "snippet");
     }
 

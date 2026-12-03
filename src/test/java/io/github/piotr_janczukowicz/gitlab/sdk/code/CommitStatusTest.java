@@ -28,7 +28,7 @@ class CommitStatusTest {
         final CommitStatus sut = new CommitStatus(commit, response);
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.id()).contains(5L);
+            softly.assertThat(sut.id()).hasValue(5L);
             softly.assertThat(sut.status()).contains("success");
             softly.assertThat(sut.name()).contains("build");
             softly.assertThat(sut.ref()).contains("main");

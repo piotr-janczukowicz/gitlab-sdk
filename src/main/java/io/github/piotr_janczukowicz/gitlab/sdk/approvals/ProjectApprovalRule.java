@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 /**
  * An approval rule of a {@link Project}, as GitLab returned it. This is the project-level rule, not the rule of a
@@ -76,8 +77,9 @@ public final class ProjectApprovalRule {
      *
      * @return the number required, or empty when GitLab does not return it
      */
-    public Optional<Integer> approvalsRequired() {
-        return Optional.ofNullable(response.approvalsRequired());
+    public OptionalInt approvalsRequired() {
+        final Integer approvalsRequired = response.approvalsRequired();
+        return approvalsRequired == null ? OptionalInt.empty() : OptionalInt.of(approvalsRequired);
     }
 
     /**

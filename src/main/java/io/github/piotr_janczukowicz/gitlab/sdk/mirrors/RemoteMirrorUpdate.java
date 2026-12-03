@@ -7,7 +7,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankE
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
-import java.util.List;
+import java.util.Collection;
 
 /**
  * Collects changes to a {@link RemoteMirror} and sends them in one request. Only the fields that were set are sent, and
@@ -22,13 +22,12 @@ public final class RemoteMirrorUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param mirror the mirror to change
      * @throws NullPointerException if {@code mirror} is {@code null}
      */
-    public RemoteMirrorUpdate(final RemoteMirror mirror) {
+    RemoteMirrorUpdate(final RemoteMirror mirror) {
         this.mirror = requireNonNull(mirror, "mirror");
     }
 
@@ -98,7 +97,7 @@ public final class RemoteMirrorUpdate {
      * @throws NullPointerException if {@code hostKeys} or a key is {@code null}
      * @throws IllegalArgumentException if a key is blank
      */
-    public RemoteMirrorUpdate hostKeys(final List<String> hostKeys) {
+    public RemoteMirrorUpdate hostKeys(final Collection<String> hostKeys) {
         payload.hostKeys(requireNotBlankElements(hostKeys, "hostKeys"));
         return changed();
     }

@@ -1559,17 +1559,17 @@ public final class Project {
      * @param name the name of the token
      * @param scopes what the token may be used for
      * @return the new token with its secret
-     * @throws NullPointerException if {@code name}, the scopes array or a scope is {@code null}
-     * @throws IllegalArgumentException if {@code name} is blank, or no scope is given
+     * @throws NullPointerException if {@code name}, {@code scopes} or a scope is {@code null}
+     * @throws IllegalArgumentException if {@code name} is blank, or {@code scopes} is empty
      * @throws IOException if the transport fails
      */
-    public CreatedDeployToken createDeployToken(final String name, final DeployTokenScope... scopes)
+    public CreatedDeployToken createDeployToken(final String name, final Collection<DeployTokenScope> scopes)
             throws IOException {
         requireNotBlank(name, NAME);
         requireNonEmpty(scopes, "scopes");
         final GitLabProjectDeployTokensCreatePayload payload = GitLabProjectDeployTokensCreatePayloadBuilder.builder()
                 .name(name)
-                .scopes(Stream.of(scopes)
+                .scopes(scopes.stream()
                         .map(scope -> GitLabProjectDeployTokensCreateScope.valueOf(
                                 requireNonNull(scope, "scope").name()))
                         .toList())

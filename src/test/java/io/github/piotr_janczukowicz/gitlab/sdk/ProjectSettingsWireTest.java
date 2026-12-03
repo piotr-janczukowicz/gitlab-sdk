@@ -98,7 +98,7 @@ class ProjectSettingsWireTest {
                 post(
                         "Project.createDeployToken(name, scopes)",
                         P + "/deploy_tokens",
-                        sdk -> project(sdk).createDeployToken("name", DeployTokenScope.READ_REPOSITORY)),
+                        sdk -> project(sdk).createDeployToken("name", List.of(DeployTokenScope.READ_REPOSITORY))),
                 get(
                         "Project.milestones()",
                         P + "/milestones",

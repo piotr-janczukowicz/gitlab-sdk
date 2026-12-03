@@ -61,7 +61,7 @@ class RegistryRepositoryTest {
             softly.assertThat(sut.name()).isEqualTo("app");
             softly.assertThat(sut.path()).isEqualTo("my-group/demo/app");
             softly.assertThat(sut.location()).isEqualTo("registry.example.com/my-group/demo/app");
-            softly.assertThat(sut.tagsCount()).contains(3);
+            softly.assertThat(sut.tagsCount()).hasValue(3);
             softly.assertThat(sut.response()).isSameAs(response);
         });
     }

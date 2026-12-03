@@ -26,6 +26,8 @@ import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
@@ -209,8 +211,8 @@ class ProjectDeployTest {
         when(gitLab.deployTokens().project().create(eq(ID), any(GitLabProjectDeployTokensCreatePayload.class)))
                 .thenReturn(created(9L, "ci"));
 
-        final CreatedDeployToken result =
-                project.createDeployToken("ci", DeployTokenScope.READ_REPOSITORY, DeployTokenScope.WRITE_REGISTRY);
+        final CreatedDeployToken result = project.createDeployToken(
+                "ci", List.of(DeployTokenScope.READ_REPOSITORY, DeployTokenScope.WRITE_REGISTRY));
 
         final GitLabProjectDeployTokensCreatePayload payload = tokenPayload();
         assertSoftly(softly -> {
@@ -228,7 +230,7 @@ class ProjectDeployTest {
 
     @Test
     void createDeployToken_shouldThrowIllegalArgumentException_whenNoScope() {
-        final Throwable thrown = catchThrowable(() -> project.createDeployToken("ci"));
+        final Throwable thrown = catchThrowable(() -> project.createDeployToken("ci", List.of()));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessage("scopes must not be empty");
         verifyNoInteractions(gitLab);
@@ -236,7 +238,8 @@ class ProjectDeployTest {
 
     @Test
     void createDeployToken_shouldThrowIllegalArgumentException_whenNameIsBlank() {
-        final Throwable thrown = catchThrowable(() -> project.createDeployToken(" ", DeployTokenScope.READ_REPOSITORY));
+        final Throwable thrown =
+                catchThrowable(() -> project.createDeployToken(" ", List.of(DeployTokenScope.READ_REPOSITORY)));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
         verifyNoInteractions(gitLab);
@@ -245,9 +248,10 @@ class ProjectDeployTest {
     @Test
     void createDeployToken_shouldThrowNullPointerException_whenNameScopesOrScopeIsNull() {
         final Throwable nullName =
-                catchThrowable(() -> project.createDeployToken(null, DeployTokenScope.READ_REPOSITORY));
-        final Throwable nullArray = catchThrowable(() -> project.createDeployToken("ci", (DeployTokenScope[]) null));
-        final Throwable nullScope = catchThrowable(() -> project.createDeployToken("ci", (DeployTokenScope) null));
+                catchThrowable(() -> project.createDeployToken(null, List.of(DeployTokenScope.READ_REPOSITORY)));
+        final Throwable nullArray = catchThrowable(() -> project.createDeployToken("ci", null));
+        final Throwable nullScope =
+                catchThrowable(() -> project.createDeployToken("ci", Arrays.asList((DeployTokenScope) null)));
 
         assertSoftly(softly -> {
             softly.assertThat(nullName).isInstanceOf(NullPointerException.class);

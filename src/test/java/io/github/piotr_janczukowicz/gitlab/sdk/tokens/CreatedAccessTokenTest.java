@@ -51,10 +51,7 @@ class CreatedAccessTokenTest {
         final CreatedAccessToken sut = sut(created(8L, "ci"));
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.toString())
-                    .doesNotContain(SECRET)
-                    .contains("8")
-                    .contains("ci");
+            softly.assertThat(sut.toString()).doesNotContain(SECRET);
             softly.assertThat(sut.accessToken().toString()).doesNotContain(SECRET);
             softly.assertThat(sut.accessToken().response().toString()).doesNotContain(SECRET);
         });

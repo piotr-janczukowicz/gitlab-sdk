@@ -88,9 +88,4 @@ public final class GpgKey {
     public GitLabGpgKey response() {
         return response;
     }
-
-    @Override
-    public String toString() {
-        return "GpgKey[id=" + response.id() + "]";
-    }
 }

@@ -43,12 +43,12 @@ class MeTest {
     }
 
     @Test
-    void constructor_shouldBePublicAndWrapTheSdk_whenCalled() throws ReflectiveOperationException, IOException {
+    void constructor_shouldWrapTheSdk_whenCalled() throws IOException {
         final GitLabSdk sdk = GitLabSdk.of(gitLab);
         when(gitLab.users().getUser()).thenReturn(currentUser(5L));
         when(gitLab.users().get(5L)).thenReturn(Optional.of(profile(5L, "tanuki")));
 
-        final Me created = Me.class.getConstructor(GitLabSdk.class).newInstance(sdk);
+        final Me created = new Me(sdk);
 
         assertThat(created.profile().username()).isEqualTo("tanuki");
     }

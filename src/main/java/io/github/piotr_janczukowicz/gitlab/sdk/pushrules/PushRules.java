@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 /**
  * The push rules of a {@link Project}, as GitLab returned them. A project has at most one set of push rules. Per
@@ -112,8 +113,9 @@ public final class PushRules {
      *
      * @return the limit, or empty when the response has none
      */
-    public Optional<Long> maxFileSize() {
-        return Optional.ofNullable(response.maxFileSize());
+    public OptionalLong maxFileSize() {
+        final Long maxFileSize = response.maxFileSize();
+        return maxFileSize == null ? OptionalLong.empty() : OptionalLong.of(maxFileSize);
     }
 
     /**

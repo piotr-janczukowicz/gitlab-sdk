@@ -7,6 +7,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankE
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -21,13 +22,12 @@ public final class MergeRequestApprovalRuleUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param rule the rule to change
      * @throws NullPointerException if {@code rule} is {@code null}
      */
-    public MergeRequestApprovalRuleUpdate(final MergeRequestApprovalRule rule) {
+    MergeRequestApprovalRuleUpdate(final MergeRequestApprovalRule rule) {
         this.rule = requireNonNull(rule, "rule");
     }
 
@@ -66,7 +66,7 @@ public final class MergeRequestApprovalRuleUpdate {
      * @return this update
      * @throws NullPointerException if {@code userIds} or an id is {@code null}
      */
-    public MergeRequestApprovalRuleUpdate userIds(final List<Long> userIds) {
+    public MergeRequestApprovalRuleUpdate userIds(final Collection<Long> userIds) {
         payload.userIds(List.copyOf(requireNonNull(userIds, "userIds")));
         return changed();
     }
@@ -78,7 +78,7 @@ public final class MergeRequestApprovalRuleUpdate {
      * @return this update
      * @throws NullPointerException if {@code groupIds} or an id is {@code null}
      */
-    public MergeRequestApprovalRuleUpdate groupIds(final List<Long> groupIds) {
+    public MergeRequestApprovalRuleUpdate groupIds(final Collection<Long> groupIds) {
         payload.groupIds(List.copyOf(requireNonNull(groupIds, "groupIds")));
         return changed();
     }
@@ -91,7 +91,7 @@ public final class MergeRequestApprovalRuleUpdate {
      * @throws NullPointerException if {@code usernames} or a name is {@code null}
      * @throws IllegalArgumentException if a name is blank
      */
-    public MergeRequestApprovalRuleUpdate usernames(final List<String> usernames) {
+    public MergeRequestApprovalRuleUpdate usernames(final Collection<String> usernames) {
         payload.usernames(requireNotBlankElements(usernames, "usernames"));
         return changed();
     }

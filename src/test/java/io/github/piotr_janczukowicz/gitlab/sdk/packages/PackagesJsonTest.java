@@ -90,7 +90,7 @@ class PackagesJsonTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(25L);
             softly.assertThat(sut.fileName()).isEqualTo("my-app-1.5-20181107.152550-1.jar");
-            softly.assertThat(sut.size()).contains(2421L);
+            softly.assertThat(sut.size()).hasValue(2421L);
             softly.assertThat(sut.sha256()).contains("a903393463d3915d7e22219f52740056dfd26cbfe");
             softly.assertThat(sut.response().packageId()).isEqualTo(1L);
             softly.assertThat(sut.response().fileMd5()).isEqualTo("58e6a45a629910c6ff99145a688971ac");

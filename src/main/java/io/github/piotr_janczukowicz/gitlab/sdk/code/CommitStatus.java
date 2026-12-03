@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabCommitStatus;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 /**
  * A status of a {@link Commit}, as GitLab returned it. The object is immutable; {@link #response()} gives the complete
@@ -41,8 +42,9 @@ public final class CommitStatus {
      *
      * @return the id, or empty when GitLab does not return one
      */
-    public Optional<Long> id() {
-        return Optional.ofNullable(response.id());
+    public OptionalLong id() {
+        final Long id = response.id();
+        return id == null ? OptionalLong.empty() : OptionalLong.of(id);
     }
 
     /**

@@ -55,9 +55,4 @@ public final class CreatedDeployToken {
     public GitLabDeployTokenWithToken response() {
         return response;
     }
-
-    @Override
-    public String toString() {
-        return DeployValues.describe("CreatedDeployToken", response);
-    }
 }

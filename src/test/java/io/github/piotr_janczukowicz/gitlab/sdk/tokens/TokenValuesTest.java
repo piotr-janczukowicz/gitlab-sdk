@@ -66,13 +66,6 @@ class TokenValuesTest {
     }
 
     @Test
-    void describe_shouldNameTheTypeIdAndNameButNotTheSecret_whenCalled() {
-        final String text = TokenValues.describe("CreatedAccessToken", created(8L, "ci"));
-
-        assertThat(text).isEqualTo("CreatedAccessToken[id=8, name=ci, token=<redacted>]");
-    }
-
-    @Test
     void level_shouldBeEmpty_whenAccessLevelIsUnrecognized() {
         final GitLabResourceAccessToken response = GitLabResourceAccessTokenBuilder.builder()
                 .id(8L)

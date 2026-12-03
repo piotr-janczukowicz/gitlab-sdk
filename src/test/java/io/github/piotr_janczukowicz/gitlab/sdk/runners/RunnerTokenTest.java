@@ -40,7 +40,7 @@ class RunnerTokenTest {
     void toString_shouldNotContainToken_whenPrinted() {
         final RunnerToken sut = new RunnerToken(resetResult());
 
-        assertThat(sut.toString()).doesNotContain(TOKEN).contains("<redacted>");
+        assertThat(sut.toString()).doesNotContain(TOKEN);
     }
 
     @Test

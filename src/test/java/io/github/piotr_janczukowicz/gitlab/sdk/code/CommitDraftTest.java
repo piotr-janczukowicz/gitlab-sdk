@@ -156,7 +156,7 @@ class CommitDraftTest {
     void send_shouldThrowIllegalStateException_whenDraftHasNoAction() throws IOException {
         final Throwable thrown = catchThrowable(sut::send);
 
-        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("action");
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("at least one file change");
         verify(gitLab.commits(), never()).createCommits(any(), any());
     }
 

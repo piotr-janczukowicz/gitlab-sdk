@@ -19,13 +19,12 @@ public final class PushRulesUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param rules the rules to change
      * @throws NullPointerException if {@code rules} is {@code null}
      */
-    public PushRulesUpdate(final PushRules rules) {
+    PushRulesUpdate(final PushRules rules) {
         this.rules = requireNonNull(rules, "rules");
     }
 

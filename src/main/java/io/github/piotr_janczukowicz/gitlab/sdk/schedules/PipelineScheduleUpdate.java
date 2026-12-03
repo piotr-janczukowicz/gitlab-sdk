@@ -20,13 +20,12 @@ public final class PipelineScheduleUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param schedule the schedule to change
      * @throws NullPointerException if {@code schedule} is {@code null}
      */
-    public PipelineScheduleUpdate(final PipelineSchedule schedule) {
+    PipelineScheduleUpdate(final PipelineSchedule schedule) {
         this.schedule = requireNonNull(schedule, "schedule");
     }
 

@@ -120,7 +120,7 @@ class GroupWireTest {
                 post(
                         "Group.createDeployToken(name, scopes)",
                         G + "/deploy_tokens",
-                        sdk -> group(sdk).createDeployToken("name", DeployTokenScope.READ_REPOSITORY)),
+                        sdk -> group(sdk).createDeployToken("name", List.of(DeployTokenScope.READ_REPOSITORY))),
                 get(
                         "Group.protectedBranches()",
                         G + "/protected_branches",

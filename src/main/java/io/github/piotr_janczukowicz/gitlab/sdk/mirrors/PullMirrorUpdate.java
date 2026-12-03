@@ -19,13 +19,12 @@ public final class PullMirrorUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param mirror the mirror to change
      * @throws NullPointerException if {@code mirror} is {@code null}
      */
-    public PullMirrorUpdate(final PullMirror mirror) {
+    PullMirrorUpdate(final PullMirror mirror) {
         this.mirror = requireNonNull(mirror, "mirror");
     }
 

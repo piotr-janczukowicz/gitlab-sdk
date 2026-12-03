@@ -21,13 +21,12 @@ public final class WebhookUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param webhook the webhook to change
      * @throws NullPointerException if {@code webhook} is {@code null}
      */
-    public WebhookUpdate(final Webhook webhook) {
+    WebhookUpdate(final Webhook webhook) {
         this.webhook = requireNonNull(webhook, "webhook");
     }
 

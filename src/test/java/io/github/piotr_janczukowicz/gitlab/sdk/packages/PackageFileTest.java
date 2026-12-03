@@ -51,7 +51,7 @@ class PackageFileTest {
             softly.assertThat(sut.projectPackage()).isSameAs(owner);
             softly.assertThat(sut.id()).isEqualTo(FILE_ID);
             softly.assertThat(sut.fileName()).isEqualTo("lib-1.2.3.tgz");
-            softly.assertThat(sut.size()).contains(2048L);
+            softly.assertThat(sut.size()).hasValue(2048L);
             softly.assertThat(sut.sha256()).contains("abc123");
             softly.assertThat(sut.response()).isSameAs(response);
         });

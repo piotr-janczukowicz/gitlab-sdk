@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabContainerRegistryTagDetails;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 /**
  * A tag of a {@link RegistryRepository}, as GitLab returned it. The object is immutable: it keeps the data of the
@@ -63,8 +64,9 @@ public final class RegistryTag {
      *
      * @return the size, or empty when GitLab sent none
      */
-    public Optional<Long> totalSize() {
-        return Optional.ofNullable(response.totalSize());
+    public OptionalLong totalSize() {
+        final Long totalSize = response.totalSize();
+        return totalSize == null ? OptionalLong.empty() : OptionalLong.of(totalSize);
     }
 
     /**

@@ -60,7 +60,7 @@ class GroupPushRulesTest {
             softly.assertThat(sut.branchNameRegex()).contains("^feature/");
             softly.assertThat(sut.authorEmailRegex()).contains("@example\\.test$");
             softly.assertThat(sut.fileNameRegex()).contains("\\.exe$");
-            softly.assertThat(sut.maxFileSize()).contains(5L);
+            softly.assertThat(sut.maxFileSize()).hasValue(5L);
             softly.assertThat(sut.deniesTagDeletion()).isTrue();
             softly.assertThat(sut.checksMembers()).isTrue();
             softly.assertThat(sut.preventsSecrets()).isTrue();

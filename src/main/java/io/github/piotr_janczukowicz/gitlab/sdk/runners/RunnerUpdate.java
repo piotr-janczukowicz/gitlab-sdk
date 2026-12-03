@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -20,13 +21,12 @@ public final class RunnerUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param runner the runner to change
      * @throws NullPointerException if {@code runner} is {@code null}
      */
-    public RunnerUpdate(final Runner runner) {
+    RunnerUpdate(final Runner runner) {
         this.runner = requireNonNull(runner, "runner");
     }
 
@@ -61,7 +61,7 @@ public final class RunnerUpdate {
      * @return this update
      * @throws NullPointerException if {@code tags} is {@code null} or holds a {@code null} element
      */
-    public RunnerUpdate tags(final List<String> tags) {
+    public RunnerUpdate tags(final Collection<String> tags) {
         payload.tagList(List.copyOf(requireNonNull(tags, "tags")));
         return changed();
     }

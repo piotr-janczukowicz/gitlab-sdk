@@ -122,8 +122,8 @@ class AuditEventsJsonTest {
         assertSoftly(softly -> {
             softly.assertThat(events).extracting(AuditEvent::id).containsExactly(5L, 4L);
             final AuditEvent first = events.getFirst();
-            softly.assertThat(first.authorId()).contains(1L);
-            softly.assertThat(first.entityId()).contains(7L);
+            softly.assertThat(first.authorId()).hasValue(1L);
+            softly.assertThat(first.entityId()).hasValue(7L);
             softly.assertThat(first.entityType()).contains("Project");
             softly.assertThat(first.eventName()).isEmpty();
             softly.assertThat(first.createdAt()).contains(Instant.parse("2020-05-26T22:55:04.230Z"));

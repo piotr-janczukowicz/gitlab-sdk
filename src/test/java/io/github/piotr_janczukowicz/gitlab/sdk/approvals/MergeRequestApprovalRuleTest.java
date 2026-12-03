@@ -51,7 +51,7 @@ class MergeRequestApprovalRuleTest {
             softly.assertThat(sut.id()).isEqualTo(RULE_ID);
             softly.assertThat(sut.name()).contains("Security");
             softly.assertThat(sut.ruleType()).contains("regular");
-            softly.assertThat(sut.approvalsRequired()).contains(2);
+            softly.assertThat(sut.approvalsRequired()).hasValue(2);
             softly.assertThat(sut.mergeRequest()).isSameAs(mergeRequest);
             softly.assertThat(sut.response()).isSameAs(response);
         });

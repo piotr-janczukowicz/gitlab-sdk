@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 /**
  * An approval rule of a {@link MergeRequest}, as GitLab returned it. The object is immutable, and {@link #response()}
@@ -75,8 +76,9 @@ public final class MergeRequestApprovalRule {
      *
      * @return the number required, or empty when GitLab does not return it
      */
-    public Optional<Integer> approvalsRequired() {
-        return Optional.ofNullable(response.approvalsRequired());
+    public OptionalInt approvalsRequired() {
+        final Integer approvalsRequired = response.approvalsRequired();
+        return approvalsRequired == null ? OptionalInt.empty() : OptionalInt.of(approvalsRequired);
     }
 
     /**

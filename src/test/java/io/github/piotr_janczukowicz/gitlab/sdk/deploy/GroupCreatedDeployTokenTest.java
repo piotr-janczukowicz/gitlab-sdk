@@ -49,6 +49,6 @@ class GroupCreatedDeployTokenTest {
     void toString_shouldNotContainSecret_whenGroupToken() {
         final GroupCreatedDeployToken sut = new GroupCreatedDeployToken(sdk.group(GROUP_ID), created(9L, "ci"));
 
-        assertThat(sut.toString()).doesNotContain(SECRET).contains("9").contains("ci");
+        assertThat(sut.toString()).doesNotContain(SECRET);
     }
 }

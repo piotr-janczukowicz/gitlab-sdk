@@ -55,9 +55,4 @@ public final class GroupCreatedDeployToken {
     public GitLabDeployTokenWithToken response() {
         return response;
     }
-
-    @Override
-    public String toString() {
-        return DeployValues.describe("GroupCreatedDeployToken", response);
-    }
 }

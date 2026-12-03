@@ -55,7 +55,7 @@ class GroupApprovalRuleTest {
             softly.assertThat(sut.group().id()).isEqualTo(ID);
             softly.assertThat(sut.name()).contains("security");
             softly.assertThat(sut.ruleType()).contains("regular");
-            softly.assertThat(sut.approvalsRequired()).contains(2);
+            softly.assertThat(sut.approvalsRequired()).hasValue(2);
             softly.assertThat(sut.containsHiddenGroups()).isTrue();
             softly.assertThat(sut.appliesToAllProtectedBranches()).isTrue();
             softly.assertThat(sut.reportType()).contains("code_coverage");

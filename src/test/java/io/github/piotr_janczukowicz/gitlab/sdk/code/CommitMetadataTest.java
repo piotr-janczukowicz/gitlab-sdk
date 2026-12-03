@@ -133,7 +133,7 @@ class CommitMetadataTest {
         final CommitStatus result = sut.createStatus(CommitStatusState.RUNNING);
 
         assertSoftly(softly -> {
-            softly.assertThat(result.id()).contains(9L);
+            softly.assertThat(result.id()).hasValue(9L);
             softly.assertThat(result.status()).contains("running");
             softly.assertThat(result.commit()).isSameAs(sut);
         });
@@ -211,7 +211,7 @@ class CommitMetadataTest {
 
         assertSoftly(softly -> {
             softly.assertThat(result.path()).contains("src/App.java");
-            softly.assertThat(result.line()).contains(11);
+            softly.assertThat(result.line()).hasValue(11);
             softly.assertThat(result.lineType()).contains("old");
         });
     }

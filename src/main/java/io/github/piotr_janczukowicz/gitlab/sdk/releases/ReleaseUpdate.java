@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesUpd
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -22,13 +23,12 @@ public final class ReleaseUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param release the release to change
      * @throws NullPointerException if {@code release} is {@code null}
      */
-    public ReleaseUpdate(final Release release) {
+    ReleaseUpdate(final Release release) {
         this.release = requireNonNull(release, "release");
     }
 
@@ -70,15 +70,16 @@ public final class ReleaseUpdate {
     }
 
     /**
-     * Sets the milestones the release is associated with, by title. The list is sent as given, an empty one included;
-     * that an empty list removes the milestones is not confirmed by the core's documentation, so do not rely on it.
+     * Sets the milestones the release is associated with, by title. The titles are copied and sent as given, an empty
+     * collection included; that an empty collection removes the milestones is not confirmed by the core's
+     * documentation, so do not rely on it.
      *
      * @param milestones the titles of the milestones
      * @return this update
-     * @throws NullPointerException if {@code milestones} is {@code null}
+     * @throws NullPointerException if {@code milestones} is {@code null} or holds a {@code null} element
      */
-    public ReleaseUpdate milestones(final List<String> milestones) {
-        payload.milestones(requireNonNull(milestones, "milestones"));
+    public ReleaseUpdate milestones(final Collection<String> milestones) {
+        payload.milestones(List.copyOf(requireNonNull(milestones, "milestones")));
         return changed();
     }
 

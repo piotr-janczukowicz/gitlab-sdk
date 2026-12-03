@@ -15,6 +15,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 /**
  * An access token of a {@link Project}, as GitLab returned it. The object is immutable, and {@link #response()} gives
@@ -144,8 +145,9 @@ public final class AccessToken {
      *
      * @return the user id, or empty when the response has none
      */
-    public Optional<Long> userId() {
-        return Optional.ofNullable(response.userId());
+    public OptionalLong userId() {
+        final Long userId = response.userId();
+        return userId == null ? OptionalLong.empty() : OptionalLong.of(userId);
     }
 
     /**

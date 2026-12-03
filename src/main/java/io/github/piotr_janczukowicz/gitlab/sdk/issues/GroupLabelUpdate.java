@@ -20,13 +20,12 @@ public final class GroupLabelUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param label the label to change
      * @throws NullPointerException if {@code label} is {@code null}
      */
-    public GroupLabelUpdate(final GroupLabel label) {
+    GroupLabelUpdate(final GroupLabel label) {
         this.label = requireNonNull(label, "label");
     }
 

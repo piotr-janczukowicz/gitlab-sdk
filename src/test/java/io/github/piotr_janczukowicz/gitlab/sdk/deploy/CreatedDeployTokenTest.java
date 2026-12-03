@@ -52,6 +52,6 @@ class CreatedDeployTokenTest {
     void toString_shouldNotContainSecret_whenProjectToken() {
         final CreatedDeployToken sut = new CreatedDeployToken(sdk.project(PROJECT_ID), created(9L, "ci"));
 
-        assertThat(sut.toString()).doesNotContain(SECRET).contains("9").contains("ci");
+        assertThat(sut.toString()).doesNotContain(SECRET);
     }
 }

@@ -289,7 +289,7 @@ class MergeRequestTest {
 
         assertSoftly(softly -> {
             softly.assertThat(result.approved()).contains(false);
-            softly.assertThat(result.approvalsLeft()).contains(1);
+            softly.assertThat(result.approvalsLeft()).hasValue(1);
         });
     }
 
@@ -299,7 +299,7 @@ class MergeRequestTest {
 
         final Optional<Approvals> result = sut.approvals();
 
-        assertThat(result).hasValueSatisfying(a -> assertThat(a.approvalsLeft()).contains(2));
+        assertThat(result).hasValueSatisfying(a -> assertThat(a.approvalsLeft()).hasValue(2));
     }
 
     @Test

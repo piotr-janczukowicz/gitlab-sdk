@@ -9,6 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployKey;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
@@ -72,7 +73,7 @@ class DeploySmokeIT {
     void deployToken_shouldRoundTrip_whenCreatedListedAndDeleted() throws IOException {
         final Project project = ENV.sandbox();
         final CreatedDeployToken created =
-                project.createDeployToken(ENV.name("token"), DeployTokenScope.READ_REPOSITORY);
+                project.createDeployToken(ENV.name("token"), List.of(DeployTokenScope.READ_REPOSITORY));
         final DeployToken token = created.deployToken();
         SmokeCleanup.run(
                 () -> {

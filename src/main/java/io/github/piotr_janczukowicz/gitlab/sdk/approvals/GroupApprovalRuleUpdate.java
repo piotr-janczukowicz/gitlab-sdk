@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateApprovalRulePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -21,13 +22,12 @@ public final class GroupApprovalRuleUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param rule the rule to change
      * @throws NullPointerException if {@code rule} is {@code null}
      */
-    public GroupApprovalRuleUpdate(final GroupApprovalRule rule) {
+    GroupApprovalRuleUpdate(final GroupApprovalRule rule) {
         this.rule = requireNonNull(rule, "rule");
     }
 
@@ -66,7 +66,7 @@ public final class GroupApprovalRuleUpdate {
      * @return this update
      * @throws NullPointerException if {@code userIds} or an id is {@code null}
      */
-    public GroupApprovalRuleUpdate userIds(final List<Long> userIds) {
+    public GroupApprovalRuleUpdate userIds(final Collection<Long> userIds) {
         payload.userIds(List.copyOf(requireNonNull(userIds, "userIds")));
         return changed();
     }
@@ -78,7 +78,7 @@ public final class GroupApprovalRuleUpdate {
      * @return this update
      * @throws NullPointerException if {@code groupIds} or an id is {@code null}
      */
-    public GroupApprovalRuleUpdate groupIds(final List<Long> groupIds) {
+    public GroupApprovalRuleUpdate groupIds(final Collection<Long> groupIds) {
         payload.groupIds(List.copyOf(requireNonNull(groupIds, "groupIds")));
         return changed();
     }

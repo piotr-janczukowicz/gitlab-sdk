@@ -55,8 +55,4 @@ final class TokenValues {
                                 created.resourceType().name()),
                 created.resourceId());
     }
-
-    static String describe(final String type, final GitLabResourceAccessTokenWithToken created) {
-        return type + "[id=" + created.id() + ", name=" + created.name() + ", token=<redacted>]";
-    }
 }

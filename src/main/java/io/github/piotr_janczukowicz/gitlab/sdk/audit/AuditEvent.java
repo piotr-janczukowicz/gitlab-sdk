@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAuditEvent;
 import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 /**
  * An audit event of a project or group, as GitLab returned it (Premium). Audit events do not change, so the object has
@@ -47,8 +48,9 @@ public final class AuditEvent {
      *
      * @return the author id, or empty when GitLab sent none
      */
-    public Optional<Long> authorId() {
-        return Optional.ofNullable(response.authorId());
+    public OptionalLong authorId() {
+        final Long authorId = response.authorId();
+        return authorId == null ? OptionalLong.empty() : OptionalLong.of(authorId);
     }
 
     /**
@@ -56,8 +58,9 @@ public final class AuditEvent {
      *
      * @return the entity id, or empty when GitLab sent none
      */
-    public Optional<Long> entityId() {
-        return Optional.ofNullable(response.entityId());
+    public OptionalLong entityId() {
+        final Long entityId = response.entityId();
+        return entityId == null ? OptionalLong.empty() : OptionalLong.of(entityId);
     }
 
     /**

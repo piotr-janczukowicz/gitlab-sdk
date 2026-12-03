@@ -21,13 +21,12 @@ public final class ScheduleVariableUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param variable the variable to change
      * @throws NullPointerException if {@code variable} is {@code null}
      */
-    public ScheduleVariableUpdate(final ScheduleVariable variable) {
+    ScheduleVariableUpdate(final ScheduleVariable variable) {
         this.variable = requireNonNull(variable, "variable");
     }
 

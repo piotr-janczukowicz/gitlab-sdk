@@ -30,8 +30,4 @@ final class DeployValues {
                 created.revoked(),
                 created.expired());
     }
-
-    static String describe(final String type, final GitLabDeployTokenWithToken created) {
-        return type + "[id=" + created.id() + ", name=" + created.name() + ", token=<redacted>]";
-    }
 }

@@ -19,13 +19,12 @@ public final class PipelineTriggerUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param trigger the trigger to change
      * @throws NullPointerException if {@code trigger} is {@code null}
      */
-    public PipelineTriggerUpdate(final PipelineTrigger trigger) {
+    PipelineTriggerUpdate(final PipelineTrigger trigger) {
         this.trigger = requireNonNull(trigger, "trigger");
     }
 

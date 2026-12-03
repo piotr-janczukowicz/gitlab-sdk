@@ -28,7 +28,7 @@ public final class WikiPageUpdate {
      * @param page the page to change
      * @throws NullPointerException if {@code page} is {@code null}
      */
-    public WikiPageUpdate(final WikiPage page) {
+    WikiPageUpdate(final WikiPage page) {
         this.page = requireNonNull(page, "page");
     }
 

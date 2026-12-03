@@ -30,7 +30,7 @@ class CommitCommentTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.body()).contains("Nice");
             softly.assertThat(sut.path()).contains("src/App.java");
-            softly.assertThat(sut.line()).contains(11);
+            softly.assertThat(sut.line()).hasValue(11);
             softly.assertThat(sut.lineType()).contains("new");
             softly.assertThat(sut.commit()).isSameAs(commit);
             softly.assertThat(sut.response()).isSameAs(response);

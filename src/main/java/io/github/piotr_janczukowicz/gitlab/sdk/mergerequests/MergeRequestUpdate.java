@@ -7,6 +7,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankE
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -23,13 +24,12 @@ public final class MergeRequestUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param mergeRequest the merge request to change
      * @throws NullPointerException if {@code mergeRequest} is {@code null}
      */
-    public MergeRequestUpdate(final MergeRequest mergeRequest) {
+    MergeRequestUpdate(final MergeRequest mergeRequest) {
         this.mergeRequest = requireNonNull(mergeRequest, "mergeRequest");
     }
 
@@ -79,7 +79,7 @@ public final class MergeRequestUpdate {
      * @throws NullPointerException if {@code names} or a name is {@code null}
      * @throws IllegalArgumentException if a name is blank
      */
-    public MergeRequestUpdate labels(final List<String> names) {
+    public MergeRequestUpdate labels(final Collection<String> names) {
         payload.labels(requireNotBlankElements(names, "names"));
         return changed();
     }
@@ -91,7 +91,7 @@ public final class MergeRequestUpdate {
      * @return this update
      * @throws NullPointerException if {@code userIds} or an id is {@code null}
      */
-    public MergeRequestUpdate assignees(final List<Long> userIds) {
+    public MergeRequestUpdate assignees(final Collection<Long> userIds) {
         payload.assigneeIds(List.copyOf(requireNonNull(userIds, USER_IDS)));
         return changed();
     }
@@ -103,7 +103,7 @@ public final class MergeRequestUpdate {
      * @return this update
      * @throws NullPointerException if {@code userIds} or an id is {@code null}
      */
-    public MergeRequestUpdate reviewers(final List<Long> userIds) {
+    public MergeRequestUpdate reviewers(final Collection<Long> userIds) {
         payload.reviewerIds(List.copyOf(requireNonNull(userIds, USER_IDS)));
         return changed();
     }

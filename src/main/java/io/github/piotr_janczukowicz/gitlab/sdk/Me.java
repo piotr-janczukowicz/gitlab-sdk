@@ -26,14 +26,7 @@ public final class Me {
 
     private final GitLabSdk sdk;
 
-    /**
-     * Creates the handle. Applications normally get it from {@link GitLabSdk#me()}. Nothing is requested until a method
-     * is called.
-     *
-     * @param sdk the SDK that makes the calls
-     * @throws NullPointerException if {@code sdk} is {@code null}
-     */
-    public Me(final GitLabSdk sdk) {
+    Me(final GitLabSdk sdk) {
         this.sdk = requireNonNull(sdk, "sdk");
     }
 

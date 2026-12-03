@@ -20,13 +20,12 @@ public final class ReleaseLinkUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param link the link to change
      * @throws NullPointerException if {@code link} is {@code null}
      */
-    public ReleaseLinkUpdate(final ReleaseLink link) {
+    ReleaseLinkUpdate(final ReleaseLink link) {
         this.link = requireNonNull(link, "link");
     }
 

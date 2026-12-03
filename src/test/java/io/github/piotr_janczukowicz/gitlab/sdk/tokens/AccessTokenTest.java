@@ -64,7 +64,7 @@ class AccessTokenTest {
             softly.assertThat(sut.expiresAt()).contains(EXPIRES);
             softly.assertThat(sut.lastUsedAt()).contains(LAST_USED);
             softly.assertThat(sut.accessLevel()).contains(AccessLevel.MAINTAINER);
-            softly.assertThat(sut.userId()).contains(99L);
+            softly.assertThat(sut.userId()).hasValue(99L);
         });
     }
 

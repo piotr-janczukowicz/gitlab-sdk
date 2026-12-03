@@ -13,6 +13,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
@@ -117,8 +118,9 @@ public final class RegistryRepository {
      *
      * @return the number, or empty when GitLab sent none
      */
-    public Optional<Integer> tagsCount() {
-        return Optional.ofNullable(response.tagsCount());
+    public OptionalInt tagsCount() {
+        final Integer tagsCount = response.tagsCount();
+        return tagsCount == null ? OptionalInt.empty() : OptionalInt.of(tagsCount);
     }
 
     /**

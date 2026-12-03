@@ -135,7 +135,7 @@ public final class CommitDraft {
      */
     public Commit send() throws IOException {
         if (actions.isEmpty()) {
-            throw new IllegalStateException("A commit needs at least one action");
+            throw new IllegalStateException("A commit needs at least one file change");
         }
         final MultipartFormData.Builder form =
                 MultipartFormData.builder().text("branch", branch).text("commit_message", message);

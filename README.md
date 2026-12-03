@@ -237,7 +237,7 @@ administrator (not verified). `project.enableRunner(id)` enables an existing run
 `project.disableRunner(id)` stops the project from using it (`enableRunner` then loads the runner by the id you passed);
 `runner.delete()` removes it everywhere. `tags()` returns the tags of the response and `update().tags(...)` takes a
 list, which it copies. The registration token of a project or group and the authentication token of a runner come back
-as a `RunnerToken`, whose `token()` is a secret and whose `toString()` never prints it. A runner type the core
+as a `RunnerToken`, whose `token()` is a secret and which prints nothing of it. A runner type the core
 does not know reads as `unrecognized` in `typeName()` (a limitation of the core's enum), and `type()` then throws
 `IllegalArgumentException`.
 
@@ -674,7 +674,8 @@ All objects behave the same way, so you learn them once:
   (`RunnerToken.token()`, and the `runners_token` in the `response()` of a project or a group), and the value of a
   CI/CD variable (`Variable.value()`, `GroupVariable.value()`, `ScheduleVariable.value()`, `update().value(...)`). The
   artifacts of a job, the files of a package and the images of the container registry can carry credentials too. Store
-  secrets in a secret store and never log them; the SDK's own `toString()` methods never print a secret value.
+  secrets in a secret store and never log them. No SDK object overrides `toString()` to print a response (only `WikiPageChanges` and the snippet
+  `FileChange` do, and they hold file text), so an object prints no secret; the core's records print a secret as redacted.
 - **Try an integration on a throwaway project first.** The [live smoke tests](docs/guide/smoke-tests.md) show how.
 
 ## Configure the client

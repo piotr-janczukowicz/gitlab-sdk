@@ -97,9 +97,4 @@ public final class SshKey {
     public GitLabSshKey response() {
         return response;
     }
-
-    @Override
-    public String toString() {
-        return "SshKey[id=" + response.id() + ", title=" + response.title() + "]";
-    }
 }

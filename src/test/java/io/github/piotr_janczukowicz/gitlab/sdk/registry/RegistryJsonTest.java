@@ -54,7 +54,7 @@ class RegistryJsonTest {
             softly.assertThat(sut.name()).isEmpty();
             softly.assertThat(sut.path()).isEqualTo("group/project");
             softly.assertThat(sut.location()).isEqualTo("gitlab.example.com:5000/group/project");
-            softly.assertThat(sut.tagsCount()).contains(1);
+            softly.assertThat(sut.tagsCount()).hasValue(1);
             softly.assertThat(sut.response().projectId()).isEqualTo(9L);
             softly.assertThat(sut.response().createdAt()).isEqualTo(Instant.parse("2019-01-10T13:39:08.229Z"));
             softly.assertThat(sut.response().cleanupPolicyStartedAt())
@@ -91,7 +91,7 @@ class RegistryJsonTest {
             softly.assertThat(sut.location()).isEqualTo("gitlab.example.com:5000/group/project:v10.0.0");
             softly.assertThat(sut.digest())
                     .hasValueSatisfying(digest -> softly.assertThat(digest).startsWith("sha256:"));
-            softly.assertThat(sut.totalSize()).contains(1_099_511_627_776L);
+            softly.assertThat(sut.totalSize()).hasValue(1_099_511_627_776L);
             softly.assertThat(sut.response().shortRevision()).isEqualTo("e9ed9d8a8");
             softly.assertThat(sut.response().createdAt()).isEqualTo(Instant.parse("2019-01-06T16:49:51.272Z"));
         });

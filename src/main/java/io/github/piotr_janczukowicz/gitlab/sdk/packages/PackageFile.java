@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
 import java.util.Optional;
+import java.util.OptionalLong;
 
 /**
  * A file of a {@link ProjectPackage}, as GitLab returned it. The object is immutable: it keeps the data of the moment
@@ -63,8 +64,9 @@ public final class PackageFile {
      *
      * @return the size, or empty when GitLab sent none
      */
-    public Optional<Long> size() {
-        return Optional.ofNullable(response.size());
+    public OptionalLong size() {
+        final Long size = response.size();
+        return size == null ? OptionalLong.empty() : OptionalLong.of(size);
     }
 
     /**

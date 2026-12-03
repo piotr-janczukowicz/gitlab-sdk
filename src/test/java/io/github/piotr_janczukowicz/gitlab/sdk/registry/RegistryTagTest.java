@@ -44,7 +44,7 @@ class RegistryTagTest {
             softly.assertThat(sut.name()).isEqualTo("v1");
             softly.assertThat(sut.location()).isEqualTo("registry.example.com/my-group/demo/app:v1");
             softly.assertThat(sut.digest()).contains("sha256:abc");
-            softly.assertThat(sut.totalSize()).contains(1024L);
+            softly.assertThat(sut.totalSize()).hasValue(1024L);
             softly.assertThat(sut.repository()).isSameAs(repository);
             softly.assertThat(sut.response()).isSameAs(response);
         });

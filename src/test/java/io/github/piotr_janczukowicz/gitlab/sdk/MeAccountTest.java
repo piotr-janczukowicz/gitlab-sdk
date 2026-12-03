@@ -134,7 +134,6 @@ class MeAccountTest {
 
         assertSoftly(softly -> {
             softly.assertThat(key.toString()).doesNotContain("secretlooking").doesNotContain(PUBLIC_KEY);
-            softly.assertThat(key.toString()).contains("4").contains("smoke");
         });
     }
 
@@ -224,9 +223,7 @@ class MeAccountTest {
         verify(gitLab.keys()).createUserGpgKey(payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().key()).isEqualTo(armored);
-            softly.assertThat(created.toString())
-                    .doesNotContain("secretlooking")
-                    .contains("6");
+            softly.assertThat(created.toString()).doesNotContain("secretlooking");
         });
     }
 

@@ -19,13 +19,12 @@ public final class DeployKeyUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param deployKey the key to change
      * @throws NullPointerException if {@code deployKey} is {@code null}
      */
-    public DeployKeyUpdate(final DeployKey deployKey) {
+    DeployKeyUpdate(final DeployKey deployKey) {
         this.deployKey = requireNonNull(deployKey, "deployKey");
     }
 

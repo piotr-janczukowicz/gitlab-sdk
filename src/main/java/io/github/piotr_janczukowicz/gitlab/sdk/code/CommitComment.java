@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabCommitNote;
 import java.util.Optional;
+import java.util.OptionalInt;
 
 /**
  * A comment on a {@link Commit}, as GitLab returned it. The object is immutable; {@link #response()} gives the complete
@@ -59,8 +60,9 @@ public final class CommitComment {
      *
      * @return the line, or empty for a comment on the commit as a whole
      */
-    public Optional<Integer> line() {
-        return Optional.ofNullable(response.line());
+    public OptionalInt line() {
+        final Integer line = response.line();
+        return line == null ? OptionalInt.empty() : OptionalInt.of(line);
     }
 
     /**

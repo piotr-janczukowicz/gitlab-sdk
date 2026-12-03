@@ -31,8 +31,8 @@ class ApprovalsTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.approved()).contains(true);
-            softly.assertThat(sut.approvalsLeft()).contains(0);
-            softly.assertThat(sut.approvalsRequired()).contains(2);
+            softly.assertThat(sut.approvalsLeft()).hasValue(0);
+            softly.assertThat(sut.approvalsRequired()).hasValue(2);
             softly.assertThat(sut.userHasApproved()).contains(true);
             softly.assertThat(sut.mergeRequest()).isSameAs(mergeRequest);
             softly.assertThat(sut.response()).isSameAs(response);
@@ -58,7 +58,7 @@ class ApprovalsTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.approved()).contains(false);
-            softly.assertThat(sut.approvalsLeft()).contains(1);
+            softly.assertThat(sut.approvalsLeft()).hasValue(1);
         });
     }
 }

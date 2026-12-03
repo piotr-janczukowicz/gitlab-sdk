@@ -19,13 +19,12 @@ public final class DraftNoteUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param draftNote the draft note to change
      * @throws NullPointerException if {@code draftNote} is {@code null}
      */
-    public DraftNoteUpdate(final DraftNote draftNote) {
+    DraftNoteUpdate(final DraftNote draftNote) {
         this.draftNote = requireNonNull(draftNote, "draftNote");
     }
 

@@ -18,13 +18,12 @@ public final class GroupBadgeUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param badge the badge to change
      * @throws NullPointerException if {@code badge} is {@code null}
      */
-    public GroupBadgeUpdate(final GroupBadge badge) {
+    GroupBadgeUpdate(final GroupBadge badge) {
         this.badge = requireNonNull(badge, "badge");
     }
 

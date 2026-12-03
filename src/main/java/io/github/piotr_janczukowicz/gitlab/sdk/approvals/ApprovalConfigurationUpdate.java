@@ -19,13 +19,12 @@ public final class ApprovalConfigurationUpdate {
     private final UpdateState state = new UpdateState();
 
     /**
-     * Starts a change of one object. Applications normally get it from the {@code update()} method of that object.
-     * Nothing is sent until {@code send()}.
+     * Starts a change of one object. Nothing is sent until {@code send()}.
      *
      * @param configuration the configuration to change
      * @throws NullPointerException if {@code configuration} is {@code null}
      */
-    public ApprovalConfigurationUpdate(final ApprovalConfiguration configuration) {
+    ApprovalConfigurationUpdate(final ApprovalConfiguration configuration) {
         this.configuration = requireNonNull(configuration, "configuration");
     }
 
