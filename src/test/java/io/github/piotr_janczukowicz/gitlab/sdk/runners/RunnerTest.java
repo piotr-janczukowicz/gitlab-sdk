@@ -53,11 +53,9 @@ class RunnerTest {
             softly.assertThat(sut.name()).contains("gitlab-runner");
             softly.assertThat(sut.type()).contains(RunnerType.PROJECT_TYPE);
             softly.assertThat(sut.typeName()).contains("project_type");
-            softly.assertThat(sut.isActive()).isTrue();
             softly.assertThat(sut.isPaused()).isFalse();
             softly.assertThat(sut.isOnline()).isTrue();
             softly.assertThat(sut.status()).isEqualTo("online");
-            softly.assertThat(sut.version()).contains("18.0.0");
             softly.assertThat(sut.contactedAt()).contains(Instant.parse("2026-01-02T03:04:05Z"));
             softly.assertThat(sut.response()).isSameAs(response);
         });
@@ -73,10 +71,8 @@ class RunnerTest {
             softly.assertThat(sut.name()).isEmpty();
             softly.assertThat(sut.type()).isEmpty();
             softly.assertThat(sut.typeName()).isEmpty();
-            softly.assertThat(sut.isActive()).isFalse();
             softly.assertThat(sut.isPaused()).isFalse();
             softly.assertThat(sut.isOnline()).isFalse();
-            softly.assertThat(sut.version()).isEmpty();
             softly.assertThat(sut.contactedAt()).isEmpty();
             softly.assertThat(sut.tags()).isEmpty();
         });

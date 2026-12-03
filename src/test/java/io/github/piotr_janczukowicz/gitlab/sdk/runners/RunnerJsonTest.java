@@ -51,7 +51,6 @@ class RunnerJsonTest {
             softly.assertThat(sut.type()).contains(RunnerType.PROJECT_TYPE);
             softly.assertThat(sut.isPaused()).isFalse();
             softly.assertThat(sut.isOnline()).isTrue();
-            softly.assertThat(sut.isActive()).isTrue();
             softly.assertThat(sut.status()).isEqualTo("online");
             softly.assertThat(sut.response().runUntagged()).isTrue();
             softly.assertThat(sut.response().locked()).isFalse();

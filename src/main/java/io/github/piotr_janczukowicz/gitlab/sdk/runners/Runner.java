@@ -114,15 +114,6 @@ public final class Runner {
     }
 
     /**
-     * Tells whether the runner is active.
-     *
-     * @return {@code true} if GitLab reports it as active; {@code false} also when the flag is absent
-     */
-    public boolean isActive() {
-        return Boolean.TRUE.equals(response.active());
-    }
-
-    /**
      * Returns the status as GitLab spells it, such as {@code online}, {@code offline}, {@code stale} or
      * {@code never_contacted}.
      *
@@ -139,15 +130,6 @@ public final class Runner {
      */
     public List<String> tags() {
         return Optional.ofNullable(response.tagList()).map(List::copyOf).orElse(List.of());
-    }
-
-    /**
-     * Returns the version of the runner software.
-     *
-     * @return the version, or empty when GitLab sent none
-     */
-    public Optional<String> version() {
-        return Optional.ofNullable(response.version());
     }
 
     /**

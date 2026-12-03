@@ -54,17 +54,6 @@ public final class RunnerUpdate {
     }
 
     /**
-     * Sets whether the runner is active. GitLab deprecates this flag in favour of {@link #paused(boolean)}.
-     *
-     * @param active {@code true} to activate, {@code false} to deactivate
-     * @return this update
-     */
-    public RunnerUpdate active(final boolean active) {
-        payload.active(active);
-        return changed();
-    }
-
-    /**
      * Sets the tags of the runner, replacing the existing ones. The list is copied, so later changes to it are not
      * sent; it goes to the core as a list, as the update request takes it, and an empty list is sent as given.
      *
@@ -127,7 +116,6 @@ public final class RunnerUpdate {
      *
      * @return the runner as GitLab returned it after the update
      * @throws IllegalStateException if nothing was set
-     * @throws IllegalArgumentException if both {@code active} and {@code paused} were set
      * @throws IOException if the transport fails
      */
     public Runner send() throws IOException {

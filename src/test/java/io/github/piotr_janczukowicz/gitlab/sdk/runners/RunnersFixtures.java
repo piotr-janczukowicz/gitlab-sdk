@@ -44,11 +44,9 @@ final class RunnersFixtures {
         return GitLabCiRunnerDetailsBuilder.builder(runner(id))
                 .description("build box")
                 .name("gitlab-runner")
-                .active(true)
                 .paused(false)
                 .online(true)
                 .tagList(List.of("docker", "linux"))
-                .version("18.0.0")
                 .contactedAt(Instant.parse("2026-01-02T03:04:05Z"))
                 .build();
     }

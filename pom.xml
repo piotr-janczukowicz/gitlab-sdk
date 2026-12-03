@@ -33,6 +33,12 @@
       <groupId>io.github.piotr-janczukowicz</groupId>
       <artifactId>common-core</artifactId>
       <version>${common-core.version}</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.github.piotr-janczukowicz</groupId>
+      <artifactId>common-core</artifactId>
+      <version>${common-core.version}</version>
       <type>test-jar</type>
       <scope>test</scope>
     </dependency>
