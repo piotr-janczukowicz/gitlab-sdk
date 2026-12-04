@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.code;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabCommitNote;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.OptionalInt;
 
@@ -72,6 +73,15 @@ public final class CommitComment {
      */
     public Optional<String> lineType() {
         return Optional.ofNullable(response.lineType());
+    }
+
+    /**
+     * Returns the time the commit comment was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

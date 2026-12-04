@@ -298,6 +298,26 @@ public final class Project {
     }
 
     /**
+     * Returns the time the project was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response().createdAt());
+    }
+
+    /**
+     * Returns the time the project was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response().updatedAt());
+    }
+
+    /**
      * Returns the complete response of a loaded project.
      *
      * @return the response record

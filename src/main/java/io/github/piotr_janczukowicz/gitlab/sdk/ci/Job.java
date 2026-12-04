@@ -18,6 +18,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -271,6 +272,15 @@ public final class Job {
      */
     public Job refresh() throws IOException {
         return requirePresent(project.job(id()), "Job " + id());
+    }
+
+    /**
+     * Returns the time the job was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

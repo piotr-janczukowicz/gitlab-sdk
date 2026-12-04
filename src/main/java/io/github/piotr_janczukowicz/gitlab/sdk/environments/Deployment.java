@@ -17,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
 import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
@@ -182,6 +183,24 @@ public final class Deployment {
      */
     public Deployment refresh() throws IOException {
         return requirePresent(project.deployment(id()), "Deployment " + id());
+    }
+
+    /**
+     * Returns the time the deployment was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the deployment was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

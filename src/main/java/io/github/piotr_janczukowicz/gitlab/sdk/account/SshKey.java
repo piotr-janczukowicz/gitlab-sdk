@@ -90,6 +90,15 @@ public final class SshKey {
     }
 
     /**
+     * Returns the time the ssh key was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
      * Returns the complete response. Like {@link #key()}, it holds the public key.
      *
      * @return the response record

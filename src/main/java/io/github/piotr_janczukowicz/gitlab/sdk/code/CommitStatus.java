@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.code;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabCommitStatus;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.OptionalLong;
 
@@ -91,6 +92,15 @@ public final class CommitStatus {
      */
     public Optional<String> targetUrl() {
         return Optional.ofNullable(response.targetUrl());
+    }
+
+    /**
+     * Returns the time the commit status was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

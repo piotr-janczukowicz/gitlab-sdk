@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabContainerRegistryTagDetails;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.OptionalLong;
 
@@ -101,6 +102,15 @@ public final class RegistryTag {
     public void delete() throws IOException {
         final String key = repository.address();
         repository.gitLab().containerRegistry().deleteTagByTagName(key, repository.id(), name());
+    }
+
+    /**
+     * Returns the time the registry tag was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

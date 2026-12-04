@@ -14,6 +14,7 @@ import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnviron
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -212,6 +213,24 @@ public final class Environment {
      */
     public Optional<GitLabClusterAgent> clusterAgent() {
         return Optional.ofNullable(response.clusterAgent());
+    }
+
+    /**
+     * Returns the time the environment was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the environment was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

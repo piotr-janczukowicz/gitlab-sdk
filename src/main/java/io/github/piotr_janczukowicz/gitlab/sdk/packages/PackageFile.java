@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabPackageFile;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.OptionalLong;
 
@@ -133,6 +134,15 @@ public final class PackageFile {
      */
     public void delete() throws IOException {
         projectPackage.gitLab().packages().deletePackageFile(projectPackage.address(), packageId(), id());
+    }
+
+    /**
+     * Returns the time the package file was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

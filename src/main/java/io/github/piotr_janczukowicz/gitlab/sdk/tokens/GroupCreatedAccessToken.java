@@ -4,6 +4,8 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
+import java.time.Instant;
+import java.util.Optional;
 
 /**
  * An access token of a {@link Group} that was just created or rotated. GitLab returns the secret of a token only in
@@ -44,6 +46,15 @@ public final class GroupCreatedAccessToken {
      */
     public String token() {
         return requireNonNull(response.token(), "token");
+    }
+
+    /**
+     * Returns the time the group created access token was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

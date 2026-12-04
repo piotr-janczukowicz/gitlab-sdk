@@ -9,6 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -178,6 +179,24 @@ public final class Snippet {
      */
     public void delete() throws IOException {
         snippets.gateway().delete(id());
+    }
+
+    /**
+     * Returns the time the snippet was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the snippet was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

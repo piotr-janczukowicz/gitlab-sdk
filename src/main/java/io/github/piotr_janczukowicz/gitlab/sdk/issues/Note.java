@@ -13,6 +13,7 @@ import io.github.piotr_janczukowicz.gitlab.api.notes.GitLabProjectNotesUpdateIss
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.reactions.Reaction;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -145,6 +146,24 @@ public final class Note {
                         .getIssuesNotes(issue.project().id(), issue.iid(), id())
                         .map(loaded -> new Note(issue, loaded)),
                 "Note " + id());
+    }
+
+    /**
+     * Returns the time the note was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the note was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

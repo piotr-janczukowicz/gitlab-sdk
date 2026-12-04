@@ -56,6 +56,7 @@ import io.github.piotr_janczukowicz.util.IoUtils;
 import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -950,6 +951,24 @@ public final class MergeRequest {
      */
     public boolean allowsCollaboration() {
         return Boolean.TRUE.equals(response.allowCollaboration());
+    }
+
+    /**
+     * Returns the time the merge request was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the merge request was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

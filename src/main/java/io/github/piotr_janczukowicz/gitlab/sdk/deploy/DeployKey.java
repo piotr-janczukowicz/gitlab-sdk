@@ -110,6 +110,15 @@ public final class DeployKey {
     }
 
     /**
+     * Returns the time the deploy key was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
      * Returns the complete response this object was built from.
      *
      * @return the response record

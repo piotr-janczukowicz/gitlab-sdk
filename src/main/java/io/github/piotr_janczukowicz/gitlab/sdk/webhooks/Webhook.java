@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebh
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.Set;
@@ -152,6 +153,15 @@ public final class Webhook {
      */
     public Set<WebhookEvent> events() {
         return Arrays.stream(WebhookEvent.values()).filter(this::isEnabledFor).collect(Collectors.toUnmodifiableSet());
+    }
+
+    /**
+     * Returns the time the webhook was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

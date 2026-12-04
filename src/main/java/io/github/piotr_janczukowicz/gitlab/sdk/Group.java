@@ -86,6 +86,7 @@ import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
@@ -199,6 +200,16 @@ public final class Group {
         return response().parentId() == null
                 ? OptionalLong.empty()
                 : OptionalLong.of(response().parentId());
+    }
+
+    /**
+     * Returns the time the group was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response().createdAt());
     }
 
     /**

@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabUserProjectsListFi
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserAssociationsCount;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserProfile;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -109,6 +110,15 @@ public final class User {
     public Stream<Project> starredProjects() throws IOException {
         return sdk.loadProjects(
                 sdk.gitLab().projects().instance().listUsersStarredProjects(String.valueOf(id())).stream());
+    }
+
+    /**
+     * Returns the time the user was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

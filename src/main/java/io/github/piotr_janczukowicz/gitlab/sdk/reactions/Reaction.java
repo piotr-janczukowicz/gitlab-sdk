@@ -140,6 +140,15 @@ public final class Reaction {
     }
 
     /**
+     * Returns the time the reaction was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
+    }
+
+    /**
      * Returns the complete response this object was built from.
      *
      * @return the response record

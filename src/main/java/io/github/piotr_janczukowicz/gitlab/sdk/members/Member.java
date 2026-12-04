@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersUpdat
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -136,6 +137,15 @@ public final class Member {
                         .map(found -> new Member(project, found, true))
                 : project.member(userId());
         return requirePresent(loaded, "Member " + userId());
+    }
+
+    /**
+     * Returns the time the member was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

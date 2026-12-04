@@ -5,7 +5,8 @@ The enums of the SDK are the `gitlab-rest-client` enums (`GitLabIssueState`, `Gi
 so on): an accessor returns the client's value, a method that writes takes the client's enum of its own operation, and the
 client maps a value it does not know to its `UNRECOGNIZED` constant, which is left to the caller. A flag that GitLab may
 leave out reads as `false` (`isApproved()`, `userHasApproved()`, `isMalware()`). A setter that names a boolean API field
-is called by that field (`isProtected(boolean)`).
+is called by that field (`isProtected(boolean)`). Every object whose response has `createdAt` or `updatedAt` has an accessor of the same name that returns an
+`Optional<Instant>`, empty when GitLab leaves the time out; `Commit.createdAt()` converts the client's `OffsetDateTime`.
 
 Every object also has `response()`, which returns the complete `gitlab-rest-client` record it is built from, and
 navigates to its parent (`issue.project()`, `note.issue()`, `job.project()`, `file.projectPackage()` and so on), except

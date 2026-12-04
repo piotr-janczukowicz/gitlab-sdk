@@ -13,6 +13,7 @@ import io.github.piotr_janczukowicz.gitlab.api.notes.GitLabProjectNotesUpdateReq
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.reactions.Reaction;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -149,6 +150,24 @@ public final class MergeRequestNote {
                         .getRequestsNotes(mergeRequest.project().id(), mergeRequest.iid(), id())
                         .map(loaded -> new MergeRequestNote(mergeRequest, loaded)),
                 "Note " + id());
+    }
+
+    /**
+     * Returns the time the merge request note was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the merge request note was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

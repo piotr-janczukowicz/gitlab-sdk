@@ -261,6 +261,24 @@ public final class PipelineSchedule {
     }
 
     /**
+     * Returns the time the pipeline schedule was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the pipeline schedule was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
+    }
+
+    /**
      * Returns the complete response this object was built from. It holds the secret variable values; the records print
      * them redacted.
      *

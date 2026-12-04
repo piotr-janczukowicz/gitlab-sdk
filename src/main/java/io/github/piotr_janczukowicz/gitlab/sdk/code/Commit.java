@@ -26,6 +26,8 @@ import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
 import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
+import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.util.Optional;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
@@ -320,6 +322,15 @@ public final class Commit {
      */
     public Optional<GitLabCommitSignature> signature() throws IOException {
         return gitLab().commits().getSignature(project.id(), sha());
+    }
+
+    /**
+     * Returns the time the commit was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt()).map(OffsetDateTime::toInstant);
     }
 
     /**

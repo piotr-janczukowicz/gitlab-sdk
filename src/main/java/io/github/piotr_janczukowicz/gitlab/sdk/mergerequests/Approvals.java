@@ -3,6 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.mergerequests;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestApprovals;
+import java.time.Instant;
+import java.util.Optional;
 import java.util.OptionalInt;
 
 /**
@@ -73,6 +75,24 @@ public final class Approvals {
      */
     public boolean userHasApproved() {
         return Boolean.TRUE.equals(response.userHasApproved());
+    }
+
+    /**
+     * Returns the time the approvals was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the approvals was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

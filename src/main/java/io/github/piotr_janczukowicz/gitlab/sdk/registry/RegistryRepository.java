@@ -12,6 +12,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.util.IoUtils;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.stream.Stream;
@@ -221,6 +222,15 @@ public final class RegistryRepository {
         final GitLabProjectContainerRegistryDeleteTagFilter checked = requireNonNull(filter, "filter");
         final String key = address();
         gitLab().containerRegistry().deleteTag(key, id(), checked);
+    }
+
+    /**
+     * Returns the time the registry repository was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**

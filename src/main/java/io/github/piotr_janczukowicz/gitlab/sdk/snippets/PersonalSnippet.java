@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippe
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -170,6 +171,24 @@ public final class PersonalSnippet {
      */
     public void delete() throws IOException {
         snippets.gateway().delete(id());
+    }
+
+    /**
+     * Returns the time the personal snippet was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
+    }
+
+    /**
+     * Returns the time the personal snippet was last updated.
+     *
+     * @return the time of the last update, or empty when GitLab gives none
+     */
+    public Optional<Instant> updatedAt() {
+        return Optional.ofNullable(response.updatedAt());
     }
 
     /**

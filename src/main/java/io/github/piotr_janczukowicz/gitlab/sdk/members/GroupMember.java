@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersUpdateP
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -136,6 +137,15 @@ public final class GroupMember {
                         .map(found -> new GroupMember(group, found, true))
                 : group.member(userId());
         return requirePresent(loaded, "Member " + userId());
+    }
+
+    /**
+     * Returns the time the group member was created.
+     *
+     * @return the creation time, or empty when GitLab gives none
+     */
+    public Optional<Instant> createdAt() {
+        return Optional.ofNullable(response.createdAt());
     }
 
     /**
