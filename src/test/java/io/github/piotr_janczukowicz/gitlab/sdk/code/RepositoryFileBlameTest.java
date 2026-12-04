@@ -15,7 +15,6 @@ import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabBlameRangeB
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesListBlameFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
-import io.github.piotr_janczukowicz.gitlab.sdk.repository.BlameRange;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -44,7 +43,7 @@ class RepositoryFileBlameTest {
         when(gitLab.repositoryFiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 1, 3)))
                 .thenReturn(List.of(range("a", "b", "c")));
 
-        final List<BlameRange> result = fileOf("a\nb\nc\n").blame().toList();
+        final List<GitLabBlameRange> result = fileOf("a\nb\nc\n").blame().toList();
 
         assertThat(result).hasSize(1);
         assertThat(result.get(0).lines()).containsExactly("a", "b", "c");
@@ -52,7 +51,7 @@ class RepositoryFileBlameTest {
 
     @Test
     void blame_shouldReturnEmptyWithoutRequest_whenFileIsEmpty() throws IOException {
-        final List<BlameRange> result = fileOf("").blame().toList();
+        final List<GitLabBlameRange> result = fileOf("").blame().toList();
 
         assertSoftly(softly -> {
             softly.assertThat(result).isEmpty();
@@ -65,7 +64,7 @@ class RepositoryFileBlameTest {
         when(gitLab.repositoryFiles().listBlame(ID, PATH, GitLabProjectRepositoryFilesListBlameFilter.of("main", 2, 4)))
                 .thenReturn(List.of(range("b")));
 
-        final List<BlameRange> result = fileOf("a\nb\n").blame(2, 4).toList();
+        final List<GitLabBlameRange> result = fileOf("a\nb\n").blame(2, 4).toList();
 
         assertThat(result).hasSize(1);
         verify(gitLab.repositoryFiles())

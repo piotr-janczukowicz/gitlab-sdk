@@ -19,6 +19,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommitDetailBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabChangelogBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabCompare;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabCompareBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabContributor;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabContributorBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetChangelogFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetChangelogFilterBuilder;
@@ -68,9 +69,9 @@ class ProjectRepositoryTest {
                         .stream())
                 .thenReturn(Stream.of(entry("src", "tree"), entry("README.md", "blob")));
 
-        final List<TreeEntry> result = sut.tree().toList();
+        final List<GitLabTreeObject> result = sut.tree().toList();
 
-        assertThat(result).extracting(TreeEntry::path).containsExactly("src", "README.md");
+        assertThat(result).extracting(GitLabTreeObject::path).containsExactly("src", "README.md");
     }
 
     @Test
@@ -87,9 +88,9 @@ class ProjectRepositoryTest {
                         .stream())
                 .thenReturn(Stream.of(entry("src/App.java", "blob")));
 
-        final List<TreeEntry> result = sut.tree("src", "dev", true).toList();
+        final List<GitLabTreeObject> result = sut.tree("src", "dev", true).toList();
 
-        assertThat(result).extracting(TreeEntry::name).containsExactly("App.java");
+        assertThat(result).extracting(GitLabTreeObject::name).containsExactly("App.java");
     }
 
     @Test
@@ -104,7 +105,7 @@ class ProjectRepositoryTest {
                         .stream())
                 .thenReturn(Stream.empty());
 
-        final List<TreeEntry> result = sut.tree().toList();
+        final List<GitLabTreeObject> result = sut.tree().toList();
 
         assertThat(result).isEmpty();
     }
@@ -191,9 +192,9 @@ class ProjectRepositoryTest {
                         .deletions(2)
                         .build()));
 
-        final List<Contributor> result = sut.contributors().toList();
+        final List<GitLabContributor> result = sut.contributors().toList();
 
-        assertThat(result).extracting(Contributor::name).containsExactly("Ada");
+        assertThat(result).extracting(GitLabContributor::name).containsExactly("Ada");
     }
 
     @Test

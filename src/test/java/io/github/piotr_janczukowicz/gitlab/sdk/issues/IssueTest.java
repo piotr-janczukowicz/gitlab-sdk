@@ -192,21 +192,20 @@ class IssueTest {
     }
 
     @Test
-    void timeStats_shouldWrapResponse_whenGitLabHasIt() throws IOException {
+    void timeStats_shouldReturnTheClientRecord_whenGitLabHasIt() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(3600, 1800);
         when(gitLab.issues().project().getTimeStats(ID, IID)).thenReturn(Optional.of(stats));
 
-        final Optional<TimeStats> found = sut.timeStats();
+        final Optional<GitLabIssuableTimeStats> found = sut.timeStats();
 
-        assertThat(found)
-                .hasValueSatisfying(value -> assertThat(value.response()).isSameAs(stats));
+        assertThat(found).hasValueSatisfying(value -> assertThat(value).isSameAs(stats));
     }
 
     @Test
     void timeStats_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
         when(gitLab.issues().project().getTimeStats(ID, IID)).thenReturn(Optional.empty());
 
-        final Optional<TimeStats> found = sut.timeStats();
+        final Optional<GitLabIssuableTimeStats> found = sut.timeStats();
 
         assertThat(found).isEmpty();
     }
@@ -217,14 +216,15 @@ class IssueTest {
         when(gitLab.issues().project().timeEstimate(eq(ID), eq(IID), any(GitLabProjectIssuesTimeEstimatePayload.class)))
                 .thenReturn(stats);
 
-        final TimeStats result = sut.estimateTime(Duration.ofMinutes(90).plusMillis(900));
+        final GitLabIssuableTimeStats result =
+                sut.estimateTime(Duration.ofMinutes(90).plusMillis(900));
 
         final ArgumentCaptor<GitLabProjectIssuesTimeEstimatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectIssuesTimeEstimatePayload.class);
         verify(gitLab.issues().project()).timeEstimate(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().duration()).isEqualTo("5400s");
-            softly.assertThat(result.response()).isSameAs(stats);
+            softly.assertThat(result).isSameAs(stats);
         });
     }
 
@@ -247,13 +247,13 @@ class IssueTest {
     }
 
     @Test
-    void resetEstimate_shouldWrapResponse_whenCalled() throws IOException {
+    void resetEstimate_shouldReturnTheClientRecord_whenCalled() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(0, 0);
         when(gitLab.issues().project().resetTimeEstimate(ID, IID)).thenReturn(stats);
 
-        final TimeStats result = sut.resetEstimate();
+        final GitLabIssuableTimeStats result = sut.resetEstimate();
 
-        assertThat(result.response()).isSameAs(stats);
+        assertThat(result).isSameAs(stats);
     }
 
     @Test
@@ -262,14 +262,14 @@ class IssueTest {
         when(gitLab.issues().project().addSpentTime(eq(ID), eq(IID), any(GitLabProjectIssuesAddSpentTimePayload.class)))
                 .thenReturn(stats);
 
-        final TimeStats result = sut.addSpentTime(Duration.ofMinutes(30));
+        final GitLabIssuableTimeStats result = sut.addSpentTime(Duration.ofMinutes(30));
 
         final ArgumentCaptor<GitLabProjectIssuesAddSpentTimePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectIssuesAddSpentTimePayload.class);
         verify(gitLab.issues().project()).addSpentTime(eq(ID), eq(IID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().duration()).isEqualTo("1800s");
-            softly.assertThat(result.response()).isSameAs(stats);
+            softly.assertThat(result).isSameAs(stats);
         });
     }
 
@@ -298,13 +298,13 @@ class IssueTest {
     }
 
     @Test
-    void resetSpentTime_shouldWrapResponse_whenCalled() throws IOException {
+    void resetSpentTime_shouldReturnTheClientRecord_whenCalled() throws IOException {
         final GitLabIssuableTimeStats stats = timeStats(3600, 0);
         when(gitLab.issues().project().resetSpentTime(ID, IID)).thenReturn(stats);
 
-        final TimeStats result = sut.resetSpentTime();
+        final GitLabIssuableTimeStats result = sut.resetSpentTime();
 
-        assertThat(result.response()).isSameAs(stats);
+        assertThat(result).isSameAs(stats);
     }
 
     @Test

@@ -36,7 +36,6 @@ their project with `project()`, and an `AuditEvent` to its `AuditEvents` with `a
 |---|---|
 | `Issue` | `project()`, `iid()`, `title()`, `description()`, `state()` (the client's `GitLabIssueState`), `labels()`, `update()`, `close()`, `reopen()`, `comment(body)`, `notes()`, `discussions()`, `discussion(id)`, `startDiscussion(body)`, `reactions()`, `react(name)`, `delete()`, `refresh()`, `response()`. Time tracking: `timeStats()`, `estimateTime(Duration)`, `resetEstimate()`, `addSpentTime(Duration)`, `resetSpentTime()` (whole seconds are sent; a negative duration throws `IllegalArgumentException` before any request). Links: `links()` (GitLab lists summaries, so each link is loaded as the stream reaches it and a gone one is skipped), `link(linkId)`, `linkTo(target, type)` (the target may be in another project; one extra request when GitLab's answer carries no id, which finds the id in the link list, `IllegalStateException` when it is not there; the one exception to one core operation per method). Others: `participants()` (the core's `GitLabUserBasic` records), `closedByMergeRequests()` and `relatedMergeRequests()` (summaries again: each merge request is loaded as the stream reaches it, a gone one is skipped), `move(targetProjectId)` (the issue in the target project) |
 | `IssueUpdate` | `title(...)`, `description(...)`, `clearDescription()` (sends an empty description), `labels(names)`, `assignees(userIds)`, `confidential(boolean)`, `milestone(id)`, `clearMilestone()`, `dueDate(LocalDate)`, `send()`; `send()` with nothing set throws `IllegalStateException`. `clearMilestone()` sends `milestone_id=0`, which docs.gitlab.com/api/issues says unassigns the milestone. The core's update payload cannot clear a due date, so there is no `clearDueDate()` |
-| `TimeStats` | `estimate()` and `totalSpent()` (`Duration`, zero when GitLab leaves them out), `humanEstimate()` and `humanTotalSpent()` (each empty when GitLab leaves it out), `response()` |
 | `IssueLink` | `issue()` (the issue it was loaded from), `id()`, `type()` (the client's `GitLabIssueLinkType`), `refresh()`, `delete()` (removes the link, not the issues), `response()` |
 | `Note` | `issue()`, `id()`, `body()`, `update(body)`, `reactions()`, `react(name)`, `delete()`, `refresh()`, `response()` |
 | `Label` | `project()`, `name()`, `color()`, `description()`, `update()`, `promote()` (returns the `GroupLabel`; sends `GET /projects/{id}` to find the group from the project's namespace, then the promotion, so a failed GET promotes nothing; a project in a user namespace is not rejected by the SDK: GitLab's rejection passes through as the core's exception), `delete()`, `refresh()`, `response()` |
@@ -56,8 +55,6 @@ the package `approvals`; they are listed here because they belong to a merge req
 | `MergeRequestApprovalRule` | `mergeRequest()`, `id()`, `name()`, `ruleType()`, `approvalsRequired()` (an `OptionalInt`) (each empty when GitLab leaves it out), `update()`, `delete()`, `refresh()` (`IllegalStateException` when gone), `response()` (Premium) |
 | `MergeRequestApprovalRuleUpdate` | `name(...)`, `approvalsRequired(int)`, `userIds(collection)`, `groupIds(collection)`, `usernames(collection)`, `removeHiddenGroups(boolean)`, `send()` |
 | `ApprovalState` | `mergeRequest()`, `areApprovalRulesOverwritten()` (a missing flag is `false`), `rules()` (the core's `GitLabMergeRequestApprovalStateRule`, an unmodifiable copy), `response()` (Premium) |
-| `DiffVersion` | `id()`, `headCommitSha()`, `baseCommitSha()`, `startCommitSha()`, `createdAt()`, `state()` (each empty when GitLab leaves it out), `response()` |
-| `DiffVersionDetail` | the same as `DiffVersion`, plus `commits()` and `diffs()` (the core's records, unmodifiable copies) |
 | `MergeRequestNote` | `mergeRequest()`, `id()`, `body()`, `update(body)`, `reactions()`, `react(name)`, `delete()`, `refresh()`, `response()` |
 | `DraftNote` | `mergeRequest()`, `id()`, `note()`, `isResolvingDiscussion()` (a missing flag is `false`), `update()`, `publish()`, `delete()`, `refresh()`, `response()`. After `publish()` it is no longer a draft: `refresh()` throws `IllegalStateException` |
 | `DraftNoteUpdate` | `note(text)`, `send()` |
@@ -315,10 +312,12 @@ public key of an `SshKey` or a `GpgKey` is not a secret, but it is never part of
 
 | Object | Methods |
 |---|---|
-| `TreeEntry` | From `project.tree(...)`: `path()`, `name()`, `id()`, `mode()`, `isDirectory()` (GitLab type `tree`), `isFile()` (type `blob`; a submodule is neither), `lastCommit()` (empty: the SDK does not send `with_last_commit`), `response()` |
 | `Comparison` | From `project.compare(from, to, straight)`: `commit()`, `commits()`, `diffs()` (unmodifiable lists), `isTimedOut()`, `isSameRef()`, `webUrl()`, `response()` |
-| `Contributor` | From `project.contributors()`: `name()`, `email()`, `commits()` (without merge commits), `additions()`, `deletions()`, `response()` |
-| `BlameRange` | From `RepositoryFile.blame()`: `commit()` (the core's `GitLabBlameRangeCommit`), `lines()`, `response()` |
+
+`project.tree(...)`, `project.contributors()` and `RepositoryFile.blame()` return the core's `GitLabTreeObject`, `GitLabContributor` and
+`GitLabBlameRange` records, `MergeRequest.diffVersions()` and `diffVersion(id)` the core's `GitLabMergeRequestDiff` and
+`GitLabMergeRequestDiffFull`, and the time-tracking methods of `Issue` and `MergeRequest` the core's `GitLabIssuableTimeStats`.
+These are the objects that have no owner to navigate to, so the SDK adds nothing around them.
 
 `tree()` sends only `recursive=false`, which is GitLab's documented default; with no `ref` GitLab uses the default branch
 of the project, and with no `path` the root, 20 entries per page. The list is walked by offset pages, which the GitLab

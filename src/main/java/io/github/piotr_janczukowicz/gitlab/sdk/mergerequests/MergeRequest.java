@@ -8,6 +8,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipeline;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiff;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
@@ -22,6 +23,8 @@ import io.github.piotr_janczukowicz.gitlab.api.emojireactions.GitLabProjectEmoji
 import io.github.piotr_janczukowicz.gitlab.api.emojireactions.GitLabProjectEmojiReactionsCreateRequestsAwardEmojiPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestDiff;
+import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestDiffFull;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsAddSpentTimePayload;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsAddSpentTimePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsApprovePayload;
@@ -47,7 +50,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
 import io.github.piotr_janczukowicz.gitlab.sdk.discussions.MergeRequestDiscussion;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
-import io.github.piotr_janczukowicz.gitlab.sdk.issues.TimeStats;
 import io.github.piotr_janczukowicz.gitlab.sdk.reactions.Reaction;
 import io.github.piotr_janczukowicz.util.IoUtils;
 import io.github.piotr_janczukowicz.util.ListUtils;
@@ -628,24 +630,20 @@ public final class MergeRequest {
      * @return the versions
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<DiffVersion> diffVersions() throws IOException {
-        return gitLab().mergeRequests().project().listVersions(project.id(), iid()).stream()
-                .map(DiffVersion::new);
+    public Stream<GitLabMergeRequestDiff> diffVersions() throws IOException {
+        return gitLab().mergeRequests().project().listVersions(project.id(), iid()).stream();
     }
 
     /**
      * Loads one version of the diff with its commits and changed files ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}/versions/{version_id}}).
      *
-     * @param versionId the id of the version, from {@link DiffVersion#id()}
+     * @param versionId the id of the version, from {@link GitLabMergeRequestDiff#id()}
      * @return the version, or empty when GitLab answers 404
      * @throws IOException if the transport fails
      */
-    public Optional<DiffVersionDetail> diffVersion(final long versionId) throws IOException {
-        return gitLab().mergeRequests()
-                .project()
-                .getVersion(project.id(), iid(), versionId)
-                .map(DiffVersionDetail::new);
+    public Optional<GitLabMergeRequestDiffFull> diffVersion(final long versionId) throws IOException {
+        return gitLab().mergeRequests().project().getVersion(project.id(), iid(), versionId);
     }
 
     /**
@@ -801,11 +799,8 @@ public final class MergeRequest {
      * @return the time statistics, or empty when GitLab answers 404
      * @throws IOException if the transport fails
      */
-    public Optional<TimeStats> timeStats() throws IOException {
-        return gitLab().mergeRequests()
-                .project()
-                .getTimeStats(project.id(), iid())
-                .map(TimeStats::new);
+    public Optional<GitLabIssuableTimeStats> timeStats() throws IOException {
+        return gitLab().mergeRequests().project().getTimeStats(project.id(), iid());
     }
 
     /**
@@ -819,12 +814,12 @@ public final class MergeRequest {
      * @throws IllegalArgumentException if {@code estimate} is negative; nothing is sent
      * @throws IOException if the transport fails
      */
-    public TimeStats estimateTime(final Duration estimate) throws IOException {
+    public GitLabIssuableTimeStats estimateTime(final Duration estimate) throws IOException {
         final GitLabProjectMergeRequestsTimeEstimatePayload payload =
                 GitLabProjectMergeRequestsTimeEstimatePayloadBuilder.builder()
                         .duration(requireNonNegative(estimate, "estimate").toSeconds() + "s")
                         .build();
-        return new TimeStats(gitLab().mergeRequests().project().timeEstimate(project.id(), iid(), payload));
+        return gitLab().mergeRequests().project().timeEstimate(project.id(), iid(), payload);
     }
 
     /**
@@ -834,8 +829,8 @@ public final class MergeRequest {
      * @return the time statistics as GitLab returned them after the change
      * @throws IOException if the transport fails
      */
-    public TimeStats resetEstimate() throws IOException {
-        return new TimeStats(gitLab().mergeRequests().project().resetTimeEstimate(project.id(), iid()));
+    public GitLabIssuableTimeStats resetEstimate() throws IOException {
+        return gitLab().mergeRequests().project().resetTimeEstimate(project.id(), iid());
     }
 
     /**
@@ -849,12 +844,12 @@ public final class MergeRequest {
      * @throws IllegalArgumentException if {@code spent} is negative; nothing is sent
      * @throws IOException if the transport fails
      */
-    public TimeStats addSpentTime(final Duration spent) throws IOException {
+    public GitLabIssuableTimeStats addSpentTime(final Duration spent) throws IOException {
         final GitLabProjectMergeRequestsAddSpentTimePayload payload =
                 GitLabProjectMergeRequestsAddSpentTimePayloadBuilder.builder()
                         .duration(requireNonNegative(spent, "spent").toSeconds() + "s")
                         .build();
-        return new TimeStats(gitLab().mergeRequests().project().addSpentTime(project.id(), iid(), payload));
+        return gitLab().mergeRequests().project().addSpentTime(project.id(), iid(), payload);
     }
 
     /**
@@ -864,8 +859,8 @@ public final class MergeRequest {
      * @return the time statistics as GitLab returned them after the change
      * @throws IOException if the transport fails
      */
-    public TimeStats resetSpentTime() throws IOException {
-        return new TimeStats(gitLab().mergeRequests().project().resetSpentTime(project.id(), iid()));
+    public GitLabIssuableTimeStats resetSpentTime() throws IOException {
+        return gitLab().mergeRequests().project().resetSpentTime(project.id(), iid());
     }
 
     /**

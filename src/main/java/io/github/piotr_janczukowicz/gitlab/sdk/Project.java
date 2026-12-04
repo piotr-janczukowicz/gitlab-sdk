@@ -96,9 +96,11 @@ import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesCre
 import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabContributor;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetChangelogFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetCompareFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetMergeBaseFilter;
+import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabTreeObject;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetRawFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabProjectRunnersCreatePayloadBuilder;
@@ -144,8 +146,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.pushrules.PushRules;
 import io.github.piotr_janczukowicz.gitlab.sdk.registry.RegistryRepository;
 import io.github.piotr_janczukowicz.gitlab.sdk.releases.Release;
 import io.github.piotr_janczukowicz.gitlab.sdk.repository.Comparison;
-import io.github.piotr_janczukowicz.gitlab.sdk.repository.Contributor;
-import io.github.piotr_janczukowicz.gitlab.sdk.repository.TreeEntry;
 import io.github.piotr_janczukowicz.gitlab.sdk.runners.Runner;
 import io.github.piotr_janczukowicz.gitlab.sdk.schedules.PipelineSchedule;
 import io.github.piotr_janczukowicz.gitlab.sdk.schedules.PipelineTrigger;
@@ -1243,7 +1243,7 @@ public final class Project {
      * @return the entries
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<TreeEntry> tree() throws IOException {
+    public Stream<GitLabTreeObject> tree() throws IOException {
         return tree(null, null, false);
     }
 
@@ -1261,10 +1261,9 @@ public final class Project {
      * @throws IllegalArgumentException if {@code path} or {@code ref} is blank
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<TreeEntry> tree(final @Nullable String path, final @Nullable String ref, final boolean recursive)
-            throws IOException {
-        return sdk.gitLab().repositories().listTree(id, RepositoryRequests.treeFilter(path, ref, recursive)).stream()
-                .map(TreeEntry::new);
+    public Stream<GitLabTreeObject> tree(
+            final @Nullable String path, final @Nullable String ref, final boolean recursive) throws IOException {
+        return sdk.gitLab().repositories().listTree(id, RepositoryRequests.treeFilter(path, ref, recursive)).stream();
     }
 
     /**
@@ -1319,8 +1318,8 @@ public final class Project {
      * @return the contributors
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<Contributor> contributors() throws IOException {
-        return sdk.gitLab().repositories().listContributors(id).stream().map(Contributor::new);
+    public Stream<GitLabContributor> contributors() throws IOException {
+        return sdk.gitLab().repositories().listContributors(id).stream();
     }
 
     /**

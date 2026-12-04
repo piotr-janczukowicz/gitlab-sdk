@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabBlameRange;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesDeleteFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesGetResponse;
 import io.github.piotr_janczukowicz.gitlab.api.repositoryfiles.GitLabProjectRepositoryFilesListBlameFilter;
@@ -12,7 +13,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.FileForms;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.RepositoryRequests;
-import io.github.piotr_janczukowicz.gitlab.sdk.repository.BlameRange;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import io.github.piotr_janczukowicz.util.EncodingUtils;
 import java.io.IOException;
@@ -198,7 +198,7 @@ public final class RepositoryFile {
      * @throws IllegalStateException if GitLab returned no content, or as for {@link #bytes()}
      * @throws IOException if the transport fails
      */
-    public Stream<BlameRange> blame() throws IOException {
+    public Stream<GitLabBlameRange> blame() throws IOException {
         final int lines = RepositoryRequests.lineCount(bytes());
         if (lines == 0) {
             return Stream.empty();
@@ -217,15 +217,14 @@ public final class RepositoryFile {
      * @throws IllegalArgumentException if {@code start} is below 1 or {@code end} is below {@code start}
      * @throws IOException if the transport fails
      */
-    public Stream<BlameRange> blame(final int start, final int end) throws IOException {
+    public Stream<GitLabBlameRange> blame(final int start, final int end) throws IOException {
         if (start < 1 || end < start) {
             throw new IllegalArgumentException("The range must start at 1 or later and not end before it starts");
         }
         return gitLab()
                 .repositoryFiles()
                 .listBlame(project.id(), path(), GitLabProjectRepositoryFilesListBlameFilter.of(ref, start, end))
-                .stream()
-                .map(BlameRange::new);
+                .stream();
     }
 
     /**

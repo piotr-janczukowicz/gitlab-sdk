@@ -17,7 +17,9 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestDiff;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestDiffBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestDiffFull;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestDiffFullBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsListDiffsFilter;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -96,9 +98,9 @@ class MergeRequestReadingTest {
                         GitLabMergeRequestDiffBuilder.builder().id(1L).build(),
                         GitLabMergeRequestDiffBuilder.builder().id(2L).build()));
 
-        final List<DiffVersion> versions = sut.diffVersions().toList();
+        final List<GitLabMergeRequestDiff> versions = sut.diffVersions().toList();
 
-        assertThat(versions).extracting(DiffVersion::id).containsExactly(1L, 2L);
+        assertThat(versions).extracting(GitLabMergeRequestDiff::id).containsExactly(1L, 2L);
     }
 
     @Test
@@ -107,7 +109,7 @@ class MergeRequestReadingTest {
                 .thenReturn(Optional.of(
                         GitLabMergeRequestDiffFullBuilder.builder().id(3L).build()));
 
-        final Optional<DiffVersionDetail> found = sut.diffVersion(3L);
+        final Optional<GitLabMergeRequestDiffFull> found = sut.diffVersion(3L);
 
         assertThat(found).hasValueSatisfying(version -> assertThat(version.id()).isEqualTo(3L));
     }
@@ -116,7 +118,7 @@ class MergeRequestReadingTest {
     void diffVersion_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
         when(gitLab.mergeRequests().project().getVersion(ID, IID, 3L)).thenReturn(Optional.empty());
 
-        final Optional<DiffVersionDetail> found = sut.diffVersion(3L);
+        final Optional<GitLabMergeRequestDiffFull> found = sut.diffVersion(3L);
 
         assertThat(found).isEmpty();
     }

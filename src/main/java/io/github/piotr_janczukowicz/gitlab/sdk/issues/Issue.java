@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
@@ -273,8 +274,8 @@ public final class Issue {
      * @return the time statistics, or empty when GitLab answers 404
      * @throws IOException if the transport fails
      */
-    public Optional<TimeStats> timeStats() throws IOException {
-        return gitLab().issues().project().getTimeStats(project.id(), iid()).map(TimeStats::new);
+    public Optional<GitLabIssuableTimeStats> timeStats() throws IOException {
+        return gitLab().issues().project().getTimeStats(project.id(), iid());
     }
 
     /**
@@ -287,11 +288,11 @@ public final class Issue {
      * @throws IllegalArgumentException if {@code estimate} is negative; nothing is sent
      * @throws IOException if the transport fails
      */
-    public TimeStats estimateTime(final Duration estimate) throws IOException {
+    public GitLabIssuableTimeStats estimateTime(final Duration estimate) throws IOException {
         final GitLabProjectIssuesTimeEstimatePayload payload = GitLabProjectIssuesTimeEstimatePayloadBuilder.builder()
                 .duration(requireNonNegative(estimate, "estimate").toSeconds() + "s")
                 .build();
-        return new TimeStats(gitLab().issues().project().timeEstimate(project.id(), iid(), payload));
+        return gitLab().issues().project().timeEstimate(project.id(), iid(), payload);
     }
 
     /**
@@ -300,8 +301,8 @@ public final class Issue {
      * @return the time statistics as GitLab returned them after the change
      * @throws IOException if the transport fails
      */
-    public TimeStats resetEstimate() throws IOException {
-        return new TimeStats(gitLab().issues().project().resetTimeEstimate(project.id(), iid()));
+    public GitLabIssuableTimeStats resetEstimate() throws IOException {
+        return gitLab().issues().project().resetTimeEstimate(project.id(), iid());
     }
 
     /**
@@ -314,11 +315,11 @@ public final class Issue {
      * @throws IllegalArgumentException if {@code spent} is negative; nothing is sent
      * @throws IOException if the transport fails
      */
-    public TimeStats addSpentTime(final Duration spent) throws IOException {
+    public GitLabIssuableTimeStats addSpentTime(final Duration spent) throws IOException {
         final GitLabProjectIssuesAddSpentTimePayload payload = GitLabProjectIssuesAddSpentTimePayloadBuilder.builder()
                 .duration(requireNonNegative(spent, "spent").toSeconds() + "s")
                 .build();
-        return new TimeStats(gitLab().issues().project().addSpentTime(project.id(), iid(), payload));
+        return gitLab().issues().project().addSpentTime(project.id(), iid(), payload);
     }
 
     /**
@@ -327,8 +328,8 @@ public final class Issue {
      * @return the time statistics as GitLab returned them after the change
      * @throws IOException if the transport fails
      */
-    public TimeStats resetSpentTime() throws IOException {
-        return new TimeStats(gitLab().issues().project().resetSpentTime(project.id(), iid()));
+    public GitLabIssuableTimeStats resetSpentTime() throws IOException {
+        return gitLab().issues().project().resetSpentTime(project.id(), iid());
     }
 
     /**
