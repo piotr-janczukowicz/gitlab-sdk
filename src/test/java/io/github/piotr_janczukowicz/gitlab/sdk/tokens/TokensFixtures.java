@@ -10,10 +10,8 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenR
 import java.time.Instant;
 import java.util.List;
 
-/** Builds the core records for the tests of the access token objects. */
 final class TokensFixtures {
 
-    /** A made-up value; it is not a token of any GitLab instance. */
     static final String SECRET = "not-a-real-secret-0123456789";
 
     static final Instant EXPIRES = Instant.parse("2026-12-31T00:00:00Z");

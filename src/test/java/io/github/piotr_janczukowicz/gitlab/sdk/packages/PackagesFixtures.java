@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabPackageFile;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabPackageFileBuilder;
 import java.time.Instant;
 
-/** Builds the core records for the tests of the package objects. */
 final class PackagesFixtures {
 
     static final Instant CREATED = Instant.parse("2026-01-02T03:04:05Z");
@@ -16,7 +15,6 @@ final class PackagesFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    /** A package as the project list and get answer it: no project id. */
     static GitLabPackage pkg(final long id) {
         return GitLabPackageBuilder.builder()
                 .id(id)
@@ -27,7 +25,6 @@ final class PackagesFixtures {
                 .build();
     }
 
-    /** A package as the group list answers it: with the project id. */
     static GitLabPackage groupPkg(final long id, final long projectId) {
         return GitLabPackageBuilder.builder(pkg(id)).projectId(projectId).build();
     }

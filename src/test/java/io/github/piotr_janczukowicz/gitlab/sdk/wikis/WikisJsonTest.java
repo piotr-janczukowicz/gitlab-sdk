@@ -25,11 +25,6 @@ class WikisJsonTest {
 
     private static final String ID = "my-group/my-project";
 
-    /**
-     * The page of the REST docs ({@code GET /projects/:id/wikis/:slug}), verbatim in its first five properties; the
-     * {@code wiki_page_meta_id} and the {@code front_matter} object (with a null, an array and a nested object) are
-     * additions, because the docs example has neither.
-     */
     private static final String PAGE = """
             {
               "content" : "home page",
@@ -46,11 +41,6 @@ class WikisJsonTest {
               }
             }""";
 
-    /**
-     * The list of the REST docs ({@code GET /projects/:id/wikis}, shaped with {@code with_content=1}), verbatim in its
-     * three pages; the fourth page, without content and with a slash in its slug, is an addition (its slash-free title
-     * is a guess: how GitLab titles a nested page is unverified).
-     */
     private static final String LIST = """
             [
               {
@@ -82,7 +72,6 @@ class WikisJsonTest {
               }
             ]""";
 
-    /** The attachment of the REST docs ({@code POST /projects/:id/wikis/attachments}), verbatim. */
     private static final String ATTACHMENT = """
             {
               "file_name" : "dk.png",

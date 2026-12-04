@@ -15,7 +15,6 @@ import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
 import org.jspecify.annotations.Nullable;
 
-/** Builds the core records for the tests of the milestone objects. */
 final class MilestonesFixtures {
 
     private MilestonesFixtures() {

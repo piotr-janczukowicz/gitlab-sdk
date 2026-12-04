@@ -18,7 +18,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-/** Only plain role rules appear in the access lists; rules of a user, group, deploy key or member role do not. */
 @UnitTest
 class ProtectedRuleFilteringTest {
 

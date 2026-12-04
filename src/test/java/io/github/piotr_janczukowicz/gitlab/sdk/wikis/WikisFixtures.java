@@ -10,7 +10,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBuilder;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import java.nio.charset.StandardCharsets;
 
-/** Builds the core records for the tests of the wiki objects. */
 final class WikisFixtures {
 
     static final String CONTENT = "# Home\n\nWelcome";
@@ -19,10 +18,6 @@ final class WikisFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    /**
-     * The title of a fixture page: the last segment of the slug. How GitLab titles a nested page is unverified, so no
-     * test relies on the title holding the full path.
-     */
     static String titleOf(final String slug) {
         return slug.substring(slug.lastIndexOf('/') + 1);
     }

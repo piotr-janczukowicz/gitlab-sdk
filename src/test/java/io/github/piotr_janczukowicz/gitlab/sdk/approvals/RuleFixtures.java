@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabAppro
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectApprovalRuleBuilder;
 
-/** Builds the core records for the tests of the project and group approval rule objects. */
 final class RuleFixtures {
 
     private RuleFixtures() {

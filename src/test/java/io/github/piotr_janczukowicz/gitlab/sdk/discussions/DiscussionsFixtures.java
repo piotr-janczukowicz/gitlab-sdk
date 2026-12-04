@@ -12,7 +12,6 @@ import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
 import java.util.List;
 
-/** Builds the core records for the tests of the discussion objects. */
 final class DiscussionsFixtures {
 
     private DiscussionsFixtures() {

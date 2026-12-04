@@ -12,7 +12,6 @@ import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnip
 import java.util.List;
 import java.util.Map;
 
-/** Builds the core records for the tests of the snippet objects. */
 final class SnippetsFixtures {
 
     static final String CONTENT = "puts 'secret content'";

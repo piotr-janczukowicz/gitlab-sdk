@@ -20,7 +20,6 @@ import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
 import java.io.IOException;
 import java.time.Instant;
 
-/** Builds the core records for the tests of the reaction object. */
 final class ReactionsFixtures {
 
     private ReactionsFixtures() {
@@ -56,13 +55,6 @@ final class ReactionsFixtures {
                 .build();
     }
 
-    /**
-     * Verifies that the mocked client made none of the four create calls except the allowed one.
-     *
-     * @param gitLab the mocked client
-     * @param allowed the name of the create method that may have been called, or an empty string for none
-     * @throws IOException never; declared by the mocked calls
-     */
     static void verifyNoCreateExcept(final GitLab gitLab, final String allowed) throws IOException {
         if (!"createIssuesAwardEmoji".equals(allowed)) {
             verify(gitLab.emojiReactions(), never()).createIssuesAwardEmoji(any(), anyLong(), any());

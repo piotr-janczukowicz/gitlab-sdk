@@ -25,11 +25,6 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class AuditEventsJsonTest {
 
-    /**
-     * The project list of the REST docs ({@code GET /projects/:id/audit_events},
-     * https://docs.gitlab.com/api/audit_events/), verbatim: {@code details} holds {@code change}, {@code from} and
-     * {@code to}, and {@code target_id} is a number. The docs example has no {@code event_name}.
-     */
     private static final String PROJECT_LIST = """
             [
               {
@@ -72,10 +67,6 @@ class AuditEventsJsonTest {
               }
             ]""";
 
-    /**
-     * The group event of the REST docs ({@code GET /groups/:id/audit_events/:audit_event_id}), verbatim: here
-     * {@code target_id} is a string.
-     */
     private static final String GROUP_EVENT = """
             {
               "id": 2,

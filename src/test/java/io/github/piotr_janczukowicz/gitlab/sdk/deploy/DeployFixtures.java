@@ -10,7 +10,6 @@ import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenWit
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenWithTokenBuilder;
 import java.util.List;
 
-/** Builds the core records for the tests of the deploy key and deploy token objects. */
 final class DeployFixtures {
 
     static final String SECRET = "gldt-s3cr3t-value";

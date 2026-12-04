@@ -13,7 +13,6 @@ import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessA
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserProfile;
 import io.github.piotr_janczukowicz.gitlab.api.users.GitLabUserProfileBuilder;
 
-/** Builds the core's records for the tests of the project, group and user objects. */
 final class ProjectsFixtures {
 
     private ProjectsFixtures() {

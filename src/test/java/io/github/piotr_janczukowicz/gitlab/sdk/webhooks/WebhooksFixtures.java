@@ -11,7 +11,6 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 
-/** Builds the core records for the tests of the webhook objects. */
 final class WebhooksFixtures {
 
     private WebhooksFixtures() {
@@ -68,7 +67,6 @@ final class WebhooksFixtures {
         return builder.build();
     }
 
-    /** The events a project payload turns on. */
     static Set<WebhookEvent> sent(final GitLabProjectWebhooksUpdatePayload payload) {
         final Set<WebhookEvent> events = EnumSet.noneOf(WebhookEvent.class);
         add(events, WebhookEvent.PUSH, payload.pushEvents());
@@ -83,7 +81,6 @@ final class WebhooksFixtures {
         return events;
     }
 
-    /** The events a group payload turns on. */
     static Set<WebhookEvent> sent(final GitLabGroupWebhooksUpdatePayload payload) {
         final Set<WebhookEvent> events = EnumSet.noneOf(WebhookEvent.class);
         add(events, WebhookEvent.PUSH, payload.pushEvents());
@@ -98,7 +95,6 @@ final class WebhooksFixtures {
         return events;
     }
 
-    /** The event flags a project payload sends, {@code true} or {@code false}; a flag it leaves out has no entry. */
     static Map<WebhookEvent, Boolean> flags(final GitLabProjectWebhooksUpdatePayload payload) {
         final Map<WebhookEvent, Boolean> flags = new EnumMap<>(WebhookEvent.class);
         put(flags, WebhookEvent.PUSH, payload.pushEvents());
@@ -113,7 +109,6 @@ final class WebhooksFixtures {
         return flags;
     }
 
-    /** The event flags a group payload sends, {@code true} or {@code false}; a flag it leaves out has no entry. */
     static Map<WebhookEvent, Boolean> flags(final GitLabGroupWebhooksUpdatePayload payload) {
         final Map<WebhookEvent, Boolean> flags = new EnumMap<>(WebhookEvent.class);
         put(flags, WebhookEvent.PUSH, payload.pushEvents());
@@ -128,7 +123,6 @@ final class WebhooksFixtures {
         return flags;
     }
 
-    /** Every known event flag: {@code true} for the given events and {@code false} for the others. */
     static Map<WebhookEvent, Boolean> allFlags(final Set<WebhookEvent> on) {
         final Map<WebhookEvent, Boolean> flags = new EnumMap<>(WebhookEvent.class);
         for (final WebhookEvent event : WebhookEvent.values()) {

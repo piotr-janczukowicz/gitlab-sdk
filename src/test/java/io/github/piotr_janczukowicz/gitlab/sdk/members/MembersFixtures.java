@@ -7,7 +7,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMember;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMemberBuilder;
 import java.time.LocalDate;
 
-/** Builds the core records for the tests of the member and access request objects. */
 final class MembersFixtures {
 
     private MembersFixtures() {

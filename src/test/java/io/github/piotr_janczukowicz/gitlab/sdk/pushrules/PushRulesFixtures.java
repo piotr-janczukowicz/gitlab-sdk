@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPus
 import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPushRuleBuilder;
 import java.time.Instant;
 
-/** Builds the core records for the tests of the push rule objects. */
 final class PushRulesFixtures {
 
     static final Instant CREATED = Instant.parse("2026-01-02T03:04:05Z");

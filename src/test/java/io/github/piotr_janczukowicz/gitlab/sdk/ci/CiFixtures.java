@@ -13,7 +13,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadataBuilder;
 
-/** Builds the core records for the tests of the pipeline and job objects. */
 final class CiFixtures {
 
     private CiFixtures() {

@@ -7,14 +7,12 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabContainerRegistryTag
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabContainerRegistryTagDetails;
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabContainerRegistryTagDetailsBuilder;
 
-/** Builds the core records for the tests of the registry objects. */
 final class RegistryFixtures {
 
     private RegistryFixtures() {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    /** A repository as the project list answers it: no project id. */
     static GitLabContainerRegistryRepository repository(final long id) {
         return GitLabContainerRegistryRepositoryBuilder.builder()
                 .id(id)
@@ -24,7 +22,6 @@ final class RegistryFixtures {
                 .build();
     }
 
-    /** A repository as the group list answers it: with the project id. */
     static GitLabContainerRegistryRepository groupRepository(final long id, final long projectId) {
         return GitLabContainerRegistryRepositoryBuilder.builder(repository(id))
                 .projectId(projectId)

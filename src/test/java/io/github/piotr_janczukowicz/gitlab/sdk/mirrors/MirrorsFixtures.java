@@ -10,10 +10,8 @@ import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorU
 import java.time.Instant;
 import java.util.List;
 
-/** Builds the core records for the tests of the mirror objects. */
 final class MirrorsFixtures {
 
-    /** A made-up address with a made-up credential, to check that no object prints it. */
     static final String URL_WITH_CREDENTIALS = "https://mirror-user:not-a-real-password@mirror.example.test/repo.git";
 
     static final Instant UPDATED = Instant.parse("2026-05-06T07:08:09Z");

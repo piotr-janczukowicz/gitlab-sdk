@@ -19,10 +19,6 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.lang.reflect.Constructor;
 import org.junit.jupiter.api.Test;
 
-/**
- * Every first-registration test builds the real object before it registers a fake, so the class of that object has
- * already registered its own access and the fake can never win for the rest of the test run.
- */
 @UnitTest
 class InternalsTest {
 

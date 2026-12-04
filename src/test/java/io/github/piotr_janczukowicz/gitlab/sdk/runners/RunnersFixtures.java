@@ -14,7 +14,6 @@ import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsBuil
 import java.time.Instant;
 import java.util.List;
 
-/** Builds the core records for the tests of the runner objects. */
 final class RunnersFixtures {
 
     static final String TOKEN = "gl-runner-s3cr3t";

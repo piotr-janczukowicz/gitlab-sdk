@@ -4,7 +4,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 
-/** Builds the core records for the tests of the variable objects. */
 final class VariablesFixtures {
 
     static final String SECRET = "s3cr3t-value";

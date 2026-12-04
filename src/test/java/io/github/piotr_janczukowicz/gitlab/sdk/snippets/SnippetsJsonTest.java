@@ -26,12 +26,6 @@ class SnippetsJsonTest {
 
     private static final String ID = "my-group/my-project";
 
-    /**
-     * A legacy single-file project snippet, shaped after the REST docs example of {@code GET
-     * /projects/:id/snippets/:snippet_id} (values after the docs example, the id changed: title {@code test},
-     * {@code file_name} {@code add.rb}, no {@code files} and no {@code visibility}). The page could only be read as a
-     * summary, so the values follow the docs but the text is not a verbatim copy.
-     */
     private static final String LEGACY = """
             {
               "id": 2,
@@ -57,11 +51,6 @@ class SnippetsJsonTest {
               "http_url_to_repo": "https://gitlab.example.com/example/example/snippets/2.git"
             }""";
 
-    /**
-     * A multi-file snippet with {@code files: [{"path", "raw_url"}]}: the same JSON the core's decode test
-     * ({@code WikisSnippetsDependenciesAuditResponsesDecodingTest.SNIPPET} in gitlab-rest-client) uses, shaped after
-     * the REST docs examples of a single snippet and of a created personal snippet.
-     */
     private static final String WITH_FILES = """
             {"id": 1, "title": "test", "file_name": "add.rb", "description": "Ruby test snippet",
              "visibility": "private", "imported": false, "imported_from": "none", "project_id": 3,
@@ -74,10 +63,6 @@ class SnippetsJsonTest {
              "http_url_to_repo": "https://example.com/snippets/1.git",
              "files": [{"path": "add.rb", "raw_url": "https://example.com/-/snippets/1/raw/main/add.rb"}]}""";
 
-    /**
-     * The list of the signed-in user's snippets, shaped after the REST docs example of {@code GET /snippets} (snippets
-     * 42 and 41 by {@code user0}, one with a {@code project_id}); the {@code files} entry of 42 is an addition.
-     */
     private static final String LIST = """
             [
               {

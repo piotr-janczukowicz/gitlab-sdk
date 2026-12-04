@@ -8,7 +8,6 @@ import io.github.piotr_janczukowicz.gitlab.api.dependencies.GitLabDependencyEnti
 import io.github.piotr_janczukowicz.gitlab.api.dependencies.GitLabDependencyEntityVulnerabilityEntityBuilder;
 import java.util.List;
 
-/** Builds the core records for the tests of the dependency objects. */
 final class DependenciesFixtures {
 
     private DependenciesFixtures() {

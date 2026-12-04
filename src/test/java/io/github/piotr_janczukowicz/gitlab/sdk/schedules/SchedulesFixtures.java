@@ -17,7 +17,6 @@ import io.github.piotr_janczukowicz.gitlab.api.pipelinetriggers.GitLabTriggerBui
 import java.time.Instant;
 import java.util.List;
 
-/** Builds the core records for the tests of the schedule and trigger objects. */
 final class SchedulesFixtures {
 
     static final String SECRET = "s3cr3t-value";

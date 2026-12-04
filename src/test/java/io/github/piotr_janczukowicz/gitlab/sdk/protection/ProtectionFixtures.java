@@ -11,7 +11,6 @@ import io.github.piotr_janczukowicz.gitlab.api.protectedtags.GitLabProtectedTag;
 import io.github.piotr_janczukowicz.gitlab.api.protectedtags.GitLabProtectedTagBuilder;
 import java.util.List;
 
-/** Builds the core records for the tests of the protection objects. */
 final class ProtectionFixtures {
 
     private ProtectionFixtures() {
@@ -22,7 +21,6 @@ final class ProtectionFixtures {
         return GitLabProtectedRefAccessBuilder.builder().accessLevel(level).build();
     }
 
-    /** An entry with every field that decides its kind; null leaves the field out. */
     static GitLabProtectedRefAccess rule(
             final GitLabProtectedRefAccessLevel level,
             final Long userId,

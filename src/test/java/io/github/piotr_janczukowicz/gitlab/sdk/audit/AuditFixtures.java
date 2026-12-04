@@ -8,7 +8,6 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
-/** Builds the core records for the tests of the audit-event objects. */
 final class AuditFixtures {
 
     static final Instant CREATED_AT = Instant.parse("2020-05-26T22:55:04.230Z");
@@ -24,7 +23,6 @@ final class AuditFixtures {
                 .authorId(1L)
                 .entityId(7L)
                 .entityType("Project")
-                // an opaque placeholder: the docs examples have no event_name, so its real shape is unverified
                 .eventName(EVENT_NAME)
                 .details(Map.of(
                         "change", "prevent merge request approval from committers",

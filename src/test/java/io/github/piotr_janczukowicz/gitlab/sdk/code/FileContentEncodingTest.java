@@ -46,9 +46,7 @@ class FileContentEncodingTest {
         final String utf8Text = latin1(TEXT.getBytes(StandardCharsets.UTF_8));
         final String head = "Content-Disposition: form-data; name=\"content\"\r\n\r\n";
         assertSoftly(softly -> {
-            // the content part carries exactly the UTF-8 bytes of the text, right after its bare head
             softly.assertThat(wire).contains(head + utf8Text + "\r\n");
-            // a text part has no filename and no Content-Type of its own, so RFC 7578 defaults apply (UTF-8 text)
             softly.assertThat(wire).doesNotContain("filename=").doesNotContain("Content-Type:");
             softly.assertThat(wire).doesNotContain("?");
             softly.assertThat(form.contentType()).startsWith("multipart/form-data; boundary=");

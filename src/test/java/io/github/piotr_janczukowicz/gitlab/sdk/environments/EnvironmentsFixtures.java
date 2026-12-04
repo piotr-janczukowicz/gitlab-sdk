@@ -17,7 +17,6 @@ import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabEnvironment;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabEnvironmentBuilder;
 import org.jspecify.annotations.Nullable;
 
-/** Builds the core records for the tests of the environment and deployment objects. */
 final class EnvironmentsFixtures {
 
     private EnvironmentsFixtures() {

@@ -25,10 +25,6 @@ class ManagementFormsTest {
         return new String(bytesOf(form), StandardCharsets.UTF_8);
     }
 
-    /**
-     * Returns the value of a named text part of a multipart body, so a test asserts the field name and value together
-     * instead of a bare substring.
-     */
     static Optional<String> fieldOf(final String body, final String name) {
         final Matcher matcher = Pattern.compile(
                         "Content-Disposition: form-data; name=\"" + Pattern.quote(name)

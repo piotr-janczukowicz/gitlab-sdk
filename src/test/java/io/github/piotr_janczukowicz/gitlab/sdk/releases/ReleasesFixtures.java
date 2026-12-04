@@ -6,7 +6,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 
-/** Builds the core records for the tests of the release objects. */
 final class ReleasesFixtures {
 
     private ReleasesFixtures() {

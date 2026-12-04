@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.gitlab.sdk.badges;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBadge;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBadgeBuilder;
 
-/** Builds the core records for the tests of the badge objects. */
 final class BadgesFixtures {
 
     static final String LINK = "https://example.test/pipelines/%{project_path}";

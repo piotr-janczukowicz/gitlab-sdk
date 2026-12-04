@@ -14,7 +14,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNoteBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabDraftNote;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabDraftNoteBuilder;
 
-/** Builds the core records for the tests of the merge request, note and approval objects. */
 final class MergeRequestsFixtures {
 
     private MergeRequestsFixtures() {

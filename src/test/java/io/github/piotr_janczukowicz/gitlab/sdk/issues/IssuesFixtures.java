@@ -29,7 +29,6 @@ import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessA
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessAndCatalogBuilder;
 import org.jspecify.annotations.Nullable;
 
-/** Builds the core records for the tests of the issue, note and label objects. */
 final class IssuesFixtures {
 
     private IssuesFixtures() {

@@ -22,12 +22,6 @@ class DependenciesJsonTest {
 
     private static final String ID = "my-group/my-project";
 
-    /**
-     * The list of the REST docs ({@code GET /projects/:id/dependencies}), shaped after the docs example (the values are
-     * illustrative, not verbatim): the first dependency has two vulnerabilities with integer ids and a license, the
-     * second has an empty {@code vulnerabilities} array and a license without {@code url}. The second dependency is an
-     * addition, because the docs example has neither of those.
-     */
     private static final String LIST = """
             [
               {

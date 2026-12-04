@@ -31,7 +31,6 @@ import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabTag;
 import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabTagBuilder;
 import java.util.Base64;
 
-/** Builds the core records for the tests of the file, branch and commit objects. */
 final class CodeFixtures {
 
     private CodeFixtures() {
