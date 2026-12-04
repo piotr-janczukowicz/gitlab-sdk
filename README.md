@@ -230,8 +230,8 @@ String token = trigger.token();                                         // secre
 
 `sdk.runner(7)` loads a runner by its global id. `project.runners()` and `group.runners()` list the runners, and GitLab
 lists a smaller record than a single load, so each listed runner is loaded again (one request per item) and one that is
-gone is skipped; each load is `GET /runners/{id}`, which GitLab may refuse with 403 for a token that is not an
-administrator (not verified). `project.enableRunner(id)` enables an existing runner in the project, and
+gone is skipped; each load is `GET /runners/{id}`, which GitLab answers for a token that is not an administrator
+(checked for the runners of a project the token owns). `project.enableRunner(id)` enables an existing runner in the project, and
 `project.disableRunner(id)` stops the project from using it (`enableRunner` then loads the runner by the id you passed);
 `runner.delete()` removes it everywhere. `tags()` returns the tags of the response and `update().tags(...)` takes a
 list, which it copies. The registration token of a project or group and the authentication token of a runner come back
@@ -439,8 +439,7 @@ its content, so each page is loaded again as the stream reaches it (one request 
 skipped). `wiki.find(slug)` loads one page, empty when GitLab answers 404 (expected in some cases where the wiki is not
 available); a 403 or the core's `GitLabTierException` passes through. A slug is passed as GitLab returns it, not
 URL-encoded: `dir/page` stays as it is and the core encodes it. GitLab derives the slug from the title, so
-`page.update().title(...).send()` targets the old slug and returns the page with its new one (expected; unverified
-live). An update needs the title or the content: `send()` with only `format(...)` set throws `IllegalStateException`
+`page.update().title(...).send()` targets the old slug and returns the page with its new one. An update needs the title or the content: `send()` with only `format(...)` set throws `IllegalStateException`
 before a request. `content()`, `format()` (a `GitLabWikiFormat`) and `encoding()`
 are `Optional`, and `frontMatter()` is an immutable copy of the parsed front matter, empty when there is none.
 `wiki.uploadAttachment(fileName, bytes)` (or with a branch) uploads a file and returns the core's

@@ -137,7 +137,7 @@ public final class Pipeline {
      * /projects/{id}/pipelines/{pipeline_id}/trigger_jobs}). Per GitLab's API description the older "bridges" operation
      * ({@code GET .../bridges}) is deprecated, so the SDK offers this one. Pages are fetched only as the stream is
      * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The entries are the
-     * core's records. Not verified live.
+     * core's records.
      *
      * @return the trigger jobs
      * @throws IOException if the first page cannot be loaded

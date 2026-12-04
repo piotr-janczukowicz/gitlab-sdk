@@ -11,9 +11,10 @@ import java.io.IOException;
 /**
  * Collects changes to an {@link Environment} and sends them in one request. Only the fields that were set are sent, and
  * nothing is sent until {@link #send()}. The Kubernetes namespace, the Flux resource path and the cluster agent can be
- * set or cleared; clearing sends JSON {@code null}, and the last call for a field wins. GitLab's behavior for the
- * clearing on a real instance is not yet verified live. The name cannot be changed, and the auto-stop setting is not
- * offered here.
+ * set or cleared; clearing sends JSON {@code null}, and the last call for a field wins. GitLab accepts the null for the
+ * Kubernetes namespace and then returns none; the Flux resource path and the cluster agent are sent the same way, and
+ * GitLab's behavior for them is not verified live. The name cannot be changed, and the auto-stop setting is not offered
+ * here.
  */
 public final class EnvironmentUpdate {
 
