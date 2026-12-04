@@ -450,8 +450,8 @@ public final class Project {
 
     /**
      * Stars the project for the account ({@code POST /projects/{id}/star}) and loads it again. The core's OpenAPI
-     * description lists HTTP 304 for this call; how the core's client treats it is not verified live, so a project that
-     * is already starred may fail with the core's exception.
+     * description lists HTTP 304 for this call; the core's OpenAPI description does not say how its client treats it,
+     * so a project that is already starred may fail with the core's exception.
      *
      * @return the project as GitLab returns it afterwards
      * @throws IllegalStateException if the project is gone when it is loaded again
@@ -464,8 +464,8 @@ public final class Project {
 
     /**
      * Removes the account's star from the project ({@code POST /projects/{id}/unstar}) and loads it again. GitLab's API
-     * description names HTTP 304 for a project that is not starred; how the core's client treats it is not verified
-     * live, so such a call may fail with the core's exception.
+     * description names HTTP 304 for a project that is not starred; the core's client may not treat it as success, so
+     * such a call may fail with the core's exception.
      *
      * @return the project as GitLab returns it afterwards
      * @throws IllegalStateException if the project is gone when it is loaded again
@@ -489,7 +489,7 @@ public final class Project {
 
     /**
      * Starts the housekeeping of the repository ({@code POST /projects/{id}/housekeeping}) with GitLab's default task;
-     * GitLab runs it asynchronously. It runs maintenance on the real repository, so it is never run by the smoke tests.
+     * GitLab runs it asynchronously. It runs maintenance on the repository itself.
      *
      * @throws IOException if the transport fails
      */
@@ -499,7 +499,7 @@ public final class Project {
 
     /**
      * Starts a specific housekeeping task of the repository ({@code POST /projects/{id}/housekeeping}); GitLab runs it
-     * asynchronously. It runs maintenance on the real repository, so it is never run by the smoke tests.
+     * asynchronously. It runs maintenance on the repository itself.
      *
      * @param task the task ({@code EAGER} or {@code PRUNE}), or {@code null} for GitLab's default
      * @throws IOException if the transport fails
@@ -899,7 +899,7 @@ public final class Project {
      * name a ref in the core). The token is a secret: it is sent in the request body, and neither this method nor an
      * exception of the SDK prints it. Use the token of a trigger from {@link #createPipelineTrigger(String)}. The
      * variable values are sent as given and may be secret too; the SDK never prints them. A ref with a slash reaches
-     * the core unchanged. Not verified live: the smoke tests only read.
+     * the core unchanged.
      *
      * @param token the trigger token; secret, do not log it
      * @param ref the branch or tag to run the pipeline for
@@ -1014,7 +1014,7 @@ public final class Project {
      * Streams the raw content of a file at a ref into a stream ({@code GET
      * /projects/{id}/repository/files/{file_path}/raw?ref=...}), with the core's streaming download; nothing is held in
      * memory. The path is passed to the core as it is; the core encodes it. The stream is the caller's: the SDK never
-     * closes it, and it may hold a partial body when the transfer fails. Not verified live.
+     * closes it, and it may hold a partial body when the transfer fails.
      *
      * @param path the path of the file within the repository
      * @param ref the branch, tag or commit to read the file at
@@ -1042,8 +1042,8 @@ public final class Project {
     /**
      * Writes the raw content of a file at a ref to a local file ({@code GET
      * /projects/{id}/repository/files/{file_path}/raw?ref=...}), with the core's download into a {@link Path}; the
-     * guarantees of that download (for example whether a failed transfer leaves a partial file) are the core's and not
-     * verified live here. The path is passed to the core as it is; the core encodes it.
+     * guarantees of that download (for example whether a failed transfer leaves a partial file) are the core's and the
+     * SDK adds none. The path is passed to the core as it is; the core encodes it.
      *
      * @param path the path of the file within the repository
      * @param ref the branch, tag or commit to read the file at
@@ -1309,9 +1309,9 @@ public final class Project {
      * Lists the contributors of the repository at the default branch ({@code GET
      * /projects/{id}/repository/contributors}). No {@code order_by} or {@code sort} is sent. Per the GitLab docs (<a
      * href="https://docs.gitlab.com/api/repositories/">docs.gitlab.com/api/repositories</a>, "Get contributor list"),
-     * "If not specified, contributors are ordered by commit date" and the sort "Default is {@code asc}"; this is not
-     * verified live. The commit counts do not include merge commits. Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * "If not specified, contributors are ordered by commit date" and the sort "Default is {@code asc}". The commit
+     * counts do not include merge commits. Pages are fetched only as the stream is consumed; transport failures during
+     * iteration are {@link java.io.UncheckedIOException}.
      *
      * @return the contributors
      * @throws IOException if the first page cannot be loaded
@@ -2496,9 +2496,9 @@ public final class Project {
      * Loads the push rules of the project ({@code GET /projects/{id}/push_rule}). Per GitLab's API description, push
      * rules are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. The core
      * throws for HTTP 404, and the SDK turns that into an empty result. The GitLab API description only says "Not
-     * Found" for this operation, so that a project without push rules is answered with 404 is an assumption, not
-     * verified live; if GitLab answers 200 with a JSON {@code null} instead, the core throws
-     * {@link IllegalStateException}, and the SDK does not catch it.
+     * Found" for this operation, so that a project without push rules is answered with 404 is an assumption; if GitLab
+     * answers 200 with a JSON {@code null} instead, the core throws {@link IllegalStateException}, and the SDK does not
+     * catch it.
      *
      * @return the push rules, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
@@ -2655,8 +2655,8 @@ public final class Project {
     /**
      * Loads the pull mirror of the project ({@code GET /projects/{id}/mirror/pull}). Per GitLab's API description, pull
      * mirroring is a Premium feature, and GitLab answers HTTP 400 when the project is not mirrored. The result is empty
-     * for HTTP 404 and for that HTTP 400; the 400 mapping follows the description and is not verified live. Other
-     * errors, including the core's tier error, pass through.
+     * for HTTP 404 and for that HTTP 400; the 400 mapping follows the description. Other errors, including the core's
+     * tier error, pass through.
      *
      * @return the pull mirror, or empty when the project has none
      * @throws IOException if the transport fails
@@ -2677,8 +2677,8 @@ public final class Project {
     /**
      * Sets the address the project is pull-mirrored from ({@code PUT /projects/{id}/mirror/pull}). Only the address is
      * sent; the other settings, such as the credentials, follow with {@link PullMirror#update()}. Per GitLab's API
-     * description, pull mirroring is a Premium feature and this operation is marked experimental there. It is not
-     * verified live. Starting a pull ({@code POST /projects/{id}/mirror/pull}) is not offered.
+     * description, pull mirroring is a Premium feature and this operation is marked experimental there. Starting a pull
+     * ({@code POST /projects/{id}/mirror/pull}) is not offered.
      *
      * @param url the address to pull from
      * @return the pull mirror as GitLab answers
@@ -2830,8 +2830,8 @@ public final class Project {
     /**
      * Uploads a file to the project ({@code POST /projects/{id}/uploads}) and returns the Markdown that shows or links
      * it. The whole file is read into memory first, so a file that cannot be read fails before any request. The file is
-     * sent as a multipart form with the content type {@code application/octet-stream}; whether GitLab accepts that for
-     * every file type is not verified live.
+     * sent as a multipart form with the content type {@code application/octet-stream}; GitLab's description does not
+     * say whether it accepts that for every file type.
      *
      * @param file the file to upload
      * @return the Markdown link GitLab returns

@@ -57,8 +57,8 @@ public final class IssueUpdate {
     }
 
     /**
-     * Sends an empty string as the description, the same as {@code description("")}. Whether GitLab then clears the
-     * description is not verified against a live instance.
+     * Sends an empty string as the description, the same as {@code description("")}. GitLab does not document whether
+     * it then clears the description.
      *
      * @return this update
      */

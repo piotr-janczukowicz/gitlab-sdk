@@ -65,7 +65,7 @@ public final class User {
      * Counts the groups, projects, issues and merge requests associated with the user ({@code GET
      * /users/{id}/associations_count}). Per GitLab's API description, administrators can query any user and other users
      * only themselves; the SDK does not check this, so for anyone else GitLab's refusal reaches the caller as the
-     * core's exception. Not verified live.
+     * core's exception.
      *
      * @return the counts, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
@@ -80,8 +80,8 @@ public final class User {
      * list. Each project is loaded ({@code GET /projects/{id}}) as the stream reaches it, and one that is gone by then
      * is skipped. The filter's {@code owned}, {@code starred} and {@code membership} flags have the meaning they have
      * for {@link GitLabSdk#projects()}; GitLab's API description does not say here whether they refer to the user or to
-     * the account of the client, and that is not verified live. Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * the account of the client. Pages are fetched only as the stream is consumed; transport failures during iteration
+     * are {@link java.io.UncheckedIOException}. The stream is single-use.
      *
      * @param filter the query parameters of the core
      * @return the projects

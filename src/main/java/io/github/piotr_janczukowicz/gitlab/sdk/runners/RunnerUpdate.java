@@ -10,8 +10,8 @@ import java.util.List;
 
 /**
  * Collects changes to a {@link Runner} and sends them in one request. Only the fields that were set are sent, and
- * nothing is sent until {@link #send()}. Text is sent as given, an empty string included; whether GitLab clears the
- * value is unverified live. The access level is not offered here; use the core client for it.
+ * nothing is sent until {@link #send()}. Text is sent as given, an empty string included; GitLab does not document
+ * whether it clears the value. The access level is not offered here; use the core client for it.
  */
 public final class RunnerUpdate {
 

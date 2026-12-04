@@ -11,8 +11,8 @@ import java.time.LocalDate;
 /**
  * Collects changes to a {@link GroupMilestone} and sends them in one request. Only the fields that were set are sent,
  * and nothing is sent until {@link #send()}. {@code null} cannot be sent, so a date cannot be cleared; an empty
- * description is sent as given, and whether GitLab then clears it is not verified against a live instance. To close or
- * reopen the milestone use {@link GroupMilestone#close()} and {@link GroupMilestone#reopen()}.
+ * description is sent as given, and GitLab does not document whether it then clears it. To close or reopen the
+ * milestone use {@link GroupMilestone#close()} and {@link GroupMilestone#reopen()}.
  */
 public final class GroupMilestoneUpdate {
 

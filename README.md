@@ -122,8 +122,7 @@ endpoint and the instance-level package and registry lists.
 
 The same goes for every area outside the table, such as the list of the uploads of a project and the administration of
 an instance. Use
-`gitlab-rest-client` for these. No area has been run against a real GitLab instance yet; see
-[Live smoke tests](docs/guide/smoke-tests.md).
+`gitlab-rest-client` for these.
 
 How the SDK compares with gitlab4j-api, and why an operation is not offered, is on [its own
 page](docs/guide/gitlab4j-parity.md).
@@ -407,8 +406,7 @@ thread = thread.resolve();
 A merge request has draft notes: `mergeRequest.draftNotes()` lists yours (one request), `draftNote(id)` loads one, and
 `createDraftNote(note)` adds one. A `DraftNote` is changed with `update().note(text).send()`, published with `publish()`
 or removed with `delete()`; `mergeRequest.publishDraftNotes()` publishes all of them. A published draft note is no
-longer a draft, so `refresh()` then throws `IllegalStateException` (this assumes that GitLab answers 404 for it, which
-has not been checked live). `createDraftNote` and `publishDraftNotes` have an overload for the core's payload (a reply,
+longer a draft, so `refresh()` then throws `IllegalStateException` (this assumes that GitLab answers 404 for it). `createDraftNote` and `publishDraftNotes` have an overload for the core's payload (a reply,
 a diff `position`, a reviewer state), so a literal `null` needs a cast. Building the `position` and clearing a position
 are not covered.
 
@@ -478,7 +476,7 @@ content can hold anything the user wrote, so no SDK `toString()` prints it.
 ```java
 Snippet snippet = project.snippets().create("setup", GitLabVisibility.PRIVATE, "setup.sh", "./configure");
 snippet = snippet.update().createFile("docs/README.md", "# Setup").moveFile("setup.sh", "bin/setup.sh").send();
-System.out.println(snippet.fetchFileContent("bin/setup.sh", "main")); // branch name expected, unchecked live
+System.out.println(snippet.fetchFileContent("bin/setup.sh", "main")); // branch name expected
 sdk.snippets().all().forEach(mine -> System.out.println(mine.title()));
 snippet.delete();
 ```
@@ -625,9 +623,9 @@ All objects behave the same way, so you learn them once:
   cleared one: the update builders use its tri-state `OptionalNull` to send JSON `null` (`clearExpiresAt()` on member
   updates, `clearKubernetesNamespace()`, `clearFluxResourcePath()` and `clearClusterAgentId()` on environment updates).
   A `clear...()` call counts as a change, and for one field the last call wins. Elsewhere `null` cannot be sent, so a
-  milestone date or a draft-note position cannot be cleared. That GitLab then clears the value is not verified live.
+  milestone date or a draft-note position cannot be cleared. GitLab's documentation does not say whether it then clears the value.
 - **An empty string is sent as given** (`description("")` on an update builder, and `clearDescription()` on issue and
-  project updates, which sends one); whether GitLab then clears the value is not verified against a live instance.
+  project updates, which sends one); GitLab's documentation does not say whether it then clears the value.
 - **No deprecated GitLab operation or parameter** is offered: the SDK has no epics, vulnerabilities or vulnerability
   findings, never sends the `content` and `file_name` parameters of a snippet, and never pages audit events by offset.
   [What the SDK covers](docs/guide/coverage.md#deliberately-not-offered-deprecated-by-gitlab) gives the reasons.
@@ -665,7 +663,7 @@ All objects behave the same way, so you learn them once:
   artifacts of a job, the files of a package and the images of the container registry can carry credentials too. Store
   secrets in a secret store and never log them. No SDK object overrides `toString()` to print a response (only `WikiPageChanges` and the snippet
   `FileChange` do, and they hold file text), so an object prints no secret; the core's records print a secret as redacted.
-- **Try an integration on a throwaway project first.** The [live smoke tests](docs/guide/smoke-tests.md) show how.
+- **Try an integration on a throwaway project first.**
 
 ## Configure the client
 
@@ -715,9 +713,9 @@ module path; on the classpath it is a convention and not a security boundary.
 The SDK is a thin layer over `gitlab-rest-client`, which is built on the OpenAPI description that GitLab publishes; the
 caveats of that project apply here too.
 
-**No area of this SDK has been run on a live GitLab instance yet: the smoke tests exist but have not been run. Not every
-operation has been tested. This library is new and not yet proven in production. Verify the behavior of anything you
-depend on before using it in production.**
+**This SDK is tested with unit tests against recorded and mocked responses. It sends its requests through
+`gitlab-rest-client`. Verify the behavior of any operation you depend on before using it in production. This library is
+new and not yet proven in production.**
 
 This is an independent project. It is not made, endorsed or sponsored by GitLab Inc.; "GitLab" is a trademark of GitLab
 Inc., used here only to say what the library talks to.

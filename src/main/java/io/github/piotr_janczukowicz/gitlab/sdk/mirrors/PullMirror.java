@@ -17,7 +17,7 @@ import java.util.Optional;
  * Premium feature, and the operation that changes its settings is marked experimental there: on a lower tier the core's
  * {@code GitLabTierException} passes through. The object is immutable, and {@link #response()} gives the complete
  * response. The address may carry credentials. This object has no {@code toString()} of its own, so it never prints it;
- * whether GitLab masks the credentials in its answers is not verified live.
+ * GitLab does not document whether it masks the credentials in its answers.
  */
 public final class PullMirror {
 

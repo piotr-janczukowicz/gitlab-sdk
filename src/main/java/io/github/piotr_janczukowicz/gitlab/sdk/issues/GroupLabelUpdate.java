@@ -9,8 +9,8 @@ import java.io.IOException;
 
 /**
  * Collects changes to a {@link GroupLabel} and sends them in one request. Only the fields that were set are sent, and
- * nothing is sent until {@link #send()}. {@code null} cannot be sent; an empty description is sent as given, and
- * whether GitLab then clears it is not verified against a live instance.
+ * nothing is sent until {@link #send()}. {@code null} cannot be sent; an empty description is sent as given, and GitLab
+ * does not document whether it then clears it.
  */
 public final class GroupLabelUpdate {
 

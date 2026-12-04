@@ -59,8 +59,8 @@ public final class MemberUpdate {
 
     /**
      * Removes the expiry, so the membership does not expire. The request is a {@code PUT} with {@code "expires_at":
-     * null}, which clears the expiry. GitLab's behavior for this on a real instance is not yet verified live. The last
-     * call of this method or of {@link #expiresAt(LocalDate)} wins.
+     * null}, which clears the expiry. The request relies on GitLab accepting the null. The last call of this method or
+     * of {@link #expiresAt(LocalDate)} wins.
      *
      * @return this update
      */

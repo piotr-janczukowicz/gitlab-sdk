@@ -1009,9 +1009,8 @@ public final class Group {
      * Loads the push rules of the group ({@code GET /groups/{id}/push_rule}). Per GitLab's API description, push rules
      * are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. The core throws for
      * HTTP 404, and the SDK turns that into an empty result. The GitLab API description only says "Not Found" for this
-     * operation, so that a group without push rules is answered with 404 is an assumption, not verified live; if GitLab
-     * answers 200 with a JSON {@code null} instead, the core throws {@link IllegalStateException}, and the SDK does not
-     * catch it.
+     * operation, so that a group without push rules is answered with 404 is an assumption; if GitLab answers 200 with a
+     * JSON {@code null} instead, the core throws {@link IllegalStateException}, and the SDK does not catch it.
      *
      * @return the push rules, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
@@ -1114,7 +1113,7 @@ public final class Group {
      * fetched only as the stream is consumed; transport failures during iteration are
      * {@link java.io.UncheckedIOException}. The installed core types the protected branches of a group rule as one
      * object where GitLab's API description has a list, so a rule that has any may not decode until the core is
-     * rebuilt; this is not checked live.
+     * rebuilt.
      *
      * @return the approval rules
      * @throws IOException if the first page cannot be loaded
