@@ -2583,7 +2583,7 @@ public final class Project {
     /**
      * Lists the access tokens of the project ({@code GET /projects/{id}/access_tokens}). The client's call returns the
      * whole list in one request, so the stream is a view of that list. The access level of a token with a role the
-     * client does not know is empty.
+     * client does not know is empty. The stream is lazy and can be used once.
      *
      * @return the access tokens
      * @throws IOException if the request fails
@@ -2593,7 +2593,8 @@ public final class Project {
     }
 
     /**
-     * Lists the access tokens of the project that match a filter ({@code GET /projects/{id}/access_tokens}).
+     * Lists the access tokens of the project that match a filter ({@code GET /projects/{id}/access_tokens}). The stream
+     * is lazy and can be used once.
      *
      * @param filter the query parameters of the client
      * @return the access tokens

@@ -192,7 +192,8 @@ public final class RepositoryFile {
      * /projects/{id}/repository/files/{file_path}/blame?ref=...&range[start]=1&range[end]=...}): runs of consecutive
      * lines with the commit that last changed them. The client's operation takes a line range, so the range is
      * {@code 1} to the number of lines counted in the content this object holds; an empty file has no lines and no
-     * request is made. The request is made when this method is called, not when the stream is consumed.
+     * request is made. The request is made when this method is called, not when the stream is consumed. The stream is
+     * lazy and can be used once.
      *
      * @return the ranges
      * @throws IllegalStateException if GitLab returned no content, or as for {@link #bytes()}
@@ -209,7 +210,7 @@ public final class RepositoryFile {
     /**
      * Returns the blame of a range of lines at the ref the file was read at ({@code GET
      * /projects/{id}/repository/files/{file_path}/blame?ref=...&range[start]=...&range[end]=...}). The request is made
-     * when this method is called, not when the stream is consumed.
+     * when this method is called, not when the stream is consumed. The stream is lazy and can be used once.
      *
      * @param start the first line, counted from 1
      * @param end the last line, not before {@code start}

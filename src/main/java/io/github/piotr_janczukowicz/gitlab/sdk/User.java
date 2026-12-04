@@ -101,7 +101,7 @@ public final class User {
     /**
      * Lists the projects the user starred ({@code GET /users/{user_id}/starred_projects}), loaded one by one as
      * described at {@link #projects(GitLabUserProjectsListFilter)}. The GitLab documentation page for this call was not
-     * read, so its default order is not stated here.
+     * read, so its default order is not stated here. The stream is lazy and can be used once.
      *
      * @return the projects
      * @throws IOException if the first page cannot be loaded

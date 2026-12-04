@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 class UpdateStateTest {
 
     @Test
-    void requireChange_shouldThrowIllegalStateException_whenNothingMarked() {
+    void requireChange_shouldThrowIllegalStateException_whenNothingWasMarked() {
         final UpdateState sut = new UpdateState();
 
         final Throwable thrown = catchThrowable(sut::requireChange);

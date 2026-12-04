@@ -200,7 +200,8 @@ public final class Job {
     /**
      * Lists the root of the artifacts of the job ({@code GET /projects/{id}/jobs/{job_id}/artifacts/tree}). The client
      * fetches the first page eagerly when this method is called, so a failure of that request is thrown here; later
-     * pages are fetched as the stream is consumed. The entries are the client's records, and no filter is sent.
+     * pages are fetched as the stream is consumed. The entries are the client's records, and no filter is sent. The
+     * stream is lazy and can be used once.
      *
      * @return the entries
      * @throws IOException if the transport fails
@@ -213,7 +214,7 @@ public final class Job {
      * Lists a directory of the artifacts of the job ({@code GET
      * /projects/{id}/jobs/{job_id}/artifacts/tree?path=...&recursive=...}). The client fetches the first page eagerly
      * when this method is called, so a failure of that request is thrown here; later pages are fetched as the stream is
-     * consumed. Use {@link #artifactTree()} for the root.
+     * consumed. Use {@link #artifactTree()} for the root. The stream is lazy and can be used once.
      *
      * @param path the directory within the artifacts; not blank
      * @param isRecursive whether to list nested directories too

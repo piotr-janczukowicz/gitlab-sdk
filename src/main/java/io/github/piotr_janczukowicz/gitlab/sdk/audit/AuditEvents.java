@@ -82,7 +82,8 @@ public final class AuditEvents {
      * as {@code 2026-11-13T00:00:00Z}, because whether GitLab accepts a fraction of a second is not verified: the range
      * is widened to whole seconds ({@code after} rounded down, {@code before} rounded up, except at
      * {@link Instant#MAX}), so GitLab may return events up to one second outside the requested bounds; filter on
-     * {@link AuditEvent#createdAt()} for exactness. The order of the bounds is checked before the widening.
+     * {@link AuditEvent#createdAt()} for exactness. The order of the bounds is checked before the widening. The stream
+     * is lazy and can be used once.
      *
      * @param after the earliest creation time
      * @param before the latest creation time; equal to {@code after} is allowed

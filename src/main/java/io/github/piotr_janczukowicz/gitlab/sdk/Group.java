@@ -1090,7 +1090,7 @@ public final class Group {
     /**
      * Lists the access tokens of the group ({@code GET /groups/{id}/access_tokens}). The client's call returns the
      * whole list in one request, so the stream is a view of that list. The access level of a token with a role the
-     * client does not know is empty.
+     * client does not know is empty. The stream is lazy and can be used once.
      *
      * @return the access tokens
      * @throws IOException if the request fails
@@ -1100,7 +1100,8 @@ public final class Group {
     }
 
     /**
-     * Lists the access tokens of the group that match a filter ({@code GET /groups/{id}/access_tokens}).
+     * Lists the access tokens of the group that match a filter ({@code GET /groups/{id}/access_tokens}). The stream is
+     * lazy and can be used once.
      *
      * @param filter the query parameters of the client
      * @return the access tokens
@@ -1249,6 +1250,7 @@ public final class Group {
      * Lists the LDAP group links of the group ({@code GET /groups/{id}/ldap_group_links}). Per GitLab's API
      * description, LDAP group links are a Premium feature: on a lower tier the client's {@code GitLabTierException}
      * passes through. The client's call returns the whole list in one request, so the stream is a view of that list.
+     * The stream is lazy and can be used once.
      *
      * @return the links
      * @throws IOException if the request fails
@@ -1339,6 +1341,7 @@ public final class Group {
      * Lists the SAML group links of the group ({@code GET /groups/{id}/saml_group_links}). Per GitLab's API
      * description, SAML group links are a Premium feature: on a lower tier the client's {@code GitLabTierException}
      * passes through. The client's call returns the whole list in one request, so the stream is a view of that list.
+     * The stream is lazy and can be used once.
      *
      * @return the links
      * @throws IOException if the request fails

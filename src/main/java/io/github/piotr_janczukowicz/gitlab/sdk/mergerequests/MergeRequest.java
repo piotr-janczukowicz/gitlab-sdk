@@ -370,7 +370,7 @@ public final class MergeRequest {
     /**
      * Lists your draft notes on the merge request ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}/draft_notes}). GitLab answers with one list in a single
-     * request, so the stream is made over that list and fetches nothing more.
+     * request, so the stream is made over that list and fetches nothing more. The stream is lazy and can be used once.
      *
      * @return the draft notes
      * @throws IOException if the transport fails
@@ -643,7 +643,7 @@ public final class MergeRequest {
     /**
      * Lists the users taking part in the merge request ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}/participants}). GitLab answers in one piece, so the stream only
-     * walks the list.
+     * walks the list. The stream is lazy and can be used once.
      *
      * @return the participants as the client describes them
      * @throws IOException if the transport fails
