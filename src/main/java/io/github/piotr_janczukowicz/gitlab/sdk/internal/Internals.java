@@ -6,8 +6,10 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
+import io.github.piotr_janczukowicz.gitlab.sdk.code.CommitDraft;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.GroupMember;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.Member;
+import java.lang.invoke.MethodHandles;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
@@ -15,13 +17,16 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Gives the object packages of the SDK access to the wrapped {@link GitLab} client, and to the SDK that made an object,
- * without exposing either in the public API. This package is not exported by the module, so applications cannot name
- * it. {@link GitLabSdk}, {@link Project}, {@link Group}, {@link Member} and {@link GroupMember} each register their
- * access when their class is initialized, which always happens before an instance exists. Only the first registration
- * of each access counts, so code that registers later cannot redirect the objects. A handle to another project or group
- * of the same SDK is made through {@code sdk(owner).project(id)} or {@code sdk(owner).group(id)}. The package is hidden
- * only when the module runs on the module path; on the classpath the accessors are public, so the encapsulation is a
- * convention and not a security boundary, and code in the same JVM is trusted.
+ * and lets {@link Project} create its commit drafts, without exposing any of it in the public API. This package is not
+ * exported by the module, so applications cannot name it. {@link GitLabSdk}, {@link Project}, {@link Group},
+ * {@link Member} and {@link GroupMember} each register their access when their class is initialized, which always
+ * happens before an instance exists. {@link CommitDraft} registers its factory the same way, and
+ * {@link #newCommitDraft(Project, String, String)} initializes that class first, because no instance exists yet when
+ * the factory is needed. Only the first registration of each access or factory counts, so code that registers later
+ * cannot redirect the objects. A handle to another project or group of the same SDK is made through
+ * {@code sdk(owner).project(id)} or {@code sdk(owner).group(id)}. The package is hidden only when the module runs on
+ * the module path; on the classpath the accessors are public, so the encapsulation is a convention and not a security
+ * boundary, and code in the same JVM is trusted.
  */
 public final class Internals {
 
@@ -32,6 +37,7 @@ public final class Internals {
     private static final AtomicReference<@Nullable UnaryOperator<Member>> ALL_MEMBERS_ACCESS = new AtomicReference<>();
     private static final AtomicReference<@Nullable UnaryOperator<GroupMember>> ALL_GROUP_MEMBERS_ACCESS =
             new AtomicReference<>();
+    private static final AtomicReference<@Nullable CommitDraftFactory> COMMIT_DRAFTS = new AtomicReference<>();
 
     private Internals() {
         throw new UnsupportedOperationException("Utility class");
@@ -169,5 +175,53 @@ public final class Internals {
     public static GroupMember markInherited(final GroupMember member) {
         return requireNonNull(ALL_GROUP_MEMBERS_ACCESS.get(), "allGroupMembersAccess")
                 .apply(member);
+    }
+
+    /**
+     * Registers how to create a commit draft. Called by {@link CommitDraft} when it is initialized. Only the first
+     * registration counts.
+     *
+     * @param factory the factory of commit drafts
+     */
+    public static void registerCommitDraftFactory(final CommitDraftFactory factory) {
+        COMMIT_DRAFTS.compareAndSet(null, factory);
+    }
+
+    /**
+     * Creates a commit draft for a branch of a project. No request is made.
+     *
+     * @param project the project to commit to
+     * @param branch the branch to commit to
+     * @param message the commit message
+     * @return the draft
+     * @throws NullPointerException if an argument is {@code null}
+     * @throws IllegalArgumentException if {@code branch} or {@code message} is blank
+     */
+    public static CommitDraft newCommitDraft(final Project project, final String branch, final String message) {
+        initialize(CommitDraft.class);
+        return requireNonNull(COMMIT_DRAFTS.get(), "commitDraftFactory").create(project, branch, message);
+    }
+
+    static void initialize(final Class<?> type) {
+        try {
+            MethodHandles.lookup().ensureInitialized(type);
+        } catch (final IllegalAccessException e) {
+            throw new IllegalStateException("Cannot initialize " + type.getName(), e);
+        }
+    }
+
+    /** Creates a {@link CommitDraft}. */
+    @FunctionalInterface
+    public interface CommitDraftFactory {
+
+        /**
+         * Creates a commit draft.
+         *
+         * @param project the project the draft commits to
+         * @param branch the branch to commit to
+         * @param message the commit message
+         * @return the draft
+         */
+        CommitDraft create(Project project, String branch, String message);
     }
 }

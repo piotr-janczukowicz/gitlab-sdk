@@ -12,6 +12,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMemberBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
+import io.github.piotr_janczukowicz.gitlab.sdk.code.CommitDraft;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.GroupMember;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.Member;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -138,5 +139,42 @@ class InternalsTest {
         final Throwable thrown = catchThrowable(constructor::newInstance);
 
         assertThat(thrown).hasCauseInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void newCommitDraft_shouldReturnADraft_whenTheArgumentsAreValid() {
+        final Project project = GitLabSdk.of(mock(GitLab.class)).project("42");
+
+        final CommitDraft draft = Internals.newCommitDraft(project, "main", "Message");
+
+        assertThat(draft).isNotNull();
+    }
+
+    @Test
+    void newCommitDraft_shouldThrowIllegalArgumentException_whenTheBranchIsBlank() {
+        final Project project = GitLabSdk.of(mock(GitLab.class)).project("42");
+
+        final Throwable thrown = catchThrowable(() -> Internals.newCommitDraft(project, " ", "Message"));
+
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("branch");
+    }
+
+    @Test
+    void registerCommitDraftFactory_shouldKeepTheFirstFactory_whenAnotherOneIsRegisteredLater() {
+        final Project project = GitLabSdk.of(mock(GitLab.class)).project("42");
+        Internals.newCommitDraft(project, "main", "Message");
+
+        Internals.registerCommitDraftFactory((owner, branch, message) -> null);
+
+        assertThat(Internals.newCommitDraft(project, "main", "Message")).isNotNull();
+    }
+
+    @Test
+    void initialize_shouldThrowIllegalStateException_whenTheClassIsNotAccessible() throws ClassNotFoundException {
+        final Class<?> hidden = Class.forName("io.github.piotr_janczukowicz.gitlab.sdk.code.CommitAction");
+
+        final Throwable thrown = catchThrowable(() -> Internals.initialize(hidden));
+
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("CommitAction");
     }
 }

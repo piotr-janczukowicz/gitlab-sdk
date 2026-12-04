@@ -19,6 +19,10 @@ import java.util.List;
  */
 public final class CommitDraft {
 
+    static {
+        Internals.registerCommitDraftFactory(CommitDraft::new);
+    }
+
     private final Project project;
     private final String branch;
     private final String message;
@@ -33,7 +37,7 @@ public final class CommitDraft {
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if {@code branch} or {@code message} is blank
      */
-    public CommitDraft(final Project project, final String branch, final String message) {
+    CommitDraft(final Project project, final String branch, final String message) {
         this.project = requireNonNull(project, "project");
         this.branch = requireNotBlank(branch, "branch");
         this.message = requireNotBlank(message, "message");

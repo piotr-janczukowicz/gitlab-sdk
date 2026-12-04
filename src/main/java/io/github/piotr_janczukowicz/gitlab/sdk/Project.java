@@ -1217,7 +1217,7 @@ public final class Project {
      * @throws IllegalArgumentException if an argument is blank
      */
     public CommitDraft newCommit(final String branch, final String message) {
-        return new CommitDraft(this, branch, message);
+        return Internals.newCommitDraft(this, branch, message);
     }
 
     /**
