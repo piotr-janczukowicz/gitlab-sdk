@@ -470,7 +470,7 @@ snippet with several files GitLab is expected to return one file only (which one
 `rawUrl()` of a file shows (as in `.../-/snippets/1/raw/main/add.rb`). Both reads decode binary content as UTF-8,
 and a 404 is the core's `GitLabNotFoundException`, not empty. `update()` collects the title, description, visibility
 and file changes (`createFile`, `updateFile`, `deleteFile`, `moveFile(previousPath, path)`), sent in call order by
-`send()`. A `Snippet` returns its project from `project()`; a `PersonalSnippet` has no parent navigation. Snippet
+`send()`. A `Snippet` returns its handle from `snippets()` and its project from `project()`; a `PersonalSnippet` returns its handle from `snippets()`. Snippet
 content can hold anything the user wrote, so no SDK `toString()` prints it.
 
 ```java
@@ -582,12 +582,12 @@ All objects behave the same way, so you learn them once:
   `project_id`; neither makes a request, as for `Deployment`, `Milestone` and `MergeRequest`. A response without a
   project id makes `project()` and the calls that need the project (`files()`, `tags()`, `delete()`, and the
   `download` and `delete` of their files and tags) throw `IllegalStateException`.
-- A `Reaction`, a `Runner` and a `PersonalSnippet` are the objects **without parent navigation**. A
+- A `Reaction` and a `Runner` are the objects **without parent navigation**. A
   `Wiki`, a `ProjectSnippets`, a `PersonalSnippets`, a `Dependencies` and an `AuditEvents` are area handles (one
   accessor per owner: `project.wiki()`, `group.wiki()`, `project.snippets()`, `sdk.snippets()`,
   `project.dependencies()`, `project.auditEvents()`, `group.auditEvents()`; the accessor and the `forProject(...)`,
   `forGroup(...)` and `forSdk(...)` factories make no request) with neither `response()` nor parent navigation;
-  wiki pages return their wiki from `wiki()`, a `Snippet` and a `Dependency` return their project from `project()`, and
+  wiki pages return their wiki from `wiki()`, a `Snippet`, a `PersonalSnippet` and a `Dependency` return their handle from `snippets()` or `dependencies()`, a `Snippet` and a `Dependency` also their project from `project()`, and
   an `AuditEvent` returns its `AuditEvents` from `auditEvents()`.
   One class serves issues, issue notes, merge requests and merge request notes, so a `Reaction` has no `issue()` or
   `mergeRequest()`; `refresh()` and `delete()` use the owner it was made on. One class serves instance, group and

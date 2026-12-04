@@ -102,6 +102,15 @@ public final class Dependency {
     }
 
     /**
+     * Returns the dependencies handle this dependency was listed from, without a request.
+     *
+     * @return the dependencies handle
+     */
+    public Dependencies dependencies() {
+        return dependencies;
+    }
+
+    /**
      * Returns the project the dependency was listed for, without a request.
      *
      * @return the project

@@ -53,6 +53,13 @@ class SnippetTest {
     }
 
     @Test
+    void snippets_shouldReturnTheSnippetsTheSnippetWasListedFrom_whenCalled() {
+        final Snippet sut = new Snippet(snippets, projectSnippet(5L));
+
+        assertThat(sut.snippets()).isSameAs(snippets);
+    }
+
+    @Test
     void accessors_shouldReadResponse_whenFieldsArePresent() {
         final GitLabProjectSnippet response = projectSnippet(5L);
 

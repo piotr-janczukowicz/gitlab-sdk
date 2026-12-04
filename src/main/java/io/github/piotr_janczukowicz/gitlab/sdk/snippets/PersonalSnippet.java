@@ -13,9 +13,9 @@ import java.util.Optional;
 
 /**
  * A personal snippet, as GitLab returned it. The object is immutable: it keeps the data of the moment it was loaded,
- * and {@link #response()} gives the complete response. It has no parent navigation: a personal snippet belongs to its
- * author, not to a project. Its {@code toString()} is the default one, so it never prints the content or the
- * description.
+ * and {@link #response()} gives the complete response. {@link #snippets()} returns the personal snippets it was listed
+ * from. A personal snippet belongs to its author, not to a project. Its {@code toString()} is the default one, so it
+ * never prints the content or the description.
  */
 public final class PersonalSnippet {
 
@@ -33,6 +33,15 @@ public final class PersonalSnippet {
     public PersonalSnippet(final PersonalSnippets snippets, final GitLabPersonalSnippet response) {
         this.snippets = requireNonNull(snippets, "snippets");
         this.response = requireNonNull(response, "response");
+    }
+
+    /**
+     * Returns the personal snippets this snippet was listed from, without a request.
+     *
+     * @return the snippets handle
+     */
+    public PersonalSnippets snippets() {
+        return snippets;
     }
 
     /**

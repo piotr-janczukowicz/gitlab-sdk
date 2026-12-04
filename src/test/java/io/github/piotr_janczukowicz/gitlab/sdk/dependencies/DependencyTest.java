@@ -143,6 +143,13 @@ class DependencyTest {
     }
 
     @Test
+    void dependencies_shouldReturnTheDependenciesTheDependencyWasListedFrom_whenCalled() {
+        final Dependency sut = new Dependency(dependencies, dependency("rails"));
+
+        assertThat(sut.dependencies()).isSameAs(dependencies);
+    }
+
+    @Test
     void project_shouldReturnOwner_whenListed() {
         final Dependency sut = new Dependency(dependencies, dependency("rails"));
 

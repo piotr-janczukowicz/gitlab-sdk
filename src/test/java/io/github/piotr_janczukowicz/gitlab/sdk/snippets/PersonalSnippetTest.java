@@ -47,6 +47,13 @@ class PersonalSnippetTest {
     }
 
     @Test
+    void snippets_shouldReturnTheSnippetsTheSnippetWasListedFrom_whenCalled() {
+        final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
+
+        assertThat(sut.snippets()).isSameAs(snippets);
+    }
+
+    @Test
     void accessors_shouldReadResponse_whenFieldsArePresent() {
         final GitLabPersonalSnippet response = personalSnippet(42L);
 

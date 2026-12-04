@@ -133,6 +133,15 @@ public final class Snippet {
     }
 
     /**
+     * Returns the snippets of the project this snippet was listed from, without a request.
+     *
+     * @return the snippets handle
+     */
+    public ProjectSnippets snippets() {
+        return snippets;
+    }
+
+    /**
      * Returns the project the snippet belongs to, without a request.
      *
      * @return the project
