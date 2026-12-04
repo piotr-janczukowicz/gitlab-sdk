@@ -393,7 +393,7 @@ public final class Issue {
 
     /**
      * Lists the users taking part in the issue ({@code GET /projects/{id}/issues/{issue_iid}/participants}). GitLab
-     * answers in one piece, so the stream only walks the list. The stream is lazy and can be used once.
+     * answers in one piece, so the stream only walks the list. The stream can be used once.
      *
      * @return the participants as the client describes them
      * @throws IOException if the transport fails
