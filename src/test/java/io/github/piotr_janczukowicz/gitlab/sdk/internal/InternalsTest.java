@@ -167,10 +167,10 @@ class InternalsTest {
 
     @Test
     void initialize_shouldThrowIllegalStateException_whenTheClassIsNotAccessible() throws ClassNotFoundException {
-        final Class<?> hidden = Class.forName("io.github.piotr_janczukowicz.gitlab.sdk.code.CommitAction");
+        final Class<?> hidden = Class.forName("io.github.piotr_janczukowicz.gitlab.sdk.reactions.ReactionTarget");
 
         final Throwable thrown = catchThrowable(() -> Internals.initialize(hidden));
 
-        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("CommitAction");
+        assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("ReactionTarget");
     }
 }
