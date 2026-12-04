@@ -141,7 +141,7 @@ class ProjectTest {
     }
 
     @Test
-    void gitLab_shouldReturnTheClient_whenGivenAProject() {
-        assertThat(Internals.gitLab(sut)).isSameAs(gitLab);
+    void gitlab_shouldReturnTheClient_whenGivenAProject() {
+        assertThat(Internals.gitlab(sut)).isSameAs(gitLab);
     }
 }

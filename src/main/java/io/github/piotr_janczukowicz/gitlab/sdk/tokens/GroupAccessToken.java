@@ -210,6 +210,6 @@ public final class GroupAccessToken {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(group);
+        return Internals.gitlab(group);
     }
 }

@@ -224,6 +224,6 @@ public final class PushRules {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

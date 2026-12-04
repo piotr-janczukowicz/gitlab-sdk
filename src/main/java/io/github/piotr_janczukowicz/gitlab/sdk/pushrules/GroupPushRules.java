@@ -224,6 +224,6 @@ public final class GroupPushRules {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(group);
+        return Internals.gitlab(group);
     }
 }

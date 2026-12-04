@@ -36,7 +36,7 @@ public final class Dependencies {
      */
     public static Dependencies forProject(final Project project) {
         requireNonNull(project, "project");
-        return new Dependencies(project, new ProjectDependencyGateway(Internals.gitLab(project), project.id()));
+        return new Dependencies(project, new ProjectDependencyGateway(Internals.gitlab(project), project.id()));
     }
 
     /**

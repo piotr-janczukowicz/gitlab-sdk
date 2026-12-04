@@ -77,7 +77,7 @@ public final class GpgKey {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        Internals.gitLab(sdk).keys().deleteUserGpgKey(id());
+        Internals.gitlab(sdk).keys().deleteUserGpgKey(id());
     }
 
     /**

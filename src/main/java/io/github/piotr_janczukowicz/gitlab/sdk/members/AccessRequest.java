@@ -92,6 +92,6 @@ public final class AccessRequest {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

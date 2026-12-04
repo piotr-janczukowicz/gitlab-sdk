@@ -344,6 +344,6 @@ public final class Commit {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

@@ -248,6 +248,6 @@ public final class Environment {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

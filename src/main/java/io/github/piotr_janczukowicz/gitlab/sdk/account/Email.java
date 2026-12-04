@@ -74,7 +74,7 @@ public final class Email {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        Internals.gitLab(sdk).userEmailAddresses().delete(id());
+        Internals.gitlab(sdk).userEmailAddresses().delete(id());
     }
 
     /**

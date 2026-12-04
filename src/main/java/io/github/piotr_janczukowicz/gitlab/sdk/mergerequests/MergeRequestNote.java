@@ -180,6 +180,6 @@ public final class MergeRequestNote {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(mergeRequest.project());
+        return Internals.gitlab(mergeRequest.project());
     }
 }

@@ -253,6 +253,6 @@ public final class Runner {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(sdk);
+        return Internals.gitlab(sdk);
     }
 }

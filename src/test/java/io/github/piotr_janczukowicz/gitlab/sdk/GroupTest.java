@@ -352,7 +352,7 @@ class GroupTest {
     }
 
     @Test
-    void gitLab_shouldReturnTheClient_whenGivenAGroup() {
-        assertThat(Internals.gitLab(sut)).isSameAs(gitLab);
+    void gitlab_shouldReturnTheClient_whenGivenAGroup() {
+        assertThat(Internals.gitlab(sut)).isSameAs(gitLab);
     }
 }

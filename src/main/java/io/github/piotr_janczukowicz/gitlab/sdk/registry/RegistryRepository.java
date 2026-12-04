@@ -247,7 +247,7 @@ public final class RegistryRepository {
     }
 
     GitLab gitLab() {
-        return Internals.gitLab(sdk);
+        return Internals.gitlab(sdk);
     }
 
     private static @Nullable String keyOf(final GitLabContainerRegistryRepository response) {

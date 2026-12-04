@@ -212,6 +212,6 @@ public final class AccessToken {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

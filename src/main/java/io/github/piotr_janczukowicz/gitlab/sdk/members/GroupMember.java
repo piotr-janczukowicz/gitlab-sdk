@@ -162,6 +162,6 @@ public final class GroupMember {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(group);
+        return Internals.gitlab(group);
     }
 }

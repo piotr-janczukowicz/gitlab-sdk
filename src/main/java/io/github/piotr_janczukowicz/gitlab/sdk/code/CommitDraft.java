@@ -150,7 +150,7 @@ public final class CommitDraft {
                 MultipartFormData.builder().text("branch", branch).text("commit_message", message);
         actions.forEach(each -> each.writeTo(form));
         final GitLabCommitDetail created =
-                Internals.gitLab(project).commits().createCommits(project.id(), form.build());
+                Internals.gitlab(project).commits().createCommits(project.id(), form.build());
         if (created.id() == null) {
             throw new IllegalStateException("GitLab answered without the id of the new commit");
         }

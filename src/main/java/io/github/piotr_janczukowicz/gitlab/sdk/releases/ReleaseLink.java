@@ -133,6 +133,6 @@ public final class ReleaseLink {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(release.project());
+        return Internals.gitlab(release.project());
     }
 }

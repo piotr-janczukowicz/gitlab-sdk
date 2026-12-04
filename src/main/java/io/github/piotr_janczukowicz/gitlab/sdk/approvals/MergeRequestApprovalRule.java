@@ -162,6 +162,6 @@ public final class MergeRequestApprovalRule {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(mergeRequest.project());
+        return Internals.gitlab(mergeRequest.project());
     }
 }

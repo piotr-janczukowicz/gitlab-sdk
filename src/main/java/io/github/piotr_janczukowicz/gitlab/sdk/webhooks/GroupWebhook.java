@@ -178,6 +178,6 @@ public final class GroupWebhook {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(group);
+        return Internals.gitlab(group);
     }
 }

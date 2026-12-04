@@ -44,7 +44,7 @@ public final class Wiki {
      */
     public static Wiki forProject(final Project project) {
         requireNonNull(project, "project");
-        return new Wiki(new ProjectWikiGateway(Internals.gitLab(project), project.id()));
+        return new Wiki(new ProjectWikiGateway(Internals.gitlab(project), project.id()));
     }
 
     /**
@@ -56,7 +56,7 @@ public final class Wiki {
      */
     public static Wiki forGroup(final Group group) {
         requireNonNull(group, "group");
-        return new Wiki(new GroupWikiGateway(Internals.gitLab(group), group.id()));
+        return new Wiki(new GroupWikiGateway(Internals.gitlab(group), group.id()));
     }
 
     /**

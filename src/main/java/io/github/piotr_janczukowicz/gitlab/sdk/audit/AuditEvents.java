@@ -48,7 +48,7 @@ public final class AuditEvents {
      */
     public static AuditEvents forProject(final Project project) {
         requireNonNull(project, "project");
-        return new AuditEvents(new ProjectAuditEventGateway(Internals.gitLab(project), project.id()));
+        return new AuditEvents(new ProjectAuditEventGateway(Internals.gitlab(project), project.id()));
     }
 
     /**
@@ -60,7 +60,7 @@ public final class AuditEvents {
      */
     public static AuditEvents forGroup(final Group group) {
         requireNonNull(group, "group");
-        return new AuditEvents(new GroupAuditEventGateway(Internals.gitLab(group), group.id()));
+        return new AuditEvents(new GroupAuditEventGateway(Internals.gitlab(group), group.id()));
     }
 
     /**

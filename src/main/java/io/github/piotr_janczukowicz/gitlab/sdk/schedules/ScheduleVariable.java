@@ -86,7 +86,7 @@ public final class ScheduleVariable {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        Internals.gitLab(schedule.project())
+        Internals.gitlab(schedule.project())
                 .pipelineSchedules()
                 .deleteVariable(schedule.project().id(), schedule.id(), key());
     }
@@ -116,7 +116,7 @@ public final class ScheduleVariable {
     ScheduleVariable apply(final GitLabProjectPipelineSchedulesUpdateVariablePayload payload) throws IOException {
         return new ScheduleVariable(
                 schedule,
-                Internals.gitLab(schedule.project())
+                Internals.gitlab(schedule.project())
                         .pipelineSchedules()
                         .updateVariable(schedule.project().id(), schedule.id(), key(), payload));
     }

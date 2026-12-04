@@ -29,11 +29,11 @@ class InternalsTest {
             .build();
 
     @Test
-    void gitLab_shouldReturnTheClientOfTheSdk_whenTheSdkIsCreated() {
+    void gitlab_shouldReturnTheClientOfTheSdk_whenTheSdkIsCreated() {
         final GitLab gitlab = mock(GitLab.class);
         final GitLabSdk sdk = GitLabSdk.of(gitlab);
 
-        final GitLab result = Internals.gitLab(sdk);
+        final GitLab result = Internals.gitlab(sdk);
 
         assertThat(result).isSameAs(gitlab);
     }
@@ -46,7 +46,7 @@ class InternalsTest {
 
         Internals.registerSdkAccess(ignored -> other);
 
-        assertThat(Internals.gitLab(sdk)).isSameAs(gitlab);
+        assertThat(Internals.gitlab(sdk)).isSameAs(gitlab);
     }
 
     @Test
@@ -57,7 +57,7 @@ class InternalsTest {
 
         assertSoftly(softly -> {
             softly.assertThat(Internals.sdk(project)).isSameAs(sdk);
-            softly.assertThat(Internals.gitLab(project)).isSameAs(gitlab);
+            softly.assertThat(Internals.gitlab(project)).isSameAs(gitlab);
         });
     }
 
@@ -80,7 +80,7 @@ class InternalsTest {
 
         assertSoftly(softly -> {
             softly.assertThat(Internals.sdk(group)).isSameAs(sdk);
-            softly.assertThat(Internals.gitLab(group)).isSameAs(gitlab);
+            softly.assertThat(Internals.gitlab(group)).isSameAs(gitlab);
         });
     }
 

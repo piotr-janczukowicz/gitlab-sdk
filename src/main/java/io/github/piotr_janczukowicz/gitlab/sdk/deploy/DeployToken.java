@@ -137,6 +137,6 @@ public final class DeployToken {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

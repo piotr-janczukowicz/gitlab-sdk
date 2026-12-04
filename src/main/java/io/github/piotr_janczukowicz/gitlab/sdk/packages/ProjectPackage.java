@@ -205,7 +205,7 @@ public final class ProjectPackage {
     }
 
     GitLab gitLab() {
-        return Internals.gitLab(sdk);
+        return Internals.gitlab(sdk);
     }
 
     private static @Nullable String keyOf(final GitLabPackage response) {

@@ -229,6 +229,6 @@ public final class RemoteMirror {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

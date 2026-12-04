@@ -178,6 +178,6 @@ public final class IssueDiscussion {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(issue.project());
+        return Internals.gitlab(issue.project());
     }
 }

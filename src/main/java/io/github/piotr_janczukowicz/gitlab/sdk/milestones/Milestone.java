@@ -265,6 +265,6 @@ public final class Milestone {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

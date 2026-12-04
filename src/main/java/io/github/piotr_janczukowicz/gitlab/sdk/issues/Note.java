@@ -175,6 +175,6 @@ public final class Note {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(issue.project());
+        return Internals.gitlab(issue.project());
     }
 }

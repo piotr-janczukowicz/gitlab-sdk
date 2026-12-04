@@ -39,7 +39,7 @@ public final class ProjectSnippets {
      */
     public static ProjectSnippets forProject(final Project project) {
         requireNonNull(project, "project");
-        return new ProjectSnippets(project, new ProjectSnippetGateway(Internals.gitLab(project), project.id()));
+        return new ProjectSnippets(project, new ProjectSnippetGateway(Internals.gitlab(project), project.id()));
     }
 
     /**

@@ -220,6 +220,6 @@ public final class Pipeline {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

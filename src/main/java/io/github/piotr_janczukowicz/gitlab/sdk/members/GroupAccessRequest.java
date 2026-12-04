@@ -92,6 +92,6 @@ public final class GroupAccessRequest {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(group);
+        return Internals.gitlab(group);
     }
 }

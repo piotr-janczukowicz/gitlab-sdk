@@ -162,6 +162,6 @@ public final class PipelineTrigger {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(project);
+        return Internals.gitlab(project);
     }
 }

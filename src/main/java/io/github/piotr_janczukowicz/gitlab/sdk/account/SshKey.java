@@ -86,7 +86,7 @@ public final class SshKey {
      * @throws IOException if the transport fails
      */
     public void delete() throws IOException {
-        Internals.gitLab(sdk).userSshAndGpgKeys().delete(id());
+        Internals.gitlab(sdk).userSshAndGpgKeys().delete(id());
     }
 
     /**

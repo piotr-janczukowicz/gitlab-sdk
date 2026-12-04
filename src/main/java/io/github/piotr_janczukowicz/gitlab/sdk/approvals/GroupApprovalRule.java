@@ -149,6 +149,6 @@ public final class GroupApprovalRule {
 
     GroupApprovalRule apply(final GitLabGroupUpdateApprovalRulePayload payload) throws IOException {
         return new GroupApprovalRule(
-                group, Internals.gitLab(group).groups().updateApprovalRule(group.id(), id(), payload));
+                group, Internals.gitlab(group).groups().updateApprovalRule(group.id(), id(), payload));
     }
 }

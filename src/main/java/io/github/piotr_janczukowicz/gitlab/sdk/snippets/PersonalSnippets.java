@@ -37,7 +37,7 @@ public final class PersonalSnippets {
      */
     public static PersonalSnippets forSdk(final GitLabSdk sdk) {
         requireNonNull(sdk, "sdk");
-        return new PersonalSnippets(new PersonalSnippetGateway(Internals.gitLab(sdk)));
+        return new PersonalSnippets(new PersonalSnippetGateway(Internals.gitlab(sdk)));
     }
 
     /**

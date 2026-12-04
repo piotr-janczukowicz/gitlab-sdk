@@ -104,7 +104,7 @@ public final class Internals {
      * @return the wrapped client
      * @throws NullPointerException if the SDK access was never registered
      */
-    public static GitLab gitLab(final GitLabSdk sdk) {
+    public static GitLab gitlab(final GitLabSdk sdk) {
         return requireNonNull(SDK_ACCESS.get(), "sdkAccess").apply(sdk);
     }
 
@@ -115,8 +115,8 @@ public final class Internals {
      * @return the wrapped client
      * @throws NullPointerException if the project or SDK access was never registered
      */
-    public static GitLab gitLab(final Project project) {
-        return gitLab(sdk(project));
+    public static GitLab gitlab(final Project project) {
+        return gitlab(sdk(project));
     }
 
     /**
@@ -126,8 +126,8 @@ public final class Internals {
      * @return the wrapped client
      * @throws NullPointerException if the group or SDK access was never registered
      */
-    public static GitLab gitLab(final Group group) {
-        return gitLab(sdk(group));
+    public static GitLab gitlab(final Group group) {
+        return gitlab(sdk(group));
     }
 
     /**

@@ -151,6 +151,6 @@ public final class GroupLabel {
     }
 
     private GitLab gitLab() {
-        return Internals.gitLab(group);
+        return Internals.gitlab(group);
     }
 }

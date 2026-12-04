@@ -62,7 +62,7 @@ record ReactionTarget(Loader loader, Remover remover) {
     }
 
     private static GitLabProjectEmojiReactionsApi api(final Project project) {
-        return Internals.gitLab(project).emojiReactions();
+        return Internals.gitlab(project).emojiReactions();
     }
 
     /** Loads one award of the owner. */
