@@ -11,7 +11,7 @@ import java.util.Optional;
 
 /**
  * A link between a SAML group and a {@link Group}, as GitLab returned it. Per GitLab's API description, SAML group
- * links are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. The object is
+ * links are a Premium feature: on a lower tier the client's {@code GitLabTierException} passes through. The object is
  * immutable, and {@link #response()} gives the complete response.
  */
 public final class SamlGroupLink {

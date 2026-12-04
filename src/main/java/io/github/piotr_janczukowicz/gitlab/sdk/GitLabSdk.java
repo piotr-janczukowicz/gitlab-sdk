@@ -82,8 +82,8 @@ public final class GitLabSdk {
     /**
      * Returns a handle to a project. No request is made until {@link Project#find()}.
      *
-     * @param id the numeric id or the plain full path of the project, for example {@code my-group/my-project}; the core
-     *     encodes the path, so do not encode it yourself
+     * @param id the numeric id or the plain full path of the project, for example {@code my-group/my-project}; the
+     *     client encodes the path, so do not encode it yourself
      * @return the project handle
      * @throws NullPointerException if {@code id} is {@code null}
      * @throws IllegalArgumentException if {@code id} is blank
@@ -95,8 +95,8 @@ public final class GitLabSdk {
     /**
      * Returns a handle to a group. No request is made until {@link Group#find()}.
      *
-     * @param id the numeric id or the plain full path of the group, for example {@code my-group}; the core encodes the
-     *     path
+     * @param id the numeric id or the plain full path of the group, for example {@code my-group}; the client encodes
+     *     the path
      * @return the group handle
      * @throws NullPointerException if {@code id} is {@code null}
      * @throws IllegalArgumentException if {@code id} is blank
@@ -173,8 +173,8 @@ public final class GitLabSdk {
 
     /**
      * Lists the issues the account can see on the instance ({@code GET /issues}); by default GitLab limits them to the
-     * ones the account created. Each issue is addressed through the project GitLab names for it. Pages are fetched only
-     * as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * ones the account created. Each issue is addressed through the project GitLab names for it. The stream is lazy and
+     * can be used once.
      *
      * @return the issues
      * @throws IOException if the first page cannot be loaded
@@ -185,10 +185,9 @@ public final class GitLabSdk {
 
     /**
      * Lists the issues on the instance that match a filter ({@code GET /issues}). Each issue is addressed through the
-     * project GitLab names for it. Pages are fetched only as the stream is consumed; transport failures during
-     * iteration are {@link java.io.UncheckedIOException}.
+     * project GitLab names for it. The stream is lazy and can be used once.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the issues
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -202,8 +201,8 @@ public final class GitLabSdk {
      * Lists the merge requests on the instance that GitLab shows to the caller ({@code GET /merge_requests}). Without a
      * filter GitLab lists only the merge requests the account created. GitLab lists a summary of each merge request, so
      * each one is loaded ({@code GET /projects/{id}/merge_requests/{merge_request_iid}}) through the project GitLab
-     * names for it as the stream reaches it, and one that is gone by then is skipped. Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * names for it as the stream reaches it, and one that is gone by then is skipped. The stream is lazy and can be
+     * used once.
      *
      * @return the merge requests
      * @throws IOException if the first page cannot be loaded
@@ -216,7 +215,7 @@ public final class GitLabSdk {
      * Lists the merge requests on the instance that match a filter ({@code GET /merge_requests}). Each one is loaded as
      * the stream reaches it, and one that is gone by then is skipped, as for {@link #mergeRequests()}.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the merge requests
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -231,8 +230,7 @@ public final class GitLabSdk {
      * instance that is a great many projects, so limit the stream or pass a filter. GitLab lists a summary of each
      * project, so each one is loaded ({@code GET /projects/{id}}) as the stream reaches it, one GET per project, and
      * one that is gone by then is skipped; the filter's {@code simple} and {@code statistics} therefore shape the list
-     * only, not the loaded objects. Pages are fetched only as the stream is consumed; transport failures during
-     * iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * only, not the loaded objects. The stream is lazy and can be used once.
      *
      * @return the projects
      * @throws IOException if the first page cannot be loaded
@@ -243,10 +241,10 @@ public final class GitLabSdk {
 
     /**
      * Lists the projects that match a filter ({@code GET /projects}), loaded one by one as described at
-     * {@link #projects()}. In the core's filter, {@code owned(true)} limits the list to projects the account owns,
+     * {@link #projects()}. In the client's filter, {@code owned(true)} limits the list to projects the account owns,
      * {@code starred(true)} to the ones it starred and {@code membership(true)} to the ones it is a member of.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the projects
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -260,9 +258,8 @@ public final class GitLabSdk {
      * an administrator {@code all_available} defaults to {@code false}, so only the groups the account is a member of
      * are listed, ordered by name ascending; for an administrator it defaults to {@code true}. GitLab lists a summary
      * of each group, so each one is loaded ({@code GET /groups/{id}}) as the stream reaches it, and one that is gone by
-     * then is skipped; the filter's {@code statistics} shapes the list only, not the loaded objects. Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The
-     * stream is single-use.
+     * then is skipped; the filter's {@code statistics} shapes the list only, not the loaded objects. The stream is lazy
+     * and can be used once.
      *
      * @return the groups
      * @throws IOException if the first page cannot be loaded
@@ -273,11 +270,11 @@ public final class GitLabSdk {
 
     /**
      * Lists the groups that match a filter ({@code GET /groups}), loaded one by one as described at {@link #groups()}.
-     * In the core's filter, {@code owned(true)} limits the list to the groups the account owns and
+     * In the client's filter, {@code owned(true)} limits the list to the groups the account owns and
      * {@code minAccessLevel} to the ones where it has at least that role; there is no starred or membership flag for
      * groups.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the groups
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -289,9 +286,8 @@ public final class GitLabSdk {
     /**
      * Lists the users ({@code GET /users}). Per GitLab's API description a user who is not an administrator gets no
      * default filter, so every user GitLab shows to the account is listed. GitLab lists a summary of each user, so each
-     * one is loaded ({@code GET /users/{id}}) as the stream reaches it, and one that is gone by then is skipped. Pages
-     * are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}. The stream is single-use.
+     * one is loaded ({@code GET /users/{id}}) as the stream reaches it, and one that is gone by then is skipped. The
+     * stream is lazy and can be used once.
      *
      * @return the users
      * @throws IOException if the first page cannot be loaded
@@ -302,10 +298,10 @@ public final class GitLabSdk {
 
     /**
      * Lists the users that match a filter ({@code GET /users}), loaded one by one as described at {@link #users()}. The
-     * core's filter has {@code search} and {@code username}, among others; many of its parameters are for
+     * client's filter has {@code search} and {@code username}, among others; many of its parameters are for
      * administrators.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the users
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded

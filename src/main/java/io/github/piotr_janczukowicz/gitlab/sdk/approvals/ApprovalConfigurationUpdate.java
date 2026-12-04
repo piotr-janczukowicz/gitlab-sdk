@@ -8,8 +8,7 @@ import java.io.IOException;
 
 /**
  * Collects changes to an {@link ApprovalConfiguration} and sends them in one request. Only the fields that were set are
- * sent, and nothing is sent until {@link #send()}. The two settings that GitLab's API description marks as deprecated
- * are not offered.
+ * sent, and nothing is sent until {@link #send()}.
  */
 public final class ApprovalConfigurationUpdate {
 

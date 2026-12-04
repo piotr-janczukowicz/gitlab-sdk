@@ -15,10 +15,10 @@ import java.util.List;
 
 /**
  * A protected branch of a {@link Group}, as GitLab returned it. Premium: every group-level protected branch operation
- * needs the Premium tier, and the core's tier guard decides. The object is immutable: it keeps the data of the moment
+ * needs the Premium tier, and the client's tier guard decides. The object is immutable: it keeps the data of the moment
  * it was loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover.
- * The branch is addressed by its name, which may be a wildcard and may contain slashes; the name reaches the core
- * client unchanged and the core encodes it. User-, group-, deploy-key- and member-role-based rules are not wrapped:
+ * The branch is addressed by its name, which may be a wildcard and may contain slashes; the name reaches the client
+ * client unchanged and the client encodes it. User-, group-, deploy-key- and member-role-based rules are not wrapped:
  * they are left out of the access lists and stay available from {@link #response()}.
  */
 public final class GroupProtectedBranch {

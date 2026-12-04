@@ -16,9 +16,9 @@ import java.util.OptionalInt;
 
 /**
  * An approval rule of a {@link Group}, as GitLab returned it. Per GitLab's API description, group approval rules are a
- * Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. The object is immutable, and
- * {@link #response()} gives the complete response. It has no {@code delete()} and no {@code refresh()}: the core has no
- * operation to delete or to load a single group rule.
+ * Premium feature: on a lower tier the client's {@code GitLabTierException} passes through. The object is immutable,
+ * and {@link #response()} gives the complete response. It has no {@code delete()} and no {@code refresh()}: the client
+ * has no operation to delete or to load a single group rule.
  */
 public final class GroupApprovalRule {
 

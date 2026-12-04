@@ -95,9 +95,8 @@ public final class Commit {
     }
 
     /**
-     * Lists the changed files of the commit ({@code GET /projects/{id}/repository/commits/{sha}/diff}). Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the changed files of the commit ({@code GET /projects/{id}/repository/commits/{sha}/diff}). The stream is
+     * lazy and can be used once.
      *
      * @return the diffs
      * @throws IOException if the first page cannot be loaded
@@ -154,8 +153,7 @@ public final class Commit {
      * Lists the statuses of the commit ({@code GET /projects/{id}/repository/commits/{sha}/statuses}). No parameter is
      * sent, so GitLab uses its defaults: per GitLab's API description, the {@code all} parameter is "If true, includes
      * all statuses instead of only the latest", the {@code ref} "Defaults to the default branch", and the statuses are
-     * sorted by {@code id} in ascending order ("Defaults to asc"). Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * sorted by {@code id} in ascending order ("Defaults to asc"). The stream is lazy and can be used once.
      *
      * @return the statuses
      * @throws IOException if the first page cannot be loaded
@@ -168,9 +166,8 @@ public final class Commit {
      * Lists the statuses of the commit that match the arguments ({@code GET
      * /projects/{id}/repository/commits/{sha}/statuses}). A {@code null} {@code ref} or {@code name} leaves that
      * parameter out, so GitLab uses its default for the ref (the default branch). {@code isAllIncluded} is sent only
-     * when it is {@code true}; {@code false} leaves it out, so GitLab lists only the latest status of each name. Pages
-     * are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * when it is {@code true}; {@code false} leaves it out, so GitLab lists only the latest status of each name. The
+     * stream is lazy and can be used once.
      *
      * @param ref the branch or tag the statuses refer to, or {@code null} for GitLab's default
      * @param name the name of the status, or {@code null} for every name
@@ -208,7 +205,7 @@ public final class Commit {
     }
 
     /**
-     * Sets the status of the commit from the payload of the core ({@code POST /projects/{id}/statuses/{sha}}). GitLab
+     * Sets the status of the commit from the payload of the client ({@code POST /projects/{id}/statuses/{sha}}). GitLab
      * creates the status, or updates the one with the same name and ref, and answers with it. This object is not
      * changed.
      *
@@ -223,9 +220,8 @@ public final class Commit {
     }
 
     /**
-     * Lists the comments of the commit ({@code GET /projects/{id}/repository/commits/{sha}/comments}). Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the comments of the commit ({@code GET /projects/{id}/repository/commits/{sha}/comments}). The stream is
+     * lazy and can be used once.
      *
      * @return the comments
      * @throws IOException if the first page cannot be loaded
@@ -235,7 +231,7 @@ public final class Commit {
     }
 
     /**
-     * Comments on the commit as a whole ({@code POST /projects/{id}/repository/commits/{sha}/comments}). The core
+     * Comments on the commit as a whole ({@code POST /projects/{id}/repository/commits/{sha}/comments}). The client
      * requires a line type, so {@code line_type=new}, the default GitLab's API description gives, is sent; no path and
      * no line are sent.
      *
@@ -290,8 +286,7 @@ public final class Commit {
      * /projects/{id}/repository/commits/{sha}/merge_requests}). GitLab lists a summary of each merge request, so each
      * one is loaded ({@code GET /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and one
      * that is gone by then is skipped. No {@code state} is sent, so per GitLab's API description merge requests of
-     * every state are returned. Pages are fetched only as the stream is consumed; transport failures during iteration
-     * are {@link java.io.UncheckedIOException}.
+     * every state are returned. The stream is lazy and can be used once.
      *
      * @return the merge requests
      * @throws IOException if the first page cannot be loaded
@@ -304,10 +299,10 @@ public final class Commit {
 
     /**
      * Lists the branches and tags the commit is pushed to ({@code GET /projects/{id}/repository/commits/{sha}/refs}).
-     * No {@code type} is sent, so GitLab uses its default, {@code all} (branches and tags). Pages are fetched only as
-     * the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * No {@code type} is sent, so GitLab uses its default, {@code all} (branches and tags). The stream is lazy and can
+     * be used once.
      *
-     * @return the core's records, each with a type and a name
+     * @return the client's records, each with a type and a name
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabBasicRef> refs() throws IOException {

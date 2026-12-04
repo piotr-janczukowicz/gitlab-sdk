@@ -81,7 +81,7 @@ public final class ScheduleVariable {
 
     /**
      * Deletes the variable ({@code DELETE /projects/{id}/pipeline_schedules/{pipeline_schedule_id}/variables/{key}}).
-     * What the core returns for the deleted variable is not passed on.
+     * What the client returns for the deleted variable is not passed on.
      *
      * @throws IOException if the transport fails
      */

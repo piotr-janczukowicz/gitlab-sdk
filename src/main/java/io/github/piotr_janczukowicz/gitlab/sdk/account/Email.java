@@ -68,8 +68,8 @@ public final class Email {
     }
 
     /**
-     * Deletes the address ({@code DELETE /user/emails/{email_id}}). The core returns nothing for this call and does not
-     * map HTTP 404, so an address that is already gone fails with the core's exception.
+     * Deletes the address ({@code DELETE /user/emails/{email_id}}). The client returns nothing for this call and does
+     * not map HTTP 404, so an address that is already gone fails with the client's exception.
      *
      * @throws IOException if the transport fails
      */

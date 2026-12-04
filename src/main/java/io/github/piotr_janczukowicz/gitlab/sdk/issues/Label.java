@@ -83,14 +83,14 @@ public final class Label {
     }
 
     /**
-     * Promotes the label to a label of the project's group. The core's answer does not name the group, and the
+     * Promotes the label to a label of the project's group. The client's answer does not name the group, and the
      * promotion cannot be repeated, so the group is resolved first: this sends {@code GET /projects/{id}} (so that the
      * namespace is current even for a project handle that was never loaded), then {@code PUT
      * /projects/{id}/labels/{name}/promote}. The group of the returned label is addressed by the numeric id of the
      * project's namespace, or by its full path when the id is absent; a namespace without a kind but with an id is
      * treated as a group. If the project cannot be loaded (transport failure, or it is gone) nothing was promoted. A
      * project in a user namespace is not rejected by the SDK: the promotion is sent and GitLab's rejection passes
-     * through as the core's exception, and no group is invented. Only if GitLab unexpectedly promotes the label while
+     * through as the client's exception, and no group is invented. Only if GitLab unexpectedly promotes the label while
      * no group can be derived is an {@link IllegalStateException} thrown after the promotion; that is practically
      * unreachable, and the label can then be found through its group. This object is not changed.
      *

@@ -8,7 +8,7 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The audit-event calls for one project or group. GitLab has separate endpoints, and separate core filters, for each
+ * The audit-event calls for one project or group. GitLab has separate endpoints, and separate client filters, for each
  * owner; this interface hides which one is used. A list always walks by keyset ({@code order_by=id},
  * {@code sort=desc}): offset paging of audit events is deprecated by GitLab and never sent.
  */

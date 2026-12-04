@@ -12,10 +12,9 @@ import java.util.List;
 
 /**
  * Collects changes to a {@link ProjectApprovalRule} and sends them in one request. Only the fields that were set are
- * sent, and nothing is sent until {@link #send()}. The approvers are set by id or user name only: the core's payload
+ * sent, and nothing is sent until {@link #send()}. The approvers are set by id or user name only: the client's payload
  * also has {@code users} and {@code groups}, which GitLab's API description marks as deprecated, and the SDK does not
- * offer them. The rule type is not offered either, because the description says not to use it when building rules from
- * the API.
+ * offer them.
  */
 public final class ProjectApprovalRuleUpdate {
 

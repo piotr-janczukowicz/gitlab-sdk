@@ -18,12 +18,12 @@ import org.jspecify.annotations.Nullable;
 /**
  * The wiki of one project or group. {@code Project.wiki()} and {@code Group.wiki()} are the usual way in; this type
  * exists so both owner kinds share the same page objects. A group wiki needs GitLab Premium: on a lower tier GitLab is
- * expected to answer 403 or 404, and a client configured with a lower tier refuses the call with the core's
+ * expected to answer 403 or 404, and a client configured with a lower tier refuses the call with the client's
  * {@code GitLabTierException} before any request. Each method names the project request; the group request is the same
  * with {@code /groups/{id}} in place of {@code /projects/{id}}.
  *
- * <p>A slug is passed to the core as GitLab returns it, not URL-encoded: {@code dir/page} stays as it is, and the core
- * encodes it in the request path. An already encoded slug would be encoded twice.
+ * <p>A slug is passed to the client as GitLab returns it, not URL-encoded: {@code dir/page} stays as it is, and the
+ * client encodes it in the request path. An already encoded slug would be encoded twice.
  */
 public final class Wiki {
 
@@ -63,8 +63,7 @@ public final class Wiki {
      * Lists the pages of the wiki ({@code GET /projects/{id}/wikis}). GitLab lists every page in one response, without
      * the content, so the list is loaded at once and each page is loaded again ({@code GET
      * /projects/{id}/wikis/{slug}}) only as the stream reaches it: one extra request per page, and a page that is gone
-     * by then is skipped. The stream can be used once; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * by then is skipped. The stream is lazy and can be used once.
      *
      * @return the pages
      * @throws IOException if the list cannot be loaded
@@ -80,7 +79,7 @@ public final class Wiki {
      *
      * @param slug the slug as GitLab returns it, not URL-encoded, such as {@code dir/page}
      * @return the page, or empty when GitLab answers HTTP 404 (expected in some cases where the wiki is not available);
-     *     a 403 or the core's {@code GitLabTierException} passes through
+     *     a 403 or the client's {@code GitLabTierException} passes through
      * @throws NullPointerException if {@code slug} is {@code null}
      * @throws IllegalArgumentException if {@code slug} is blank
      * @throws IOException if the transport fails
@@ -122,8 +121,8 @@ public final class Wiki {
     /**
      * Uploads a file to the wiki repository ({@code POST /projects/{id}/wikis/attachments}) on its default branch. The
      * file is sent as the form part {@code file} with the content type {@code application/octet-stream}. GitLab offers
-     * no call that removes an uploaded file. The core's record is passed through; its {@code link().markdown()} is the
-     * text to put in a page.
+     * no call that removes an uploaded file. The client's record is passed through; its {@code link().markdown()} is
+     * the text to put in a page.
      *
      * @param fileName the name of the file
      * @param content the bytes of the file

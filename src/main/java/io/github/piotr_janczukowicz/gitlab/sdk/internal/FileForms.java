@@ -6,7 +6,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import io.github.piotr_janczukowicz.util.EncodingUtils;
 
-/** Builds the multipart form the core takes to create or update a repository file. */
+/** Builds the multipart form the client takes to create or update a repository file. */
 public final class FileForms {
 
     private static final String BRANCH = "branch";

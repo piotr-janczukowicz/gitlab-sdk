@@ -58,7 +58,7 @@ public final class CreatedAccessToken {
     }
 
     /**
-     * Returns the complete answer of the creation. The core redacts the secret in the record's {@code toString()} (a
+     * Returns the complete answer of the creation. The client redacts the secret in the record's {@code toString()} (a
      * unit test checks it), but the record's {@code token()} still holds it, as {@link #token()} does; keep the record
      * out of logs and serialized output.
      *

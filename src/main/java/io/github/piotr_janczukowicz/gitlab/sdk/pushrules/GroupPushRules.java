@@ -14,7 +14,7 @@ import java.util.OptionalLong;
 
 /**
  * The push rules of a {@link Group}, as GitLab returned them. A group has at most one set of push rules. Per GitLab's
- * API description, push rules are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes
+ * API description, push rules are a Premium feature: on a lower tier the client's {@code GitLabTierException} passes
  * through. The object is immutable, and {@link #response()} gives the complete response. A flag the response leaves out
  * counts as {@code false}.
  */

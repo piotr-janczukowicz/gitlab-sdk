@@ -11,7 +11,7 @@ import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 /**
- * The wiki calls for one project or group. GitLab has separate endpoints, and separate core payloads, for each owner;
+ * The wiki calls for one project or group. GitLab has separate endpoints, and separate client payloads, for each owner;
  * this interface hides which one is used.
  */
 interface WikiGateway {

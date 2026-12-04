@@ -23,9 +23,8 @@ import java.util.Optional;
  * A pipeline schedule of a {@link Project}, as GitLab returned it. The object is immutable: it keeps the data of the
  * moment it was loaded, and {@link #response()} gives the complete response of {@code GET
  * /projects/{id}/pipeline_schedules/{pipeline_schedule_id}}. A schedule that came from a list is loaded again, because
- * the list holds only a summary. The schedule's inputs, its pipelines list and its trigger endpoint are not wrapped;
- * use the core client for them. Pipeline schedules of a project that GitLab does not offer them for answer with the
- * core's exceptions, which pass through.
+ * the list holds only a summary. Pipeline schedules of a project that GitLab does not offer them for answer with the
+ * client's exceptions, which pass through.
  */
 public final class PipelineSchedule {
 

@@ -50,7 +50,7 @@ public final class ApprovalState {
     }
 
     /**
-     * Returns the rules that apply to the merge request, with who approved each of them, as the core describes them.
+     * Returns the rules that apply to the merge request, with who approved each of them, as the client describes them.
      *
      * @return the rules as an unmodifiable list, empty when there are none
      */

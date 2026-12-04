@@ -126,7 +126,7 @@ public final class IssueUpdate {
     }
 
     /**
-     * Sets the due date. The core offers no way to remove a due date, so this SDK has none either.
+     * Sets the due date. The client offers no way to remove a due date, so this SDK has none either.
      *
      * @param dueDate the new due date
      * @return this update

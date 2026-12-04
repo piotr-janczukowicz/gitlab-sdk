@@ -10,7 +10,7 @@ import java.util.Optional;
 
 /**
  * A link between an LDAP group (by CN or by filter) and a {@link Group}, as GitLab returned it. Per GitLab's API
- * description, LDAP group links are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes
+ * description, LDAP group links are a Premium feature: on a lower tier the client's {@code GitLabTierException} passes
  * through. The object is immutable, and {@link #response()} gives the complete response. A link has no id and GitLab
  * has no call to load a single one, so it has no {@code refresh()}.
  */

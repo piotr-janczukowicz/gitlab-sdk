@@ -5,8 +5,8 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Collects the text fields of a project or group form in insertion order and turns them into the core's multipart form.
- * A field that was never put is never sent.
+ * Collects the text fields of a project or group form in insertion order and turns them into the client's multipart
+ * form. A field that was never put is never sent.
  */
 final class ManagementForms {
 

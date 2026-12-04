@@ -69,11 +69,11 @@ public final class ReleaseLinkUpdate {
 
     /**
      * Sends the changes ({@code PUT /projects/{id}/releases/{tag_name}/assets/links/{link_id}}). The link this update
-     * was made from is not changed. GitLab answers with the link, so there is no extra request.
+     * was made from is not changed.
      *
      * @return the link as GitLab returned it after the update
-     * @throws IllegalStateException if nothing was set
      * @throws IllegalArgumentException if neither a name nor a URL was set
+     * @throws IllegalStateException if nothing was set
      * @throws IOException if the transport fails
      */
     public ReleaseLink send() throws IOException {

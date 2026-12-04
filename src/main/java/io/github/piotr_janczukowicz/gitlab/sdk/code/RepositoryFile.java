@@ -190,9 +190,9 @@ public final class RepositoryFile {
     /**
      * Returns the blame of the whole file at the ref it was read at ({@code GET
      * /projects/{id}/repository/files/{file_path}/blame?ref=...&range[start]=1&range[end]=...}): runs of consecutive
-     * lines with the commit that last changed them. The core's operation takes a line range, so the range is {@code 1}
-     * to the number of lines counted in the content this object holds; an empty file has no lines and no request is
-     * made. The request is made when this method is called, not when the stream is consumed.
+     * lines with the commit that last changed them. The client's operation takes a line range, so the range is
+     * {@code 1} to the number of lines counted in the content this object holds; an empty file has no lines and no
+     * request is made. The request is made when this method is called, not when the stream is consumed.
      *
      * @return the ranges
      * @throws IllegalStateException if GitLab returned no content, or as for {@link #bytes()}
@@ -245,7 +245,7 @@ public final class RepositoryFile {
      * Path)}.
      *
      * @param target the local file to write
-     * @return {@code target}, as the core returns it
+     * @return {@code target}, as the client returns it
      * @throws NullPointerException if {@code target} is {@code null}
      * @throws IOException if the transport fails or the file cannot be written
      */

@@ -171,12 +171,8 @@ public final class Job {
 
     /**
      * Downloads the artifacts archive of the job into a file ({@code GET /projects/{id}/jobs/{job_id}/artifacts}). The
-     * client's own authentication is used; the SDK offers no job-token parameter. The body is first written to a
-     * temporary file in the directory of {@code target} and moved onto {@code target} (replacing an existing file) only
-     * when it was received completely, so {@code target} never holds a partial download; the temporary file is deleted
-     * on failure and nothing is created for an unsuccessful response. The directory of {@code target} must exist. Where
-     * the file system has POSIX permissions the file is created owner-only. Artifacts may contain secrets; the SDK
-     * writes only where the caller says.
+     * file is moved onto {@code target} only when the download is complete, so {@code target} never holds a partial
+     * download; an existing file is replaced and the directory of {@code target} must exist.
      *
      * @param target the file to write
      * @return {@code target}
@@ -190,9 +186,7 @@ public final class Job {
 
     /**
      * Downloads the artifacts archive of the job into a stream ({@code GET /projects/{id}/jobs/{job_id}/artifacts}).
-     * The client's own authentication is used; the SDK offers no job-token parameter. The body is copied without
-     * buffering it. The stream is the caller's: the SDK never closes it. When the transfer fails the stream may hold a
-     * partial body. Artifacts may contain secrets; the SDK writes only where the caller says.
+     * The stream is not closed and may hold a partial body when the transfer fails.
      *
      * @param out the stream to write to
      * @return the number of bytes written
@@ -204,9 +198,9 @@ public final class Job {
     }
 
     /**
-     * Lists the root of the artifacts of the job ({@code GET /projects/{id}/jobs/{job_id}/artifacts/tree}). The core
+     * Lists the root of the artifacts of the job ({@code GET /projects/{id}/jobs/{job_id}/artifacts/tree}). The client
      * fetches the first page eagerly when this method is called, so a failure of that request is thrown here; later
-     * pages are fetched as the stream is consumed. The entries are the core's records, and no filter is sent.
+     * pages are fetched as the stream is consumed. The entries are the client's records, and no filter is sent.
      *
      * @return the entries
      * @throws IOException if the transport fails
@@ -217,7 +211,7 @@ public final class Job {
 
     /**
      * Lists a directory of the artifacts of the job ({@code GET
-     * /projects/{id}/jobs/{job_id}/artifacts/tree?path=...&recursive=...}). The core fetches the first page eagerly
+     * /projects/{id}/jobs/{job_id}/artifacts/tree?path=...&recursive=...}). The client fetches the first page eagerly
      * when this method is called, so a failure of that request is thrown here; later pages are fetched as the stream is
      * consumed. Use {@link #artifactTree()} for the root.
      *

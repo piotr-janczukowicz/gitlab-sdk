@@ -12,9 +12,9 @@ import java.io.IOException;
 import java.util.Optional;
 
 /**
- * The core calls that reload and delete a reaction of one owner kind (issue, issue note, merge request or merge request
- * note). It keeps {@link Reaction} one class for the four kinds. A target addresses the award by its id and uses the
- * ids of the owner the reaction was made on.
+ * The client calls that reload and delete a reaction of one owner kind (issue, issue note, merge request or merge
+ * request note). It keeps {@link Reaction} one class for the four kinds. A target addresses the award by its id and
+ * uses the ids of the owner the reaction was made on.
  *
  * @param loader loads one award of the owner
  * @param remover deletes one award of the owner

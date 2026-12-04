@@ -85,7 +85,7 @@ public final class PersonalSnippet {
     /**
      * Returns the author.
      *
-     * @return the core's user record, or empty when GitLab sent none
+     * @return the client's user record, or empty when GitLab sent none
      */
     public Optional<GitLabUserBasic> author() {
         return Optional.ofNullable(response.author());
@@ -112,7 +112,7 @@ public final class PersonalSnippet {
 
     /**
      * Reads the content of the snippet as text ({@code GET /snippets/{id}/raw}). Binary content comes back decoded as
-     * UTF-8. A snippet that is gone is the core's {@code GitLabNotFoundException}, not an empty result. For a snippet
+     * UTF-8. A snippet that is gone is the client's {@code GitLabNotFoundException}, not an empty result. For a snippet
      * with several files GitLab is expected to return the content of one file only (which one is not checked): read
      * each file with {@link #files()} and {@link #fetchFileContent(String, String)}.
      *
@@ -125,10 +125,10 @@ public final class PersonalSnippet {
 
     /**
      * Reads the content of one file of the snippet as text ({@code GET /snippets/{id}/files/{ref}/{file_path}/raw}).
-     * The core declares the snippet id of this request as text, so the id is passed as {@code String.valueOf(id())}.
-     * The ref and the path are passed to the core unchanged, not URL-encoded: {@code dir/add.rb} stays as it is. Binary
-     * content comes back decoded as UTF-8. A missing file or ref is the core's {@code GitLabNotFoundException}, not an
-     * empty result.
+     * The client declares the snippet id of this request as text, so the id is passed as {@code String.valueOf(id())}.
+     * The ref and the path are passed to the client unchanged, not URL-encoded: {@code dir/add.rb} stays as it is.
+     * Binary content comes back decoded as UTF-8. A missing file or ref is the client's
+     * {@code GitLabNotFoundException}, not an empty result.
      *
      * @param path the path of the file
      * @param ref any branch, tag or commit of the snippet repository; usually the default branch, which
@@ -165,7 +165,7 @@ public final class PersonalSnippet {
     }
 
     /**
-     * Deletes the snippet ({@code DELETE /snippets/{id}}). The core may return a body; it is discarded.
+     * Deletes the snippet ({@code DELETE /snippets/{id}}). The client may return a body; it is discarded.
      *
      * @throws IOException if the transport fails
      */

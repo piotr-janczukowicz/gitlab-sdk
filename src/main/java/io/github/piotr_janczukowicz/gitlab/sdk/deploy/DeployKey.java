@@ -128,7 +128,7 @@ public final class DeployKey {
     }
 
     /**
-     * Sends an update and loads the key again: the core's update answers with a different record than the one that
+     * Sends an update and loads the key again: the client's update answers with a different record than the one that
      * lists and loads the key.
      */
     DeployKey apply(final GitLabProjectDeployKeysUpdatePayload payload) throws IOException {

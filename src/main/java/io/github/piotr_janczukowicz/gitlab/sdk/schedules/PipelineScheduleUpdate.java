@@ -10,7 +10,7 @@ import java.io.IOException;
 /**
  * Collects changes to a {@link PipelineSchedule} and sends them in one request. Only the fields that were set are sent,
  * and nothing is sent until {@link #send()}. The cron expression and the time zone are sent as given: the SDK does not
- * validate them. The schedule's inputs are not offered here; use the core client for them.
+ * validate them.
  */
 public final class PipelineScheduleUpdate {
 

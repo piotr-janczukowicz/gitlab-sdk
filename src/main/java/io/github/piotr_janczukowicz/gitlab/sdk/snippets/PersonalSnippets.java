@@ -42,10 +42,9 @@ public final class PersonalSnippets {
 
     /**
      * Lists the snippets of the signed-in user ({@code GET /snippets}). The first page is requested at once; further
-     * pages are fetched as the stream reaches them. The core decodes the list as {@code GitLabSnippet}, which has the
+     * pages are fetched as the stream reaches them. The client decodes the list as {@code GitLabSnippet}, which has the
      * same fields as {@code GitLabPersonalSnippet}, so each is copied into a {@code GitLabPersonalSnippet} without a
-     * request. The stream can be used once; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * request. The stream is lazy and can be used once.
      *
      * @return the snippets
      * @throws IOException if the list cannot be loaded
@@ -97,11 +96,11 @@ public final class PersonalSnippets {
     }
 
     /**
-     * Creates a personal snippet from the core's payload ({@code POST /snippets}), for several files or a description.
-     * The payload is sent unchanged; its {@code content} and {@code fileName} are deprecated by GitLab in favor of
-     * {@code files}.
+     * Creates a personal snippet from the client's payload ({@code POST /snippets}), for several files or a
+     * description. The payload is sent unchanged; its {@code content} and {@code fileName} are deprecated by GitLab in
+     * favor of {@code files}.
      *
-     * @param payload the core's payload
+     * @param payload the client's payload
      * @return the snippet as GitLab returned it
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails

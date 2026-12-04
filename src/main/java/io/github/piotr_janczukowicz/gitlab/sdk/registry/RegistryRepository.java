@@ -21,16 +21,14 @@ import org.jspecify.annotations.Nullable;
 /**
  * A container registry repository, as GitLab returned it. The object is immutable: it keeps the data of the moment it
  * was loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover.
- * GitLab lists and loads a repository with the same record, so none of them needs an extra request. Images and their
- * layers can contain secrets; the SDK reads only tag metadata.
+ * Images and their layers can contain secrets; the SDK reads only tag metadata.
  *
  * <p>A repository from {@link Project#registryRepositories()} belongs to that project and {@link #project()} returns it
  * without a request. A repository from a group list ({@code Group.registryRepositories()}) belongs to the project named
  * by its {@code project_id}: {@link #project()} then returns a handle of that project, without a request. When the
  * response has no project id, such a repository cannot address its project, so {@link #project()}, {@link #tags()},
  * {@link #tag(String)}, {@link #delete()} and {@link #deleteTags(GitLabProjectContainerRegistryDeleteTagFilter)} throw
- * {@link IllegalStateException}; listing and {@link #refresh()} never do. The registry protection rules and the
- * registry event endpoint are not wrapped; use the core client for them.
+ * {@link IllegalStateException}; listing and {@link #refresh()} never do.
  */
 public final class RegistryRepository {
 
@@ -163,8 +161,7 @@ public final class RegistryRepository {
      * Lists the tags of the repository ({@code GET /projects/{id}/registry/repositories/{repository_id}/tags}). GitLab
      * lists a summary of each tag, so each one is loaded ({@code GET
      * /projects/{id}/registry/repositories/{repository_id}/tags/{tag_name}}) as the stream reaches it, and one that is
-     * gone by then is skipped: one extra request per tag. Pages are fetched only as the stream is consumed; transport
-     * failures during iteration are {@link java.io.UncheckedIOException}.
+     * gone by then is skipped: one extra request per tag. The stream is lazy and can be used once.
      *
      * @return the tags
      * @throws IllegalStateException if the response names no project id
@@ -179,7 +176,7 @@ public final class RegistryRepository {
 
     /**
      * Loads a tag ({@code GET /projects/{id}/registry/repositories/{repository_id}/tags/{tag_name}}). The name is
-     * passed to the core unchanged, so a name with a colon or a slash is fine; the core encodes it.
+     * passed to the client unchanged, so a name with a colon or a slash is fine; the client encodes it.
      *
      * @param name the name of the tag; not blank
      * @return the tag, or empty when GitLab answers HTTP 404
@@ -207,9 +204,9 @@ public final class RegistryRepository {
 
     /**
      * Deletes tags in bulk ({@code DELETE /projects/{id}/registry/repositories/{repository_id}/tags}). Warning: GitLab
-     * selects the tags to delete with regular expressions, and the SDK passes the core's filter through unchanged, so a
-     * broad expression deletes many tags at once and a deleted tag cannot be recovered. GitLab requires
-     * {@code name_regex_delete} or {@code name_regex}; the core does not check it, and GitLab refuses a request that
+     * selects the tags to delete with regular expressions, and the SDK passes the client's filter through unchanged, so
+     * a broad expression deletes many tags at once and a deleted tag cannot be recovered. GitLab requires
+     * {@code name_regex_delete} or {@code name_regex}; the client does not check it, and GitLab refuses a request that
      * has neither. {@code name_regex_keep}, {@code keep_n} and {@code older_than} narrow what is deleted. Deleting the
      * tags is asynchronous on GitLab's side.
      *

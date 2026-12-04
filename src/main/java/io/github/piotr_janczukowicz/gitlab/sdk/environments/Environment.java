@@ -20,9 +20,7 @@ import java.util.stream.Stream;
 
 /**
  * An environment of a {@link Project}, as GitLab returned it. The object is immutable: it keeps the data of the moment
- * it was loaded, and {@link #response()} gives the complete response. GitLab lists, loads, creates, updates and stops
- * an environment with the same record, so none of them needs an extra request. Protected environments (Premium) are not
- * wrapped; use the core client for them.
+ * it was loaded, and {@link #response()} gives the complete response.
  */
 public final class Environment {
 
@@ -182,8 +180,7 @@ public final class Environment {
      * Lists the deployments of the environment ({@code GET /projects/{id}/deployments} with {@code environment}).
      * GitLab matches the environment by its name, not by its id. GitLab lists a summary of each deployment, so each one
      * is loaded ({@code GET /projects/{id}/deployments/{deployment_id}}) as the stream reaches it, which costs one
-     * request per item, and one that is gone by then is skipped. Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * request per item, and one that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the deployments
      * @throws IOException if the first page cannot be loaded
@@ -207,7 +204,7 @@ public final class Environment {
     }
 
     /**
-     * Returns the cluster agent.
+     * Returns the cluster agent the environment deploys through.
      *
      * @return the cluster agent, or empty when the environment has none
      */

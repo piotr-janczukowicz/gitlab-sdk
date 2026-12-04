@@ -9,7 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectReposit
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/** Validates the arguments of the repository reads and builds the core's request values from them. */
+/** Validates the arguments of the repository reads and builds the client's request values from them. */
 public final class RepositoryRequests {
 
     private static final int MIN_MERGE_BASE_REFS = 2;

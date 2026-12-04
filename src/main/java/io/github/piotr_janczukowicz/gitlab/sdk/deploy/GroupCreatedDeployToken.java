@@ -46,9 +46,9 @@ public final class GroupCreatedDeployToken {
     }
 
     /**
-     * Returns the complete answer of the creation. The core redacts the secret in the record's {@code toString()}, but
-     * the record's {@code token()} still holds it, as {@link #token()} does; keep the record out of logs and serialized
-     * output.
+     * Returns the complete answer of the creation. The client redacts the secret in the record's {@code toString()},
+     * but the record's {@code token()} still holds it, as {@link #token()} does; keep the record out of logs and
+     * serialized output.
      *
      * @return the response record
      */

@@ -29,8 +29,6 @@ import java.util.stream.Stream;
  * unlike most objects of this SDK a runner has no parent navigation: it does not offer a method that returns a project
  * or group. {@link #update()}, {@link #delete()}, {@link #managers()}, {@link #jobs()} and
  * {@link #resetAuthenticationToken()} always use the global runner id, even for a runner that came from a group list.
- * Runner registration, verification, the instance-level runner administration, runner creation through the
- * authenticated user, and the group runner get and delete are not wrapped; use the core client for them.
  */
 public final class Runner {
 
@@ -165,7 +163,7 @@ public final class Runner {
     }
 
     /**
-     * Lists the managers of the runner ({@code GET /runners/{id}/managers}). The core's records are passed through.
+     * Lists the managers of the runner ({@code GET /runners/{id}/managers}). The client's records are passed through.
      *
      * @return the managers, as an immutable list
      * @throws IOException if the transport fails
@@ -175,9 +173,8 @@ public final class Runner {
     }
 
     /**
-     * Lists the jobs the runner processed ({@code GET /runners/{id}/jobs}). The core's records are passed through.
-     * Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the jobs the runner processed ({@code GET /runners/{id}/jobs}). The client's records are passed through.
+     * The stream is lazy and can be used once.
      *
      * @return the jobs
      * @throws IOException if the first page cannot be loaded

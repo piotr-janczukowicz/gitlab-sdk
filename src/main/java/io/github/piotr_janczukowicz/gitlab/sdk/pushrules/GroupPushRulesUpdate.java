@@ -9,7 +9,7 @@ import java.io.IOException;
 
 /**
  * Collects changes to {@link GroupPushRules} and sends them in one request. Only the fields that were set are sent, and
- * nothing is sent until {@link #send()}. The core's payload has no way to send a null, so a field cannot be cleared.
+ * nothing is sent until {@link #send()}. The client's payload has no way to send a null, so a field cannot be cleared.
  */
 public final class GroupPushRulesUpdate {
 

@@ -96,7 +96,7 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A group, identified by its numeric id or plain full path (the core encodes it); it may be nested. A handle from
+ * A group, identified by its numeric id or plain full path (the client encodes it); it may be nested. A handle from
  * {@link GitLabSdk#group(String)} holds no data from GitLab; {@link #find()} returns a loaded group. The object is
  * immutable: every operation returns a new group built from GitLab's answer.
  */
@@ -239,7 +239,7 @@ public final class Group {
      *
      * @return the archived group as GitLab returns it afterwards
      * @throws IllegalStateException if the group is gone when it is loaded again after the change; a group that is
-     *     already gone fails the {@code POST} first, with the core's exception
+     *     already gone fails the {@code POST} first, with the client's exception
      * @throws IOException if the transport fails
      */
     public Group archive() throws IOException {
@@ -252,7 +252,7 @@ public final class Group {
      *
      * @return the unarchived group as GitLab returns it afterwards
      * @throws IllegalStateException if the group is gone when it is loaded again after the change; a group that is
-     *     already gone fails the {@code POST} first, with the core's exception
+     *     already gone fails the {@code POST} first, with the client's exception
      * @throws IOException if the transport fails
      */
     public Group unarchive() throws IOException {
@@ -319,8 +319,8 @@ public final class Group {
     }
 
     /**
-     * Lists the direct members of the group ({@code GET /groups/{id}/members}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the direct members of the group ({@code GET /groups/{id}/members}). The stream is lazy and can be used
+     * once.
      *
      * @return the members
      * @throws IOException if the first page cannot be loaded
@@ -331,12 +331,11 @@ public final class Group {
 
     /**
      * Lists the members of the group including those inherited from its parent groups ({@code GET
-     * /groups/{id}/members/all}). Pages are fetched only as the stream is consumed; transport failures during iteration
-     * are {@link java.io.UncheckedIOException}.
+     * /groups/{id}/members/all}). The stream is lazy and can be used once.
      *
      * <p>A listed member may be a member only through a parent group. Its {@code refresh()} loads it from this list
      * ({@code GET /groups/{id}/members/all/{user_id}}); its {@code update()} and {@code remove()} act on direct
-     * memberships only and fail with the core's exception for GitLab's HTTP 404 when the membership is inherited.
+     * memberships only and fail with the client's exception for GitLab's HTTP 404 when the membership is inherited.
      *
      * @return the members
      * @throws IOException if the first page cannot be loaded
@@ -396,8 +395,8 @@ public final class Group {
     }
 
     /**
-     * Lists the pending access requests of the group ({@code GET /groups/{id}/access_requests}). Pages are fetched only
-     * as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the pending access requests of the group ({@code GET /groups/{id}/access_requests}). The stream is lazy and
+     * can be used once.
      *
      * @return the requests
      * @throws IOException if the first page cannot be loaded
@@ -410,8 +409,7 @@ public final class Group {
     /**
      * Lists the projects of the group ({@code GET /groups/{id}/projects}). The list holds only summaries, so each
      * project is loaded as the stream reaches it ({@code GET /projects/{id}}) and one that was deleted in the meantime
-     * is skipped. Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * is skipped. The stream is lazy and can be used once.
      *
      * @return the loaded projects
      * @throws IOException if the first page cannot be loaded
@@ -425,10 +423,9 @@ public final class Group {
 
     /**
      * Lists the direct subgroups, one level down ({@code GET /groups/{id}/subgroups}); deeper descendants are not
-     * included (the core's {@code listDescendantGroups} lists them). The list holds only summaries, so each group is
+     * included (the client's {@code listDescendantGroups} lists them). The list holds only summaries, so each group is
      * loaded as the stream reaches it ({@code GET /groups/{id}}) and one that was deleted in the meantime is skipped.
-     * Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * The stream is lazy and can be used once.
      *
      * @return the loaded groups
      * @throws IOException if the first page cannot be loaded
@@ -443,9 +440,8 @@ public final class Group {
      * Lists all visible descendant groups, at any depth ({@code GET /groups/{id}/descendant_groups}). Per GitLab's API
      * description, unauthenticated requests get only public groups, {@code all_available} defaults to {@code false} for
      * a user, and the order is by name ascending. GitLab lists a summary of each group, so each one is loaded
-     * ({@code GET /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. Pages
-     * are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}. The stream is single-use.
+     * ({@code GET /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. The
+     * stream is lazy and can be used once.
      *
      * @return the loaded groups
      * @throws IOException if the first page cannot be loaded
@@ -460,9 +456,8 @@ public final class Group {
      * (read for this method), the endpoint lists "groups where the given group has been invited"; the opposite
      * direction, the groups invited into this group, is {@link #invitedGroups()}. Ordered by name ascending;
      * unauthenticated requests get only public groups. GitLab lists a summary of each group, so each one is loaded
-     * ({@code GET /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. Pages
-     * are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}. The stream is single-use.
+     * ({@code GET /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. The
+     * stream is lazy and can be used once.
      *
      * @return the loaded groups
      * @throws IOException if the first page cannot be loaded
@@ -476,9 +471,8 @@ public final class Group {
      * with this group, the same relation {@link Project#invitedGroups()} lists for a project. Per
      * docs.gitlab.com/api/groups (read for this method), the endpoint lists "invited groups in a group"; the opposite
      * direction is {@link #invitingGroups()}. GitLab lists a summary of each group, so each one is loaded ({@code GET
-     * /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The
-     * stream is single-use.
+     * /groups/{id}}) as the stream reaches it, and one that was deleted in the meantime is skipped. The stream is lazy
+     * and can be used once.
      *
      * @return the loaded groups
      * @throws IOException if the first page cannot be loaded
@@ -488,8 +482,8 @@ public final class Group {
     }
 
     /**
-     * Lists the webhooks of the group ({@code GET /groups/{id}/hooks}). Premium. Pages are fetched only as the stream
-     * is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the webhooks of the group ({@code GET /groups/{id}/hooks}). Premium. The stream is lazy and can be used
+     * once.
      *
      * @return the webhooks
      * @throws IOException if the first page cannot be loaded
@@ -503,7 +497,7 @@ public final class Group {
      *
      * @param hookId the id of the webhook
      * @return the webhook, or empty when GitLab answers HTTP 404 (expected in some cases where the feature is not
-     *     available); a 403 or the core's {@code GitLabTierException} passes through
+     *     available); a 403 or the client's {@code GitLabTierException} passes through
      * @throws IOException if the transport fails
      */
     public Optional<GroupWebhook> webhook(final long hookId) throws IOException {
@@ -527,8 +521,8 @@ public final class Group {
     }
 
     /**
-     * Creates a webhook from the core's payload ({@code POST /groups/{id}/hooks}). Premium. For the fields the SDK does
-     * not wrap, such as the events outside {@link WebhookEvent}, URL variables and custom headers.
+     * Creates a webhook from the client's payload ({@code POST /groups/{id}/hooks}). Premium. For the fields the SDK
+     * does not wrap, such as the events outside {@link WebhookEvent}, URL variables and custom headers.
      *
      * @param payload the request body
      * @return the new webhook
@@ -540,8 +534,8 @@ public final class Group {
     }
 
     /**
-     * Lists the deploy tokens of the group ({@code GET /groups/{id}/deploy_tokens}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the deploy tokens of the group ({@code GET /groups/{id}/deploy_tokens}). The stream is lazy and can be used
+     * once.
      *
      * @return the deploy tokens
      * @throws IOException if the first page cannot be loaded
@@ -587,9 +581,8 @@ public final class Group {
     }
 
     /**
-     * Lists the protected branches of the group ({@code GET /groups/{id}/protected_branches}). Premium. Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the protected branches of the group ({@code GET /groups/{id}/protected_branches}). Premium. The stream is
+     * lazy and can be used once.
      *
      * @return the protected branches
      * @throws IOException if the first page cannot be loaded
@@ -602,11 +595,11 @@ public final class Group {
     /**
      * Loads a protected branch ({@code GET /groups/{id}/protected_branches/{name}}). Premium.
      *
-     * @param name the branch name or wildcard, which may contain slashes; the core encodes it
+     * @param name the branch name or wildcard, which may contain slashes; the client encodes it
      * @return the protected branch, or empty when GitLab answers HTTP 404 (expected in some cases where the feature is
-     *     not available); a 403 or the core's {@code GitLabTierException} passes through
-     * @throws IllegalArgumentException if the name is blank
+     *     not available); a 403 or the client's {@code GitLabTierException} passes through
      * @throws NullPointerException if the name is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public Optional<GroupProtectedBranch> protectedBranch(final String name) throws IOException {
@@ -620,10 +613,10 @@ public final class Group {
      * Protects a branch or wildcard in every project of the group with the default rules of GitLab ({@code POST
      * /groups/{id}/protected_branches}); only the name is sent. Premium.
      *
-     * @param name the branch name or wildcard, which may contain slashes; the core encodes it
+     * @param name the branch name or wildcard, which may contain slashes; the client encodes it
      * @return the protected branch
-     * @throws IllegalArgumentException if the name is blank
      * @throws NullPointerException if the name is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public GroupProtectedBranch protectBranch(final String name) throws IOException {
@@ -637,12 +630,12 @@ public final class Group {
      * Protects a branch or wildcard in every project of the group and says who may push and merge ({@code POST
      * /groups/{id}/protected_branches}). Premium.
      *
-     * @param name the branch name or wildcard, which may contain slashes; the core encodes it
+     * @param name the branch name or wildcard, which may contain slashes; the client encodes it
      * @param push who may push
      * @param merge who may merge
      * @return the protected branch
-     * @throws IllegalArgumentException if the name is blank
      * @throws NullPointerException if an argument is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public GroupProtectedBranch protectBranch(
@@ -659,8 +652,7 @@ public final class Group {
     }
 
     /**
-     * Lists the milestones of the group ({@code GET /groups/{id}/milestones}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the milestones of the group ({@code GET /groups/{id}/milestones}). The stream is lazy and can be used once.
      *
      * @return the milestones
      * @throws IOException if the first page cannot be loaded
@@ -670,10 +662,10 @@ public final class Group {
     }
 
     /**
-     * Lists the milestones of the group that match a filter ({@code GET /groups/{id}/milestones}). Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the milestones of the group that match a filter ({@code GET /groups/{id}/milestones}). The stream is lazy
+     * and can be used once.
      *
-     * @param filter the core's filter (state, iids, title, search, dates, sort, parent milestones, descendants)
+     * @param filter the client's filter (state, iids, title, search, dates, sort, parent milestones, descendants)
      * @return the milestones
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -710,7 +702,7 @@ public final class Group {
     }
 
     /**
-     * Creates a milestone from the core's payload ({@code POST /groups/{id}/milestones}), for the fields the SDK does
+     * Creates a milestone from the client's payload ({@code POST /groups/{id}/milestones}), for the fields the SDK does
      * not wrap, such as the description and the dates.
      *
      * @param payload the request body
@@ -723,8 +715,7 @@ public final class Group {
     }
 
     /**
-     * Lists the labels of the group ({@code GET /groups/{id}/labels}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the labels of the group ({@code GET /groups/{id}/labels}). The stream is lazy and can be used once.
      *
      * @return the labels
      * @throws IOException if the first page cannot be loaded
@@ -734,10 +725,10 @@ public final class Group {
     }
 
     /**
-     * Lists the labels of the group that match a filter ({@code GET /groups/{id}/labels}). Pages are fetched only as
-     * the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the labels of the group that match a filter ({@code GET /groups/{id}/labels}). The stream is lazy and can
+     * be used once.
      *
-     * @param filter the core's filter (counts, ancestor and descendant groups, group labels only, archived, search)
+     * @param filter the client's filter (counts, ancestor and descendant groups, group labels only, archived, search)
      * @return the labels
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -749,7 +740,7 @@ public final class Group {
 
     /**
      * Loads a label by its name ({@code GET /groups/{id}/labels/{name}}). A name with a slash or a space reaches the
-     * core unchanged.
+     * client unchanged.
      *
      * @param name the label name
      * @return the label, or empty when GitLab answers HTTP 404
@@ -783,9 +774,8 @@ public final class Group {
     }
 
     /**
-     * Lists the CI/CD variables of the group ({@code GET /groups/{id}/variables}). Pages are fetched only as the stream
-     * is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The values are
-     * secrets, do not log them.
+     * Lists the CI/CD variables of the group ({@code GET /groups/{id}/variables}). The stream is lazy and can be used
+     * once. The values are secrets, do not log them.
      *
      * @return the variables
      * @throws IOException if the first page cannot be loaded
@@ -796,8 +786,8 @@ public final class Group {
 
     /**
      * Loads a variable by its key ({@code GET /groups/{id}/variables/{key}}). A key with special characters reaches the
-     * core unchanged. GitLab answers with one variable even if several share the key; the core's group API cannot name
-     * an environment scope.
+     * client unchanged. GitLab answers with one variable even if several share the key; the client's group API cannot
+     * name an environment scope.
      *
      * @param key the key of the variable
      * @return the variable, or empty when GitLab answers HTTP 404
@@ -833,8 +823,8 @@ public final class Group {
     }
 
     /**
-     * Creates a variable from the core's payload ({@code POST /groups/{id}/variables}), for the fields the SDK does not
-     * wrap, such as the environment scope, the type, masking and {@code maskedAndHidden}.
+     * Creates a variable from the client's payload ({@code POST /groups/{id}/variables}), for the fields the SDK does
+     * not wrap, such as the environment scope, the type, masking and {@code maskedAndHidden}.
      *
      * @param payload the request body
      * @return the new variable
@@ -847,9 +837,8 @@ public final class Group {
 
     /**
      * Lists the runners of the group ({@code GET /groups/{id}/runners}). GitLab lists a summary of each runner, so each
-     * one is loaded ({@code GET /runners/{id}}) as the stream reaches it, and one that is gone by then is skipped.
-     * Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * one is loaded ({@code GET /runners/{id}}) as the stream reaches it, and one that is gone by then is skipped. The
+     * stream is lazy and can be used once.
      *
      * @return the runners
      * @throws IOException if the first page cannot be loaded
@@ -886,8 +875,7 @@ public final class Group {
     /**
      * Lists the packages of the group, including its subgroups ({@code GET /groups/{id}/packages}). Each package
      * belongs to its own project: {@link ProjectPackage#project()} returns a handle of the project named by its
-     * {@code project_id}, without a request. Pages are fetched only as the stream is consumed; transport failures
-     * during iteration are {@link java.io.UncheckedIOException}.
+     * {@code project_id}, without a request. The stream is lazy and can be used once.
      *
      * @return the packages
      * @throws IOException if the first page cannot be loaded
@@ -913,8 +901,8 @@ public final class Group {
     /**
      * Lists the container registry repositories of the group ({@code GET /groups/{id}/registry/repositories}). Each
      * repository belongs to its own project: {@link RegistryRepository#project()} returns a handle of the project named
-     * by its {@code project_id}, without a request. The core offers no filter for this list. Pages are fetched only as
-     * the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * by its {@code project_id}, without a request. The client offers no filter for this list. The stream is lazy and
+     * can be used once.
      *
      * @return the repositories
      * @throws IOException if the first page cannot be loaded
@@ -947,8 +935,7 @@ public final class Group {
      * Lists the issues of the group and its subgroups ({@code GET /groups/{id}/issues}). Unlike the instance list, this
      * one is not limited to the caller's own issues: GitLab's {@code scope} defaults to {@code all} (see <a
      * href="https://docs.gitlab.com/api/issues/">the GitLab docs</a>). Each issue is addressed through the project
-     * GitLab names for it. Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * GitLab names for it. The stream is lazy and can be used once.
      *
      * @return the issues
      * @throws IOException if the first page cannot be loaded
@@ -959,10 +946,9 @@ public final class Group {
 
     /**
      * Lists the issues of the group and its subgroups that match a filter ({@code GET /groups/{id}/issues}). Each issue
-     * is addressed through the project GitLab names for it. Pages are fetched only as the stream is consumed; transport
-     * failures during iteration are {@link java.io.UncheckedIOException}.
+     * is addressed through the project GitLab names for it. The stream is lazy and can be used once.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the issues
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -977,8 +963,7 @@ public final class Group {
      * {@code scope} defaults to {@code all} (see <a href="https://docs.gitlab.com/api/merge_requests/">the GitLab
      * docs</a>). GitLab lists a summary of each merge request, so each one is loaded ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}}) through the project GitLab names for it as the stream reaches
-     * it, and one that is gone by then is skipped. Pages are fetched only as the stream is consumed; transport failures
-     * during iteration are {@link java.io.UncheckedIOException}.
+     * it, and one that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the merge requests
      * @throws IOException if the first page cannot be loaded
@@ -992,7 +977,7 @@ public final class Group {
      * /groups/{id}/merge_requests}); GitLab's {@code scope} defaults to {@code all}. Each one is loaded as the stream
      * reaches it, and one that is gone by then is skipped, as for {@link #mergeRequests()}.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the merge requests
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -1003,8 +988,7 @@ public final class Group {
     }
 
     /**
-     * Lists the badges of the group ({@code GET /groups/{id}/badges}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the badges of the group ({@code GET /groups/{id}/badges}). The stream is lazy and can be used once.
      *
      * @return the badges
      * @throws IOException if the first page cannot be loaded
@@ -1055,7 +1039,7 @@ public final class Group {
 
     /**
      * Shows how a badge would look with its placeholders replaced, without creating it ({@code GET
-     * /groups/{id}/badges/render}). The core's record is returned as it is.
+     * /groups/{id}/badges/render}). The client's record is returned as it is.
      *
      * @param linkUrl the URL the badge would link to
      * @param imageUrl the URL of the badge image
@@ -1072,10 +1056,10 @@ public final class Group {
 
     /**
      * Loads the push rules of the group ({@code GET /groups/{id}/push_rule}). Per GitLab's API description, push rules
-     * are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. The core throws for
-     * HTTP 404, and the SDK turns that into an empty result. The GitLab API description only says "Not Found" for this
-     * operation, so that a group without push rules is answered with 404 is an assumption; if GitLab answers 200 with a
-     * JSON {@code null} instead, the core throws {@link IllegalStateException}, and the SDK does not catch it.
+     * are a Premium feature: on a lower tier the client's {@code GitLabTierException} passes through. The client throws
+     * for HTTP 404, and the SDK turns that into an empty result. The GitLab API description only says "Not Found" for
+     * this operation, so that a group without push rules is answered with 404 is an assumption; if GitLab answers 200
+     * with a JSON {@code null} instead, the client throws {@link IllegalStateException}, and the SDK does not catch it.
      *
      * @return the push rules, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
@@ -1090,7 +1074,7 @@ public final class Group {
     }
 
     /**
-     * Creates the push rules of the group from the core's payload ({@code POST /groups/{id}/push_rule}); change them
+     * Creates the push rules of the group from the client's payload ({@code POST /groups/{id}/push_rule}); change them
      * later with {@link GroupPushRules#update()}. Premium, as above.
      *
      * @param payload the request body
@@ -1104,9 +1088,9 @@ public final class Group {
     }
 
     /**
-     * Lists the access tokens of the group ({@code GET /groups/{id}/access_tokens}). The core's call returns the whole
-     * list in one request, so the stream is a view of that list. The access level of a token with a role the core does
-     * not know is empty.
+     * Lists the access tokens of the group ({@code GET /groups/{id}/access_tokens}). The client's call returns the
+     * whole list in one request, so the stream is a view of that list. The access level of a token with a role the
+     * client does not know is empty.
      *
      * @return the access tokens
      * @throws IOException if the request fails
@@ -1118,7 +1102,7 @@ public final class Group {
     /**
      * Lists the access tokens of the group that match a filter ({@code GET /groups/{id}/access_tokens}).
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the access tokens
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the request fails
@@ -1174,11 +1158,9 @@ public final class Group {
 
     /**
      * Lists the approval rules of the group ({@code GET /groups/{id}/approval_rules}). Per GitLab's API description,
-     * they are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}. The installed core types the protected branches of a group rule as one
-     * object where GitLab's API description has a list, so a rule that has any may not decode until the core is
-     * rebuilt.
+     * they are a Premium feature: on a lower tier the client's {@code GitLabTierException} passes through. The stream
+     * is lazy and can be used once. The installed client types the protected branches of a group rule as one object
+     * where GitLab's API description has a list, so a rule that has any may not decode until the client is rebuilt.
      *
      * @return the approval rules
      * @throws IOException if the first page cannot be loaded
@@ -1205,7 +1187,7 @@ public final class Group {
 
     /**
      * Creates an approval rule with its approvers ({@code POST /groups/{id}/approval_rules}). An empty list sends
-     * nothing for that field. Only the current approver fields are offered: the core's payload also has {@code users}
+     * nothing for that field. Only the current approver fields are offered: the client's payload also has {@code users}
      * and {@code groups}, which GitLab's API description marks as deprecated. No rule type is sent. Premium, as above.
      *
      * @param name the rule name
@@ -1238,7 +1220,7 @@ public final class Group {
 
     /**
      * Downloads the avatar of the group to a stream ({@code GET /groups/{id}/avatar}). The stream is not closed. A
-     * group without an avatar is answered with an error of the core. Uploading an avatar is not offered.
+     * group without an avatar is answered with an error of the client.
      *
      * @param out where to write the image
      * @return the number of bytes written
@@ -1265,8 +1247,8 @@ public final class Group {
 
     /**
      * Lists the LDAP group links of the group ({@code GET /groups/{id}/ldap_group_links}). Per GitLab's API
-     * description, LDAP group links are a Premium feature: on a lower tier the core's {@code GitLabTierException}
-     * passes through. The core's call returns the whole list in one request, so the stream is a view of that list.
+     * description, LDAP group links are a Premium feature: on a lower tier the client's {@code GitLabTierException}
+     * passes through. The client's call returns the whole list in one request, so the stream is a view of that list.
      *
      * @return the links
      * @throws IOException if the request fails
@@ -1315,7 +1297,7 @@ public final class Group {
 
     /**
      * Deletes the link of an LDAP group, named by its CN ({@code DELETE /groups/{id}/ldap_group_links} with the
-     * provider and the CN). The core also has two calls that put the CN in the path; GitLab's API description marks
+     * provider and the CN). The client also has two calls that put the CN in the path; GitLab's API description marks
      * them deprecated, so the SDK does not use them. Premium, as above.
      *
      * @param provider the name of the LDAP provider, which GitLab requires
@@ -1355,8 +1337,8 @@ public final class Group {
 
     /**
      * Lists the SAML group links of the group ({@code GET /groups/{id}/saml_group_links}). Per GitLab's API
-     * description, SAML group links are a Premium feature: on a lower tier the core's {@code GitLabTierException}
-     * passes through. The core's call returns the whole list in one request, so the stream is a view of that list.
+     * description, SAML group links are a Premium feature: on a lower tier the client's {@code GitLabTierException}
+     * passes through. The client's call returns the whole list in one request, so the stream is a view of that list.
      *
      * @return the links
      * @throws IOException if the request fails
@@ -1435,8 +1417,8 @@ public final class Group {
     }
 
     /**
-     * Deletes a SAML group link ({@code DELETE /groups/{id}/saml_group_links/{saml_group_name}}). The core answers with
-     * the deleted link, or with nothing when GitLab answers HTTP 404, and the SDK ignores that answer. Premium, as
+     * Deletes a SAML group link ({@code DELETE /groups/{id}/saml_group_links/{saml_group_name}}). The client answers
+     * with the deleted link, or with nothing when GitLab answers HTTP 404, and the SDK ignores that answer. Premium, as
      * above.
      *
      * @param name the name of the SAML group

@@ -54,7 +54,7 @@ public final class DeployKeyUpdate {
     }
 
     /**
-     * Sends the changes ({@code PUT /projects/{id}/deploy_keys/{key_id}}) and loads the key again, because the core's
+     * Sends the changes ({@code PUT /projects/{id}/deploy_keys/{key_id}}) and loads the key again, because the client's
      * answer to the update is a different record than the key. The key this update was made from is not changed.
      *
      * @return the key as GitLab holds it after the update

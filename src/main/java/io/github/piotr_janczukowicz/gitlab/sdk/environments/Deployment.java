@@ -123,7 +123,7 @@ public final class Deployment {
 
     /**
      * Approves the deployment ({@code POST /projects/{id}/deployments/{deployment_id}/approval}). This needs GitLab
-     * Premium; on a lower tier the core throws its tier exception, which passes through.
+     * Premium; on a lower tier the client throws its tier exception, which passes through.
      *
      * @param comment the comment, or {@code null} to send none
      * @return the approval as GitLab returned it
@@ -136,7 +136,7 @@ public final class Deployment {
 
     /**
      * Rejects the deployment ({@code POST /projects/{id}/deployments/{deployment_id}/approval}). This needs GitLab
-     * Premium; on a lower tier the core throws its tier exception, which passes through.
+     * Premium; on a lower tier the client throws its tier exception, which passes through.
      *
      * @param comment the comment, or {@code null} to send none
      * @return the approval as GitLab returned it
@@ -152,8 +152,7 @@ public final class Deployment {
      * /projects/{id}/deployments/{deployment_id}/merge_requests}). GitLab lists a summary of each merge request, so
      * each one is loaded ({@code GET /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and
      * one that is gone by then is skipped. A merge request is loaded from the project GitLab names in the summary; when
-     * it names none, from {@link #project()}. Transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * it names none, from {@link #project()}. The stream is lazy and can be used once.
      *
      * @return the merge requests
      * @throws IOException if the first page cannot be loaded

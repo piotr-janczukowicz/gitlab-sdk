@@ -82,7 +82,7 @@ public final class GroupMilestoneUpdate {
 
     /**
      * Sends the changes ({@code PUT /groups/{id}/milestones/{milestone_id}}). The milestone this update was made from
-     * is not changed. GitLab answers with the milestone, so there is no extra request.
+     * is not changed.
      *
      * @return the milestone as GitLab returned it after the update
      * @throws IllegalStateException if nothing was set

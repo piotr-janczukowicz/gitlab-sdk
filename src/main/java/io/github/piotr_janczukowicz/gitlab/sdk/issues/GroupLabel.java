@@ -13,8 +13,7 @@ import java.util.Optional;
 
 /**
  * A label of a {@link Group}, as GitLab returned it. A label is addressed by its name. The object is immutable, and
- * {@link #response()} gives the complete response for every field the accessors here do not cover. GitLab lists, loads,
- * creates and updates a group label with the same record, so none of them needs an extra request. A group label has no
+ * {@link #response()} gives the complete response for every field the accessors here do not cover. A group label has no
  * priority.
  */
 public final class GroupLabel {

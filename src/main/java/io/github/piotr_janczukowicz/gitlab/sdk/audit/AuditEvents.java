@@ -15,14 +15,14 @@ import java.util.stream.Stream;
 /**
  * The audit events of one project or group, read only. {@code Project.auditEvents()} and {@code Group.auditEvents()}
  * are the usual way in. This is a Premium feature: GitLab is expected to answer 403 or 404 when the tier lacks it, and
- * a client configured with a lower tier refuses the call with the core's {@code GitLabTierException} before a request.
- * Each method names the project request; the group request is the same with {@code /groups/{id}} in place of
+ * a client configured with a lower tier refuses the call with the client's {@code GitLabTierException} before a
+ * request. Each method names the project request; the group request is the same with {@code /groups/{id}} in place of
  * {@code /projects/{id}}.
  *
  * <p>Who sees what, per the GitLab REST docs: on a project, a Maintainer (or above) lists the events of all users and a
  * Developer only the events of their own actions; on a group, an Owner lists the events of all users and a Developer or
  * Maintainer only their own. Loading one group event needs the Owner role (or an administrator); a token without it is
- * expected to get a 403, which passes through as the core's exception.
+ * expected to get a 403, which passes through as the client's exception.
  *
  * <p>Lists walk by keyset pagination with {@code order_by=id} and {@code sort=desc}, the only keyset order the GitLab
  * REST docs list for audit events, so events come newest first. Offset paging of audit events is deprecated by GitLab
@@ -66,8 +66,7 @@ public final class AuditEvents {
     /**
      * Lists all audit events, newest first ({@code GET /projects/{id}/audit_events} with {@code pagination=keyset},
      * {@code order_by=id} and {@code sort=desc}). The first page is requested at once; further pages are fetched as the
-     * stream reaches them, so {@code limit(n)} stops further requests. The stream can be used once; transport failures
-     * during iteration are {@link java.io.UncheckedIOException}.
+     * stream reaches them, so {@code limit(n)} stops further requests. The stream is lazy and can be used once.
      *
      * @return the audit events
      * @throws IOException if the list cannot be loaded
@@ -107,7 +106,7 @@ public final class AuditEvents {
      *
      * @param id the id of the audit event
      * @return the event, or empty when GitLab answers HTTP 404, which it is expected to do in some cases where audit
-     *     events are not available; a 403 or the core's {@code GitLabTierException} passes through
+     *     events are not available; a 403 or the client's {@code GitLabTierException} passes through
      * @throws IOException if the transport fails
      */
     public Optional<AuditEvent> find(final long id) throws IOException {

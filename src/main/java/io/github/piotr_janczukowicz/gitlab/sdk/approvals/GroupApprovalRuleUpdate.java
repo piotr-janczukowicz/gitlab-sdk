@@ -11,8 +11,7 @@ import java.util.List;
 
 /**
  * Collects changes to a {@link GroupApprovalRule} and sends them in one request. Only the fields that were set are
- * sent, and nothing is sent until {@link #send()}. The rule type is not offered, because GitLab's API description says
- * not to use it when building rules from the API.
+ * sent, and nothing is sent until {@link #send()}.
  */
 public final class GroupApprovalRuleUpdate {
 

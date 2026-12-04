@@ -24,8 +24,6 @@ import org.jspecify.annotations.Nullable;
 /**
  * A milestone of a {@link Project}, as GitLab returned it. The object is immutable: it keeps the data of the moment it
  * was loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover.
- * GitLab lists, loads, creates and updates a milestone with the same record, so none of them needs an extra request.
- * Burndown events are not wrapped; use the core client for them.
  */
 public final class Milestone {
 
@@ -171,8 +169,7 @@ public final class Milestone {
      * Lists the issues of the milestone ({@code GET /projects/{id}/milestones/{milestone_id}/issues}). GitLab lists a
      * summary of each issue, so each one is loaded ({@code GET /projects/{id}/issues/{issue_iid}}) as the stream
      * reaches it, and one that is gone by then is skipped. An issue is loaded from the project GitLab names in the
-     * summary; when it names none, from {@link #project()}. Transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * summary; when it names none, from {@link #project()}. The stream is lazy and can be used once.
      *
      * @return the issues
      * @throws IOException if the first page cannot be loaded
@@ -189,7 +186,7 @@ public final class Milestone {
      * GitLab lists a summary of each merge request, so each one is loaded ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and one that is gone by then is
      * skipped. A merge request is loaded from the project GitLab names in the summary; when it names none, from
-     * {@link #project()}. Transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * {@link #project()}. The stream is lazy and can be used once.
      *
      * @return the merge requests
      * @throws IOException if the first page cannot be loaded

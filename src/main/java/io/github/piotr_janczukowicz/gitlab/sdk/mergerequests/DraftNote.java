@@ -15,7 +15,7 @@ import java.util.Optional;
  * immutable, and {@link #response()} gives the complete response for every field the accessors here do not cover.
  *
  * <p>After {@link #publish()} the draft note no longer exists as a draft, so {@link #refresh()} then fails with
- * {@link IllegalStateException} and {@link #delete()} with the core's exception for a missing draft note.
+ * {@link IllegalStateException} and {@link #delete()} with the client's exception for a missing draft note.
  */
 public final class DraftNote {
 
@@ -84,7 +84,7 @@ public final class DraftNote {
      * Publishes the draft note ({@code PUT
      * /projects/{id}/merge_requests/{merge_request_iid}/draft_notes/{draft_note_id}/publish}). It no longer exists as a
      * draft afterwards: {@link #refresh()} then throws {@link IllegalStateException} and {@link #delete()} fails with
-     * the core's exception.
+     * the client's exception.
      *
      * @throws IOException if the transport fails
      */

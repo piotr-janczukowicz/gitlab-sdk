@@ -45,7 +45,7 @@ public final class ProjectSnippets {
     /**
      * Lists the snippets of the project ({@code GET /projects/{id}/snippets}). The first page is requested at once;
      * further pages are fetched as the stream reaches them. The listed snippets are complete, so no snippet is loaded
-     * again. The stream can be used once; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * again. The stream is lazy and can be used once.
      *
      * @return the snippets
      * @throws IOException if the list cannot be loaded
@@ -59,7 +59,7 @@ public final class ProjectSnippets {
      *
      * @param id the id of the snippet
      * @return the snippet, or empty when GitLab answers HTTP 404 (expected in some cases where snippets are not
-     *     available); a 403 or the core's {@code GitLabTierException} passes through
+     *     available); a 403 or the client's {@code GitLabTierException} passes through
      * @throws IOException if the transport fails
      */
     public Optional<Snippet> find(final long id) throws IOException {
@@ -96,11 +96,11 @@ public final class ProjectSnippets {
     }
 
     /**
-     * Creates a snippet from the core's payload ({@code POST /projects/{id}/snippets}), for several files or a
+     * Creates a snippet from the client's payload ({@code POST /projects/{id}/snippets}), for several files or a
      * description. The payload is sent unchanged; its {@code content} and {@code fileName} are deprecated by GitLab in
      * favor of {@code files}.
      *
-     * @param payload the core's payload
+     * @param payload the client's payload
      * @return the snippet as GitLab returned it
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails

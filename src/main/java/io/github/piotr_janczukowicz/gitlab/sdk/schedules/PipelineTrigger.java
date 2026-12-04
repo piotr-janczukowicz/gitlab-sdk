@@ -16,8 +16,7 @@ import java.util.Optional;
 /**
  * A pipeline trigger of a {@link Project}, as GitLab returned it. The object is immutable: it keeps the data of the
  * moment it was loaded, and {@link #response()} gives the complete response. The token is a secret: no method of this
- * object, and no {@code toString()}, prints it. Firing a trigger ({@code POST /projects/{id}/trigger/pipeline}) is not
- * wrapped; use the core client for it.
+ * object, and no {@code toString()}, prints it.
  */
 public final class PipelineTrigger {
 

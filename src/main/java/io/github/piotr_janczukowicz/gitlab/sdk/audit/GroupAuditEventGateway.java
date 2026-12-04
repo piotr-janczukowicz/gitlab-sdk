@@ -10,7 +10,7 @@ import java.util.Optional;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
-/** The audit-event calls for a group (Premium; the core's tier guard applies when a tier is configured). */
+/** The audit-event calls for a group (Premium; the client's tier guard applies when a tier is configured). */
 final class GroupAuditEventGateway implements AuditEventGateway {
 
     private final GitLab gitLab;

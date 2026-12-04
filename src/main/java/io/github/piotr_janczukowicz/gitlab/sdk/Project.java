@@ -176,7 +176,7 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A project, identified by its numeric id or plain full path, such as {@code my-group/my-project} (the core encodes
+ * A project, identified by its numeric id or plain full path, such as {@code my-group/my-project} (the client encodes
  * it). A handle from {@link GitLabSdk#project(String)} holds no data from GitLab; {@link #find()} returns a loaded
  * project. It is the starting point for the operations that belong to a project. The object is immutable: every
  * operation returns a new project built from GitLab's answer.
@@ -288,9 +288,9 @@ public final class Project {
     }
 
     /**
-     * Returns the namespace.
+     * Returns the namespace, a user or a group, that owns the project.
      *
-     * @return the namespace, or empty when the project has none
+     * @return the namespace, or empty when GitLab gives none
      * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
      */
     public Optional<GitLabNamespaceBasic> namespace() {
@@ -345,7 +345,7 @@ public final class Project {
      *
      * @return the archived project as GitLab returns it afterwards
      * @throws IllegalStateException if the project is gone when it is loaded again after the change; a project that is
-     *     already gone fails the {@code POST} first, with the core's exception
+     *     already gone fails the {@code POST} first, with the client's exception
      * @throws IOException if the transport fails
      */
     public Project archive() throws IOException {
@@ -358,7 +358,7 @@ public final class Project {
      *
      * @return the unarchived project as GitLab returns it afterwards
      * @throws IllegalStateException if the project is gone when it is loaded again after the change; a project that is
-     *     already gone fails the {@code POST} first, with the core's exception
+     *     already gone fails the {@code POST} first, with the client's exception
      * @throws IOException if the transport fails
      */
     public Project unarchive() throws IOException {
@@ -415,9 +415,8 @@ public final class Project {
 
     /**
      * Lists the forks of the project ({@code GET /projects/{id}/forks}). GitLab lists a summary of each fork, so each
-     * one is loaded ({@code GET /projects/{id}}) as the stream reaches it, and one that is gone by then is skipped.
-     * Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * one is loaded ({@code GET /projects/{id}}) as the stream reaches it, and one that is gone by then is skipped. The
+     * stream is lazy and can be used once.
      *
      * @return the forks
      * @throws IOException if the first page cannot be loaded
@@ -468,12 +467,11 @@ public final class Project {
     /**
      * Lists the groups invited into the project, that is, the groups it is shared with ({@code GET
      * /projects/{id}/invited_groups}; the same relation as {@link Group#invitedGroups()} for a group); these are the
-     * records of the core, which carry the group's id, name and path. Per GitLab's API description, unauthenticated
-     * requests get only public groups. Pages are fetched only as the stream is consumed; transport failures during
-     * iteration are {@link java.io.UncheckedIOException}. The stream is single-use. The ancestor groups are listed by
+     * records of the client, which carry the group's id, name and path. Per GitLab's API description, unauthenticated
+     * requests get only public groups. The stream is lazy and can be used once. The ancestor groups are listed by
      * {@link #ancestorGroups()}.
      *
-     * @return the groups, as the core returns them
+     * @return the groups, as the client returns them
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabPublicGroupDetails> invitedGroups() throws IOException {
@@ -481,11 +479,10 @@ public final class Project {
     }
 
     /**
-     * Lists the users with access to the project ({@code GET /projects/{id}/users}); these are the records of the core.
-     * Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}. The stream is single-use.
+     * Lists the users with access to the project ({@code GET /projects/{id}/users}); these are the records of the
+     * client. The stream is lazy and can be used once.
      *
-     * @return the users, as the core returns them
+     * @return the users, as the client returns them
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabUserBasic> users() throws IOException {
@@ -493,11 +490,10 @@ public final class Project {
     }
 
     /**
-     * Lists the ancestor groups of the project ({@code GET /projects/{id}/groups}); these are the records of the core,
-     * which carry the group's id, name and path. Pages are fetched only as the stream is consumed; transport failures
-     * during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * Lists the ancestor groups of the project ({@code GET /projects/{id}/groups}); these are the records of the
+     * client, which carry the group's id, name and path. The stream is lazy and can be used once.
      *
-     * @return the groups, as the core returns them
+     * @return the groups, as the client returns them
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabPublicGroupDetails> ancestorGroups() throws IOException {
@@ -505,11 +501,10 @@ public final class Project {
     }
 
     /**
-     * Lists the visible events of the project ({@code GET /projects/{id}/events}); these are the records of the core.
-     * Per GitLab's API description the default order is newest first. Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * Lists the visible events of the project ({@code GET /projects/{id}/events}); these are the records of the client.
+     * Per GitLab's API description the default order is newest first. The stream is lazy and can be used once.
      *
-     * @return the events, as the core returns them
+     * @return the events, as the client returns them
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabEvent> events() throws IOException {
@@ -520,9 +515,9 @@ public final class Project {
      * Lists the events of the project that match a filter ({@code GET /projects/{id}/events}), as described at
      * {@link #events()}.
      *
-     * @param filter the query parameters of the core ({@code action}, {@code target_type}, {@code before},
+     * @param filter the query parameters of the client ({@code action}, {@code target_type}, {@code before},
      *     {@code after} and {@code sort})
-     * @return the events, as the core returns them
+     * @return the events, as the client returns them
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
@@ -531,9 +526,9 @@ public final class Project {
     }
 
     /**
-     * Stars the project for the account ({@code POST /projects/{id}/star}) and loads it again. The core's OpenAPI
-     * description lists HTTP 304 for this call; the core's OpenAPI description does not say how its client treats it,
-     * so a project that is already starred may fail with the core's exception.
+     * Stars the project for the account ({@code POST /projects/{id}/star}) and loads it again. The client's OpenAPI
+     * description lists HTTP 304 for this call; the client's OpenAPI description does not say how its client treats it,
+     * so a project that is already starred may fail with the client's exception.
      *
      * @return the project as GitLab returns it afterwards
      * @throws IllegalStateException if the project is gone when it is loaded again
@@ -546,8 +541,8 @@ public final class Project {
 
     /**
      * Removes the account's star from the project ({@code POST /projects/{id}/unstar}) and loads it again. GitLab's API
-     * description names HTTP 304 for a project that is not starred; the core's client may not treat it as success, so
-     * such a call may fail with the core's exception.
+     * description names HTTP 304 for a project that is not starred; the client may not treat it as success, so such a
+     * call may fail with the client's exception.
      *
      * @return the project as GitLab returns it afterwards
      * @throws IllegalStateException if the project is gone when it is loaded again
@@ -592,11 +587,10 @@ public final class Project {
 
     /**
      * Lists the templates of a kind that the project can use ({@code GET /projects/{id}/templates/{type}}); these are
-     * the records of the core, with the key and name of each. Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * the records of the client, with the key and name of each. The stream is lazy and can be used once.
      *
      * @param type the kind of template
-     * @return the templates, as the core returns them
+     * @return the templates, as the client returns them
      * @throws NullPointerException if {@code type} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
@@ -619,8 +613,8 @@ public final class Project {
     }
 
     /**
-     * Lists the direct members of the project ({@code GET /projects/{id}/members}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the direct members of the project ({@code GET /projects/{id}/members}). The stream is lazy and can be used
+     * once.
      *
      * @return the members
      * @throws IOException if the first page cannot be loaded
@@ -631,12 +625,11 @@ public final class Project {
 
     /**
      * Lists the members of the project including those inherited from its groups ({@code GET
-     * /projects/{id}/members/all}). Pages are fetched only as the stream is consumed; transport failures during
-     * iteration are {@link java.io.UncheckedIOException}.
+     * /projects/{id}/members/all}). The stream is lazy and can be used once.
      *
      * <p>A listed member may be a member only through a parent group. Its {@code refresh()} loads it from this list
      * ({@code GET /projects/{id}/members/all/{user_id}}); its {@code update()} and {@code remove()} act on direct
-     * memberships only and fail with the core's exception for GitLab's HTTP 404 when the membership is inherited.
+     * memberships only and fail with the client's exception for GitLab's HTTP 404 when the membership is inherited.
      *
      * @return the members
      * @throws IOException if the first page cannot be loaded
@@ -695,8 +688,8 @@ public final class Project {
     }
 
     /**
-     * Lists the pending access requests of the project ({@code GET /projects/{id}/access_requests}). Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the pending access requests of the project ({@code GET /projects/{id}/access_requests}). The stream is lazy
+     * and can be used once.
      *
      * @return the requests
      * @throws IOException if the first page cannot be loaded
@@ -706,8 +699,7 @@ public final class Project {
     }
 
     /**
-     * Lists the issues of the project ({@code GET /projects/{id}/issues}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the issues of the project ({@code GET /projects/{id}/issues}). The stream is lazy and can be used once.
      *
      * @return the issues
      * @throws IOException if the first page cannot be loaded
@@ -717,10 +709,10 @@ public final class Project {
     }
 
     /**
-     * Lists the issues of the project that match a filter ({@code GET /projects/{id}/issues}). Pages are fetched only
-     * as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the issues of the project that match a filter ({@code GET /projects/{id}/issues}). The stream is lazy and
+     * can be used once.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the issues
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -756,7 +748,7 @@ public final class Project {
     }
 
     /**
-     * Creates an issue from the payload of the core ({@code POST /projects/{id}/issues}).
+     * Creates an issue from the payload of the client ({@code POST /projects/{id}/issues}).
      *
      * @param payload the payload
      * @return the created issue
@@ -768,8 +760,7 @@ public final class Project {
     }
 
     /**
-     * Lists the labels of the project ({@code GET /projects/{id}/labels}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the labels of the project ({@code GET /projects/{id}/labels}). The stream is lazy and can be used once.
      *
      * @return the labels
      * @throws IOException if the first page cannot be loaded
@@ -779,10 +770,10 @@ public final class Project {
     }
 
     /**
-     * Lists the labels of the project that match a filter ({@code GET /projects/{id}/labels}). Pages are fetched only
-     * as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the labels of the project that match a filter ({@code GET /projects/{id}/labels}). The stream is lazy and
+     * can be used once.
      *
-     * @param filter the core's filter (counts, ancestor groups, search, archived)
+     * @param filter the client's filter (counts, ancestor groups, search, archived)
      * @return the labels
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -794,7 +785,7 @@ public final class Project {
 
     /**
      * Loads a label by its name ({@code GET /projects/{id}/labels/{name}}). A name with a slash or a space reaches the
-     * core unchanged.
+     * client unchanged.
      *
      * @param name the label name
      * @return the label, or empty when GitLab answers HTTP 404
@@ -828,8 +819,7 @@ public final class Project {
      * Lists the merge requests of the project ({@code GET /projects/{id}/merge_requests}). GitLab's {@code scope}
      * defaults to {@code all}. GitLab lists a summary of each merge request, so each one is loaded ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and one that is gone by then is
-     * skipped. Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * skipped. The stream is lazy and can be used once.
      *
      * @return the merge requests
      * @throws IOException if the first page cannot be loaded
@@ -842,7 +832,7 @@ public final class Project {
      * Lists the merge requests of the project that match a filter ({@code GET /projects/{id}/merge_requests}). Each one
      * is loaded as the stream reaches it, and one that is gone by then is skipped, as for {@link #mergeRequests()}.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the merge requests
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -871,7 +861,7 @@ public final class Project {
     }
 
     /**
-     * Creates a merge request from the payload of the core ({@code POST /projects/{id}/merge_requests}).
+     * Creates a merge request from the payload of the client ({@code POST /projects/{id}/merge_requests}).
      *
      * @param payload the payload
      * @return the created merge request
@@ -885,8 +875,7 @@ public final class Project {
     /**
      * Lists the pipelines of the project ({@code GET /projects/{id}/pipelines}). GitLab lists a summary of each
      * pipeline, so each one is loaded ({@code GET /projects/{id}/pipelines/{pipeline_id}}) as the stream reaches it,
-     * and one that is gone by then is skipped. Pages are fetched only as the stream is consumed; transport failures
-     * during iteration are {@link java.io.UncheckedIOException}.
+     * and one that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the pipelines
      * @throws IOException if the first page cannot be loaded
@@ -898,10 +887,9 @@ public final class Project {
     /**
      * Lists the pipelines of the project that match a filter ({@code GET /projects/{id}/pipelines}). GitLab lists a
      * summary of each pipeline, so each one is loaded ({@code GET /projects/{id}/pipelines/{pipeline_id}}) as the
-     * stream reaches it, and one that is gone by then is skipped. Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * stream reaches it, and one that is gone by then is skipped. The stream is lazy and can be used once.
      *
-     * @param filter the filter of the core client, for example by ref, status or user
+     * @param filter the filter of the client, for example by ref, status or user
      * @return the pipelines
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -938,7 +926,7 @@ public final class Project {
     }
 
     /**
-     * Creates a pipeline from the payload of the core ({@code POST /projects/{id}/pipeline}) and loads it ({@code GET
+     * Creates a pipeline from the payload of the client ({@code POST /projects/{id}/pipeline}) and loads it ({@code GET
      * /projects/{id}/pipelines/{pipeline_id}}), because GitLab answers the creation with a smaller record.
      *
      * @param payload the payload
@@ -978,10 +966,10 @@ public final class Project {
      * /projects/{id}/ref/{ref}/trigger/pipeline}) and loads it ({@code GET /projects/{id}/pipelines/{pipeline_id}}),
      * because GitLab answers the trigger with a smaller record. The ref is part of the path, as per GitLab's API
      * description, which also lists no deprecation for this operation (the {@code ref}-less operation has no way to
-     * name a ref in the core). The token is a secret: it is sent in the request body, and neither this method nor an
+     * name a ref in the client). The token is a secret: it is sent in the request body, and neither this method nor an
      * exception of the SDK prints it. Use the token of a trigger from {@link #createPipelineTrigger(String)}. The
      * variable values are sent as given and may be secret too; the SDK never prints them. A ref with a slash reaches
-     * the core unchanged.
+     * the client unchanged.
      *
      * @param token the trigger token; secret, do not log it
      * @param ref the branch or tag to run the pipeline for
@@ -1001,8 +989,7 @@ public final class Project {
     }
 
     /**
-     * Lists the jobs of the project ({@code GET /projects/{id}/jobs}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the jobs of the project ({@code GET /projects/{id}/jobs}). The stream is lazy and can be used once.
      *
      * @return the jobs
      * @throws IOException if the first page cannot be loaded
@@ -1012,10 +999,10 @@ public final class Project {
     }
 
     /**
-     * Lists the jobs of the project that match a filter ({@code GET /projects/{id}/jobs}). Pages are fetched only as
-     * the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the jobs of the project that match a filter ({@code GET /projects/{id}/jobs}). The stream is lazy and can
+     * be used once.
      *
-     * @param filter the filter of the core client, by scope and ref
+     * @param filter the filter of the client, by scope and ref
      * @return the jobs
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -1038,13 +1025,9 @@ public final class Project {
 
     /**
      * Downloads the artifacts archive of the latest successful job of that name on a ref into a file ({@code GET
-     * /projects/{id}/jobs/artifacts/{ref_name}/download?job=...}). The ref (a branch or tag name, possibly with a slash
-     * such as {@code feature/x}) and the job name reach the core unchanged; the core encodes them. The client's own
-     * authentication is used; the SDK offers no job-token parameter. The body is first written to a temporary file in
-     * the directory of {@code target} and moved onto it (replacing an existing file) only when received completely, so
-     * {@code target} never holds a partial download; the temporary file is deleted on failure and nothing is created
-     * for an unsuccessful response. The directory must exist. Where the file system has POSIX permissions the file is
-     * created owner-only. Artifacts may contain secrets; the SDK writes only where the caller says.
+     * /projects/{id}/jobs/artifacts/{ref_name}/download?job=...}). The file is moved onto {@code target} only when the
+     * download is complete, so {@code target} never holds a partial download; an existing file is replaced and the
+     * directory of {@code target} must exist.
      *
      * @param ref the branch or tag name
      * @param jobName the name of the job
@@ -1070,16 +1053,15 @@ public final class Project {
 
     /**
      * Downloads the artifacts archive of the latest successful job of that name on a ref into a stream ({@code GET
-     * /projects/{id}/jobs/artifacts/{ref_name}/download?job=...}). The ref and the job name reach the core unchanged.
-     * The client's own authentication is used; the SDK offers no job-token parameter. The stream is the caller's: the
-     * SDK never closes it, and it may hold a partial body when the transfer fails. Artifacts may contain secrets.
+     * /projects/{id}/jobs/artifacts/{ref_name}/download?job=...}). The stream is not closed and may hold a partial body
+     * when the transfer fails.
      *
      * @param ref the branch or tag name
      * @param jobName the name of the job
      * @param out the stream to write to
      * @return the number of bytes written
-     * @throws IllegalArgumentException if {@code ref} or {@code jobName} is blank
      * @throws NullPointerException if {@code out} is {@code null}
+     * @throws IllegalArgumentException if {@code ref} or {@code jobName} is blank
      * @throws IOException if the transport fails or the stream cannot be written
      */
     public long downloadArtifacts(final String ref, final String jobName, final OutputStream out) throws IOException {
@@ -1094,16 +1076,16 @@ public final class Project {
 
     /**
      * Streams the raw content of a file at a ref into a stream ({@code GET
-     * /projects/{id}/repository/files/{file_path}/raw?ref=...}), with the core's streaming download; nothing is held in
-     * memory. The path is passed to the core as it is; the core encodes it. The stream is the caller's: the SDK never
-     * closes it, and it may hold a partial body when the transfer fails.
+     * /projects/{id}/repository/files/{file_path}/raw?ref=...}), with the client's streaming download; nothing is held
+     * in memory. The path is passed to the client as it is; the client encodes it. The stream is the caller's: the SDK
+     * never closes it, and it may hold a partial body when the transfer fails.
      *
      * @param path the path of the file within the repository
      * @param ref the branch, tag or commit to read the file at
      * @param out the stream to write to
      * @return the number of bytes written
-     * @throws IllegalArgumentException if {@code path} or {@code ref} is blank
      * @throws NullPointerException if {@code out} is {@code null}
+     * @throws IllegalArgumentException if {@code path} or {@code ref} is blank
      * @throws IOException if the transport fails or the stream cannot be written
      */
     public long downloadFile(final String path, final String ref, final OutputStream out) throws IOException {
@@ -1123,16 +1105,16 @@ public final class Project {
 
     /**
      * Writes the raw content of a file at a ref to a local file ({@code GET
-     * /projects/{id}/repository/files/{file_path}/raw?ref=...}), with the core's download into a {@link Path}; the
-     * guarantees of that download (for example whether a failed transfer leaves a partial file) are the core's and the
-     * SDK adds none. The path is passed to the core as it is; the core encodes it.
+     * /projects/{id}/repository/files/{file_path}/raw?ref=...}), with the client's download into a {@link Path}; the
+     * guarantees of that download (for example whether a failed transfer leaves a partial file) are the client's and
+     * the SDK adds none. The path is passed to the client as it is; the client encodes it.
      *
      * @param path the path of the file within the repository
      * @param ref the branch, tag or commit to read the file at
      * @param target the local file to write
-     * @return {@code target}, as the core returns it
-     * @throws IllegalArgumentException if {@code path} or {@code ref} is blank
+     * @return {@code target}, as the client returns it
      * @throws NullPointerException if {@code target} is {@code null}
+     * @throws IllegalArgumentException if {@code path} or {@code ref} is blank
      * @throws IOException if the transport fails or the file cannot be written
      */
     public Path downloadFile(final String path, final String ref, final Path target) throws IOException {
@@ -1152,7 +1134,7 @@ public final class Project {
 
     /**
      * Loads a file of the repository at a ref ({@code GET /projects/{id}/repository/files/{file_path}?ref=...}). The
-     * path is passed to the core as it is; the core encodes it.
+     * path is passed to the client as it is; the client encodes it.
      *
      * @param path the path of the file within the repository, for example {@code src/main/App.java}
      * @param ref the branch, tag or commit to read the file at
@@ -1215,8 +1197,8 @@ public final class Project {
     }
 
     /**
-     * Lists the branches of the project ({@code GET /projects/{id}/repository/branches}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the branches of the project ({@code GET /projects/{id}/repository/branches}). The stream is lazy and can be
+     * used once.
      *
      * @return the branches
      * @throws IOException if the first page cannot be loaded
@@ -1259,8 +1241,7 @@ public final class Project {
     /**
      * Lists the commits of the project ({@code GET /projects/{id}/repository/commits}). GitLab lists a summary of each
      * commit, so each one is loaded ({@code GET /projects/{id}/repository/commits/{sha}}) as the stream reaches it, and
-     * one that is gone by then is skipped. Pages are fetched only as the stream is consumed; transport failures during
-     * iteration are {@link java.io.UncheckedIOException}.
+     * one that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the commits
      * @throws IOException if the first page cannot be loaded
@@ -1278,7 +1259,7 @@ public final class Project {
      * loaded with {@code GET /projects/{id}/repository/commits/{sha}}, which includes the commit statistics by default,
      * so the filter's {@code with_stats} changes only what GitLab lists, not the commits returned.
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the commits
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -1319,8 +1300,8 @@ public final class Project {
      * Lists the root of the repository at the default branch, without nested directories ({@code GET
      * /projects/{id}/repository/tree?recursive=false}). Only {@code recursive=false} is sent, which is GitLab's
      * documented default; the {@code ref} default is the default branch of the project (per the GitLab docs, "If not
-     * specified, uses the default branch"), and the path is the root. A page has 20 entries. Pages are fetched only as
-     * the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * specified, uses the default branch"), and the path is the root. A page has 20 entries. The stream is lazy and can
+     * be used once.
      *
      * @return the entries
      * @throws IOException if the first page cannot be loaded
@@ -1333,8 +1314,7 @@ public final class Project {
      * Lists a directory of the repository ({@code GET /projects/{id}/repository/tree?path=...&ref=...&recursive=...}).
      * A {@code null} {@code path} or {@code ref} is not sent, so GitLab's default applies: the root for {@code path},
      * the default branch for {@code ref}. {@code isRecursive} is always sent; {@code false} lists only the direct
-     * entries of the directory. Pages are fetched only as the stream is consumed; transport failures during iteration
-     * are {@link java.io.UncheckedIOException}.
+     * entries of the directory. The stream is lazy and can be used once.
      *
      * @param path the directory within the repository, or {@code null} for the root
      * @param ref the branch, tag or commit, or {@code null} for the default branch
@@ -1394,8 +1374,7 @@ public final class Project {
      * /projects/{id}/repository/contributors}). No {@code order_by} or {@code sort} is sent. Per the GitLab docs (<a
      * href="https://docs.gitlab.com/api/repositories/">docs.gitlab.com/api/repositories</a>, "Get contributor list"),
      * "If not specified, contributors are ordered by commit date" and the sort "Default is {@code asc}". The commit
-     * counts do not include merge commits. Pages are fetched only as the stream is consumed; transport failures during
-     * iteration are {@link java.io.UncheckedIOException}.
+     * counts do not include merge commits. The stream is lazy and can be used once.
      *
      * @return the contributors
      * @throws IOException if the first page cannot be loaded
@@ -1408,7 +1387,7 @@ public final class Project {
      * Finds the merge base, the common ancestor, of two or more refs ({@code GET /projects/{id}/repository/merge_base})
      * and loads it ({@code GET /projects/{id}/repository/commits/{sha}}). The result is empty when GitLab answers HTTP
      * 404 (no merge base, or an unknown ref), and also when the found commit is gone by the time it is loaded; other
-     * errors are the core's exceptions.
+     * errors are the client's exceptions.
      *
      * @param refs at least two branches, tags or commits
      * @return the merge base commit, or empty
@@ -1465,7 +1444,7 @@ public final class Project {
      * Generates the changelog notes of a version without committing them ({@code GET
      * /projects/{id}/repository/changelog}), with the version, range, trailer and configuration of a filter.
      *
-     * @param filter the core's filter (version, from, to, date, trailer, config file)
+     * @param filter the client's filter (version, from, to, date, trailer, config file)
      * @return the notes in Markdown
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the transport fails
@@ -1480,8 +1459,7 @@ public final class Project {
     }
 
     /**
-     * Lists the webhooks of the project ({@code GET /projects/{id}/hooks}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the webhooks of the project ({@code GET /projects/{id}/hooks}). The stream is lazy and can be used once.
      *
      * @return the webhooks
      * @throws IOException if the first page cannot be loaded
@@ -1518,7 +1496,7 @@ public final class Project {
     }
 
     /**
-     * Creates a webhook from the core's payload ({@code POST /projects/{id}/hooks}), for the fields the SDK does not
+     * Creates a webhook from the client's payload ({@code POST /projects/{id}/hooks}), for the fields the SDK does not
      * wrap, such as the events outside {@link WebhookEvent}, URL variables and custom headers.
      *
      * @param payload the request body
@@ -1531,8 +1509,8 @@ public final class Project {
     }
 
     /**
-     * Lists the deploy keys of the project ({@code GET /projects/{id}/deploy_keys}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the deploy keys of the project ({@code GET /projects/{id}/deploy_keys}). The stream is lazy and can be used
+     * once.
      *
      * @return the deploy keys
      * @throws IOException if the first page cannot be loaded
@@ -1585,7 +1563,7 @@ public final class Project {
 
     /**
      * Enables a deploy key of another project for this project ({@code POST
-     * /projects/{id}/deploy_keys/{key_id}/enable}) and loads it again, because the core answers with a different
+     * /projects/{id}/deploy_keys/{key_id}/enable}) and loads it again, because the client answers with a different
      * record.
      *
      * @param keyId the id of the key
@@ -1599,8 +1577,8 @@ public final class Project {
     }
 
     /**
-     * Lists the deploy tokens of the project ({@code GET /projects/{id}/deploy_tokens}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the deploy tokens of the project ({@code GET /projects/{id}/deploy_tokens}). The stream is lazy and can be
+     * used once.
      *
      * @return the deploy tokens
      * @throws IOException if the first page cannot be loaded
@@ -1646,8 +1624,8 @@ public final class Project {
     }
 
     /**
-     * Lists the protected branches of the project ({@code GET /projects/{id}/protected_branches}). Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the protected branches of the project ({@code GET /projects/{id}/protected_branches}). The stream is lazy
+     * and can be used once.
      *
      * @return the protected branches
      * @throws IOException if the first page cannot be loaded
@@ -1659,10 +1637,10 @@ public final class Project {
     /**
      * Loads a protected branch ({@code GET /projects/{id}/protected_branches/{name}}).
      *
-     * @param name the branch name or wildcard, which may contain slashes; the core encodes it
+     * @param name the branch name or wildcard, which may contain slashes; the client encodes it
      * @return the protected branch, or empty when GitLab answers HTTP 404
-     * @throws IllegalArgumentException if the name is blank
      * @throws NullPointerException if the name is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public Optional<ProtectedBranch> protectedBranch(final String name) throws IOException {
@@ -1676,10 +1654,10 @@ public final class Project {
      * Protects a branch or wildcard with the default rules of GitLab ({@code POST /projects/{id}/protected_branches});
      * only the name is sent. The v1 {@code Branch.protect()} stays the quick way for an existing branch.
      *
-     * @param name the branch name or wildcard, which may contain slashes; the core encodes it
+     * @param name the branch name or wildcard, which may contain slashes; the client encodes it
      * @return the protected branch
-     * @throws IllegalArgumentException if the name is blank
      * @throws NullPointerException if the name is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public ProtectedBranch protectBranch(final String name) throws IOException {
@@ -1691,12 +1669,12 @@ public final class Project {
     /**
      * Protects a branch or wildcard and says who may push and merge ({@code POST /projects/{id}/protected_branches}).
      *
-     * @param name the branch name or wildcard, which may contain slashes; the core encodes it
+     * @param name the branch name or wildcard, which may contain slashes; the client encodes it
      * @param push who may push
      * @param merge who may merge
      * @return the protected branch
-     * @throws IllegalArgumentException if the name is blank
      * @throws NullPointerException if an argument is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public ProtectedBranch protectBranch(
@@ -1712,8 +1690,8 @@ public final class Project {
     }
 
     /**
-     * Lists the protected tags of the project ({@code GET /projects/{id}/protected_tags}). Pages are fetched only as
-     * the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the protected tags of the project ({@code GET /projects/{id}/protected_tags}). The stream is lazy and can
+     * be used once.
      *
      * @return the protected tags
      * @throws IOException if the first page cannot be loaded
@@ -1725,10 +1703,10 @@ public final class Project {
     /**
      * Loads a protected tag ({@code GET /projects/{id}/protected_tags/{name}}).
      *
-     * @param name the tag name or wildcard; the core encodes it
+     * @param name the tag name or wildcard; the client encodes it
      * @return the protected tag, or empty when GitLab answers HTTP 404
-     * @throws IllegalArgumentException if the name is blank
      * @throws NullPointerException if the name is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public Optional<ProtectedTag> protectedTag(final String name) throws IOException {
@@ -1741,11 +1719,11 @@ public final class Project {
     /**
      * Protects a tag or wildcard ({@code POST /projects/{id}/protected_tags}).
      *
-     * @param name the tag name or wildcard; the core encodes it
+     * @param name the tag name or wildcard; the client encodes it
      * @param create who may create matching tags
      * @return the protected tag
-     * @throws IllegalArgumentException if the name is blank
      * @throws NullPointerException if an argument is {@code null}
+     * @throws IllegalArgumentException if the name is blank
      * @throws IOException if the transport fails
      */
     public ProtectedTag protectTag(final String name, final GitLabProtectedRefAccessLevel create) throws IOException {
@@ -1758,8 +1736,8 @@ public final class Project {
     }
 
     /**
-     * Lists the tags of the project ({@code GET /projects/{id}/repository/tags}). Pages are fetched only as the stream
-     * is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the tags of the project ({@code GET /projects/{id}/repository/tags}). The stream is lazy and can be used
+     * once.
      *
      * @return the tags
      * @throws IOException if the first page cannot be loaded
@@ -1769,10 +1747,10 @@ public final class Project {
     }
 
     /**
-     * Lists the tags of the project that match a filter ({@code GET /projects/{id}/repository/tags}). Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the tags of the project that match a filter ({@code GET /projects/{id}/repository/tags}). The stream is
+     * lazy and can be used once.
      *
-     * @param filter the core's filter (sort, order, search)
+     * @param filter the client's filter (sort, order, search)
      * @return the tags
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -1785,7 +1763,7 @@ public final class Project {
     /**
      * Loads a tag ({@code GET /projects/{id}/repository/tags/{tag_name}}).
      *
-     * @param name the tag name, which may contain slashes; the core encodes it
+     * @param name the tag name, which may contain slashes; the client encodes it
      * @return the tag, or empty when GitLab answers HTTP 404
      * @throws NullPointerException if {@code name} is {@code null}
      * @throws IllegalArgumentException if {@code name} is blank
@@ -1830,8 +1808,7 @@ public final class Project {
     }
 
     /**
-     * Lists the releases of the project ({@code GET /projects/{id}/releases}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the releases of the project ({@code GET /projects/{id}/releases}). The stream is lazy and can be used once.
      *
      * @return the releases
      * @throws IOException if the first page cannot be loaded
@@ -1841,10 +1818,10 @@ public final class Project {
     }
 
     /**
-     * Lists the releases of the project that match a filter ({@code GET /projects/{id}/releases}). Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the releases of the project that match a filter ({@code GET /projects/{id}/releases}). The stream is lazy
+     * and can be used once.
      *
-     * @param filter the core's filter (sort, order)
+     * @param filter the client's filter (sort, order)
      * @return the releases
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -1857,7 +1834,7 @@ public final class Project {
     /**
      * Loads the release of a tag ({@code GET /projects/{id}/releases/{tag_name}}).
      *
-     * @param tagName the tag name, which may contain slashes; the core encodes it
+     * @param tagName the tag name, which may contain slashes; the client encodes it
      * @return the release, or empty when GitLab answers HTTP 404
      * @throws NullPointerException if {@code tagName} is {@code null}
      * @throws IllegalArgumentException if {@code tagName} is blank
@@ -1904,8 +1881,8 @@ public final class Project {
     }
 
     /**
-     * Creates a release from the core's payload ({@code POST /projects/{id}/releases}), for the fields the SDK does not
-     * wrap, such as the name, the description, the milestones, the assets and the release time.
+     * Creates a release from the client's payload ({@code POST /projects/{id}/releases}), for the fields the SDK does
+     * not wrap, such as the name, the description, the milestones, the assets and the release time.
      *
      * @param payload the request body
      * @return the created release
@@ -1917,8 +1894,8 @@ public final class Project {
     }
 
     /**
-     * Lists the milestones of the project ({@code GET /projects/{id}/milestones}). Pages are fetched only as the stream
-     * is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the milestones of the project ({@code GET /projects/{id}/milestones}). The stream is lazy and can be used
+     * once.
      *
      * @return the milestones
      * @throws IOException if the first page cannot be loaded
@@ -1928,11 +1905,10 @@ public final class Project {
     }
 
     /**
-     * Lists the milestones of the project that match a filter ({@code GET /projects/{id}/milestones}). Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the milestones of the project that match a filter ({@code GET /projects/{id}/milestones}). The stream is
+     * lazy and can be used once.
      *
-     * @param filter the core's filter (state, iids, title, search, dates, sort, parent milestones)
+     * @param filter the client's filter (state, iids, title, search, dates, sort, parent milestones)
      * @return the milestones
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -1969,8 +1945,8 @@ public final class Project {
     }
 
     /**
-     * Creates a milestone from the core's payload ({@code POST /projects/{id}/milestones}), for the fields the SDK does
-     * not wrap, such as the description and the dates.
+     * Creates a milestone from the client's payload ({@code POST /projects/{id}/milestones}), for the fields the SDK
+     * does not wrap, such as the description and the dates.
      *
      * @param payload the request body
      * @return the created milestone
@@ -1982,9 +1958,8 @@ public final class Project {
     }
 
     /**
-     * Lists the CI/CD variables of the project ({@code GET /projects/{id}/variables}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The values are
-     * secrets, do not log them.
+     * Lists the CI/CD variables of the project ({@code GET /projects/{id}/variables}). The stream is lazy and can be
+     * used once. The values are secrets, do not log them.
      *
      * @return the variables
      * @throws IOException if the first page cannot be loaded
@@ -1995,7 +1970,7 @@ public final class Project {
 
     /**
      * Loads a variable by its key ({@code GET /projects/{id}/variables/{key}}). A key with special characters reaches
-     * the core unchanged. Use {@link #variable(String, String)} when several variables share the key; GitLab's answer
+     * the client unchanged. Use {@link #variable(String, String)} when several variables share the key; GitLab's answer
      * to a lookup without a scope is not verified.
      *
      * @param key the key of the variable
@@ -2015,7 +1990,7 @@ public final class Project {
      * Loads the variable of a key in one environment scope ({@code GET /projects/{id}/variables/{key}} with
      * {@code filter[environment_scope]}). Use it when several variables of the project share the key.
      *
-     * @param key the key of the variable; it reaches the core unchanged
+     * @param key the key of the variable; it reaches the client unchanged
      * @param environmentScope the environment scope of the variable
      * @return the variable, or empty when GitLab answers HTTP 404
      * @throws NullPointerException if an argument is {@code null}
@@ -2053,7 +2028,7 @@ public final class Project {
     }
 
     /**
-     * Creates a variable from the core's payload ({@code POST /projects/{id}/variables}), for the fields the SDK does
+     * Creates a variable from the client's payload ({@code POST /projects/{id}/variables}), for the fields the SDK does
      * not wrap, such as the environment scope, the type, masking and {@code maskedAndHidden}.
      *
      * @param payload the request body
@@ -2066,8 +2041,8 @@ public final class Project {
     }
 
     /**
-     * Lists the environments of the project ({@code GET /projects/{id}/environments}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the environments of the project ({@code GET /projects/{id}/environments}). The stream is lazy and can be
+     * used once.
      *
      * @return the environments
      * @throws IOException if the first page cannot be loaded
@@ -2077,11 +2052,10 @@ public final class Project {
     }
 
     /**
-     * Lists the environments of the project that match a filter ({@code GET /projects/{id}/environments}). Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the environments of the project that match a filter ({@code GET /projects/{id}/environments}). The stream
+     * is lazy and can be used once.
      *
-     * @param filter the core's filter (name, search, states)
+     * @param filter the client's filter (name, search, states)
      * @return the environments
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -2120,8 +2094,8 @@ public final class Project {
     }
 
     /**
-     * Creates an environment from the core's payload ({@code POST /projects/{id}/environments}), for the fields the SDK
-     * does not wrap, such as the external URL, the tier, the cluster agent and the auto-stop setting.
+     * Creates an environment from the client's payload ({@code POST /projects/{id}/environments}), for the fields the
+     * SDK does not wrap, such as the external URL, the tier, the cluster agent and the auto-stop setting.
      *
      * @param payload the request body
      * @return the new environment
@@ -2135,8 +2109,7 @@ public final class Project {
     /**
      * Lists the deployments of the project ({@code GET /projects/{id}/deployments}). GitLab lists a summary of each
      * deployment, so each one is loaded ({@code GET /projects/{id}/deployments/{deployment_id}}) as the stream reaches
-     * it, and one that is gone by then is skipped. Pages are fetched only as the stream is consumed; transport failures
-     * during iteration are {@link java.io.UncheckedIOException}.
+     * it, and one that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the deployments
      * @throws IOException if the first page cannot be loaded
@@ -2149,7 +2122,7 @@ public final class Project {
      * Lists the deployments of the project that match a filter ({@code GET /projects/{id}/deployments}); each one is
      * loaded as the stream reaches it, as for {@link #deployments()}.
      *
-     * @param filter the core's filter (order, sort, dates, environment name, status)
+     * @param filter the client's filter (order, sort, dates, environment name, status)
      * @return the deployments
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
@@ -2171,7 +2144,7 @@ public final class Project {
 
     /**
      * Creates a deployment ({@code POST /projects/{id}/deployments}) for a commit of a branch. A deployment of a tag
-     * needs the core's payload through the client.
+     * needs the client's payload through the client.
      *
      * @param environment the name of the environment
      * @param sha the commit SHA
@@ -2206,8 +2179,7 @@ public final class Project {
     /**
      * Lists the pipeline schedules of the project ({@code GET /projects/{id}/pipeline_schedules}). GitLab lists a
      * summary of each schedule, so each one is loaded ({@code GET /projects/{id}/pipeline_schedules/{id}}) as the
-     * stream reaches it, and one that is gone by then is skipped. Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * stream reaches it, and one that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the schedules
      * @throws IOException if the first page cannot be loaded
@@ -2252,7 +2224,7 @@ public final class Project {
     }
 
     /**
-     * Creates a pipeline schedule from the core's payload ({@code POST /projects/{id}/pipeline_schedules}), for the
+     * Creates a pipeline schedule from the client's payload ({@code POST /projects/{id}/pipeline_schedules}), for the
      * fields the SDK does not wrap, such as the time zone, the active flag and the inputs.
      *
      * @param payload the request body
@@ -2267,9 +2239,8 @@ public final class Project {
     }
 
     /**
-     * Lists the pipeline triggers of the project ({@code GET /projects/{id}/triggers}). Pages are fetched only as the
-     * stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The tokens are
-     * secrets, do not log them.
+     * Lists the pipeline triggers of the project ({@code GET /projects/{id}/triggers}). The stream is lazy and can be
+     * used once. The tokens are secrets, do not log them.
      *
      * @return the triggers
      * @throws IOException if the first page cannot be loaded
@@ -2326,8 +2297,7 @@ public final class Project {
     /**
      * Lists the runners of the project ({@code GET /projects/{id}/runners}). GitLab lists a summary of each runner, so
      * each one is loaded ({@code GET /runners/{id}}) as the stream reaches it, and one that is gone by then is skipped.
-     * Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * The stream is lazy and can be used once.
      *
      * @return the runners
      * @throws IOException if the first page cannot be loaded
@@ -2401,8 +2371,7 @@ public final class Project {
     /**
      * Lists the packages of the project ({@code GET /projects/{id}/packages}). GitLab lists and loads a package with
      * the same record, so none is loaded again. Each package answers {@link ProjectPackage#project()} with this project
-     * without a request. Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}. The ecosystem endpoints (Maven, npm, NuGet and the others) are not wrapped.
+     * without a request. The stream is lazy and can be used once.
      *
      * @return the packages
      * @throws IOException if the first page cannot be loaded
@@ -2439,8 +2408,8 @@ public final class Project {
     /**
      * Lists the container registry repositories of the project ({@code GET /projects/{id}/registry/repositories}).
      * GitLab lists and loads a repository with the same record, so none is loaded again. Each repository answers
-     * {@link RegistryRepository#project()} with this project without a request. Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * {@link RegistryRepository#project()} with this project without a request. The stream is lazy and can be used
+     * once.
      *
      * @return the repositories
      * @throws IOException if the first page cannot be loaded
@@ -2509,8 +2478,7 @@ public final class Project {
     }
 
     /**
-     * Lists the badges of the project ({@code GET /projects/{id}/badges}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the badges of the project ({@code GET /projects/{id}/badges}). The stream is lazy and can be used once.
      *
      * @return the badges
      * @throws IOException if the first page cannot be loaded
@@ -2562,7 +2530,7 @@ public final class Project {
 
     /**
      * Shows how a badge would look with its placeholders replaced, without creating it ({@code GET
-     * /projects/{id}/badges/render}). The core's record is returned as it is.
+     * /projects/{id}/badges/render}). The client's record is returned as it is.
      *
      * @param linkUrl the URL the badge would link to
      * @param imageUrl the URL of the badge image
@@ -2579,11 +2547,11 @@ public final class Project {
 
     /**
      * Loads the push rules of the project ({@code GET /projects/{id}/push_rule}). Per GitLab's API description, push
-     * rules are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. The core
+     * rules are a Premium feature: on a lower tier the client's {@code GitLabTierException} passes through. The client
      * throws for HTTP 404, and the SDK turns that into an empty result. The GitLab API description only says "Not
      * Found" for this operation, so that a project without push rules is answered with 404 is an assumption; if GitLab
-     * answers 200 with a JSON {@code null} instead, the core throws {@link IllegalStateException}, and the SDK does not
-     * catch it.
+     * answers 200 with a JSON {@code null} instead, the client throws {@link IllegalStateException}, and the SDK does
+     * not catch it.
      *
      * @return the push rules, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
@@ -2598,9 +2566,9 @@ public final class Project {
     }
 
     /**
-     * Creates the push rules of the project from the core's payload ({@code POST /projects/{id}/push_rule}); change
+     * Creates the push rules of the project from the client's payload ({@code POST /projects/{id}/push_rule}); change
      * them later with {@link PushRules#update()}. Per GitLab's API description, push rules are a Premium feature: on a
-     * lower tier the core's {@code GitLabTierException} passes through.
+     * lower tier the client's {@code GitLabTierException} passes through.
      *
      * @param payload the request body
      * @return the new push rules
@@ -2613,9 +2581,9 @@ public final class Project {
     }
 
     /**
-     * Lists the access tokens of the project ({@code GET /projects/{id}/access_tokens}). The core's call returns the
-     * whole list in one request, so the stream is a view of that list. The access level of a token with a role the core
-     * does not know is empty.
+     * Lists the access tokens of the project ({@code GET /projects/{id}/access_tokens}). The client's call returns the
+     * whole list in one request, so the stream is a view of that list. The access level of a token with a role the
+     * client does not know is empty.
      *
      * @return the access tokens
      * @throws IOException if the request fails
@@ -2627,7 +2595,7 @@ public final class Project {
     /**
      * Lists the access tokens of the project that match a filter ({@code GET /projects/{id}/access_tokens}).
      *
-     * @param filter the query parameters of the core
+     * @param filter the query parameters of the client
      * @return the access tokens
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the request fails
@@ -2682,8 +2650,8 @@ public final class Project {
     }
 
     /**
-     * Lists the remote (push) mirrors of the project ({@code GET /projects/{id}/remote_mirrors}). Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the remote (push) mirrors of the project ({@code GET /projects/{id}/remote_mirrors}). The stream is lazy
+     * and can be used once.
      *
      * @return the remote mirrors
      * @throws IOException if the first page cannot be loaded
@@ -2724,8 +2692,8 @@ public final class Project {
     }
 
     /**
-     * Creates a remote mirror from the core's payload ({@code POST /projects/{id}/remote_mirrors}), for the fields the
-     * SDK does not wrap, such as the authentication method and the host keys.
+     * Creates a remote mirror from the client's payload ({@code POST /projects/{id}/remote_mirrors}), for the fields
+     * the SDK does not wrap, such as the authentication method and the host keys.
      *
      * @param payload the request body
      * @return the new mirror
@@ -2740,7 +2708,7 @@ public final class Project {
     /**
      * Loads the pull mirror of the project ({@code GET /projects/{id}/mirror/pull}). Per GitLab's API description, pull
      * mirroring is a Premium feature, and GitLab answers HTTP 400 when the project is not mirrored. The result is empty
-     * for HTTP 404 and for that HTTP 400; the 400 mapping follows the description. Other errors, including the core's
+     * for HTTP 404 and for that HTTP 400; the 400 mapping follows the description. Other errors, including the client's
      * tier error, pass through.
      *
      * @return the pull mirror, or empty when the project has none
@@ -2762,8 +2730,7 @@ public final class Project {
     /**
      * Sets the address the project is pull-mirrored from ({@code PUT /projects/{id}/mirror/pull}). Only the address is
      * sent; the other settings, such as the credentials, follow with {@link PullMirror#update()}. Per GitLab's API
-     * description, pull mirroring is a Premium feature and this operation is marked experimental there. Starting a pull
-     * ({@code POST /projects/{id}/mirror/pull}) is not offered.
+     * description, pull mirroring is a Premium feature and this operation is marked experimental there.
      *
      * @param url the address to pull from
      * @return the pull mirror as GitLab answers
@@ -2781,8 +2748,7 @@ public final class Project {
     /**
      * Lists the approval rules of the project ({@code GET /projects/{id}/approval_rules}). They are the project-level
      * rules, not those of a merge request. Per GitLab's API description, approval rules are a Premium feature: on a
-     * lower tier the core's {@code GitLabTierException} passes through. Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * lower tier the client's {@code GitLabTierException} passes through. The stream is lazy and can be used once.
      *
      * @return the approval rules
      * @throws IOException if the first page cannot be loaded
@@ -2827,7 +2793,7 @@ public final class Project {
 
     /**
      * Creates an approval rule with its approvers ({@code POST /projects/{id}/approval_rules}). An empty list sends
-     * nothing for that field. Only the current approver fields are offered: the core's payload also has {@code users}
+     * nothing for that field. Only the current approver fields are offered: the client's payload also has {@code users}
      * and {@code groups}, which GitLab's API description marks as deprecated. No rule type is sent. Premium, as above.
      *
      * @param name the rule name
@@ -2869,9 +2835,7 @@ public final class Project {
 
     /**
      * Loads the approval configuration of the project ({@code GET /projects/{id}/approvals}). Per GitLab's API
-     * description, it is a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through. Two
-     * of its settings are deprecated in that description and are not offered by the object; see
-     * {@link ApprovalConfiguration}.
+     * description, it is a Premium feature: on a lower tier the client's {@code GitLabTierException} passes through.
      *
      * @return the configuration, or empty when GitLab answers HTTP 404
      * @throws IOException if the transport fails
@@ -2887,7 +2851,7 @@ public final class Project {
 
     /**
      * Downloads the avatar of the project to a stream ({@code GET /projects/{id}/avatar}). The stream is not closed. A
-     * project without an avatar is answered with an error of the core. Uploading an avatar is not offered.
+     * project without an avatar is answered with an error of the client.
      *
      * @param out where to write the image
      * @return the number of bytes written

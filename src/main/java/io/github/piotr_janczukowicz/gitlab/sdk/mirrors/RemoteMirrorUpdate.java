@@ -12,7 +12,7 @@ import java.util.Collection;
 
 /**
  * Collects changes to a {@link RemoteMirror} and sends them in one request. Only the fields that were set are sent, and
- * nothing is sent until {@link #send()}. The address of a mirror cannot be changed here: the core's payload has no
+ * nothing is sent until {@link #send()}. The address of a mirror cannot be changed here: the client's payload has no
  * field for it. The object has no {@code toString()}.
  */
 public final class RemoteMirrorUpdate {

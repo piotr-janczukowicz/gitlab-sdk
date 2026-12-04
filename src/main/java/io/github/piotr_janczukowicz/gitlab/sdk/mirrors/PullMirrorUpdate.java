@@ -126,8 +126,8 @@ public final class PullMirrorUpdate {
      * Sends the changes ({@code PUT /projects/{id}/mirror/pull}). The mirror this update was made from is not changed.
      *
      * @return the mirror as GitLab returned it after the update
-     * @throws IllegalStateException if nothing was set
      * @throws IllegalArgumentException if both the protected-branches-only flag and a branch regex were set
+     * @throws IllegalStateException if nothing was set
      * @throws IOException if the transport fails
      */
     public PullMirror send() throws IOException {

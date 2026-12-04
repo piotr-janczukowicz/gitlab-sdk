@@ -13,8 +13,7 @@ import java.io.IOException;
  * nothing is sent until {@link #send()}. The Kubernetes namespace, the Flux resource path and the cluster agent can be
  * set or cleared; clearing sends JSON {@code null}, and the last call for a field wins. GitLab accepts the null for the
  * Kubernetes namespace and then returns none; the Flux resource path and the cluster agent are sent the same way, and
- * GitLab does not document its answer for them. The name cannot be changed, and the auto-stop setting is not offered
- * here.
+ * GitLab does not document its answer for them.
  */
 public final class EnvironmentUpdate {
 

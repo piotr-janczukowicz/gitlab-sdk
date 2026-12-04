@@ -122,8 +122,8 @@ public final class Pipeline {
     }
 
     /**
-     * Lists the jobs of the pipeline ({@code GET /projects/{id}/pipelines/{pipeline_id}/jobs}). Pages are fetched only
-     * as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the jobs of the pipeline ({@code GET /projects/{id}/pipelines/{pipeline_id}/jobs}). The stream is lazy and
+     * can be used once.
      *
      * @return the jobs
      * @throws IOException if the first page cannot be loaded
@@ -136,9 +136,8 @@ public final class Pipeline {
     /**
      * Lists the trigger jobs of the pipeline, the jobs that start downstream pipelines ({@code GET
      * /projects/{id}/pipelines/{pipeline_id}/trigger_jobs}). Per GitLab's API description the older "bridges" operation
-     * ({@code GET .../bridges}) is deprecated, so the SDK offers this one. Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The entries are the
-     * core's records.
+     * ({@code GET .../bridges}) is deprecated, so the SDK offers this one. The stream is lazy and can be used once. The
+     * entries are the client's records.
      *
      * @return the trigger jobs
      * @throws IOException if the first page cannot be loaded
@@ -150,10 +149,10 @@ public final class Pipeline {
     /**
      * Lists the variables the pipeline was started with ({@code GET /projects/{id}/pipelines/{pipeline_id}/variables}).
      * The request is sent when this method is called; GitLab answers with one list, not pages. The values can be
-     * secret: do not log them. The core's records print the value as {@code <redacted>}. What the core does for an
+     * secret: do not log them. The client's records print the value as {@code <redacted>}. What the client does for an
      * unauthorized call or an HTTP 404, and which permission GitLab requires, is not verified here.
      *
-     * @return the variables, as the core's records
+     * @return the variables, as the client's records
      * @throws IOException if the transport fails
      */
     public Stream<GitLabCiVariable> variables() throws IOException {
@@ -162,10 +161,10 @@ public final class Pipeline {
 
     /**
      * Loads the test report summary of the pipeline ({@code GET
-     * /projects/{id}/pipelines/{pipeline_id}/test_report_summary}). The answer is the core's record; its totals are a
-     * generic map, as the core types them.
+     * /projects/{id}/pipelines/{pipeline_id}/test_report_summary}). The answer is the client's record; its totals are a
+     * generic map, as the client types them.
      *
-     * @return the summary, or empty when the core reports no summary (HTTP 404 per the core)
+     * @return the summary, or empty when the client reports no summary (HTTP 404 per the client)
      * @throws IOException if the transport fails
      */
     public Optional<GitLabTestReportSummaryEntity> testReportSummary() throws IOException {

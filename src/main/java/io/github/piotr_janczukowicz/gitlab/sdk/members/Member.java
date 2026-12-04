@@ -98,7 +98,7 @@ public final class Member {
     /**
      * Starts a change of the access level or the expiry date (set or cleared). Nothing is sent until
      * {@link MemberUpdate#send()}. The change acts on the direct membership only: for a user who is a member only
-     * through a parent group (listed by {@code allMembers()}), {@code send()} fails with the core's exception for
+     * through a parent group (listed by {@code allMembers()}), {@code send()} fails with the client's exception for
      * GitLab's HTTP 404.
      *
      * @return the update builder
@@ -110,7 +110,7 @@ public final class Member {
     /**
      * Removes the member from the project ({@code DELETE /projects/{id}/members/{user_id}}). This acts on the direct
      * membership only: for a user who is a member only through a parent group (listed by {@code allMembers()}), it
-     * fails with the core's exception for GitLab's HTTP 404.
+     * fails with the client's exception for GitLab's HTTP 404.
      *
      * @throws IOException if the transport fails
      */

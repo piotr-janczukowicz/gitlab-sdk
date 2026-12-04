@@ -181,9 +181,8 @@ public final class Issue {
     }
 
     /**
-     * Lists the notes of the issue ({@code GET /projects/{id}/issues/{issue_iid}/notes}), system notes included. Pages
-     * are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the notes of the issue ({@code GET /projects/{id}/issues/{issue_iid}/notes}), system notes included. The
+     * stream is lazy and can be used once.
      *
      * @return the notes
      * @throws IOException if the first page cannot be loaded
@@ -194,9 +193,8 @@ public final class Issue {
     }
 
     /**
-     * Lists the discussions (threads) of the issue ({@code GET /projects/{id}/issues/{issue_iid}/discussions}). Pages
-     * are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the discussions (threads) of the issue ({@code GET /projects/{id}/issues/{issue_iid}/discussions}). The
+     * stream is lazy and can be used once.
      *
      * @return the discussions
      * @throws IOException if the first page cannot be loaded
@@ -241,9 +239,8 @@ public final class Issue {
     }
 
     /**
-     * Lists the emoji reactions on the issue ({@code GET /projects/{id}/issues/{issue_iid}/award_emoji}). Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the emoji reactions on the issue ({@code GET /projects/{id}/issues/{issue_iid}/award_emoji}). The stream is
+     * lazy and can be used once.
      *
      * @return the reactions
      * @throws IOException if the first page cannot be loaded
@@ -338,8 +335,7 @@ public final class Issue {
     /**
      * Lists the links of the issue to other issues ({@code GET /projects/{id}/issues/{issue_iid}/links}). GitLab lists
      * a summary of each linked issue, so each link is loaded ({@code GET /projects/{id}/issues/{issue_iid}/links/{id}})
-     * as the stream reaches it, and one that is gone by then is skipped. Transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * as the stream reaches it, and one that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the links
      * @throws IOException if the list cannot be loaded
@@ -369,7 +365,7 @@ public final class Issue {
      * blocks the target. GitLab's answer to the create request carries no link id, so when it has none this method
      * makes one extra request ({@code GET /projects/{id}/issues/{issue_iid}/links}) and takes the id from the entry of
      * the target; the returned link therefore always has a usable {@link IssueLink#id()}. This is the one exception to
-     * one core operation per method.
+     * one client operation per method.
      *
      * @param target the issue to link to
      * @param type the kind of link
@@ -399,7 +395,7 @@ public final class Issue {
      * Lists the users taking part in the issue ({@code GET /projects/{id}/issues/{issue_iid}/participants}). GitLab
      * answers in one piece, so the stream only walks the list.
      *
-     * @return the participants as the core describes them
+     * @return the participants as the client describes them
      * @throws IOException if the transport fails
      */
     public Stream<GitLabUserBasic> participants() throws IOException {
@@ -410,7 +406,7 @@ public final class Issue {
      * Lists the merge requests that close the issue when they merge ({@code GET
      * /projects/{id}/issues/{issue_iid}/closed_by}). GitLab lists a summary of each merge request, so each one is
      * loaded ({@code GET /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and one that is
-     * gone by then is skipped. Transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the merge requests
      * @throws IOException if the list cannot be loaded
@@ -423,7 +419,7 @@ public final class Issue {
      * Lists the merge requests that mention the issue ({@code GET
      * /projects/{id}/issues/{issue_iid}/related_merge_requests}). GitLab lists a summary of each merge request, so each
      * one is loaded ({@code GET /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and one
-     * that is gone by then is skipped. Transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * that is gone by then is skipped. The stream is lazy and can be used once.
      *
      * @return the merge requests
      * @throws IOException if the list cannot be loaded

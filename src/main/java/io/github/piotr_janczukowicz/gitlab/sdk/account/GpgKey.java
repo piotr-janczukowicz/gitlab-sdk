@@ -71,8 +71,8 @@ public final class GpgKey {
     }
 
     /**
-     * Deletes the key ({@code DELETE /user/gpg_keys/{key_id}}). The core returns nothing for this call and does not map
-     * HTTP 404, so a key that is already gone fails with the core's exception.
+     * Deletes the key ({@code DELETE /user/gpg_keys/{key_id}}). The client returns nothing for this call and does not
+     * map HTTP 404, so a key that is already gone fails with the client's exception.
      *
      * @throws IOException if the transport fails
      */

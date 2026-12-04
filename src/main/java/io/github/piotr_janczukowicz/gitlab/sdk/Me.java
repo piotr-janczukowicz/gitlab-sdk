@@ -43,8 +43,7 @@ public final class Me {
     }
 
     /**
-     * Lists the SSH keys of the account ({@code GET /user/keys}). Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * Lists the SSH keys of the account ({@code GET /user/keys}). The stream is lazy and can be used once.
      *
      * @return the keys
      * @throws IOException if the first page cannot be loaded
@@ -86,8 +85,7 @@ public final class Me {
     }
 
     /**
-     * Lists the email addresses of the account ({@code GET /user/emails}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * Lists the email addresses of the account ({@code GET /user/emails}). The stream is lazy and can be used once.
      *
      * @return the addresses
      * @throws IOException if the first page cannot be loaded
@@ -124,8 +122,7 @@ public final class Me {
     }
 
     /**
-     * Lists the GPG keys of the account ({@code GET /user/gpg_keys}). Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}. The stream is single-use.
+     * Lists the GPG keys of the account ({@code GET /user/gpg_keys}). The stream is lazy and can be used once.
      *
      * @return the keys
      * @throws IOException if the first page cannot be loaded

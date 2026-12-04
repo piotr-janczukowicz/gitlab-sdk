@@ -11,8 +11,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Collects changes to a {@link WikiPage} and sends them in one request. Only the fields that were set are sent, and
  * nothing is sent until {@link #send()}. GitLab's REST docs require the title or the content on an update, so
- * {@link #send()} refuses a change of the format alone before a request. The front matter is not offered here; use the
- * core client for it.
+ * {@link #send()} refuses a change of the format alone before a request.
  */
 public final class WikiPageUpdate {
 

@@ -20,7 +20,7 @@ import java.util.OptionalInt;
 /**
  * An approval rule of a {@link Project}, as GitLab returned it. This is the project-level rule, not the rule of a
  * single merge request ({@link MergeRequestApprovalRule}). Per GitLab's API description, approval rules are a Premium
- * feature: on a lower tier the core's {@code GitLabTierException} passes through. The object is immutable, and
+ * feature: on a lower tier the client's {@code GitLabTierException} passes through. The object is immutable, and
  * {@link #response()} gives the complete response, with the approvers and the protected branches.
  */
 public final class ProjectApprovalRule {

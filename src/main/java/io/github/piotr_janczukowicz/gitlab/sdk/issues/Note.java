@@ -88,8 +88,7 @@ public final class Note {
 
     /**
      * Lists the emoji reactions on the note ({@code GET
-     * /projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * /projects/{id}/issues/{issue_iid}/notes/{note_id}/award_emoji}). The stream is lazy and can be used once.
      *
      * @return the reactions
      * @throws IOException if the first page cannot be loaded

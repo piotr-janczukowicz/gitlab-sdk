@@ -11,11 +11,9 @@ import java.io.IOException;
 
 /**
  * The approval configuration of a {@link Project} ({@code GET /projects/{id}/approvals}), as GitLab returned it. Per
- * GitLab's API description, it is a Premium feature: on a lower tier the core's {@code GitLabTierException} passes
- * through. The object is immutable, and {@link #response()} gives the complete response. Two settings are not offered
- * because GitLab's API description marks them deprecated: {@code approvals_before_merge} (create an approval rule
- * instead) and {@code require_password_to_approve} (use {@code require_reauthentication_to_approve}); they stay
- * readable in {@link #response()}. A flag the response leaves out counts as {@code false}.
+ * GitLab's API description, it is a Premium feature: on a lower tier the client's {@code GitLabTierException} passes
+ * through. The object is immutable, and {@link #response()} gives the complete response. A flag the response leaves out
+ * counts as {@code false}.
  */
 public final class ApprovalConfiguration {
 

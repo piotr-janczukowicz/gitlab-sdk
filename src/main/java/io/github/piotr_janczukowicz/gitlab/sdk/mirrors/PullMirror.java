@@ -14,10 +14,10 @@ import java.util.Optional;
 
 /**
  * The pull mirror of a {@link Project}, as GitLab returned it. Per GitLab's API description, pull mirroring is a
- * Premium feature, and the operation that changes its settings is marked experimental there: on a lower tier the core's
- * {@code GitLabTierException} passes through. The object is immutable, and {@link #response()} gives the complete
- * response. The address may carry credentials. This object has no {@code toString()} of its own, so it never prints it;
- * GitLab does not document whether it masks the credentials in its answers.
+ * Premium feature, and the operation that changes its settings is marked experimental there: on a lower tier the
+ * client's {@code GitLabTierException} passes through. The object is immutable, and {@link #response()} gives the
+ * complete response. The address may carry credentials. This object has no {@code toString()} of its own, so it never
+ * prints it; GitLab does not document whether it masks the credentials in its answers.
  */
 public final class PullMirror {
 
@@ -175,7 +175,7 @@ public final class PullMirror {
     }
 
     /**
-     * Returns the complete response this object was built from. Its {@code toString()} prints the address as the core
+     * Returns the complete response this object was built from. Its {@code toString()} prints the address as the client
      * decoded it, so it prints any credentials in it (checked by a unit test that failed); keep the record out of logs.
      *
      * @return the response record

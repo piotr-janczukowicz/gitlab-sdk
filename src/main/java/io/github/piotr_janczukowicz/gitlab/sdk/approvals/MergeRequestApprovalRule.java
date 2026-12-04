@@ -19,7 +19,7 @@ import java.util.OptionalInt;
 /**
  * An approval rule of a {@link MergeRequest}, as GitLab returned it. The object is immutable, and {@link #response()}
  * gives the complete response for every field the accessors here do not cover. Approval rules are a Premium feature: on
- * a lower tier the core's {@code GitLabTierException} passes through.
+ * a lower tier the client's {@code GitLabTierException} passes through.
  */
 public final class MergeRequestApprovalRule {
 

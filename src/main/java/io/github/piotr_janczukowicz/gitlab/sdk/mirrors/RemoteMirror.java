@@ -20,8 +20,8 @@ import java.util.Optional;
 /**
  * A remote (push) mirror of a {@link Project}, as GitLab returned it. The object is immutable, and {@link #response()}
  * gives the complete response. The address of a mirror may carry credentials. This object has no {@code toString()} of
- * its own, so it never prints the address; {@link #url()} and {@link #response()} return it as the core decoded it, and
- * GitLab does not document whether it masks the credentials in its answers.
+ * its own, so it never prints the address; {@link #url()} and {@link #response()} return it as the client decoded it,
+ * and GitLab does not document whether it masks the credentials in its answers.
  */
 public final class RemoteMirror {
 
@@ -215,7 +215,7 @@ public final class RemoteMirror {
     }
 
     /**
-     * Returns the complete response this object was built from. Its {@code toString()} prints the address as the core
+     * Returns the complete response this object was built from. Its {@code toString()} prints the address as the client
      * decoded it, so it prints any credentials in it (checked by a unit test that failed); keep the record out of logs.
      *
      * @return the response record

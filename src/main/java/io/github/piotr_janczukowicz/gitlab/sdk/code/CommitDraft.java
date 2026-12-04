@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * Collects the file changes of a commit and creates the commit in one request when {@link #send()} is called
  * ({@code POST /projects/{id}/repository/commits}, the changes sent as {@code actions[][...]} form fields in the order
- * they were added). Adding a change makes no request. The core sends the {@code actions[][...]} fields as multipart
+ * they were added). Adding a change makes no request. The client sends the {@code actions[][...]} fields as multipart
  * form fields, which GitLab accepts, including UTF-8 text and binary content.
  */
 public final class CommitDraft {
@@ -134,7 +134,7 @@ public final class CommitDraft {
 
     /**
      * Creates the commit ({@code POST /projects/{id}/repository/commits}). The draft is not changed, so each call of
-     * {@code send()} creates a new commit from the same actions. The core sends the actions as multipart form fields,
+     * {@code send()} creates a new commit from the same actions. The client sends the actions as multipart form fields,
      * which GitLab accepts.
      *
      * @return the new commit, as GitLab returned it for the creation

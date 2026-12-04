@@ -71,7 +71,7 @@ public final class ReleaseUpdate {
 
     /**
      * Sets the milestones the release is associated with, by title. The titles are copied and sent as given, an empty
-     * collection included; that an empty collection removes the milestones is not confirmed by the core's
+     * collection included; that an empty collection removes the milestones is not confirmed by the client's
      * documentation, so do not rely on it.
      *
      * @param milestones the titles of the milestones
@@ -85,7 +85,7 @@ public final class ReleaseUpdate {
 
     /**
      * Sends the changes ({@code PUT /projects/{id}/releases/{tag_name}}). The release this update was made from is not
-     * changed. GitLab answers with the release, so there is no extra request.
+     * changed.
      *
      * @return the release as GitLab returned it after the update
      * @throws IllegalStateException if nothing was set

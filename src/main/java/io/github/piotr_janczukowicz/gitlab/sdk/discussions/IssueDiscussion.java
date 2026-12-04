@@ -100,7 +100,7 @@ public final class IssueDiscussion {
 
     /**
      * Adds a reply to the thread ({@code POST /projects/{id}/issues/{issue_iid}/discussions/{discussion_id}/notes}).
-     * When the discussion is gone, the core's exception passes through.
+     * When the discussion is gone, the client's exception passes through.
      *
      * @param body the reply text in Markdown
      * @return the created note

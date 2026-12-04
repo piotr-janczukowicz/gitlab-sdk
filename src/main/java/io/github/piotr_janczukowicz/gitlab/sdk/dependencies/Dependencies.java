@@ -13,7 +13,7 @@ import java.util.stream.Stream;
 /**
  * The dependencies of one project, as the dependency scanning of GitLab found them. {@code Project.dependencies()} is
  * the usual way in. This is an Ultimate feature: GitLab is expected to answer 403 or 404 when the tier lacks it or the
- * feature is off, and a client configured with a lower tier refuses the call with the core's
+ * feature is off, and a client configured with a lower tier refuses the call with the client's
  * {@code GitLabTierException} before a request. The area is read only, and GitLab has no call that loads one
  * dependency.
  */
@@ -41,8 +41,8 @@ public final class Dependencies {
 
     /**
      * Lists all dependencies of the project ({@code GET /projects/{id}/dependencies}), with no filter. The first page
-     * is requested at once; further pages are fetched as the stream reaches them. The stream can be used once;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * is requested at once; further pages are fetched as the stream reaches them. The stream is lazy and can be used
+     * once.
      *
      * @return the dependencies
      * @throws IOException if the list cannot be loaded
@@ -54,7 +54,7 @@ public final class Dependencies {
     /**
      * Lists the dependencies of the project that belong to the given package managers ({@code GET
      * /projects/{id}/dependencies} with {@code package_manager}). Paging and the stream are as for {@link #all()}. The
-     * filter takes the core's enum, while {@link Dependency#packageManager()} reads the raw name GitLab sent.
+     * filter takes the client's enum, while {@link Dependency#packageManager()} reads the raw name GitLab sent.
      *
      * @param first the first package manager
      * @param more further package managers

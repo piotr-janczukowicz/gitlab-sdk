@@ -81,13 +81,9 @@ public final class PackageFile {
 
     /**
      * Downloads the file into a path ({@code GET
-     * /projects/{id}/packages/{package_id}/package_files/{file_id}/download}). The client's own authentication is used;
-     * the SDK offers no download mode parameter. The body is first written to a temporary file in the directory of
-     * {@code target} and moved onto {@code target} (replacing an existing file) only when it was received completely,
-     * so {@code target} never holds a partial download; the temporary file is deleted on failure and nothing is created
-     * for an unsuccessful response. The directory of {@code target} must exist. Where the file system has POSIX
-     * permissions the file is created owner-only. A package file may contain secrets; the SDK writes only where the
-     * caller says.
+     * /projects/{id}/packages/{package_id}/package_files/{file_id}/download}). The file is moved onto {@code target}
+     * only when the download is complete, so {@code target} never holds a partial download; an existing file is
+     * replaced and the directory of {@code target} must exist.
      *
      * @param target the file to write
      * @return {@code target}
@@ -107,10 +103,8 @@ public final class PackageFile {
 
     /**
      * Downloads the file into a stream ({@code GET
-     * /projects/{id}/packages/{package_id}/package_files/{file_id}/download}). The client's own authentication is used;
-     * the SDK offers no download mode parameter. The body is copied without buffering it. The stream is the caller's:
-     * the SDK never closes it. When the transfer fails the stream may hold a partial body. A package file may contain
-     * secrets; the SDK writes only where the caller says.
+     * /projects/{id}/packages/{package_id}/package_files/{file_id}/download}). The stream is not closed and may hold a
+     * partial body when the transfer fails.
      *
      * @param out the stream to write to
      * @return the number of bytes written

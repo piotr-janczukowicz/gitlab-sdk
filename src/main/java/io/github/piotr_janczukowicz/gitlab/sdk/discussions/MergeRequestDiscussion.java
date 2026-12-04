@@ -103,7 +103,7 @@ public final class MergeRequestDiscussion {
     /**
      * Adds a reply to the thread ({@code POST
      * /projects/{id}/merge_requests/{merge_request_iid}/discussions/{discussion_id}/notes}). When the discussion is
-     * gone, the core's exception passes through.
+     * gone, the client's exception passes through.
      *
      * @param body the reply text in Markdown
      * @return the created note

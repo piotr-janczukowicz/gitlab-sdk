@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
-/** The wiki calls for a group (Premium; the core's tier guard applies when a tier is configured). */
+/** The wiki calls for a group (Premium; the client's tier guard applies when a tier is configured). */
 final class GroupWikiGateway implements WikiGateway {
 
     private final GitLab gitLab;

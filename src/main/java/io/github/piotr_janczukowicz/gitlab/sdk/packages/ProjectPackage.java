@@ -17,16 +17,13 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * A package of a project, as GitLab returned it. The object is immutable: it keeps the data of the moment it was
- * loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover. GitLab
- * lists and loads a package with the same record, so none of them needs an extra request.
+ * loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover.
  *
  * <p>A package from {@link Project#packages()} belongs to that project and {@link #project()} returns it without a
  * request. A package from a group list ({@code Group.packages()}) belongs to whichever project of the group published
  * it, and its {@code project_id} says which: {@link #project()} then returns a handle of that project, without a
  * request. When the response has no project id, such a package cannot address its project, so {@link #project()},
  * {@link #refresh()}, {@link #files()} and {@link #delete()} throw {@link IllegalStateException}; listing never does.
- * The package ecosystems' own endpoints (Maven, npm, NuGet and the others) and the package protection rules are not
- * wrapped; use the core client for them.
  */
 public final class ProjectPackage {
 
@@ -170,9 +167,8 @@ public final class ProjectPackage {
     }
 
     /**
-     * Lists the files of the package ({@code GET /projects/{id}/packages/{package_id}/package_files}). Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * Lists the files of the package ({@code GET /projects/{id}/packages/{package_id}/package_files}). The stream is
+     * lazy and can be used once.
      *
      * @return the files
      * @throws IllegalStateException if the response names no project id

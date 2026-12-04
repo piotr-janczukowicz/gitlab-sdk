@@ -21,11 +21,9 @@ import java.util.stream.Stream;
 
 /**
  * A release of a {@link Project}, as GitLab returned it. A release is addressed by the name of its tag, which may
- * contain slashes such as {@code v1.0/rc}; the core encodes it. The object is immutable: it keeps the data of the
+ * contain slashes such as {@code v1.0/rc}; the client encodes it. The object is immutable: it keeps the data of the
  * moment it was loaded, and {@link #response()} gives the complete response for every field the accessors here do not
- * cover, such as the milestones, the assets and the evidences. GitLab lists, loads, creates and updates a release with
- * the same record, so none of them needs an extra request. Group releases, the latest-release permalinks and release
- * asset sources are not wrapped; use the core client for them.
+ * cover, such as the milestones, the assets and the evidences.
  */
 public final class Release {
 
@@ -121,8 +119,8 @@ public final class Release {
     }
 
     /**
-     * Lists the links of the release ({@code GET /projects/{id}/releases/{tag_name}/assets/links}). Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * Lists the links of the release ({@code GET /projects/{id}/releases/{tag_name}/assets/links}). The stream is lazy
+     * and can be used once.
      *
      * @return the links
      * @throws IOException if the first page cannot be loaded
@@ -164,7 +162,7 @@ public final class Release {
     }
 
     /**
-     * Adds a link to the release from the core's payload ({@code POST
+     * Adds a link to the release from the client's payload ({@code POST
      * /projects/{id}/releases/{tag_name}/assets/links}), for the fields the SDK does not wrap, such as the type, the
      * direct asset path and the file path.
      *

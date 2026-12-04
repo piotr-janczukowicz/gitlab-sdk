@@ -19,8 +19,7 @@ import java.util.stream.Collectors;
 /**
  * A webhook of a {@link Project}, as GitLab returned it. The object is immutable: it keeps the data of the moment it
  * was loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover. The
- * secret token and the signing token are write-only in GitLab and are never part of the response. URL variables, custom
- * headers and delivery logs are not wrapped; use the core client for them.
+ * secret token and the signing token are write-only in GitLab and are never part of the response.
  */
 public final class Webhook {
 

@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * Collects changes to a {@link Runner} and sends them in one request. Only the fields that were set are sent, and
  * nothing is sent until {@link #send()}. Text is sent as given, an empty string included; GitLab does not document
- * whether it clears the value. The access level is not offered here; use the core client for it.
+ * whether it clears the value.
  */
 public final class RunnerUpdate {
 
@@ -55,7 +55,7 @@ public final class RunnerUpdate {
 
     /**
      * Sets the tags of the runner, replacing the existing ones. The list is copied, so later changes to it are not
-     * sent; it goes to the core as a list, as the update request takes it, and an empty list is sent as given.
+     * sent; it goes to the client as a list, as the update request takes it, and an empty list is sent as given.
      *
      * @param tags the tags
      * @return this update

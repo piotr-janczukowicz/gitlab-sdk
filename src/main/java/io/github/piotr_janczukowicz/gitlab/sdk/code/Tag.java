@@ -16,8 +16,7 @@ import java.util.Optional;
 
 /**
  * A tag of a {@link Project}, as GitLab returned it. The object is immutable: it keeps the data of the moment it was
- * loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover. GitLab
- * lists and loads a tag with the same record, so a listed tag needs no extra request.
+ * loaded, and {@link #response()} gives the complete response for every field the accessors here do not cover.
  */
 public final class Tag {
 
@@ -119,7 +118,7 @@ public final class Tag {
     /**
      * Loads the signature of the tag ({@code GET /projects/{id}/repository/tags/{tag_name}/signature}).
      *
-     * @return the core's signature record, or empty when GitLab answers HTTP 404 (for example for an unsigned tag)
+     * @return the client's signature record, or empty when GitLab answers HTTP 404 (for example for an unsigned tag)
      * @throws IOException if the transport fails
      */
     public Optional<GitLabTagSignature> signature() throws IOException {

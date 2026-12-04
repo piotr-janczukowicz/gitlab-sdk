@@ -53,7 +53,7 @@ public final class Dependency {
 
     /**
      * Returns the package manager as GitLab spells it, such as {@code bundler}. It is the raw name, while
-     * {@code Dependencies.all(first, more...)} filters by the core's enum
+     * {@code Dependencies.all(first, more...)} filters by the client's enum
      * {@code GitLabProjectDependenciesListPackageManager}: a name the enum does not know is still read here.
      *
      * @return the package manager, or empty when GitLab sent none
@@ -72,7 +72,7 @@ public final class Dependency {
     }
 
     /**
-     * Returns the advisories GitLab matched to this dependency. They are the core's records, not SDK vulnerability
+     * Returns the advisories GitLab matched to this dependency. They are the client's records, not SDK vulnerability
      * objects: the SDK does not offer the vulnerabilities REST API, which GitLab deprecates.
      *
      * @return an immutable list; empty when GitLab sent none
@@ -85,7 +85,7 @@ public final class Dependency {
     /**
      * Returns the licenses GitLab found for this dependency.
      *
-     * @return an immutable list of the core's records; empty when GitLab sent none
+     * @return an immutable list of the client's records; empty when GitLab sent none
      */
     public List<GitLabDependencyEntityLicenseEntity> licenses() {
         final List<GitLabDependencyEntityLicenseEntity> value = response.licenses();

@@ -198,7 +198,7 @@ public final class MergeRequest {
      * /projects/{id}/merge_requests/{merge_request_iid}/merge}). This object is not changed.
      *
      * @return the merge request as GitLab returned it after the merge
-     * @throws IOException if the transport fails, or the core's {@code GitLabApiException} when GitLab refuses, for
+     * @throws IOException if the transport fails, or the client's {@code GitLabApiException} when GitLab refuses, for
      *     example because the merge request is not mergeable; it passes through unchanged
      */
     public MergeRequest merge() throws IOException {
@@ -210,10 +210,10 @@ public final class MergeRequest {
      * /projects/{id}/merge_requests/{merge_request_iid}/merge}), for example squashing, the commit messages, removing
      * the source branch or merging when the pipeline succeeds. This object is not changed.
      *
-     * @param options the merge options of the core client; a field left unset is not sent
+     * @param options the merge options of the client; a field left unset is not sent
      * @return the merge request as GitLab returned it after the merge
      * @throws NullPointerException if {@code options} is {@code null}
-     * @throws IOException if the transport fails, or the core's {@code GitLabApiException} when GitLab refuses, for
+     * @throws IOException if the transport fails, or the client's {@code GitLabApiException} when GitLab refuses, for
      *     example because the merge request is not mergeable; it passes through unchanged
      */
     public MergeRequest merge(final GitLabProjectMergeRequestsMergePayload options) throws IOException {
@@ -238,7 +238,7 @@ public final class MergeRequest {
      * /projects/{id}/merge_requests/{merge_request_iid}/approve}), for example the {@code sha} the approval is for or
      * whether to publish a pending review.
      *
-     * @param options the approval options of the core client; a field left unset is not sent
+     * @param options the approval options of the client; a field left unset is not sent
      * @return the approvals as GitLab returned them after the approval
      * @throws NullPointerException if {@code options} is {@code null}
      * @throws IOException if the transport fails
@@ -293,8 +293,7 @@ public final class MergeRequest {
 
     /**
      * Lists the notes of the merge request ({@code GET /projects/{id}/merge_requests/{merge_request_iid}/notes}),
-     * system notes included. Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * system notes included. The stream is lazy and can be used once.
      *
      * @return the notes
      * @throws IOException if the first page cannot be loaded
@@ -306,8 +305,7 @@ public final class MergeRequest {
 
     /**
      * Lists the discussions (threads) of the merge request ({@code GET
-     * /projects/{id}/merge_requests/{merge_request_iid}/discussions}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * /projects/{id}/merge_requests/{merge_request_iid}/discussions}). The stream is lazy and can be used once.
      *
      * @return the discussions
      * @throws IOException if the first page cannot be loaded
@@ -351,11 +349,11 @@ public final class MergeRequest {
     }
 
     /**
-     * Starts a discussion on the merge request from the core's payload, which carries the {@code position} of a diff
+     * Starts a discussion on the merge request from the client's payload, which carries the {@code position} of a diff
      * comment ({@code POST /projects/{id}/merge_requests/{merge_request_iid}/discussions}). The SDK adds no wrapper for
      * the position.
      *
-     * @param payload the core payload with body, optional creation time and optional position
+     * @param payload the client payload with body, optional creation time and optional position
      * @return the created discussion
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
@@ -411,11 +409,11 @@ public final class MergeRequest {
     }
 
     /**
-     * Creates a draft note from the core's payload, which also carries the discussion to reply to, the commit, whether
-     * to resolve the discussion and a {@code position} ({@code POST
+     * Creates a draft note from the client's payload, which also carries the discussion to reply to, the commit,
+     * whether to resolve the discussion and a {@code position} ({@code POST
      * /projects/{id}/merge_requests/{merge_request_iid}/draft_notes}). The SDK adds no wrapper for the position.
      *
-     * @param payload the core payload
+     * @param payload the client payload
      * @return the created draft note
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
@@ -437,12 +435,12 @@ public final class MergeRequest {
     }
 
     /**
-     * Publishes all your draft notes on the merge request from the core's payload, which can carry a reviewer state, a
-     * summary note and whether it is internal ({@code POST
+     * Publishes all your draft notes on the merge request from the client's payload, which can carry a reviewer state,
+     * a summary note and whether it is internal ({@code POST
      * /projects/{id}/merge_requests/{merge_request_iid}/draft_notes/bulk_publish}). This method is an overload of
      * {@link #publishDraftNotes()}, so a literal {@code null} needs a cast.
      *
-     * @param payload the core payload
+     * @param payload the client payload
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
      */
@@ -452,8 +450,7 @@ public final class MergeRequest {
 
     /**
      * Lists the emoji reactions on the merge request ({@code GET
-     * /projects/{id}/merge_requests/{merge_request_iid}/award_emoji}). Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * /projects/{id}/merge_requests/{merge_request_iid}/award_emoji}). The stream is lazy and can be used once.
      *
      * @return the reactions
      * @throws IOException if the first page cannot be loaded
@@ -488,8 +485,7 @@ public final class MergeRequest {
      * one is loaded ({@code GET /projects/{id}/pipelines/{pipeline_id}}) as the stream reaches it, and one that is gone
      * by then is skipped. Each pipeline is loaded from the project it ran in, which for a merge request from a fork can
      * be the fork, so {@link Pipeline#project()} is a handle to that project; when GitLab does not name the project, or
-     * names the target project, it is {@link #project()}. Transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * names the target project, it is {@link #project()}. The stream is lazy and can be used once.
      *
      * @return the pipelines
      * @throws IOException if the list cannot be loaded
@@ -504,9 +500,8 @@ public final class MergeRequest {
     /**
      * Lists the commits of the merge request ({@code GET /projects/{id}/merge_requests/{merge_request_iid}/commits}).
      * GitLab lists a summary of each commit, so each one is loaded ({@code GET
-     * /projects/{id}/repository/commits/{sha}}) as the stream reaches it, and one that is gone by then is skipped.
-     * Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * /projects/{id}/repository/commits/{sha}}) as the stream reaches it, and one that is gone by then is skipped. The
+     * stream is lazy and can be used once.
      *
      * @return the commits
      * @throws IOException if the first page cannot be loaded
@@ -535,7 +530,7 @@ public final class MergeRequest {
      * changed.
      *
      * @return the merge request as GitLab returned it after the change
-     * @throws IOException if the transport fails, or the core's {@code GitLabApiException} when GitLab refuses, for
+     * @throws IOException if the transport fails, or the client's {@code GitLabApiException} when GitLab refuses, for
      *     example because no automatic merge is set; it passes through unchanged
      */
     public MergeRequest cancelAutoMerge() throws IOException {
@@ -549,7 +544,7 @@ public final class MergeRequest {
      * {@link #isRebaseInProgress()} to follow it; a failed rebase shows in the {@code merge_error} field of
      * {@link #response()}.
      *
-     * @throws IOException if the transport fails, or the core's {@code GitLabApiException} when GitLab refuses; it
+     * @throws IOException if the transport fails, or the client's {@code GitLabApiException} when GitLab refuses; it
      *     passes through unchanged
      */
     public void rebase() throws IOException {
@@ -561,9 +556,9 @@ public final class MergeRequest {
      * /projects/{id}/merge_requests/{merge_request_iid}/rebase}), for example to skip the CI pipeline. The rebase is
      * asynchronous, as for {@link #rebase()}.
      *
-     * @param options the rebase options of the core client; a field left unset is not sent
+     * @param options the rebase options of the client; a field left unset is not sent
      * @throws NullPointerException if {@code options} is {@code null}
-     * @throws IOException if the transport fails, or the core's {@code GitLabApiException} when GitLab refuses; it
+     * @throws IOException if the transport fails, or the client's {@code GitLabApiException} when GitLab refuses; it
      *     passes through unchanged
      */
     public void rebase(final GitLabProjectMergeRequestsRebasePayload options) throws IOException {
@@ -595,10 +590,9 @@ public final class MergeRequest {
 
     /**
      * Lists the changed files of the merge request ({@code GET
-     * /projects/{id}/merge_requests/{merge_request_iid}/diffs}). Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * /projects/{id}/merge_requests/{merge_request_iid}/diffs}). The stream is lazy and can be used once.
      *
-     * @return the diffs as the core describes them
+     * @return the diffs as the client describes them
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabDiff> diffs() throws IOException {
@@ -607,12 +601,11 @@ public final class MergeRequest {
 
     /**
      * Lists the changed files of the merge request that match a filter ({@code GET
-     * /projects/{id}/merge_requests/{merge_request_iid}/diffs}), for example in the unified diff format. Pages are
-     * fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * /projects/{id}/merge_requests/{merge_request_iid}/diffs}), for example in the unified diff format. The stream is
+     * lazy and can be used once.
      *
-     * @param filter the query parameters of the core
-     * @return the diffs as the core describes them
+     * @param filter the query parameters of the client
+     * @return the diffs as the client describes them
      * @throws NullPointerException if {@code filter} is {@code null}
      * @throws IOException if the first page cannot be loaded
      */
@@ -626,8 +619,7 @@ public final class MergeRequest {
 
     /**
      * Lists the versions of the diff of the merge request ({@code GET
-     * /projects/{id}/merge_requests/{merge_request_iid}/versions}). Pages are fetched only as the stream is consumed;
-     * transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * /projects/{id}/merge_requests/{merge_request_iid}/versions}). The stream is lazy and can be used once.
      *
      * @return the versions
      * @throws IOException if the first page cannot be loaded
@@ -653,7 +645,7 @@ public final class MergeRequest {
      * /projects/{id}/merge_requests/{merge_request_iid}/participants}). GitLab answers in one piece, so the stream only
      * walks the list.
      *
-     * @return the participants as the core describes them
+     * @return the participants as the client describes them
      * @throws IOException if the transport fails
      */
     public Stream<GitLabUserBasic> participants() throws IOException {
@@ -664,8 +656,7 @@ public final class MergeRequest {
      * Lists the issues the merge request closes when it merges ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}/closes_issues}). GitLab lists a summary of each issue, so each
      * one is loaded ({@code GET /projects/{id}/issues/{issue_iid}}) as the stream reaches it, and one that is gone by
-     * then is skipped. Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * then is skipped. The stream is lazy and can be used once.
      *
      * @return the issues
      * @throws IOException if the first page cannot be loaded
@@ -682,7 +673,7 @@ public final class MergeRequest {
     /**
      * Loads the approval state of the merge request ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}/approval_state}). The approval state is a Premium feature: on a
-     * lower tier the core's {@code GitLabTierException} passes through.
+     * lower tier the client's {@code GitLabTierException} passes through.
      *
      * @return the approval state, or empty when GitLab answers 404
      * @throws IOException if the transport fails
@@ -697,8 +688,7 @@ public final class MergeRequest {
     /**
      * Lists the approval rules of the merge request ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}/approval_rules}). Approval rules are a Premium feature: on a
-     * lower tier the core's {@code GitLabTierException} passes through. Pages are fetched only as the stream is
-     * consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * lower tier the client's {@code GitLabTierException} passes through. The stream is lazy and can be used once.
      *
      * @return the rules
      * @throws IOException if the first page cannot be loaded
@@ -711,7 +701,7 @@ public final class MergeRequest {
     /**
      * Looks up an approval rule of the merge request ({@code GET
      * /projects/{id}/merge_requests/{merge_request_iid}/approval_rules/{rule_id}}). Approval rules are a Premium
-     * feature: on a lower tier the core's {@code GitLabTierException} passes through.
+     * feature: on a lower tier the client's {@code GitLabTierException} passes through.
      *
      * @param id the rule id
      * @return the rule, or empty when GitLab answers 404
@@ -728,7 +718,7 @@ public final class MergeRequest {
      * /projects/{id}/merge_requests/{merge_request_iid}/approval_rules}). The rule has no approvers yet; use
      * {@link MergeRequestApprovalRule#update()} or {@link #createApprovalRule(
      * GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload)} to name them. Approval rules are a
-     * Premium feature: on a lower tier the core's {@code GitLabTierException} passes through.
+     * Premium feature: on a lower tier the client's {@code GitLabTierException} passes through.
      *
      * @param name the rule name
      * @param approvalsRequired the number of approvals the rule needs
@@ -746,7 +736,7 @@ public final class MergeRequest {
      * Creates an approval rule with its approvers ({@code POST /projects/{id}/merge_requests/{merge_request_iid}/
      * approval_rules}), as {@code Group.createApprovalRule(name, approvalsRequired, userIds, groupIds)} does for a
      * group. An empty list sends nothing for that field. Approval rules are a Premium feature: on a lower tier the
-     * core's {@code GitLabTierException} passes through.
+     * client's {@code GitLabTierException} passes through.
      *
      * @param name the rule name
      * @param approvalsRequired the number of approvals the rule needs
@@ -777,11 +767,11 @@ public final class MergeRequest {
     }
 
     /**
-     * Creates an approval rule from the core's payload, which also carries the approving user names and the id of a
+     * Creates an approval rule from the client's payload, which also carries the approving user names and the id of a
      * project rule to copy ({@code POST /projects/{id}/merge_requests/{merge_request_iid}/approval_rules}). Approval
-     * rules are a Premium feature: on a lower tier the core's {@code GitLabTierException} passes through.
+     * rules are a Premium feature: on a lower tier the client's {@code GitLabTierException} passes through.
      *
-     * @param payload the core payload
+     * @param payload the client payload
      * @return the created rule
      * @throws NullPointerException if {@code payload} is {@code null}
      * @throws IOException if the transport fails
