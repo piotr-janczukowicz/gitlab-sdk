@@ -37,13 +37,13 @@ class ProjectForksTest {
         when(gitLab.projectForks().create(eq(ID), any())).thenReturn(listedProject(77L));
         when(gitLab.projects().project().get("77")).thenReturn(Optional.of(loadedProject(77L, "demo")));
 
-        final Project fork = sut.fork("me/sandbox");
+        final Project fork = sut.fork("me/copy");
 
         final ArgumentCaptor<GitLabProjectForksCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectForksCreatePayload.class);
         verify(gitLab.projectForks()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().namespacePath()).isEqualTo("me/sandbox");
+            softly.assertThat(payload.getValue().namespacePath()).isEqualTo("me/copy");
             softly.assertThat(fork.id()).isEqualTo("77");
             softly.assertThat(fork.response().path()).isEqualTo("demo");
         });
@@ -54,7 +54,7 @@ class ProjectForksTest {
         when(gitLab.projectForks().create(eq(ID), any())).thenReturn(listedProject(77L));
         when(gitLab.projects().project().get("77")).thenReturn(Optional.empty());
 
-        final Throwable thrown = catchThrowable(() -> sut.fork("me/sandbox"));
+        final Throwable thrown = catchThrowable(() -> sut.fork("me/copy"));
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("77");
     }

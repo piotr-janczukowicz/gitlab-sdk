@@ -35,7 +35,7 @@ import org.mockito.ArgumentCaptor;
 @UnitTest
 class MeAccountTest {
 
-    private static final String PUBLIC_KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIsecretlooking smoke@host";
+    private static final String PUBLIC_KEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIsecretlooking laptop@host";
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Me sut = GitLabSdk.of(gitLab).me();
@@ -90,18 +90,18 @@ class MeAccountTest {
         final Instant expiresAt = Instant.parse("2027-01-01T00:00:00Z");
         final GitLabSshKey created = GitLabSshKeyBuilder.builder()
                 .id(4L)
-                .title("smoke")
+                .title("laptop")
                 .key(PUBLIC_KEY)
                 .build();
         when(gitLab.userSshAndGpgKeys().create(any())).thenReturn(created);
 
-        final SshKey key = sut.addSshKey("smoke", PUBLIC_KEY, expiresAt);
+        final SshKey key = sut.addSshKey("laptop", PUBLIC_KEY, expiresAt);
 
         final ArgumentCaptor<GitLabUserSshAndGpgKeysCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabUserSshAndGpgKeysCreatePayload.class);
         verify(gitLab.userSshAndGpgKeys()).create(payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().title()).isEqualTo("smoke");
+            softly.assertThat(payload.getValue().title()).isEqualTo("laptop");
             softly.assertThat(payload.getValue().key()).isEqualTo(PUBLIC_KEY);
             softly.assertThat(payload.getValue().expiresAt()).isEqualTo(expiresAt);
             softly.assertThat(key.id()).isEqualTo(4L);
@@ -113,7 +113,7 @@ class MeAccountTest {
         when(gitLab.userSshAndGpgKeys().create(any()))
                 .thenReturn(GitLabSshKeyBuilder.builder().id(4L).build());
 
-        sut.addSshKey("smoke", PUBLIC_KEY, null);
+        sut.addSshKey("laptop", PUBLIC_KEY, null);
 
         final ArgumentCaptor<GitLabUserSshAndGpgKeysCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabUserSshAndGpgKeysCreatePayload.class);
@@ -126,11 +126,11 @@ class MeAccountTest {
         when(gitLab.userSshAndGpgKeys().create(any()))
                 .thenReturn(GitLabSshKeyBuilder.builder()
                         .id(4L)
-                        .title("smoke")
+                        .title("laptop")
                         .key(PUBLIC_KEY)
                         .build());
 
-        final SshKey key = sut.addSshKey("smoke", PUBLIC_KEY, null);
+        final SshKey key = sut.addSshKey("laptop", PUBLIC_KEY, null);
 
         assertSoftly(softly -> {
             softly.assertThat(key.toString()).doesNotContain("secretlooking").doesNotContain(PUBLIC_KEY);
@@ -140,7 +140,7 @@ class MeAccountTest {
     @Test
     void addSshKey_shouldThrowIllegalArgumentException_whenTitleOrKeyIsBlank() {
         final Throwable blankTitle = catchThrowable(() -> sut.addSshKey(" ", PUBLIC_KEY, null));
-        final Throwable blankKey = catchThrowable(() -> sut.addSshKey("smoke", "", null));
+        final Throwable blankKey = catchThrowable(() -> sut.addSshKey("laptop", "", null));
 
         assertSoftly(softly -> {
             softly.assertThat(blankTitle).isInstanceOf(IllegalArgumentException.class);
@@ -151,7 +151,7 @@ class MeAccountTest {
     @Test
     void addSshKey_shouldThrowNullPointerException_whenTitleOrKeyIsNull() {
         final Throwable nullTitle = catchThrowable(() -> sut.addSshKey(null, PUBLIC_KEY, null));
-        final Throwable nullKey = catchThrowable(() -> sut.addSshKey("smoke", null, null));
+        final Throwable nullKey = catchThrowable(() -> sut.addSshKey("laptop", null, null));
 
         assertSoftly(softly -> {
             softly.assertThat(nullTitle).isInstanceOf(NullPointerException.class);
