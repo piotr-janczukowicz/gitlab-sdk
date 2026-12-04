@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.code.CodeFixtures.commit;
 import static io.github.piotr_janczukowicz.gitlab.sdk.code.CodeFixtures.file;
 import static io.github.piotr_janczukowicz.gitlab.sdk.code.CodeFixtures.listedCommit;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
@@ -50,6 +51,20 @@ class ProjectCodeTest {
             softly.assertThat(found.orElseThrow().ref()).isEqualTo("main");
             softly.assertThat(found.orElseThrow().project()).isSameAs(sut);
         });
+    }
+
+    @Test
+    void file_shouldThrowIllegalArgumentException_whenTheRefIsBlank() {
+        final Throwable thrown = catchThrowable(() -> sut.file("a.txt", " "));
+
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("ref");
+    }
+
+    @Test
+    void file_shouldThrowIllegalArgumentException_whenThePathIsBlank() {
+        final Throwable thrown = catchThrowable(() -> sut.file(" ", "main"));
+
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("path");
     }
 
     @Test

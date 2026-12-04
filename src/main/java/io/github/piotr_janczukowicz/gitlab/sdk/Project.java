@@ -1082,7 +1082,10 @@ public final class Project {
     public Optional<RepositoryFile> file(final String path, final String ref) throws IOException {
         return sdk.gitLab()
                 .repositoryFiles()
-                .get(id, path, GitLabProjectRepositoryFilesGetFilter.of(ref))
+                .get(
+                        id,
+                        requireNotBlank(path, "path"),
+                        GitLabProjectRepositoryFilesGetFilter.of(requireNotBlank(ref, REF)))
                 .map(loaded -> new RepositoryFile(this, ref, loaded));
     }
 

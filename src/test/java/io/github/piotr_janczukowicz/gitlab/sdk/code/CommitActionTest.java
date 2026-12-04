@@ -8,6 +8,8 @@ import io.github.piotr_janczukowicz.http.MultipartFormData;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 @UnitTest
 class CommitActionTest {
@@ -137,6 +139,32 @@ class CommitActionTest {
             softly.assertThat(delete).isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(moveFrom).isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(moveTo).isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"../x", "a/../b", "./x", "/x", "a//b", "a/"})
+    void factories_shouldThrowIllegalArgumentException_whenPathIsNotAFilePath(final String path) {
+        final Throwable create = catchThrowable(() -> CommitAction.create(path, "x"));
+        final Throwable createBytes = catchThrowable(() -> CommitAction.create(path, new byte[0]));
+        final Throwable update = catchThrowable(() -> CommitAction.update(path, "x"));
+        final Throwable updateBytes = catchThrowable(() -> CommitAction.update(path, new byte[0]));
+        final Throwable delete = catchThrowable(() -> CommitAction.delete(path));
+        final Throwable moveTo = catchThrowable(() -> CommitAction.move("a", path));
+        final Throwable moveFrom = catchThrowable(() -> CommitAction.move(path, "b"));
+
+        assertSoftly(softly -> {
+            softly.assertThat(create).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(createBytes).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(update).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(updateBytes).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(delete).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(moveTo)
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("path");
+            softly.assertThat(moveFrom)
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("previousPath");
         });
     }
 

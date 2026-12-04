@@ -1,7 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.code;
 
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireFilePath;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import io.github.piotr_janczukowicz.util.EncodingUtils;
@@ -39,28 +39,28 @@ final class CommitAction {
     }
 
     static CommitAction create(final String path, final String content) {
-        return new CommitAction(CREATE, requireNotBlank(path, PATH), null, requireNonNull(content, CONTENT), false);
+        return new CommitAction(CREATE, requireFilePath(path, PATH), null, requireNonNull(content, CONTENT), false);
     }
 
     static CommitAction create(final String path, final byte[] content) {
-        return new CommitAction(CREATE, requireNotBlank(path, PATH), null, encoded(content), true);
+        return new CommitAction(CREATE, requireFilePath(path, PATH), null, encoded(content), true);
     }
 
     static CommitAction update(final String path, final String content) {
-        return new CommitAction(UPDATE, requireNotBlank(path, PATH), null, requireNonNull(content, CONTENT), false);
+        return new CommitAction(UPDATE, requireFilePath(path, PATH), null, requireNonNull(content, CONTENT), false);
     }
 
     static CommitAction update(final String path, final byte[] content) {
-        return new CommitAction(UPDATE, requireNotBlank(path, PATH), null, encoded(content), true);
+        return new CommitAction(UPDATE, requireFilePath(path, PATH), null, encoded(content), true);
     }
 
     static CommitAction delete(final String path) {
-        return new CommitAction("delete", requireNotBlank(path, PATH), null, null, false);
+        return new CommitAction("delete", requireFilePath(path, PATH), null, null, false);
     }
 
     static CommitAction move(final String previousPath, final String path) {
         return new CommitAction(
-                "move", requireNotBlank(path, PATH), requireNotBlank(previousPath, "previousPath"), null, false);
+                "move", requireFilePath(path, PATH), requireFilePath(previousPath, "previousPath"), null, false);
     }
 
     void writeTo(final MultipartFormData.Builder form) {

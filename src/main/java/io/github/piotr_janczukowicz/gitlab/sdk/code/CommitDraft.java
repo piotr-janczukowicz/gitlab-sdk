@@ -46,7 +46,8 @@ public final class CommitDraft {
      * @param content the content; may be empty
      * @return this draft
      * @throws NullPointerException if an argument is {@code null}
-     * @throws IllegalArgumentException if {@code path} is blank
+     * @throws IllegalArgumentException if {@code path} is blank, has a {@code .} or {@code ..} segment or has an empty
+     *     segment
      */
     public CommitDraft createFile(final String path, final String content) {
         actions.add(CommitAction.create(path, content));
@@ -60,7 +61,8 @@ public final class CommitDraft {
      * @param content the content; may be empty
      * @return this draft
      * @throws NullPointerException if an argument is {@code null}
-     * @throws IllegalArgumentException if {@code path} is blank
+     * @throws IllegalArgumentException if {@code path} is blank, has a {@code .} or {@code ..} segment or has an empty
+     *     segment
      */
     public CommitDraft createFile(final String path, final byte[] content) {
         actions.add(CommitAction.create(path, content));
@@ -74,7 +76,8 @@ public final class CommitDraft {
      * @param content the new content; may be empty
      * @return this draft
      * @throws NullPointerException if an argument is {@code null}
-     * @throws IllegalArgumentException if {@code path} is blank
+     * @throws IllegalArgumentException if {@code path} is blank, has a {@code .} or {@code ..} segment or has an empty
+     *     segment
      */
     public CommitDraft updateFile(final String path, final String content) {
         actions.add(CommitAction.update(path, content));
@@ -88,7 +91,8 @@ public final class CommitDraft {
      * @param content the new content; may be empty
      * @return this draft
      * @throws NullPointerException if an argument is {@code null}
-     * @throws IllegalArgumentException if {@code path} is blank
+     * @throws IllegalArgumentException if {@code path} is blank, has a {@code .} or {@code ..} segment or has an empty
+     *     segment
      */
     public CommitDraft updateFile(final String path, final byte[] content) {
         actions.add(CommitAction.update(path, content));
@@ -101,7 +105,8 @@ public final class CommitDraft {
      * @param path the path of the file within the repository
      * @return this draft
      * @throws NullPointerException if {@code path} is {@code null}
-     * @throws IllegalArgumentException if {@code path} is blank
+     * @throws IllegalArgumentException if {@code path} is blank, has a {@code .} or {@code ..} segment or has an empty
+     *     segment
      */
     public CommitDraft deleteFile(final String path) {
         actions.add(CommitAction.delete(path));
@@ -115,7 +120,8 @@ public final class CommitDraft {
      * @param path the new path of the file
      * @return this draft
      * @throws NullPointerException if an argument is {@code null}
-     * @throws IllegalArgumentException if an argument is blank
+     * @throws IllegalArgumentException if a path is blank, has a {@code .} or {@code ..} segment or has an empty
+     *     segment
      */
     public CommitDraft moveFile(final String previousPath, final String path) {
         actions.add(CommitAction.move(previousPath, path));
