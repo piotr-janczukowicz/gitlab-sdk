@@ -69,23 +69,23 @@ Each area below is an object you reach from `sdk`, from a `Project` or from a `G
 | Area | What it covers |
 |---|---|
 | **Projects and groups** | load a project or a group by id or path, create, update, archive, unarchive, delete, transfer, share and unshare; fork a project and list its forks; the projects and the direct subgroups of a group |
-| **Members and access** | list, load, add (by id or username), update and remove the members of a project or group, with a typed `AccessLevel`; request, list, approve and deny access requests; share a project or group with a group |
+| **Members and access** | list, load, add (by id or username), update and remove the members of a project or group, with a typed `GitLabAccessLevel`; request, list, approve and deny access requests; share a project or group with a group |
 | **Webhooks** | list, load, create (by URL or a core payload), update (URL, name, description, token, SSL verification, events), test, delete the webhooks of a project; the same for a group (Premium) |
-| **CI/CD variables** | list, load, create (by key and value, or a core payload), update (value, protected, masked, raw, type, environment scope, description) and delete the variables of a project or group; on a project the lookup, update and delete name the environment scope, with a typed `VariableType` |
-| **Environments and deployments** | list (with the core's filter), load, create, update (URL, tier, description, Kubernetes namespace, Flux path, cluster agent, each clearable where the core allows), stop, delete the environments of a project, with a typed `EnvironmentTier`; list, load, create, update the status of, approve, reject and delete the deployments of a project or of an environment, with a typed `DeploymentStatus`; the merge requests of a deployment |
+| **CI/CD variables** | list, load, create (by key and value, or a core payload), update (value, protected, masked, raw, type, environment scope, description) and delete the variables of a project or group; on a project the lookup, update and delete name the environment scope, with a typed `GitLabVariableType` |
+| **Environments and deployments** | list (with the core's filter), load, create, update (URL, tier, description, Kubernetes namespace, Flux path, cluster agent, each clearable where the core allows), stop, delete the environments of a project, with a typed `GitLabEnvironmentTier`; list, load, create, update the status of, approve, reject and delete the deployments of a project or of an environment, with a typed `GitLabDeploymentStatus`; the merge requests of a deployment |
 | **Pipeline schedules and triggers** | list, load, create, update (description, ref, cron, time zone, active), take over, run now and delete the pipeline schedules of a project, with their variables (add, load, update, delete); list, load, create (with an optional expiry), update and delete the pipeline triggers of a project |
 | **Runners** | list the runners of a project or group (with the core's filter), load a runner by id, enable an existing runner in a project, disable it for a project, update (description, paused, active, tags, run untagged, locked, maximum timeout, maintenance note), delete, list its managers and jobs, and reset the registration token of a project or group or the authentication token of a runner |
 | **Job artifacts** | download the artifacts archive of a job, or of the latest successful job of a name on a ref, to a path or a stream; list the artifact tree of a job; keep and delete the artifacts of a job |
-| **Packages** | list the packages of a project (with the core's filter) or of a group, load one by id, list its files, download a file to a path or a stream, delete a file or a package, with a typed `PackageType` and the raw status |
+| **Packages** | list the packages of a project (with the core's filter) or of a group, load one by id, list its files, download a file to a path or a stream, delete a file or a package, with a typed `GitLabPackageType` and the raw status |
 | **Container registry** | list the repositories of a project (with or without their tags) or of a group, reload one, list its tags (each loaded in full), load a tag, delete a tag, a repository, or tags in bulk by regular expression |
-| **Deploy keys and tokens** | list, load, add, update, enable and delete the deploy keys of a project (GitLab has no group-level deploy keys in its API); list, load, create and delete the deploy tokens of a project or group, with a typed `DeployTokenScope` |
-| **Protected branches and tags** | list, load, protect (default rules, or who may push and merge or create), allow force pushes, require code owner approval and unprotect the protected branches and the protected tags of a project; the protected branches of a group (Premium); a typed `ProtectedAccess` with the raw level numbers as an escape hatch |
-| **Releases** | list (with a filter), load, create (for an existing tag, or creating the tag from a ref, or from a core payload), update (name, description, release time, milestones), collect evidence and delete the releases of a project; list, load, add, update and delete the links of a release, with a typed `ReleaseLinkType`; the release of a `Tag` |
+| **Deploy keys and tokens** | list, load, add, update, enable and delete the deploy keys of a project (GitLab has no group-level deploy keys in its API); list, load, create and delete the deploy tokens of a project or group, with a typed `GitLabDeployTokenScope` |
+| **Protected branches and tags** | list, load, protect (default rules, or who may push and merge or create), allow force pushes, require code owner approval and unprotect the protected branches and the protected tags of a project; the protected branches of a group (Premium); a typed `GitLabProtectedRefAccessLevel` |
+| **Releases** | list (with a filter), load, create (for an existing tag, or creating the tag from a ref, or from a core payload), update (name, description, release time, milestones), collect evidence and delete the releases of a project; list, load, add, update and delete the links of a release, with a typed `GitLabReleaseLinkType`; the release of a `Tag` |
 | **Milestones** | list (with the core's filter), load, create, update (title, description, due and start date), close, reopen, delete the milestones of a project or group; promote a project milestone to a group milestone; the issues and merge requests of a milestone |
-| **Wikis** | list (each page loaded in full), load by slug, create (with an optional typed `WikiFormat`), update (title, content, format), reload and delete the wiki pages of a project or group (Premium); upload an attachment to the wiki repository |
-| **Snippets** | list, load, create (one file, or several through the core payload), read the content of a snippet or of one file, update (title, description, typed `SnippetVisibility`, add, update, delete and move files), reload and delete the snippets of a project and the personal snippets of the signed-in user |
+| **Wikis** | list (each page loaded in full), load by slug, create (with an optional typed `GitLabWikiFormat`), update (title, content, format), reload and delete the wiki pages of a project or group (Premium); upload an attachment to the wiki repository |
+| **Snippets** | list, load, create (one file, or several through the core payload), read the content of a snippet or of one file, update (title, description, typed `GitLabVisibility`, add, update, delete and move files), reload and delete the snippets of a project and the personal snippets of the signed-in user |
 | **Dependencies** | list the dependencies of a project (Ultimate), all or filtered by package manager, with their advisories and licenses; read only |
-| **Settings of a project or group** | list, load, add, update and delete the badges of a project or group, with a preview of a badge; the push rules, the access tokens (list, load, create, rotate, revoke, with a typed `AccessTokenScope`) and the approval rules of a project or group; the remote mirrors, the pull mirror and the approval configuration of a project; the LDAP and SAML group links of a group; download the avatar and upload a file to a project (Premium for push rules, pull mirror, approval rules, the approval configuration and the group links) |
+| **Settings of a project or group** | list, load, add, update and delete the badges of a project or group, with a preview of a badge; the push rules, the access tokens (list, load, create, rotate, revoke, with a typed `GitLabAccessTokenScope`) and the approval rules of a project or group; the remote mirrors, the pull mirror and the approval configuration of a project; the LDAP and SAML group links of a group; download the avatar and upload a file to a project (Premium for push rules, pull mirror, approval rules, the approval configuration and the group links) |
 | **Audit events** | list the audit events of a project or group (Premium), all or created between two instants, newest first, and load one by id; read only |
 | **Users** | list (with the core's filter), load by id or by username, the profile and the association counts of a user; the SSH keys, email addresses and GPG keys of the signed-in account (list, add, delete) |
 | **Project and group lists** | list all projects (owned, starred or member through the core's filter), the personal and starred projects of a user, all groups, the descendant and shared groups of a group, the users, ancestor and invited groups and events of a project, star and unstar, languages, housekeeping, templates |
@@ -134,14 +134,14 @@ asynchronously, so the fork may still be importing.
 
 ### Members
 
-A member carries a typed `AccessLevel`; `accessLevelValue()` returns the raw number for a level the SDK does not know.
+A member carries a `GitLabAccessLevel` from the REST client.
 
 ```java
-Member member = project.addMember("ann", AccessLevel.DEVELOPER);
-member = member.update().accessLevel(AccessLevel.MAINTAINER).expiresAt(LocalDate.of(2027, 3, 1)).send();
+Member member = project.addMember("ann", GitLabAccessLevel.DEVELOPER);
+member = member.update().accessLevel(GitLabAccessLevel.MAINTAINER).expiresAt(LocalDate.of(2027, 3, 1)).send();
 project.members().forEach(m -> System.out.println(m.username() + " " + m.accessLevel()));
-project.share(9L, AccessLevel.REPORTER);                                // share with a group
-group.share(9L, AccessLevel.REPORTER);                                  // the same for a group
+project.share(9L, GitLabAccessLevel.REPORTER);                                // share with a group
+group.share(9L, GitLabAccessLevel.REPORTER);                                  // the same for a group
 ```
 
 An expiry is set with `expiresAt(...)` and removed with `clearExpiresAt()`; the last call wins. Member roles (Ultimate)
@@ -153,7 +153,7 @@ group they fail with the core's exception for GitLab's HTTP 404.
 
 ### Webhooks
 
-`WebhookEvent` names the events a webhook can be switched on for and tested with. The token is write-only: GitLab never
+`WebhookEvent` names the events a webhook can be switched on for; `test(...)` takes the REST client's trigger enum. The token is write-only: GitLab never
 returns it. URL variables, custom headers and delivery logs are not covered.
 
 As in `github-sdk`, `events(collection)` replaces the subscription: it sends all nine `WebhookEvent` flags, `true` for
@@ -164,7 +164,7 @@ GitLab enables by default). `addEvents(...)` and `removeEvents(...)` send only t
 Webhook hook = project.createWebhook("https://ci.example/hook");
 hook = hook.update().name("ci").token("s3cret").events(List.of(WebhookEvent.PIPELINE)).send(); // only pipelines
 hook = hook.update().addEvents(WebhookEvent.TAG_PUSH).removeEvents(WebhookEvent.PIPELINE).send();
-hook.test(WebhookEvent.PUSH);
+hook.test(GitLabProjectWebhooksCreateTestTrigger.PUSH_EVENTS);
 boolean onPush = hook.isEnabledFor(WebhookEvent.PUSH);
 group.createWebhook("https://ci.example/group-hook");                   // Premium
 ```
@@ -198,15 +198,13 @@ v.delete();
 `createEnvironment(payload)`. `update()` changes the fields it sets, and the `clear...()` methods
 (`clearKubernetesNamespace()`, `clearFluxResourcePath()`, `clearClusterAgentId()`) send JSON `null` through the core's
 `OptionalNull`; the last call for a field wins. `environment.deployments()` filters by the environment name and loads
-each deployment again, because GitLab lists a summary. GitLab accepts only `RUNNING`, `SUCCESS`, `FAILED` and `CANCELED`
-when you create a deployment or set its status; any other `DeploymentStatus` throws `IllegalArgumentException` before a
-request. `approve` and `reject` need Premium.
+each deployment again, because GitLab lists a summary. A deployment is created and its status set with the REST client's `GitLabDeploymentWriteStatus`. `approve` and `reject` need Premium.
 
 ```java
 Environment env = project.createEnvironment("staging");
-env = env.update().tier(EnvironmentTier.STAGING).clearKubernetesNamespace().send();
-Deployment d = project.createDeployment("staging", sha, "main", DeploymentStatus.RUNNING);
-d = d.updateStatus(DeploymentStatus.SUCCESS);
+env = env.update().tier(GitLabEnvironmentTier.STAGING).clearKubernetesNamespace().send();
+Deployment d = project.createDeployment("staging", sha, "main", GitLabDeploymentWriteStatus.RUNNING);
+d = d.updateStatus(GitLabDeploymentWriteStatus.SUCCESS);
 env.stop();
 ```
 
@@ -237,9 +235,7 @@ administrator (not verified). `project.enableRunner(id)` enables an existing run
 `project.disableRunner(id)` stops the project from using it (`enableRunner` then loads the runner by the id you passed);
 `runner.delete()` removes it everywhere. `tags()` returns the tags of the response and `update().tags(...)` takes a
 list, which it copies. The registration token of a project or group and the authentication token of a runner come back
-as a `RunnerToken`, whose `token()` is a secret and which prints nothing of it. A runner type the core
-does not know reads as `unrecognized` in `typeName()` (a limitation of the core's enum), and `type()` then throws
-`IllegalArgumentException`.
+as a `RunnerToken`, whose `token()` is a secret and which prints nothing of it. `type()` is an `Optional<GitLabRunnerType>`.
 
 ```java
 Runner runner = project.enableRunner(7);
@@ -272,7 +268,7 @@ long bytes = project.downloadArtifacts("main", "build", out);
 
 `project.packages()` and `group.packages()` list packages (the filter overloads take the core's filters), and
 `project.projectPackage(id)` loads one. The object is `ProjectPackage`, because `Package` would shadow
-`java.lang.Package`. `package.type()` is a strict `PackageType` and `typeName()` the raw name; the status is the raw
+`java.lang.Package`. `package.type()` is a `GitLabPackageType`; the status is the raw
 string. `package.files()` lists the files lazily, and `file.download(path)` or `file.download(out)` write a file: the
 path form never leaves a partial file, the stream form is never closed by the SDK. Package files and images can
 contain secrets: the SDK writes only where you say. `project.registryRepositories()` (or
@@ -303,24 +299,23 @@ deploy keys. The secret of a token is returned once, by the call that creates it
 ```java
 DeployKey key = project.addDeployKey("ci", "ssh-ed25519 AAAA... ci", true);
 key = key.update().title("ci-runner").canPush(false).send();
-CreatedDeployToken created = project.createDeployToken("registry", DeployTokenScope.READ_REGISTRY);
+CreatedDeployToken created = project.createDeployToken("registry", GitLabDeployTokenScope.READ_REGISTRY);
 String secret = created.token();                                        // the only time it is available
-group.createDeployToken("packages", DeployTokenScope.READ_PACKAGE_REGISTRY);
+group.createDeployToken("packages", GitLabDeployTokenScope.READ_PACKAGE_REGISTRY);
 ```
 
 ### Protected branches and tags
 
-`ProtectedAccess` names who may push, merge or create: nobody, developers, maintainers or administrators. The access
+`GitLabProtectedRefAccessLevel` names who may push, merge or create: nobody, developers, maintainers or administrators. The access
 lists show the role-based rules only. Rules of a user, a group, a deploy key or a member role are not wrapped: they are
 skipped in the lists (GitLab sends a level with them, which would look like a role rule) and stay available from
-`response()`. `pushAccessValues()`, `mergeAccessValues()` and `createAccessValues()` return the raw level numbers of the
-same role-based rules without failing on a level the enum does not know. The v1 `Branch.protect()` stays the quick way
+`response()`. The v1 `Branch.protect()` stays the quick way
 to protect an existing branch with the default rules.
 
 ```java
-ProtectedBranch main = project.protectBranch("main", ProtectedAccess.MAINTAINER, ProtectedAccess.DEVELOPER);
+ProtectedBranch main = project.protectBranch("main", GitLabProtectedRefAccessLevel.MAINTAINER, GitLabProtectedRefAccessLevel.DEVELOPER);
 main = main.allowForcePush(true);                                       // the answer of GitLab is the new object
-project.protectTag("v*", ProtectedAccess.MAINTAINER);
+project.protectTag("v*", GitLabProtectedRefAccessLevel.MAINTAINER);
 group.protectBranch("release/*");                                       // Premium
 ```
 
@@ -347,13 +342,13 @@ are not covered; the `milestoneIds` and `assets` of a release stay reachable thr
 `createRelease` has two single-argument overloads (a tag name and the core's payload), so a literal `null` needs a cast.
 The update builder takes a value, never `null`; an empty description is sent as given (see
 [Conventions](#conventions)). `ReleaseLink.type()` is an
-`Optional`, empty when GitLab sends no type; `typeName()` returns the raw value.
+`Optional`, empty when GitLab sends no type.
 
 ```java
 Release release = project.createRelease("v1.0", "main");
 release = release.update().name("One point oh").description("Notes").send();
 ReleaseLink link = release.createLink("binary", "https://dl.example/app.zip");
-link = link.update().type(ReleaseLinkType.PACKAGE).send();
+link = link.update().type(GitLabReleaseLinkType.PACKAGE).send();
 Optional<Release> tagged = project.tag("v1.0").orElseThrow().release();
 ```
 
@@ -446,7 +441,7 @@ available); a 403 or the core's `GitLabTierException` passes through. A slug is 
 URL-encoded: `dir/page` stays as it is and the core encodes it. GitLab derives the slug from the title, so
 `page.update().title(...).send()` targets the old slug and returns the page with its new one (expected; unverified
 live). An update needs the title or the content: `send()` with only `format(...)` set throws `IllegalStateException`
-before a request. `content()`, `format()` (a strict `WikiFormat`; `formatName()` gives the raw name) and `encoding()`
+before a request. `content()`, `format()` (a `GitLabWikiFormat`) and `encoding()`
 are `Optional`, and `frontMatter()` is an immutable copy of the parsed front matter, empty when there is none.
 `wiki.uploadAttachment(fileName, bytes)` (or with a branch) uploads a file and returns the core's
 `GitLabWikiAttachment`, whose `link().markdown()` goes into a page; GitLab offers no call that removes an upload. Page
@@ -454,7 +449,7 @@ content can hold anything the user wrote, so no SDK `toString()` prints it.
 
 ```java
 Wiki wiki = project.wiki();
-WikiPage page = wiki.create("guides/setup", "# Setup", WikiFormat.MARKDOWN);
+WikiPage page = wiki.create("guides/setup", "# Setup", GitLabWikiFormat.MARKDOWN);
 page = page.update().content("# Setup\n\nRun the installer.").send();
 wiki.find("guides/setup").ifPresent(found -> System.out.println(found.content().orElse("")));
 GitLabWikiAttachment upload = wiki.uploadAttachment("diagram.png", bytes);
@@ -470,8 +465,8 @@ load any snippet the user can see, which can be a project snippet: its `update()
 `/snippets/{id}`, not verified for a project snippet), and `create(title, visibility, filePath, content)` creates a
 snippet with one file; `create(payload)` passes the core's payload through for several files or a description. The SDK
 always sends files as the `files` array, never the `content` and `file_name` parameters, which GitLab deprecates. A
-`Snippet` (project) and a `PersonalSnippet` give `title()`, `description()`, `visibility()` (a strict
-`SnippetVisibility`; `visibilityName()` gives the raw name), `author()`, `webUrl()` and `files()` (a `SnippetFile` per
+`Snippet` (project) and a `PersonalSnippet` give `title()`, `description()`, `visibility()` (a
+`GitLabVisibility`), `author()`, `webUrl()` and `files()` (a `SnippetFile` per
 entry: `path()` and `rawUrl()`; empty for a legacy single-file snippet). `fetchContent()` reads the snippet as text; for a
 snippet with several files GitLab is expected to return one file only (which one is unchecked), so read each file with
 `files()` and `fetchFileContent(path, ref)`. The ref is any branch, tag or commit; usually the default branch, which the
@@ -482,7 +477,7 @@ and file changes (`createFile`, `updateFile`, `deleteFile`, `moveFile(previousPa
 content can hold anything the user wrote, so no SDK `toString()` prints it.
 
 ```java
-Snippet snippet = project.snippets().create("setup", SnippetVisibility.PRIVATE, "setup.sh", "./configure");
+Snippet snippet = project.snippets().create("setup", GitLabVisibility.PRIVATE, "setup.sh", "./configure");
 snippet = snippet.update().createFile("docs/README.md", "# Setup").moveFile("setup.sh", "bin/setup.sh").send();
 System.out.println(snippet.fetchFileContent("bin/setup.sh", "main")); // branch name expected, unchecked live
 sdk.snippets().all().forEach(mine -> System.out.println(mine.title()));
@@ -498,7 +493,7 @@ core's `GitLabTierException` before a request. `all()` lists the dependencies (`
 `GitLabProjectDependenciesListPackageManager`; a `null` throws before a request). GitLab has no call that loads one
 dependency, so a `Dependency` is a value, with no `find` and no `refresh()`. It gives `name()`, `version()`,
 `packageManager()` (the raw name, while the filter of `all(first, more...)` takes the core's enum, so a name the enum
-does not know is still read), `filePath()`, `malware()` (an `Optional<Boolean>`), `vulnerabilities()` and
+does not know is still read), `filePath()`, `isMalware()`, `vulnerabilities()` and
 `licenses()` (the core's records, immutable, empty when GitLab sends none) and `project()`. The `vulnerabilities()` are
 the advisories GitLab matched to the dependency, not SDK vulnerability objects: the vulnerabilities REST API is not
 offered.
@@ -607,8 +602,7 @@ All objects behave the same way, so you learn them once:
   on the group operations (GitLab documents one), so same-key group variables of different scopes cannot be told apart
   through the SDK.
 - **Dates** are `LocalDate`s where GitLab means a date (milestone `dueDate()` and `startDate()`, member `expiresAt()`),
-  and a milestone date is sent as `yyyy-MM-dd`. A milestone date is empty when GitLab sends none or a blank one, and a
-  value that is not an ISO date throws `IllegalStateException`.
+  and a milestone date is sent as `yyyy-MM-dd`. A milestone date is empty when GitLab sends none.
 - `refresh()` reloads an object and throws `IllegalStateException` when it is gone. An object has it when the API can
   load that one object again by an id; a value, a response that is returned once (a created token), and a record the API
   can only reach through its owner (an access request, a package file, a dependency) have none. A commit and an audit
@@ -620,16 +614,12 @@ All objects behave the same way, so you learn them once:
   that is gone before it is loaded is skipped.
 - A field that GitLab may leave out is an `Optional` (`issue.description()`, `mergeRequest.targetBranch()`,
   `releaseLink.type()`).
-- A **state or status** is an enum (`issue.state()`, `pipeline.status()`, `job.status()`) and throws
-  `IllegalArgumentException` for a value this SDK does not know yet. `issue.stateName()`, `pipeline.statusName()` and
-  `job.statusName()` return the raw value GitLab sent, for that case. Each such enum has `value()`, the name as GitLab
-  spells it, and `of(String)`.
-- **Raw escape hatches** stand next to the typed accessors and never fail on a value the SDK does not know:
-  `statusName()` (pipelines, jobs, deployments), `stateName()` (issues, merge requests, milestones), `typeName()`
-  (release links, variables, schedule variables, runners, packages), `tierName()` (environments), `formatName()` (wiki
-  pages), `visibilityName()` (snippets and personal snippets), `accessLevelValue()` (members), `scopeNames()` (deploy
-  tokens) and the `*AccessValues()` methods (`pushAccessValues()`, `mergeAccessValues()`, `createAccessValues()` of
-  protected branches and tags).
+- A **state, status, type or level** is the REST client's enum (`issue.state()`, `pipeline.status()`, `job.status()`,
+  `member.accessLevel()`). The client maps a value it does not know to its `UNRECOGNIZED` constant, which is left to the
+  caller; a method that writes takes the enum of its own operation.
+- **Flags** that GitLab may leave out read as `false` (`approvals.isApproved()`, `approvals.userHasApproved()`,
+  `dependency.isMalware()`). A setter that names a boolean API field is called by that field (`isProtected(boolean)` on
+  variable updates).
 - **Text content** of a file is sent and read as UTF-8: `project.createFile(path, content, message, branch)` and
   `file.text()`. `file.bytes()` returns the exact bytes, including those of a binary file.
 - **Clearing a field** is a separate `clear...()` method where the core's payloads distinguish an omitted field from a
