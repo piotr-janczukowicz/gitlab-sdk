@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.wire;
 
 import io.github.piotr_janczukowicz.gitlab.client.GitLabClient;
+import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
 
@@ -11,23 +12,30 @@ public final class WireSweep {
     }
 
     public static void run(final StubHttpServer server, final WireCall call) throws Exception {
-        Exception failure = null;
+        Exception thrown = null;
         try (GitLabClient client = StubServerFixtures.client(server)) {
             call.action().run(GitLabSdk.of(client));
         } catch (final Exception e) {
-            failure = e;
+            thrown = e;
         }
-        if (failure instanceof IllegalArgumentException || failure instanceof NullPointerException) {
-            throw failure;
-        }
+        final String path = StubServerFixtures.API_ROOT + call.path();
         try {
-            server.verifyRequested(call.method(), StubServerFixtures.API_ROOT + call.path());
-        } catch (final AssertionError missing) {
-            if (failure == null) {
-                throw missing;
+            server.verifyRequested(call.method(), path);
+        } catch (final RuntimeException | AssertionError missing) {
+            final AssertionError failure =
+                    new AssertionError(call.name() + " did not send " + call.method() + " " + path, missing);
+            if (thrown != null) {
+                failure.addSuppressed(thrown);
             }
-            failure.addSuppressed(missing);
             throw failure;
         }
+        if (thrown != null && !isExpected(thrown)) {
+            throw new AssertionError(call.name() + " failed after sending the request", thrown);
+        }
+    }
+
+    private static boolean isExpected(final Exception thrown) {
+        return thrown instanceof GitLabNotFoundException
+                || thrown instanceof IllegalStateException && thrown.getCause() == null;
     }
 }
