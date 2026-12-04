@@ -335,7 +335,7 @@ public final class Issue {
     /**
      * Lists the links of the issue to other issues ({@code GET /projects/{id}/issues/{issue_iid}/links}). GitLab lists
      * a summary of each linked issue, so each link is loaded ({@code GET /projects/{id}/issues/{issue_iid}/links/{id}})
-     * as the stream reaches it, and one that is gone by then is skipped. The stream is lazy and can be used once.
+     * as the stream reaches it, and one that is gone by then is skipped. The stream can be used once.
      *
      * @return the links
      * @throws IOException if the list cannot be loaded
@@ -406,7 +406,7 @@ public final class Issue {
      * Lists the merge requests that close the issue when they merge ({@code GET
      * /projects/{id}/issues/{issue_iid}/closed_by}). GitLab lists a summary of each merge request, so each one is
      * loaded ({@code GET /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and one that is
-     * gone by then is skipped. The stream is lazy and can be used once.
+     * gone by then is skipped. The stream can be used once.
      *
      * @return the merge requests
      * @throws IOException if the list cannot be loaded
@@ -419,7 +419,7 @@ public final class Issue {
      * Lists the merge requests that mention the issue ({@code GET
      * /projects/{id}/issues/{issue_iid}/related_merge_requests}). GitLab lists a summary of each merge request, so each
      * one is loaded ({@code GET /projects/{id}/merge_requests/{merge_request_iid}}) as the stream reaches it, and one
-     * that is gone by then is skipped. The stream is lazy and can be used once.
+     * that is gone by then is skipped. The stream can be used once.
      *
      * @return the merge requests
      * @throws IOException if the list cannot be loaded

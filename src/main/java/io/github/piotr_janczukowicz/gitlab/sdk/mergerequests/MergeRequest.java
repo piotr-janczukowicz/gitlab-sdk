@@ -485,7 +485,7 @@ public final class MergeRequest {
      * one is loaded ({@code GET /projects/{id}/pipelines/{pipeline_id}}) as the stream reaches it, and one that is gone
      * by then is skipped. Each pipeline is loaded from the project it ran in, which for a merge request from a fork can
      * be the fork, so {@link Pipeline#project()} is a handle to that project; when GitLab does not name the project, or
-     * names the target project, it is {@link #project()}. The stream is lazy and can be used once.
+     * names the target project, it is {@link #project()}. The stream can be used once.
      *
      * @return the pipelines
      * @throws IOException if the list cannot be loaded

@@ -63,7 +63,7 @@ public final class Wiki {
      * Lists the pages of the wiki ({@code GET /projects/{id}/wikis}). GitLab lists every page in one response, without
      * the content, so the list is loaded at once and each page is loaded again ({@code GET
      * /projects/{id}/wikis/{slug}}) only as the stream reaches it: one extra request per page, and a page that is gone
-     * by then is skipped. The stream is lazy and can be used once.
+     * by then is skipped. The stream can be used once.
      *
      * @return the pages
      * @throws IOException if the list cannot be loaded
