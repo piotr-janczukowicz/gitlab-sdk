@@ -1,0 +1,138 @@
+package io.github.piotr_janczukowicz.gitlab.sdk.approvals;
+
+import static io.github.piotr_janczukowicz.gitlab.sdk.approvals.RuleFixtures.fullProjectRule;
+import static io.github.piotr_janczukowicz.gitlab.sdk.approvals.RuleFixtures.projectRule;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectApprovalRule;
+import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateApprovalRulePayload;
+import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.io.IOException;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+
+@UnitTest
+class ProjectApprovalRuleUpdateTest {
+
+    private static final String ID = "my-group/demo";
+
+    private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
+
+    private ProjectApprovalRule sut(final GitLabProjectApprovalRule response) {
+        return new ProjectApprovalRule(GitLabSdk.of(gitLab).project(ID), response);
+    }
+
+    private GitLabProjectUpdateApprovalRulePayload sentUpdate() throws IOException {
+        final ArgumentCaptor<GitLabProjectUpdateApprovalRulePayload> payload =
+                ArgumentCaptor.forClass(GitLabProjectUpdateApprovalRulePayload.class);
+        verify(gitLab.projects().project()).updateApprovalRule(eq(ID), eq(3L), payload.capture());
+        return payload.getValue();
+    }
+
+    private void stubUpdate() throws IOException {
+        when(gitLab.projects()
+                        .project()
+                        .updateApprovalRule(eq(ID), eq(3L), any(GitLabProjectUpdateApprovalRulePayload.class)))
+                .thenReturn(fullProjectRule(3L));
+    }
+
+    @Test
+    void send_shouldSendOnlySetFields_whenNameAndCountAreSet() throws IOException {
+        stubUpdate();
+
+        final ProjectApprovalRule result =
+                sut(projectRule(3L)).update().name("sec").approvalsRequired(1).send();
+
+        final GitLabProjectUpdateApprovalRulePayload payload = sentUpdate();
+        assertSoftly(softly -> {
+            softly.assertThat(payload.name()).isEqualTo("sec");
+            softly.assertThat(payload.approvalsRequired()).isEqualTo(1);
+            softly.assertThat(payload.userIds()).isNull();
+            softly.assertThat(payload.groupIds()).isNull();
+            softly.assertThat(payload.usernames()).isNull();
+            softly.assertThat(payload.protectedBranchIds()).isNull();
+            softly.assertThat(payload.appliesToAllProtectedBranches()).isNull();
+            softly.assertThat(payload.removeHiddenGroups()).isNull();
+            softly.assertThat(result.id()).isEqualTo(3L);
+        });
+    }
+
+    @Test
+    void send_shouldSendTheCurrentFieldsOnlyAndNeverTheDeprecatedOnes_whenAllAreSet() throws IOException {
+        stubUpdate();
+
+        sut(projectRule(3L))
+                .update()
+                .userIds(List.of(1L, 2L))
+                .groupIds(List.of(5L))
+                .usernames(List.of("anna"))
+                .protectedBranchIds(List.of(8L))
+                .appliesToAllProtectedBranches(true)
+                .removeHiddenGroups(true)
+                .send();
+
+        final GitLabProjectUpdateApprovalRulePayload payload = sentUpdate();
+        assertSoftly(softly -> {
+            softly.assertThat(payload.userIds()).containsExactly(1L, 2L);
+            softly.assertThat(payload.groupIds()).containsExactly(5L);
+            softly.assertThat(payload.usernames()).containsExactly("anna");
+            softly.assertThat(payload.protectedBranchIds()).containsExactly(8L);
+            softly.assertThat(payload.appliesToAllProtectedBranches()).isTrue();
+            softly.assertThat(payload.removeHiddenGroups()).isTrue();
+            softly.assertThat(payload.users()).isNull();
+            softly.assertThat(payload.groups()).isNull();
+        });
+    }
+
+    @Test
+    void send_shouldSendEmptyLists_whenListsAreEmpty() throws IOException {
+        stubUpdate();
+
+        sut(projectRule(3L)).update().userIds(List.of()).groupIds(List.of()).send();
+
+        final GitLabProjectUpdateApprovalRulePayload payload = sentUpdate();
+        assertSoftly(softly -> {
+            softly.assertThat(payload.userIds()).isEmpty();
+            softly.assertThat(payload.groupIds()).isEmpty();
+        });
+    }
+
+    @Test
+    void send_shouldThrowIllegalStateException_whenNothingSet() {
+        final ProjectApprovalRuleUpdate update = sut(projectRule(3L)).update();
+
+        final Throwable thrown = catchThrowable(update::send);
+
+        assertThat(thrown).isInstanceOf(IllegalStateException.class);
+        verifyNoInteractions(gitLab);
+    }
+
+    @Test
+    void setters_shouldThrowOnBadArguments_whenNullBlankOrNegative() {
+        final ProjectApprovalRuleUpdate update = sut(projectRule(3L)).update();
+
+        final Throwable blank = catchThrowable(() -> update.name(" "));
+        final Throwable negative = catchThrowable(() -> update.approvalsRequired(-1));
+        final Throwable nullIds = catchThrowable(() -> update.userIds(null));
+        final Throwable blankName = catchThrowable(() -> update.usernames(List.of(" ")));
+
+        assertSoftly(softly -> {
+            softly.assertThat(blank).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(negative).isInstanceOf(IllegalArgumentException.class);
+            softly.assertThat(nullIds).isInstanceOf(NullPointerException.class);
+            softly.assertThat(blankName).isInstanceOf(IllegalArgumentException.class);
+        });
+    }
+}

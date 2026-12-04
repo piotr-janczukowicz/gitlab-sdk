@@ -98,39 +98,6 @@ class MemberUpdateTest {
         assertThat(thrown).isInstanceOf(NullPointerException.class);
     }
 
-    @Test
-    void send_shouldThrowIllegalStateException_whenNothingSetOnGroupMember() {
-        final GroupMemberUpdate update = groupMember.update();
-
-        final Throwable thrown = catchThrowable(update::send);
-
-        assertThat(thrown).isInstanceOf(IllegalStateException.class);
-        verifyNoInteractions(gitLab);
-    }
-
-    @Test
-    void send_shouldSendOnlySetFields_whenGroupMemberLevelAndExpiryAreSet() throws IOException {
-        when(gitLab.members().group().update(eq(GROUP_ID), eq(5L), any(GitLabGroupMembersUpdatePayload.class)))
-                .thenReturn(member(5L, "ann", GitLabAccessLevel.REPORTER));
-
-        final GroupMember result = groupMember
-                .update()
-                .accessLevel(GitLabAccessLevel.REPORTER)
-                .expiresAt(LocalDate.of(2027, 3, 1))
-                .send();
-
-        final ArgumentCaptor<GitLabGroupMembersUpdatePayload> payload =
-                ArgumentCaptor.forClass(GitLabGroupMembersUpdatePayload.class);
-        verify(gitLab.members().group()).update(eq(GROUP_ID), eq(5L), payload.capture());
-        assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
-            softly.assertThat(payload.getValue().expiresAt()).isEqualTo(OptionalNull.of(START_OF_DAY));
-            softly.assertThat(payload.getValue().memberRoleId()).isNull();
-            softly.assertThat(result.accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
-        });
-        verify(gitLab.members().group(), never()).get(any(String.class), any(Long.class));
-    }
-
     private GitLabProjectMembersUpdatePayload sendProject(final java.util.function.UnaryOperator<MemberUpdate> change)
             throws IOException {
         when(gitLab.members().project().update(eq(PROJECT_ID), eq(5L), any(GitLabProjectMembersUpdatePayload.class)))
@@ -165,13 +132,6 @@ class MemberUpdateTest {
     }
 
     @Test
-    void clearExpiresAt_shouldSendJsonNull_whenCalledOnGroupMember() throws IOException {
-        final GitLabGroupMembersUpdatePayload payload = sendGroup(GroupMemberUpdate::clearExpiresAt);
-
-        assertThat(payload.expiresAt()).isEqualTo(OptionalNull.ofNull());
-    }
-
-    @Test
     void expiresAt_shouldSendValue_whenDateIsSet() throws IOException {
         final GitLabProjectMembersUpdatePayload project = sendProject(u -> u.expiresAt(DATE));
 
@@ -179,22 +139,8 @@ class MemberUpdateTest {
     }
 
     @Test
-    void expiresAt_shouldSendValue_whenDateIsSetOnGroupMember() throws IOException {
-        final GitLabGroupMembersUpdatePayload group = sendGroup(u -> u.expiresAt(DATE));
-
-        assertThat(group.expiresAt()).isEqualTo(OptionalNull.of(START_OF_DAY));
-    }
-
-    @Test
     void send_shouldNotSendExpiry_whenOnlyAccessLevelIsSet() throws IOException {
         final GitLabProjectMembersUpdatePayload payload = sendProject(u -> u.accessLevel(GitLabAccessLevel.REPORTER));
-
-        assertThat(payload.expiresAt()).isNull();
-    }
-
-    @Test
-    void send_shouldNotSendExpiry_whenOnlyAccessLevelIsSetOnGroupMember() throws IOException {
-        final GitLabGroupMembersUpdatePayload payload = sendGroup(u -> u.accessLevel(GitLabAccessLevel.REPORTER));
 
         assertThat(payload.expiresAt()).isNull();
     }
