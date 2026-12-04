@@ -30,12 +30,12 @@ final class CommitAction {
             final String path,
             final @Nullable String previousPath,
             final @Nullable String content,
-            final boolean base64) {
+            final boolean isBase64) {
         this.action = action;
         this.path = path;
         this.previousPath = previousPath;
         this.content = content;
-        this.base64 = base64;
+        this.base64 = isBase64;
     }
 
     static CommitAction create(final String path, final String content) {

@@ -83,11 +83,11 @@ public final class WebhookUpdate {
     /**
      * Sets whether GitLab verifies the SSL certificate of the URL.
      *
-     * @param enabled {@code true} to verify
+     * @param isEnabled {@code true} to verify
      * @return this update
      */
-    public WebhookUpdate enableSslVerification(final boolean enabled) {
-        payload.enableSslVerification(enabled);
+    public WebhookUpdate enableSslVerification(final boolean isEnabled) {
+        payload.enableSslVerification(isEnabled);
         return changed();
     }
 

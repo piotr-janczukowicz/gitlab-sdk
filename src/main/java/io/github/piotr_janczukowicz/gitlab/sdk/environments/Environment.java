@@ -155,16 +155,16 @@ public final class Environment {
     }
 
     /**
-     * Stops the environment ({@code POST /projects/{id}/environments/{environment_id}/stop}) with {@code force}. This
-     * object is not changed.
+     * Stops the environment ({@code POST /projects/{id}/environments/{environment_id}/stop}) with {@code isForced}.
+     * This object is not changed.
      *
-     * @param force {@code true} to stop the environment without running its stop action
+     * @param isForced {@code true} to stop the environment without running its stop action
      * @return the environment as GitLab returned it after the stop
      * @throws IOException if the transport fails
      */
-    public Environment stop(final boolean force) throws IOException {
+    public Environment stop(final boolean isForced) throws IOException {
         return sendStop(GitLabProjectEnvironmentsStopPayloadBuilder.builder()
-                .force(force)
+                .force(isForced)
                 .build());
     }
 

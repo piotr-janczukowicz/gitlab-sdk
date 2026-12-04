@@ -43,10 +43,10 @@ public final class Member {
         this(project, response, false);
     }
 
-    private Member(final Project project, final GitLabMember response, final boolean listedWithInherited) {
+    private Member(final Project project, final GitLabMember response, final boolean isListedWithInherited) {
         this.project = requireNonNull(project, "project");
         this.response = requireNonNull(response, "response");
-        this.listedWithInherited = listedWithInherited;
+        this.listedWithInherited = isListedWithInherited;
     }
 
     /**

@@ -110,77 +110,77 @@ public final class GroupPushRulesUpdate {
     /**
      * Sets whether tags may not be deleted.
      *
-     * @param enabled {@code true} to forbid deleting tags
+     * @param isEnabled {@code true} to forbid deleting tags
      * @return this update
      */
-    public GroupPushRulesUpdate denyDeleteTag(final boolean enabled) {
-        payload.denyDeleteTag(enabled);
+    public GroupPushRulesUpdate denyDeleteTag(final boolean isEnabled) {
+        payload.denyDeleteTag(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether the author of a commit must be a member of the group.
      *
-     * @param enabled {@code true} to require it
+     * @param isEnabled {@code true} to require it
      * @return this update
      */
-    public GroupPushRulesUpdate memberCheck(final boolean enabled) {
-        payload.memberCheck(enabled);
+    public GroupPushRulesUpdate memberCheck(final boolean isEnabled) {
+        payload.memberCheck(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether files that may hold secrets are rejected.
      *
-     * @param enabled {@code true} to reject them
+     * @param isEnabled {@code true} to reject them
      * @return this update
      */
-    public GroupPushRulesUpdate preventSecrets(final boolean enabled) {
-        payload.preventSecrets(enabled);
+    public GroupPushRulesUpdate preventSecrets(final boolean isEnabled) {
+        payload.preventSecrets(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether the committer must be the user who pushes.
      *
-     * @param enabled {@code true} to require it
+     * @param isEnabled {@code true} to require it
      * @return this update
      */
-    public GroupPushRulesUpdate commitCommitterCheck(final boolean enabled) {
-        payload.commitCommitterCheck(enabled);
+    public GroupPushRulesUpdate commitCommitterCheck(final boolean isEnabled) {
+        payload.commitCommitterCheck(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether the committer name must match the name of the user who pushes.
      *
-     * @param enabled {@code true} to require it
+     * @param isEnabled {@code true} to require it
      * @return this update
      */
-    public GroupPushRulesUpdate commitCommitterNameCheck(final boolean enabled) {
-        payload.commitCommitterNameCheck(enabled);
+    public GroupPushRulesUpdate commitCommitterNameCheck(final boolean isEnabled) {
+        payload.commitCommitterNameCheck(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether unsigned commits are rejected.
      *
-     * @param enabled {@code true} to reject them
+     * @param isEnabled {@code true} to reject them
      * @return this update
      */
-    public GroupPushRulesUpdate rejectUnsignedCommits(final boolean enabled) {
-        payload.rejectUnsignedCommits(enabled);
+    public GroupPushRulesUpdate rejectUnsignedCommits(final boolean isEnabled) {
+        payload.rejectUnsignedCommits(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether commits without a DCO sign-off are rejected.
      *
-     * @param enabled {@code true} to reject them
+     * @param isEnabled {@code true} to reject them
      * @return this update
      */
-    public GroupPushRulesUpdate rejectNonDcoCommits(final boolean enabled) {
-        payload.rejectNonDcoCommits(enabled);
+    public GroupPushRulesUpdate rejectNonDcoCommits(final boolean isEnabled) {
+        payload.rejectNonDcoCommits(isEnabled);
         return changed();
     }
 

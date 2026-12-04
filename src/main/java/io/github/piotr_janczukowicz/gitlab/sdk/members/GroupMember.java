@@ -43,10 +43,10 @@ public final class GroupMember {
         this(group, response, false);
     }
 
-    private GroupMember(final Group group, final GitLabMember response, final boolean listedWithInherited) {
+    private GroupMember(final Group group, final GitLabMember response, final boolean isListedWithInherited) {
         this.group = requireNonNull(group, "group");
         this.response = requireNonNull(response, "response");
-        this.listedWithInherited = listedWithInherited;
+        this.listedWithInherited = isListedWithInherited;
     }
 
     /**

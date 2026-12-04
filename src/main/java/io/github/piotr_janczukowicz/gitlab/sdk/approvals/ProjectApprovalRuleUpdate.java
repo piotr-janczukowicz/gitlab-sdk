@@ -114,22 +114,22 @@ public final class ProjectApprovalRuleUpdate {
     /**
      * Sets whether the rule applies to every protected branch.
      *
-     * @param appliesToAll {@code true} to apply it to every protected branch
+     * @param isAppliedToAll {@code true} to apply it to every protected branch
      * @return this update
      */
-    public ProjectApprovalRuleUpdate appliesToAllProtectedBranches(final boolean appliesToAll) {
-        payload.appliesToAllProtectedBranches(appliesToAll);
+    public ProjectApprovalRuleUpdate appliesToAllProtectedBranches(final boolean isAppliedToAll) {
+        payload.appliesToAllProtectedBranches(isAppliedToAll);
         return changed();
     }
 
     /**
      * Sets whether groups the caller cannot see are removed from the rule.
      *
-     * @param removeHiddenGroups {@code true} to remove hidden groups
+     * @param isRemoved {@code true} to remove hidden groups
      * @return this update
      */
-    public ProjectApprovalRuleUpdate removeHiddenGroups(final boolean removeHiddenGroups) {
-        payload.removeHiddenGroups(removeHiddenGroups);
+    public ProjectApprovalRuleUpdate removeHiddenGroups(final boolean isRemoved) {
+        payload.removeHiddenGroups(isRemoved);
         return changed();
     }
 

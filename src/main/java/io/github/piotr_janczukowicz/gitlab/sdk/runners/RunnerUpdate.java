@@ -45,11 +45,11 @@ public final class RunnerUpdate {
     /**
      * Sets whether the runner is paused, that is, does not pick up jobs.
      *
-     * @param paused {@code true} to pause, {@code false} to resume
+     * @param isPaused {@code true} to pause, {@code false} to resume
      * @return this update
      */
-    public RunnerUpdate paused(final boolean paused) {
-        payload.paused(paused);
+    public RunnerUpdate paused(final boolean isPaused) {
+        payload.paused(isPaused);
         return changed();
     }
 
@@ -69,22 +69,22 @@ public final class RunnerUpdate {
     /**
      * Sets whether the runner picks up jobs that have no tags.
      *
-     * @param runUntagged {@code true} to pick up untagged jobs
+     * @param isUntaggedRun {@code true} to pick up untagged jobs
      * @return this update
      */
-    public RunnerUpdate runUntagged(final boolean runUntagged) {
-        payload.runUntagged(runUntagged);
+    public RunnerUpdate runUntagged(final boolean isUntaggedRun) {
+        payload.runUntagged(isUntaggedRun);
         return changed();
     }
 
     /**
      * Sets whether the runner is locked to its current project.
      *
-     * @param locked {@code true} to lock the runner
+     * @param isLocked {@code true} to lock the runner
      * @return this update
      */
-    public RunnerUpdate locked(final boolean locked) {
-        payload.locked(locked);
+    public RunnerUpdate locked(final boolean isLocked) {
+        payload.locked(isLocked);
         return changed();
     }
 

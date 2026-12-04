@@ -31,11 +31,11 @@ public final class PullMirrorUpdate {
     /**
      * Switches the mirror on or off.
      *
-     * @param enabled {@code true} to switch it on
+     * @param isEnabled {@code true} to switch it on
      * @return this update
      */
-    public PullMirrorUpdate enabled(final boolean enabled) {
-        payload.enabled(enabled);
+    public PullMirrorUpdate enabled(final boolean isEnabled) {
+        payload.enabled(isEnabled);
         return changed();
     }
 
@@ -79,33 +79,33 @@ public final class PullMirrorUpdate {
     /**
      * Sets whether a pull starts the pipelines of the project.
      *
-     * @param trigger {@code true} to start them
+     * @param isTriggered {@code true} to start them
      * @return this update
      */
-    public PullMirrorUpdate mirrorTriggerBuilds(final boolean trigger) {
-        payload.mirrorTriggerBuilds(trigger);
+    public PullMirrorUpdate mirrorTriggerBuilds(final boolean isTriggered) {
+        payload.mirrorTriggerBuilds(isTriggered);
         return changed();
     }
 
     /**
      * Sets whether only protected branches are mirrored.
      *
-     * @param onlyProtected {@code true} to mirror protected branches only
+     * @param isProtectedOnly {@code true} to mirror protected branches only
      * @return this update
      */
-    public PullMirrorUpdate onlyMirrorProtectedBranches(final boolean onlyProtected) {
-        payload.onlyMirrorProtectedBranches(onlyProtected);
+    public PullMirrorUpdate onlyMirrorProtectedBranches(final boolean isProtectedOnly) {
+        payload.onlyMirrorProtectedBranches(isProtectedOnly);
         return changed();
     }
 
     /**
      * Sets whether a pull overwrites branches that diverged.
      *
-     * @param overwrite {@code true} to overwrite them
+     * @param isOverwritten {@code true} to overwrite them
      * @return this update
      */
-    public PullMirrorUpdate mirrorOverwritesDivergedBranches(final boolean overwrite) {
-        payload.mirrorOverwritesDivergedBranches(overwrite);
+    public PullMirrorUpdate mirrorOverwritesDivergedBranches(final boolean isOverwritten) {
+        payload.mirrorOverwritesDivergedBranches(isOverwritten);
         return changed();
     }
 

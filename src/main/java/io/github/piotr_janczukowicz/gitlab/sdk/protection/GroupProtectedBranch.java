@@ -99,13 +99,13 @@ public final class GroupProtectedBranch {
      * Allows or forbids force pushes ({@code PATCH /groups/{id}/protected_branches/{name}}). Premium. This object is
      * not changed.
      *
-     * @param allow {@code true} to allow force pushes
+     * @param isAllowed {@code true} to allow force pushes
      * @return the branch as GitLab answered
      * @throws IOException if the transport fails
      */
-    public GroupProtectedBranch allowForcePush(final boolean allow) throws IOException {
+    public GroupProtectedBranch allowForcePush(final boolean isAllowed) throws IOException {
         return update(GitLabGroupLevelProtectedBranchesUpdatePayloadBuilder.builder()
-                .allowForcePush(allow)
+                .allowForcePush(isAllowed)
                 .build());
     }
 
@@ -113,13 +113,13 @@ public final class GroupProtectedBranch {
      * Requires or waives the approval of a code owner ({@code PATCH /groups/{id}/protected_branches/{name}}). Premium.
      * This object is not changed.
      *
-     * @param required {@code true} to require the approval
+     * @param isRequired {@code true} to require the approval
      * @return the branch as GitLab answered
      * @throws IOException if the transport fails
      */
-    public GroupProtectedBranch requireCodeOwnerApproval(final boolean required) throws IOException {
+    public GroupProtectedBranch requireCodeOwnerApproval(final boolean isRequired) throws IOException {
         return update(GitLabGroupLevelProtectedBranchesUpdatePayloadBuilder.builder()
-                .codeOwnerApprovalRequired(required)
+                .codeOwnerApprovalRequired(isRequired)
                 .build());
     }
 

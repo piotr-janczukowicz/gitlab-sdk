@@ -35,11 +35,11 @@ public final class RemoteMirrorUpdate {
     /**
      * Switches the mirror on or off.
      *
-     * @param enabled {@code true} to switch it on
+     * @param isEnabled {@code true} to switch it on
      * @return this update
      */
-    public RemoteMirrorUpdate enabled(final boolean enabled) {
-        payload.enabled(enabled);
+    public RemoteMirrorUpdate enabled(final boolean isEnabled) {
+        payload.enabled(isEnabled);
         return changed();
     }
 
@@ -58,22 +58,22 @@ public final class RemoteMirrorUpdate {
     /**
      * Sets whether refs that diverged are kept on the target.
      *
-     * @param keep {@code true} to keep them
+     * @param isKept {@code true} to keep them
      * @return this update
      */
-    public RemoteMirrorUpdate keepDivergentRefs(final boolean keep) {
-        payload.keepDivergentRefs(keep);
+    public RemoteMirrorUpdate keepDivergentRefs(final boolean isKept) {
+        payload.keepDivergentRefs(isKept);
         return changed();
     }
 
     /**
      * Sets whether only protected branches are mirrored.
      *
-     * @param onlyProtected {@code true} to mirror protected branches only
+     * @param isProtectedOnly {@code true} to mirror protected branches only
      * @return this update
      */
-    public RemoteMirrorUpdate onlyProtectedBranches(final boolean onlyProtected) {
-        payload.onlyProtectedBranches(onlyProtected);
+    public RemoteMirrorUpdate onlyProtectedBranches(final boolean isProtectedOnly) {
+        payload.onlyProtectedBranches(isProtectedOnly);
         return changed();
     }
 

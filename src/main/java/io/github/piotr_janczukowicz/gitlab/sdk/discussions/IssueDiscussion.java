@@ -165,10 +165,10 @@ public final class IssueDiscussion {
         return response;
     }
 
-    private IssueDiscussion setResolved(final boolean resolved) throws IOException {
+    private IssueDiscussion setResolved(final boolean isResolved) throws IOException {
         final GitLabProjectDiscussionsUpdateIssuesDiscussionsPayload payload =
                 GitLabProjectDiscussionsUpdateIssuesDiscussionsPayloadBuilder.builder()
-                        .resolved(resolved)
+                        .resolved(isResolved)
                         .build();
         return new IssueDiscussion(
                 issue,

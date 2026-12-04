@@ -222,12 +222,12 @@ public final class Job {
      * consumed. Use {@link #artifactTree()} for the root.
      *
      * @param path the directory within the artifacts; not blank
-     * @param recursive whether to list nested directories too
+     * @param isRecursive whether to list nested directories too
      * @return the entries
      * @throws IllegalArgumentException if {@code path} is blank
      * @throws IOException if the transport fails
      */
-    public Stream<GitLabCiJobArtifactEntry> artifactTree(final String path, final boolean recursive)
+    public Stream<GitLabCiJobArtifactEntry> artifactTree(final String path, final boolean isRecursive)
             throws IOException {
         requireNotBlank(path, "path");
         return gitLab()
@@ -237,7 +237,7 @@ public final class Job {
                         id(),
                         GitLabProjectJobsArtifactsListTreeFilterBuilder.builder()
                                 .path(path)
-                                .recursive(recursive)
+                                .recursive(isRecursive)
                                 .build())
                 .stream();
     }

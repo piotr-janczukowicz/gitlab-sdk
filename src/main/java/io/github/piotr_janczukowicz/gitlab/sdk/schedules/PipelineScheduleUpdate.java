@@ -84,11 +84,11 @@ public final class PipelineScheduleUpdate {
     /**
      * Sets whether the schedule is active.
      *
-     * @param active {@code true} to activate, {@code false} to deactivate
+     * @param isActive {@code true} to activate, {@code false} to deactivate
      * @return this update
      */
-    public PipelineScheduleUpdate active(final boolean active) {
-        payload.active(active);
+    public PipelineScheduleUpdate active(final boolean isActive) {
+        payload.active(isActive);
         return changed();
     }
 

@@ -1332,20 +1332,20 @@ public final class Project {
     /**
      * Lists a directory of the repository ({@code GET /projects/{id}/repository/tree?path=...&ref=...&recursive=...}).
      * A {@code null} {@code path} or {@code ref} is not sent, so GitLab's default applies: the root for {@code path},
-     * the default branch for {@code ref}. {@code recursive} is always sent; {@code false} lists only the direct entries
-     * of the directory. Pages are fetched only as the stream is consumed; transport failures during iteration are
-     * {@link java.io.UncheckedIOException}.
+     * the default branch for {@code ref}. {@code isRecursive} is always sent; {@code false} lists only the direct
+     * entries of the directory. Pages are fetched only as the stream is consumed; transport failures during iteration
+     * are {@link java.io.UncheckedIOException}.
      *
      * @param path the directory within the repository, or {@code null} for the root
      * @param ref the branch, tag or commit, or {@code null} for the default branch
-     * @param recursive whether to list nested directories too
+     * @param isRecursive whether to list nested directories too
      * @return the entries
      * @throws IllegalArgumentException if {@code path} or {@code ref} is blank
      * @throws IOException if the first page cannot be loaded
      */
     public Stream<GitLabTreeObject> tree(
-            final @Nullable String path, final @Nullable String ref, final boolean recursive) throws IOException {
-        return sdk.gitLab().repositories().listTree(id, RepositoryRequests.treeFilter(path, ref, recursive)).stream();
+            final @Nullable String path, final @Nullable String ref, final boolean isRecursive) throws IOException {
+        return sdk.gitLab().repositories().listTree(id, RepositoryRequests.treeFilter(path, ref, isRecursive)).stream();
     }
 
     /**
@@ -1365,19 +1365,19 @@ public final class Project {
     }
 
     /**
-     * Compares two refs ({@code GET /projects/{id}/repository/compare}). Without {@code straight} GitLab compares the
-     * merge base of {@code from} and {@code to} with {@code to}; with it, the two refs directly. The {@code straight}
+     * Compares two refs ({@code GET /projects/{id}/repository/compare}). Without {@code isStraight} GitLab compares the
+     * merge base of {@code from} and {@code to} with {@code to}; with it, the two refs directly. The {@code isStraight}
      * parameter is always sent.
      *
      * @param from the branch, tag or commit to compare from
      * @param to the branch, tag or commit to compare to
-     * @param straight {@code true} to compare the refs directly instead of from their merge base
+     * @param isStraight {@code true} to compare the refs directly instead of from their merge base
      * @return the comparison
      * @throws NullPointerException if an argument is {@code null}
      * @throws IllegalArgumentException if an argument is blank
      * @throws IOException if the transport fails
      */
-    public Comparison compare(final String from, final String to, final boolean straight) throws IOException {
+    public Comparison compare(final String from, final String to, final boolean isStraight) throws IOException {
         return new Comparison(sdk.gitLab()
                 .repositories()
                 .getCompare(
@@ -1385,7 +1385,7 @@ public final class Project {
                         GitLabProjectRepositoriesGetCompareFilterBuilder.builder()
                                 .from(requireNotBlank(from, "from"))
                                 .to(requireNotBlank(to, "to"))
-                                .straight(straight)
+                                .straight(isStraight)
                                 .build()));
     }
 
@@ -1571,15 +1571,16 @@ public final class Project {
      *
      * @param title the title of the key
      * @param key the public key
-     * @param canPush {@code true} to let the key push to the repository
+     * @param isPushAllowed {@code true} to let the key push to the repository
      * @return the new deploy key
      * @throws NullPointerException if {@code title} or {@code key} is {@code null}
      * @throws IllegalArgumentException if {@code title} or {@code key} is blank
      * @throws IOException if the transport fails
      */
-    public DeployKey addDeployKey(final String title, final String key, final boolean canPush) throws IOException {
+    public DeployKey addDeployKey(final String title, final String key, final boolean isPushAllowed)
+            throws IOException {
         return createDeployKey(
-                GitLabProjectDeployKeysCreatePayloadBuilder.builder().canPush(canPush), title, key);
+                GitLabProjectDeployKeysCreatePayloadBuilder.builder().canPush(isPushAllowed), title, key);
     }
 
     /**
@@ -2452,18 +2453,18 @@ public final class Project {
      * Lists the container registry repositories of the project ({@code GET
      * /projects/{id}/registry/repositories?tags=...}), as described at {@link #registryRepositories()}.
      *
-     * @param withTags whether GitLab should include the tags of each repository in the response
+     * @param isTagsIncluded whether GitLab should include the tags of each repository in the response
      * @return the repositories
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<RegistryRepository> registryRepositories(final boolean withTags) throws IOException {
+    public Stream<RegistryRepository> registryRepositories(final boolean isTagsIncluded) throws IOException {
         return sdk
                 .gitLab()
                 .containerRegistry()
                 .list(
                         id,
                         GitLabProjectContainerRegistryListFilterBuilder.builder()
-                                .tags(withTags)
+                                .tags(isTagsIncluded)
                                 .build())
                 .stream()
                 .map(item -> new RegistryRepository(this, item));

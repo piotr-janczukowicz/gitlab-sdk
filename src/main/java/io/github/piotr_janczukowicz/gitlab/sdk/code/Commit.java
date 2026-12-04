@@ -167,23 +167,24 @@ public final class Commit {
     /**
      * Lists the statuses of the commit that match the arguments ({@code GET
      * /projects/{id}/repository/commits/{sha}/statuses}). A {@code null} {@code ref} or {@code name} leaves that
-     * parameter out, so GitLab uses its default for the ref (the default branch). {@code all} is sent only when it is
-     * {@code true}; {@code false} leaves it out, so GitLab lists only the latest status of each name. Pages are fetched
-     * only as the stream is consumed; transport failures during iteration are {@link java.io.UncheckedIOException}.
+     * parameter out, so GitLab uses its default for the ref (the default branch). {@code isAllIncluded} is sent only
+     * when it is {@code true}; {@code false} leaves it out, so GitLab lists only the latest status of each name. Pages
+     * are fetched only as the stream is consumed; transport failures during iteration are
+     * {@link java.io.UncheckedIOException}.
      *
      * @param ref the branch or tag the statuses refer to, or {@code null} for GitLab's default
      * @param name the name of the status, or {@code null} for every name
-     * @param all {@code true} to list every status instead of only the latest
+     * @param isAllIncluded {@code true} to list every status instead of only the latest
      * @return the statuses
      * @throws IllegalArgumentException if {@code ref} or {@code name} is blank
      * @throws IOException if the first page cannot be loaded
      */
-    public Stream<CommitStatus> statuses(final @Nullable String ref, final @Nullable String name, final boolean all)
-            throws IOException {
+    public Stream<CommitStatus> statuses(
+            final @Nullable String ref, final @Nullable String name, final boolean isAllIncluded) throws IOException {
         final GitLabProjectCommitsListStatusesFilter filter = GitLabProjectCommitsListStatusesFilterBuilder.builder()
                 .ref(rejectBlank(ref, "ref"))
                 .name(rejectBlank(name, "name"))
-                .all(all ? Boolean.TRUE : null)
+                .all(isAllIncluded ? Boolean.TRUE : null)
                 .build();
         return gitLab().commits().listStatuses(project.id(), sha(), filter).stream()
                 .map(each -> new CommitStatus(this, each));

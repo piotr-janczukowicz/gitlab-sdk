@@ -44,12 +44,12 @@ public final class DeployKeyUpdate {
     /**
      * Sets whether the key may push to the repository.
      *
-     * @param canPush {@code true} to allow pushing
+     * @param isPushAllowed {@code true} to allow pushing
      * @return this update
      */
     @SuppressWarnings("PMD.LinguisticNaming")
-    public DeployKeyUpdate canPush(final boolean canPush) {
-        payload.canPush(canPush);
+    public DeployKeyUpdate canPush(final boolean isPushAllowed) {
+        payload.canPush(isPushAllowed);
         return changed();
     }
 

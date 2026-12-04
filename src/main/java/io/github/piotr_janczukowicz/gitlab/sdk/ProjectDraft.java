@@ -83,11 +83,11 @@ public final class ProjectDraft {
     /**
      * Sets whether GitLab creates an initial commit with a README.
      *
-     * @param initialize {@code true} to create the README
+     * @param isInitialized {@code true} to create the README
      * @return this draft
      */
-    public ProjectDraft initializeWithReadme(final boolean initialize) {
-        form.put("initialize_with_readme", String.valueOf(initialize));
+    public ProjectDraft initializeWithReadme(final boolean isInitialized) {
+        form.put("initialize_with_readme", String.valueOf(isInitialized));
         return this;
     }
 

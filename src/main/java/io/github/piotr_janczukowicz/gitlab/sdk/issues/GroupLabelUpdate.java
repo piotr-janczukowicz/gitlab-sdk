@@ -70,11 +70,11 @@ public final class GroupLabelUpdate {
     /**
      * Archives or unarchives the label.
      *
-     * @param archived {@code true} to archive the label, {@code false} to unarchive it
+     * @param isArchived {@code true} to archive the label, {@code false} to unarchive it
      * @return this update
      */
-    public GroupLabelUpdate archived(final boolean archived) {
-        payload.archived(archived);
+    public GroupLabelUpdate archived(final boolean isArchived) {
+        payload.archived(isArchived);
         return changed();
     }
 

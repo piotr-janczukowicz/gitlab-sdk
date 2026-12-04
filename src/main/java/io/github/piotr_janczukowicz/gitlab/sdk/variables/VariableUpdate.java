@@ -48,34 +48,34 @@ public final class VariableUpdate {
     /**
      * Sets whether the variable is protected.
      *
-     * @param enabled {@code true} to protect
+     * @param isEnabled {@code true} to protect
      * @return this update
      */
     @SuppressWarnings("PMD.LinguisticNaming")
-    public VariableUpdate isProtected(final boolean enabled) {
-        payload.isProtected(enabled);
+    public VariableUpdate isProtected(final boolean isEnabled) {
+        payload.isProtected(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether the variable is masked in job logs.
      *
-     * @param enabled {@code true} to mask
+     * @param isEnabled {@code true} to mask
      * @return this update
      */
-    public VariableUpdate masked(final boolean enabled) {
-        payload.masked(enabled);
+    public VariableUpdate masked(final boolean isEnabled) {
+        payload.masked(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether the variable is raw: its value is not expanded.
      *
-     * @param enabled {@code true} for raw
+     * @param isEnabled {@code true} for raw
      * @return this update
      */
-    public VariableUpdate raw(final boolean enabled) {
-        payload.raw(enabled);
+    public VariableUpdate raw(final boolean isEnabled) {
+        payload.raw(isEnabled);
         return changed();
     }
 

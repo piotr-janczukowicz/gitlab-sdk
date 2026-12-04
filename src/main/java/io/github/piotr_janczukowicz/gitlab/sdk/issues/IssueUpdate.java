@@ -95,11 +95,11 @@ public final class IssueUpdate {
     /**
      * Makes the issue confidential or public.
      *
-     * @param confidential {@code true} for a confidential issue
+     * @param isConfidential {@code true} for a confidential issue
      * @return this update
      */
-    public IssueUpdate confidential(final boolean confidential) {
-        payload.confidential(confidential);
+    public IssueUpdate confidential(final boolean isConfidential) {
+        payload.confidential(isConfidential);
         return changed();
     }
 

@@ -83,11 +83,11 @@ public final class GroupWebhookUpdate {
     /**
      * Sets whether GitLab verifies the SSL certificate of the URL.
      *
-     * @param enabled {@code true} to verify
+     * @param isEnabled {@code true} to verify
      * @return this update
      */
-    public GroupWebhookUpdate enableSslVerification(final boolean enabled) {
-        payload.enableSslVerification(enabled);
+    public GroupWebhookUpdate enableSslVerification(final boolean isEnabled) {
+        payload.enableSslVerification(isEnabled);
         return changed();
     }
 

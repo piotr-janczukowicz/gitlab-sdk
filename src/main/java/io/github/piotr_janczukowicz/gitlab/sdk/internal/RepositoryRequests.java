@@ -24,16 +24,16 @@ public final class RepositoryRequests {
      *
      * @param path the directory, or {@code null} for the root
      * @param ref the branch, tag or commit, or {@code null} for the default branch
-     * @param recursive whether to list nested directories too
+     * @param isRecursive whether to list nested directories too
      * @return the filter
      * @throws IllegalArgumentException if {@code path} or {@code ref} is blank
      */
     public static GitLabProjectRepositoriesListTreeFilter treeFilter(
-            final @Nullable String path, final @Nullable String ref, final boolean recursive) {
+            final @Nullable String path, final @Nullable String ref, final boolean isRecursive) {
         return GitLabProjectRepositoriesListTreeFilterBuilder.builder()
                 .path(rejectBlank(path, "path"))
                 .ref(rejectBlank(ref, "ref"))
-                .recursive(recursive)
+                .recursive(isRecursive)
                 .build();
     }
 

@@ -99,13 +99,13 @@ public final class ProtectedBranch {
      * Allows or forbids force pushes ({@code PATCH /projects/{id}/protected_branches/{name}}). This object is not
      * changed.
      *
-     * @param allow {@code true} to allow force pushes
+     * @param isAllowed {@code true} to allow force pushes
      * @return the branch as GitLab answered
      * @throws IOException if the transport fails
      */
-    public ProtectedBranch allowForcePush(final boolean allow) throws IOException {
+    public ProtectedBranch allowForcePush(final boolean isAllowed) throws IOException {
         return update(GitLabProjectProtectedBranchesUpdatePayloadBuilder.builder()
-                .allowForcePush(allow)
+                .allowForcePush(isAllowed)
                 .build());
     }
 
@@ -113,13 +113,13 @@ public final class ProtectedBranch {
      * Requires or waives the approval of a code owner ({@code PATCH /projects/{id}/protected_branches/{name}}). This
      * object is not changed. GitLab offers code owner approval in its paid tiers.
      *
-     * @param required {@code true} to require the approval
+     * @param isRequired {@code true} to require the approval
      * @return the branch as GitLab answered
      * @throws IOException if the transport fails
      */
-    public ProtectedBranch requireCodeOwnerApproval(final boolean required) throws IOException {
+    public ProtectedBranch requireCodeOwnerApproval(final boolean isRequired) throws IOException {
         return update(GitLabProjectProtectedBranchesUpdatePayloadBuilder.builder()
-                .codeOwnerApprovalRequired(required)
+                .codeOwnerApprovalRequired(isRequired)
                 .build());
     }
 

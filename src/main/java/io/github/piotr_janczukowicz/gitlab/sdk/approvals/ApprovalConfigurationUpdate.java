@@ -31,66 +31,66 @@ public final class ApprovalConfigurationUpdate {
     /**
      * Sets whether a push removes the approvals of a merge request.
      *
-     * @param enabled {@code true} to remove them
+     * @param isEnabled {@code true} to remove them
      * @return this update
      */
-    public ApprovalConfigurationUpdate resetApprovalsOnPush(final boolean enabled) {
-        payload.resetApprovalsOnPush(enabled);
+    public ApprovalConfigurationUpdate resetApprovalsOnPush(final boolean isEnabled) {
+        payload.resetApprovalsOnPush(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether a change to a file removes only the approvals of its code owners.
      *
-     * @param enabled {@code true} to remove only theirs
+     * @param isEnabled {@code true} to remove only theirs
      * @return this update
      */
-    public ApprovalConfigurationUpdate selectiveCodeOwnerRemovals(final boolean enabled) {
-        payload.selectiveCodeOwnerRemovals(enabled);
+    public ApprovalConfigurationUpdate selectiveCodeOwnerRemovals(final boolean isEnabled) {
+        payload.selectiveCodeOwnerRemovals(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether the approvers of a single merge request cannot be changed.
      *
-     * @param enabled {@code true} to forbid changing them
+     * @param isEnabled {@code true} to forbid changing them
      * @return this update
      */
-    public ApprovalConfigurationUpdate disableOverridingApproversPerMergeRequest(final boolean enabled) {
-        payload.disableOverridingApproversPerMergeRequest(enabled);
+    public ApprovalConfigurationUpdate disableOverridingApproversPerMergeRequest(final boolean isEnabled) {
+        payload.disableOverridingApproversPerMergeRequest(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether the author of a merge request may approve it.
      *
-     * @param enabled {@code true} to allow it
+     * @param isEnabled {@code true} to allow it
      * @return this update
      */
-    public ApprovalConfigurationUpdate mergeRequestsAuthorApproval(final boolean enabled) {
-        payload.mergeRequestsAuthorApproval(enabled);
+    public ApprovalConfigurationUpdate mergeRequestsAuthorApproval(final boolean isEnabled) {
+        payload.mergeRequestsAuthorApproval(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether a committer may not approve the merge request.
      *
-     * @param enabled {@code true} to forbid it
+     * @param isEnabled {@code true} to forbid it
      * @return this update
      */
-    public ApprovalConfigurationUpdate mergeRequestsDisableCommittersApproval(final boolean enabled) {
-        payload.mergeRequestsDisableCommittersApproval(enabled);
+    public ApprovalConfigurationUpdate mergeRequestsDisableCommittersApproval(final boolean isEnabled) {
+        payload.mergeRequestsDisableCommittersApproval(isEnabled);
         return changed();
     }
 
     /**
      * Sets whether an approval needs the user to authenticate again.
      *
-     * @param enabled {@code true} to require it
+     * @param isEnabled {@code true} to require it
      * @return this update
      */
-    public ApprovalConfigurationUpdate requireReauthenticationToApprove(final boolean enabled) {
-        payload.requireReauthenticationToApprove(enabled);
+    public ApprovalConfigurationUpdate requireReauthenticationToApprove(final boolean isEnabled) {
+        payload.requireReauthenticationToApprove(isEnabled);
         return changed();
     }
 

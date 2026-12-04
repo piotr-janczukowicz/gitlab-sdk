@@ -134,44 +134,44 @@ public final class MergeRequestUpdate {
     /**
      * Sets whether the commits are squashed when the merge request merges.
      *
-     * @param squash {@code true} to squash
+     * @param isSquashed {@code true} to squash
      * @return this update
      */
-    public MergeRequestUpdate squash(final boolean squash) {
-        payload.squash(squash);
+    public MergeRequestUpdate squash(final boolean isSquashed) {
+        payload.squash(isSquashed);
         return changed();
     }
 
     /**
      * Sets whether the source branch is removed when the merge request merges.
      *
-     * @param removeSourceBranch {@code true} to remove the source branch
+     * @param isSourceBranchRemoved {@code true} to remove the source branch
      * @return this update
      */
-    public MergeRequestUpdate removeSourceBranchOnMerge(final boolean removeSourceBranch) {
-        payload.removeSourceBranch(removeSourceBranch);
+    public MergeRequestUpdate removeSourceBranchOnMerge(final boolean isSourceBranchRemoved) {
+        payload.removeSourceBranch(isSourceBranchRemoved);
         return changed();
     }
 
     /**
      * Locks or unlocks the discussion, so that only project members can comment while it is locked.
      *
-     * @param discussionLocked {@code true} to lock the discussion
+     * @param isDiscussionLocked {@code true} to lock the discussion
      * @return this update
      */
-    public MergeRequestUpdate discussionLocked(final boolean discussionLocked) {
-        payload.discussionLocked(discussionLocked);
+    public MergeRequestUpdate discussionLocked(final boolean isDiscussionLocked) {
+        payload.discussionLocked(isDiscussionLocked);
         return changed();
     }
 
     /**
      * Sets whether members of the target project can push to the source branch.
      *
-     * @param allowCollaboration {@code true} to allow it
+     * @param isCollaborationAllowed {@code true} to allow it
      * @return this update
      */
-    public MergeRequestUpdate allowCollaboration(final boolean allowCollaboration) {
-        payload.allowCollaboration(allowCollaboration);
+    public MergeRequestUpdate allowCollaboration(final boolean isCollaborationAllowed) {
+        payload.allowCollaboration(isCollaborationAllowed);
         return changed();
     }
 

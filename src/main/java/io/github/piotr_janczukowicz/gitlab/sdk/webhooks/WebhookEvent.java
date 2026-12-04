@@ -67,31 +67,31 @@ public enum WebhookEvent {
                 });
     }
 
-    void set(final GitLabProjectWebhooksUpdatePayloadBuilder payload, final boolean on) {
+    void set(final GitLabProjectWebhooksUpdatePayloadBuilder payload, final boolean isOn) {
         switch (this) {
-            case PUSH -> payload.pushEvents(on);
-            case TAG_PUSH -> payload.tagPushEvents(on);
-            case ISSUES -> payload.issuesEvents(on);
-            case NOTE -> payload.noteEvents(on);
-            case MERGE_REQUESTS -> payload.mergeRequestsEvents(on);
-            case JOB -> payload.jobEvents(on);
-            case PIPELINE -> payload.pipelineEvents(on);
-            case WIKI_PAGE -> payload.wikiPageEvents(on);
-            case RELEASES -> payload.releasesEvents(on);
+            case PUSH -> payload.pushEvents(isOn);
+            case TAG_PUSH -> payload.tagPushEvents(isOn);
+            case ISSUES -> payload.issuesEvents(isOn);
+            case NOTE -> payload.noteEvents(isOn);
+            case MERGE_REQUESTS -> payload.mergeRequestsEvents(isOn);
+            case JOB -> payload.jobEvents(isOn);
+            case PIPELINE -> payload.pipelineEvents(isOn);
+            case WIKI_PAGE -> payload.wikiPageEvents(isOn);
+            case RELEASES -> payload.releasesEvents(isOn);
         }
     }
 
-    void set(final GitLabGroupWebhooksUpdatePayloadBuilder payload, final boolean on) {
+    void set(final GitLabGroupWebhooksUpdatePayloadBuilder payload, final boolean isOn) {
         switch (this) {
-            case PUSH -> payload.pushEvents(on);
-            case TAG_PUSH -> payload.tagPushEvents(on);
-            case ISSUES -> payload.issuesEvents(on);
-            case NOTE -> payload.noteEvents(on);
-            case MERGE_REQUESTS -> payload.mergeRequestsEvents(on);
-            case JOB -> payload.jobEvents(on);
-            case PIPELINE -> payload.pipelineEvents(on);
-            case WIKI_PAGE -> payload.wikiPageEvents(on);
-            case RELEASES -> payload.releasesEvents(on);
+            case PUSH -> payload.pushEvents(isOn);
+            case TAG_PUSH -> payload.tagPushEvents(isOn);
+            case ISSUES -> payload.issuesEvents(isOn);
+            case NOTE -> payload.noteEvents(isOn);
+            case MERGE_REQUESTS -> payload.mergeRequestsEvents(isOn);
+            case JOB -> payload.jobEvents(isOn);
+            case PIPELINE -> payload.pipelineEvents(isOn);
+            case WIKI_PAGE -> payload.wikiPageEvents(isOn);
+            case RELEASES -> payload.releasesEvents(isOn);
         }
     }
 

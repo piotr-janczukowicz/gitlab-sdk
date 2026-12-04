@@ -99,11 +99,11 @@ public final class MergeRequestApprovalRuleUpdate {
     /**
      * Sets whether groups the caller cannot see are removed from the rule.
      *
-     * @param removeHiddenGroups {@code true} to remove hidden groups
+     * @param isRemoved {@code true} to remove hidden groups
      * @return this update
      */
-    public MergeRequestApprovalRuleUpdate removeHiddenGroups(final boolean removeHiddenGroups) {
-        payload.removeHiddenGroups(removeHiddenGroups);
+    public MergeRequestApprovalRuleUpdate removeHiddenGroups(final boolean isRemoved) {
+        payload.removeHiddenGroups(isRemoved);
         return changed();
     }
 

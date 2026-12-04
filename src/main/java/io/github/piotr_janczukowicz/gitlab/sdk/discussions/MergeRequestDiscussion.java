@@ -169,10 +169,10 @@ public final class MergeRequestDiscussion {
         return response;
     }
 
-    private MergeRequestDiscussion setResolved(final boolean resolved) throws IOException {
+    private MergeRequestDiscussion setResolved(final boolean isResolved) throws IOException {
         final GitLabProjectDiscussionsUpdateRequestsDiscussionsPayload payload =
                 GitLabProjectDiscussionsUpdateRequestsDiscussionsPayloadBuilder.builder()
-                        .resolved(resolved)
+                        .resolved(isResolved)
                         .build();
         return new MergeRequestDiscussion(
                 mergeRequest,
