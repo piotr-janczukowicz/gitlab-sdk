@@ -14,6 +14,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesCreatePayloadBuilder;
@@ -40,7 +41,7 @@ class ProjectIssuesTest {
 
     @Test
     void issue_shouldReturnLoadedIssue_whenGitLabHasIt() throws IOException {
-        final GitLabIssue response = issue(7L, "Broken", "opened");
+        final GitLabIssue response = issue(7L, "Broken", GitLabIssueState.OPENED);
         when(gitLab.issues().project().get(ID, 7L)).thenReturn(Optional.of(response));
 
         final Optional<Issue> found = sut.issue(7L);
@@ -67,7 +68,7 @@ class ProjectIssuesTest {
         when(gitLab.issues().project().list(eq(ID), any(GitLabProjectIssuesListFilter.class)).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(iid -> {
                     consumed.incrementAndGet();
-                    return issue(iid, "t", "opened");
+                    return issue(iid, "t", GitLabIssueState.OPENED);
                 }));
 
         final Stream<Issue> issues = sut.issues();
@@ -93,7 +94,8 @@ class ProjectIssuesTest {
     @Test
     void issues_shouldPassFilterToCore_whenFilterIsGiven() throws IOException {
         final GitLabProjectIssuesListFilter filter = GitLabProjectIssuesListFilter.empty();
-        when(gitLab.issues().project().list(ID, filter).stream()).thenReturn(Stream.of(issue(1L, "t", "closed")));
+        when(gitLab.issues().project().list(ID, filter).stream())
+                .thenReturn(Stream.of(issue(1L, "t", GitLabIssueState.CLOSED)));
 
         final List<Issue> issues = sut.issues(filter).toList();
 
@@ -102,7 +104,7 @@ class ProjectIssuesTest {
 
     @Test
     void createIssue_shouldSendTitle_whenTitleIsGiven() throws IOException {
-        final GitLabIssue created = issue(8L, "New", "opened");
+        final GitLabIssue created = issue(8L, "New", GitLabIssueState.OPENED);
         when(gitLab.issues().project().create(eq(ID), any(GitLabProjectIssuesCreatePayload.class)))
                 .thenReturn(created);
 
@@ -123,7 +125,7 @@ class ProjectIssuesTest {
                 .title("New")
                 .description("Text")
                 .build();
-        when(gitLab.issues().project().create(ID, payload)).thenReturn(issue(8L, "New", "opened"));
+        when(gitLab.issues().project().create(ID, payload)).thenReturn(issue(8L, "New", GitLabIssueState.OPENED));
 
         final Issue result = sut.createIssue(payload);
 

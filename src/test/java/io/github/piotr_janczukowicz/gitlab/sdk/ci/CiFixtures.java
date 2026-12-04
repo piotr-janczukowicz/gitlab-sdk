@@ -8,6 +8,8 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipeline;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadataBuilder;
 
@@ -18,7 +20,7 @@ final class CiFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static GitLabCiPipelineWithMetadata pipeline(final long id, final String status) {
+    static GitLabCiPipelineWithMetadata pipeline(final long id, final GitLabPipelineStatus status) {
         return GitLabCiPipelineWithMetadataBuilder.builder()
                 .id(id)
                 .status(status)
@@ -27,14 +29,20 @@ final class CiFixtures {
     }
 
     static GitLabCiPipelineBasic basicPipeline(final long id) {
-        return GitLabCiPipelineBasicBuilder.builder().id(id).status("success").build();
+        return GitLabCiPipelineBasicBuilder.builder()
+                .id(id)
+                .status(GitLabPipelineStatus.SUCCESS)
+                .build();
     }
 
     static GitLabCiPipeline createdPipeline(final long id) {
-        return GitLabCiPipelineBuilder.builder().id(id).status("created").build();
+        return GitLabCiPipelineBuilder.builder()
+                .id(id)
+                .status(GitLabPipelineStatus.CREATED)
+                .build();
     }
 
-    static GitLabCiJob job(final long id, final String name, final String status) {
+    static GitLabCiJob job(final long id, final String name, final GitLabJobStatus status) {
         return GitLabCiJobBuilder.builder().id(id).name(name).status(status).build();
     }
 
@@ -42,12 +50,12 @@ final class CiFixtures {
         return GitLabCiJobBuilder.builder()
                 .id(id)
                 .name("build")
-                .status("success")
+                .status(GitLabJobStatus.SUCCESS)
                 .pipeline(basicPipeline(pipelineId))
                 .build();
     }
 
-    static GitLabCiJobBasic basicJob(final long id, final String status) {
+    static GitLabCiJobBasic basicJob(final long id, final GitLabJobStatus status) {
         return GitLabCiJobBasicBuilder.builder()
                 .id(id)
                 .name("build")

@@ -7,6 +7,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeploymentStatus;
+import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentWriteStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -31,7 +33,7 @@ class EnvironmentsWireTest {
                 put(
                         "Deployment.updateStatus(status)",
                         D,
-                        sdk -> deploymentOf(sdk).updateStatus(DeploymentStatus.SUCCESS)),
+                        sdk -> deploymentOf(sdk).updateStatus(GitLabDeploymentWriteStatus.SUCCESS)),
                 post(
                         "Deployment.approve(comment)",
                         D + "/approval",
@@ -76,7 +78,7 @@ class EnvironmentsWireTest {
     }
 
     private static Deployment deploymentOf(final GitLabSdk sdk) {
-        return new Deployment(sdk.project("42"), deployment(9, "running"));
+        return new Deployment(sdk.project("42"), deployment(9, GitLabDeploymentStatus.RUNNING));
     }
 
     private static Environment environmentOf(final GitLabSdk sdk) {

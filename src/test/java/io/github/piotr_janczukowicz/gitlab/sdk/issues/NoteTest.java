@@ -13,6 +13,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNote;
 import io.github.piotr_janczukowicz.gitlab.api.notes.GitLabProjectNotesUpdateIssuesNotesPayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -30,7 +31,8 @@ class NoteTest {
     private static final long NOTE_ID = 5L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final Issue issue = new Issue(GitLabSdk.of(gitLab).project(ID), issue(IID, "Broken", "opened"));
+    private final Issue issue =
+            new Issue(GitLabSdk.of(gitLab).project(ID), issue(IID, "Broken", GitLabIssueState.OPENED));
     private final GitLabNote response = note(NOTE_ID, "Old");
     private final Note sut = new Note(issue, response);
 

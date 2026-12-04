@@ -9,10 +9,12 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabBasicRef;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabCommitSignature;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCherryPickPayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreateCommentLineType;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreateCommentPayload;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreateCommentPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreateState;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsListStatusesFilter;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsListStatusesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsRevertPayloadBuilder;
@@ -196,9 +198,9 @@ public final class Commit {
      * @throws NullPointerException if {@code state} is {@code null}
      * @throws IOException if the transport fails
      */
-    public CommitStatus createStatus(final CommitStatusState state) throws IOException {
+    public CommitStatus createStatus(final GitLabProjectCommitsCreateState state) throws IOException {
         return createStatus(GitLabProjectCommitsCreatePayloadBuilder.builder()
-                .state(requireNonNull(state, "state").toCore())
+                .state(requireNonNull(state, "state"))
                 .build());
     }
 
@@ -244,7 +246,7 @@ public final class Commit {
         final GitLabProjectCommitsCreateCommentPayload payload =
                 GitLabProjectCommitsCreateCommentPayloadBuilder.builder()
                         .note(requireNotBlank(body, "body"))
-                        .lineType(CommitLineType.NEW.toCore())
+                        .lineType(GitLabProjectCommitsCreateCommentLineType.NEW)
                         .build();
         return new CommitComment(this, gitLab().commits().createComment(project.id(), sha(), payload));
     }
@@ -261,7 +263,11 @@ public final class Commit {
      * @throws IllegalArgumentException if {@code body} or {@code path} is blank or {@code line} is below 1
      * @throws IOException if the transport fails
      */
-    public CommitComment comment(final String body, final String path, final int line, final CommitLineType lineType)
+    public CommitComment comment(
+            final String body,
+            final String path,
+            final int line,
+            final GitLabProjectCommitsCreateCommentLineType lineType)
             throws IOException {
         if (line < FIRST_LINE) {
             throw new IllegalArgumentException("line must be 1 or later");
@@ -271,7 +277,7 @@ public final class Commit {
                         .note(requireNotBlank(body, "body"))
                         .path(requireNotBlank(path, "path"))
                         .line(line)
-                        .lineType(requireNonNull(lineType, "lineType").toCore())
+                        .lineType(requireNonNull(lineType, "lineType"))
                         .build();
         return new CommitComment(this, gitLab().commits().createComment(project.id(), sha(), payload));
     }

@@ -5,9 +5,9 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerManager;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRunnerType;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProject;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetails;
-import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsRunnerType;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -76,23 +76,13 @@ public final class Runner {
     }
 
     /**
-     * Returns the type of the runner.
+     * Returns the runner type as the client decoded it. The client maps a type it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the type, or empty when GitLab sent none
-     * @throws IllegalArgumentException if the SDK does not know the type; {@link #typeName()} gives the raw name
+     * @return the runner type, or empty when GitLab sends none
      */
-    public Optional<RunnerType> type() {
-        return typeName().map(RunnerType::of);
-    }
-
-    /**
-     * Returns the type of the runner as the core reads it from the response, such as {@code project_type}. A type the
-     * core does not know reads as {@code unrecognized}.
-     *
-     * @return the raw name, or empty when GitLab sent none
-     */
-    public Optional<String> typeName() {
-        return Optional.ofNullable(response.runnerType()).map(GitLabCiRunnerDetailsRunnerType::value);
+    public Optional<GitLabRunnerType> type() {
+        return Optional.ofNullable(response.runnerType());
     }
 
     /**

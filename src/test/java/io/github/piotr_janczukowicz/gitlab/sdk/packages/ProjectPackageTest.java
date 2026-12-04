@@ -19,7 +19,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackage;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -59,8 +59,7 @@ class ProjectPackageTest {
             softly.assertThat(sut.id()).isEqualTo(PACKAGE_ID);
             softly.assertThat(sut.name()).isEqualTo("my-lib");
             softly.assertThat(sut.version()).contains("1.2.3");
-            softly.assertThat(sut.type()).isEqualTo(PackageType.NPM);
-            softly.assertThat(sut.typeName()).isEqualTo("npm");
+            softly.assertThat(sut.type()).isEqualTo(GitLabPackageType.NPM);
             softly.assertThat(sut.status()).isEqualTo("default");
             softly.assertThat(sut.createdAt()).isEqualTo(CREATED);
             softly.assertThat(sut.lastDownloadedAt()).contains(Instant.parse("2026-02-03T04:05:06Z"));
@@ -75,20 +74,6 @@ class ProjectPackageTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.version()).isEmpty();
             softly.assertThat(sut.lastDownloadedAt()).isEmpty();
-        });
-    }
-
-    @Test
-    void type_shouldThrowIllegalArgumentException_whenUnknown() {
-        final ProjectPackage sut = owned(GitLabPackageBuilder.builder(pkg(PACKAGE_ID))
-                .packageType("alien")
-                .build());
-
-        final Throwable thrown = catchThrowable(sut::type);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.typeName()).isEqualTo("alien");
         });
     }
 

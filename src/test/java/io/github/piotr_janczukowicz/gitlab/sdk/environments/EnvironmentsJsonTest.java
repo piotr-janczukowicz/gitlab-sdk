@@ -5,6 +5,8 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeploymentStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentExtended;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabEnvironment;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
@@ -102,7 +104,7 @@ class EnvironmentsJsonTest {
             softly.assertThat(sut.name()).isEqualTo("review/fix-foo");
             softly.assertThat(sut.slug()).isEqualTo("review-fix-foo-dfjre3");
             softly.assertThat(sut.externalUrl()).isEmpty();
-            softly.assertThat(sut.tier()).contains(EnvironmentTier.DEVELOPMENT);
+            softly.assertThat(sut.tier()).contains(GitLabEnvironmentTier.DEVELOPMENT);
             softly.assertThat(sut.state()).isEqualTo("available");
             softly.assertThat(sut.description()).isEmpty();
             softly.assertThat(sut.kubernetesNamespace()).contains("flux-system");
@@ -126,7 +128,7 @@ class EnvironmentsJsonTest {
             softly.assertThat(sut.iid()).isEqualTo(2L);
             softly.assertThat(sut.ref()).isEqualTo("main");
             softly.assertThat(sut.sha()).isEqualTo("a91957a8");
-            softly.assertThat(sut.status()).isEqualTo(DeploymentStatus.SUCCESS);
+            softly.assertThat(sut.status()).isEqualTo(GitLabDeploymentStatus.SUCCESS);
             softly.assertThat(sut.response().approvals()).isNull();
             softly.assertThat(sut.response().deployable().duration()).isEqualTo(119.877);
         });
@@ -139,8 +141,7 @@ class EnvironmentsJsonTest {
         final Deployment sut = new Deployment(project, decoded);
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.status()).isEqualTo(DeploymentStatus.BLOCKED);
-            softly.assertThat(sut.statusName()).isEqualTo("blocked");
+            softly.assertThat(sut.status()).isEqualTo(GitLabDeploymentStatus.BLOCKED);
             softly.assertThat(sut.response().pendingApprovalCount()).isEqualTo(1);
             softly.assertThat(sut.response().approvals()).hasSize(1);
             softly.assertThat(

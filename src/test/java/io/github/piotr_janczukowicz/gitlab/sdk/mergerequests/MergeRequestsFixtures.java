@@ -8,6 +8,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestApproval
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNote;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNoteBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabDraftNote;
@@ -20,7 +21,7 @@ final class MergeRequestsFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static GitLabMergeRequest mergeRequest(final long iid, final String title, final String state) {
+    static GitLabMergeRequest mergeRequest(final long iid, final String title, final GitLabMergeRequestState state) {
         return GitLabMergeRequestBuilder.builder()
                 .iid(iid)
                 .title(title)

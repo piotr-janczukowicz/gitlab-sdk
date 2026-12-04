@@ -9,7 +9,7 @@ import java.util.Optional;
 /**
  * The sharing of a project with a group, as GitLab answers it. The object is immutable and has no refresh; unshare with
  * {@link Project#unshare(long)}. {@link Project#share(long,
- * io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel)} returns it.
+ * io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel)} returns it.
  */
 public final class ProjectGroupLink {
 

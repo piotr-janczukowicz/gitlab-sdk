@@ -20,6 +20,8 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommitBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommitDetailBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsApprovePayload;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsApprovePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsGetFilter;
@@ -37,6 +39,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -52,7 +55,7 @@ class MergeRequestTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final GitLabMergeRequest response = mergeRequest(IID, "Fix", "opened");
+    private final GitLabMergeRequest response = mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED);
     private final MergeRequest sut = new MergeRequest(project, response);
 
     @Test
@@ -60,7 +63,7 @@ class MergeRequestTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.iid()).isEqualTo(IID);
             softly.assertThat(sut.title()).isEqualTo("Fix");
-            softly.assertThat(sut.state()).isEqualTo(MergeRequestState.OPENED);
+            softly.assertThat(sut.state()).isEqualTo(GitLabMergeRequestState.OPENED);
             softly.assertThat(sut.project()).isSameAs(project);
             softly.assertThat(sut.response()).isSameAs(response);
             softly.assertThat(sut.description()).isEmpty();
@@ -87,38 +90,17 @@ class MergeRequestTest {
     }
 
     @Test
-    void state_shouldMapAllKnownStates_whenGitLabReturnsThem() {
-        final List<MergeRequestState> states = Stream.of("opened", "closed", "locked", "merged")
+    void state_shouldReturnClientState_whenGitLabReturnsIt() {
+        final List<GitLabMergeRequestState> states = Arrays.stream(GitLabMergeRequestState.values())
                 .map(value -> new MergeRequest(project, mergeRequest(IID, "Fix", value)).state())
                 .toList();
 
-        assertThat(states)
-                .containsExactly(
-                        MergeRequestState.OPENED,
-                        MergeRequestState.CLOSED,
-                        MergeRequestState.LOCKED,
-                        MergeRequestState.MERGED);
-    }
-
-    @Test
-    void state_shouldThrowIllegalArgumentException_whenUnknownState() {
-        final MergeRequest unknown = new MergeRequest(project, mergeRequest(IID, "Fix", "draft"));
-
-        final Throwable thrown = catchThrowable(unknown::state);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("draft");
-    }
-
-    @Test
-    void stateName_shouldReturnRawValue_whenStateIsUnknown() {
-        final MergeRequest sut = new MergeRequest(project, mergeRequest(IID, "Fix", "draft"));
-
-        assertThat(sut.stateName()).isEqualTo("draft");
+        assertThat(states).containsExactly(GitLabMergeRequestState.values());
     }
 
     @Test
     void close_shouldSendStateEventCloseAndReturnNewMergeRequest_whenCalled() throws IOException {
-        final GitLabMergeRequest closed = mergeRequest(IID, "Fix", "closed");
+        final GitLabMergeRequest closed = mergeRequest(IID, "Fix", GitLabMergeRequestState.CLOSED);
         when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
@@ -143,7 +125,7 @@ class MergeRequestTest {
         when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
-                .thenReturn(mergeRequest(IID, "Fix", "opened"));
+                .thenReturn(mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED));
 
         sut.reopen();
 
@@ -155,22 +137,22 @@ class MergeRequestTest {
 
     @Test
     void merge_shouldReturnMergedRequest_whenCalled() throws IOException {
-        final GitLabMergeRequest merged = mergeRequest(IID, "Fix", "merged");
+        final GitLabMergeRequest merged = mergeRequest(IID, "Fix", GitLabMergeRequestState.MERGED);
         when(gitLab.mergeRequests().project().merge(eq(ID), eq(IID), any(GitLabProjectMergeRequestsMergePayload.class)))
                 .thenReturn(merged);
 
         final MergeRequest result = sut.merge();
 
         assertSoftly(softly -> {
-            softly.assertThat(result.state()).isEqualTo(MergeRequestState.MERGED);
+            softly.assertThat(result.state()).isEqualTo(GitLabMergeRequestState.MERGED);
             softly.assertThat(result.response()).isSameAs(merged);
-            softly.assertThat(sut.state()).isEqualTo(MergeRequestState.OPENED);
+            softly.assertThat(sut.state()).isEqualTo(GitLabMergeRequestState.OPENED);
         });
     }
 
     @Test
     void merge_shouldSendPayload_whenGivenOptions() throws IOException {
-        final GitLabMergeRequest merged = mergeRequest(IID, "Fix", "merged");
+        final GitLabMergeRequest merged = mergeRequest(IID, "Fix", GitLabMergeRequestState.MERGED);
         final GitLabProjectMergeRequestsMergePayload options = GitLabProjectMergeRequestsMergePayloadBuilder.builder()
                 .squash(true)
                 .squashCommitMessage("Squashed")
@@ -199,7 +181,7 @@ class MergeRequestTest {
     @Test
     void merge_shouldSendEmptyPayload_whenCalledWithoutArguments() throws IOException {
         when(gitLab.mergeRequests().project().merge(eq(ID), eq(IID), any(GitLabProjectMergeRequestsMergePayload.class)))
-                .thenReturn(mergeRequest(IID, "Fix", "merged"));
+                .thenReturn(mergeRequest(IID, "Fix", GitLabMergeRequestState.MERGED));
 
         sut.merge();
 
@@ -231,7 +213,7 @@ class MergeRequestTest {
         final Approvals result = sut.approve();
 
         assertSoftly(softly -> {
-            softly.assertThat(result.approved()).contains(true);
+            softly.assertThat(result.isApproved()).isTrue();
             softly.assertThat(result.mergeRequest()).isSameAs(sut);
         });
     }
@@ -288,7 +270,7 @@ class MergeRequestTest {
         final Approvals result = sut.unapprove();
 
         assertSoftly(softly -> {
-            softly.assertThat(result.approved()).contains(false);
+            softly.assertThat(result.isApproved()).isFalse();
             softly.assertThat(result.approvalsLeft()).hasValue(1);
         });
     }
@@ -383,7 +365,7 @@ class MergeRequestTest {
 
     @Test
     void refresh_shouldReturnNewMergeRequest_whenGitLabHasIt() throws IOException {
-        final GitLabMergeRequest reloaded = mergeRequest(IID, "Renamed", "opened");
+        final GitLabMergeRequest reloaded = mergeRequest(IID, "Renamed", GitLabMergeRequestState.OPENED);
         when(gitLab.mergeRequests().project().get(eq(ID), eq(IID), any())).thenReturn(Optional.of(reloaded));
 
         final MergeRequest refreshed = sut.refresh();
@@ -397,7 +379,7 @@ class MergeRequestTest {
     @Test
     void refresh_shouldAskForTheRebaseState_whenCalled() throws IOException {
         when(gitLab.mergeRequests().project().get(eq(ID), eq(IID), any()))
-                .thenReturn(Optional.of(mergeRequest(IID, "Renamed", "opened")));
+                .thenReturn(Optional.of(mergeRequest(IID, "Renamed", GitLabMergeRequestState.OPENED)));
         final ArgumentCaptor<GitLabProjectMergeRequestsGetFilter> filter =
                 ArgumentCaptor.forClass(GitLabProjectMergeRequestsGetFilter.class);
 
@@ -426,13 +408,13 @@ class MergeRequestTest {
         when(gitLab.pipelines().get(ID, 1L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(1L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .build()));
         when(gitLab.pipelines().get(ID, 2L)).thenReturn(Optional.empty());
         when(gitLab.pipelines().get(ID, 3L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(3L)
-                        .status("failed")
+                        .status(GitLabPipelineStatus.FAILED)
                         .build()));
 
         final List<Pipeline> result = sut.pipelines().toList();
@@ -451,7 +433,7 @@ class MergeRequestTest {
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(4L)
                         .projectId(99L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .build()));
 
         final List<Pipeline> result = sut.pipelines().toList();
@@ -478,7 +460,7 @@ class MergeRequestTest {
         when(gitLab.pipelines().get(ID, 1L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(1L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .build()));
 
         final List<Pipeline> result = inProject42.pipelines().toList();
@@ -502,7 +484,7 @@ class MergeRequestTest {
         when(gitLab.pipelines().get(ID, 1L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(1L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .build()));
 
         final List<Pipeline> result = targeting42.pipelines().toList();
@@ -524,7 +506,7 @@ class MergeRequestTest {
         when(gitLab.pipelines().get("42", 1L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(1L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .build()));
 
         final List<Pipeline> result = inNumeric.pipelines().toList();
@@ -543,7 +525,7 @@ class MergeRequestTest {
         when(gitLab.pipelines().get(ID, 1L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(1L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .build()));
 
         final List<Pipeline> result = sut.pipelines().limit(1).toList();

@@ -13,6 +13,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -30,11 +31,11 @@ class IssueUpdateTest {
     private static final long IID = 7L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final Issue issue = new Issue(GitLabSdk.of(gitLab).project(ID), issue(IID, "Old", "opened"));
+    private final Issue issue = new Issue(GitLabSdk.of(gitLab).project(ID), issue(IID, "Old", GitLabIssueState.OPENED));
 
     @Test
     void send_shouldSendOnlySetFields_whenTitleAndLabelsAreSet() throws IOException {
-        final GitLabIssue updated = issue(IID, "New", "opened");
+        final GitLabIssue updated = issue(IID, "New", GitLabIssueState.OPENED);
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
                 .thenReturn(updated);
 
@@ -56,7 +57,7 @@ class IssueUpdateTest {
     @Test
     void send_shouldSendEmptyDescription_whenClearDescriptionIsSet() throws IOException {
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
-                .thenReturn(issue(IID, "Old", "opened"));
+                .thenReturn(issue(IID, "Old", GitLabIssueState.OPENED));
 
         issue.update().clearDescription().send();
 
@@ -69,7 +70,7 @@ class IssueUpdateTest {
     @Test
     void send_shouldSendDescriptionAndAssignees_whenSet() throws IOException {
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
-                .thenReturn(issue(IID, "Old", "opened"));
+                .thenReturn(issue(IID, "Old", GitLabIssueState.OPENED));
 
         issue.update().description("Text").assignees(List.of(3L, 4L)).send();
 
@@ -85,7 +86,7 @@ class IssueUpdateTest {
     @Test
     void send_shouldSendConfidentialMilestoneAndDueDate_whenSet() throws IOException {
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
-                .thenReturn(issue(IID, "Old", "opened"));
+                .thenReturn(issue(IID, "Old", GitLabIssueState.OPENED));
 
         issue.update()
                 .confidential(true)
@@ -107,7 +108,7 @@ class IssueUpdateTest {
     @Test
     void send_shouldSendMilestoneZero_whenMilestoneIsCleared() throws IOException {
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
-                .thenReturn(issue(IID, "Old", "opened"));
+                .thenReturn(issue(IID, "Old", GitLabIssueState.OPENED));
 
         issue.update().clearMilestone().send();
 
@@ -120,7 +121,7 @@ class IssueUpdateTest {
     @Test
     void send_shouldSendConfidentialFalse_whenSetToFalse() throws IOException {
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
-                .thenReturn(issue(IID, "Old", "opened"));
+                .thenReturn(issue(IID, "Old", GitLabIssueState.OPENED));
 
         issue.update().confidential(false).send();
 
@@ -142,7 +143,7 @@ class IssueUpdateTest {
     @Test
     void send_shouldThrowIllegalStateException_whenNothingSet() {
         final GitLab untouched = mock(GitLab.class);
-        final Issue other = new Issue(GitLabSdk.of(untouched).project(ID), issue(IID, "Old", "opened"));
+        final Issue other = new Issue(GitLabSdk.of(untouched).project(ID), issue(IID, "Old", GitLabIssueState.OPENED));
 
         final Throwable thrown = catchThrowable(() -> other.update().send());
 

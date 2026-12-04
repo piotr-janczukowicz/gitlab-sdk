@@ -8,6 +8,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateRequestsDiscussionsPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabProjectDraftNotesBulkPublishPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabProjectDraftNotesCreatePayloadBuilder;
@@ -284,7 +285,7 @@ class MergeRequestWireTest {
     }
 
     private static MergeRequest mergeRequestOf(final GitLabSdk sdk) {
-        return new MergeRequest(sdk.project("42"), mergeRequest(7, "title", "opened"));
+        return new MergeRequest(sdk.project("42"), mergeRequest(7, "title", GitLabMergeRequestState.OPENED));
     }
 
     private static MergeRequestNote noteOf(final GitLabSdk sdk) {

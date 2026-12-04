@@ -15,6 +15,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupProtectedBranch;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -45,16 +46,15 @@ class GroupProtectedBranchTest {
 
     @Test
     void accessors_shouldReadResponse_whenPopulated() {
-        final GroupProtectedBranch sut = sut(groupBranch("main", 40, 30));
+        final GroupProtectedBranch sut = sut(
+                groupBranch("main", GitLabProtectedRefAccessLevel.MAINTAINER, GitLabProtectedRefAccessLevel.DEVELOPER));
 
         assertSoftly(softly -> {
             softly.assertThat(sut.name()).isEqualTo("main");
             softly.assertThat(sut.allowsForcePush()).isTrue();
             softly.assertThat(sut.requiresCodeOwnerApproval()).isFalse();
-            softly.assertThat(sut.pushAccess()).containsExactly(ProtectedAccess.MAINTAINER);
-            softly.assertThat(sut.pushAccessValues()).containsExactly(40);
-            softly.assertThat(sut.mergeAccess()).containsExactly(ProtectedAccess.DEVELOPER);
-            softly.assertThat(sut.mergeAccessValues()).containsExactly(30);
+            softly.assertThat(sut.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
+            softly.assertThat(sut.mergeAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
             softly.assertThat(sut.group().id()).isEqualTo(ID);
         });
     }
@@ -67,31 +67,6 @@ class GroupProtectedBranchTest {
             softly.assertThat(sut.allowsForcePush()).isFalse();
             softly.assertThat(sut.requiresCodeOwnerApproval()).isFalse();
             softly.assertThat(sut.pushAccess()).isEmpty();
-            softly.assertThat(sut.mergeAccessValues()).isEmpty();
-        });
-    }
-
-    @Test
-    void pushAccess_shouldThrowIllegalArgumentException_whenUnknownLevel() {
-        final GroupProtectedBranch sut = sut(groupBranch("main", 20, 40));
-
-        final Throwable thrown = catchThrowable(sut::pushAccess);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.pushAccessValues()).containsExactly(20);
-        });
-    }
-
-    @Test
-    void mergeAccess_shouldThrowIllegalArgumentException_whenUnknownLevel() {
-        final GroupProtectedBranch sut = sut(groupBranch("main", 40, 10));
-
-        final Throwable thrown = catchThrowable(sut::mergeAccess);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.mergeAccessValues()).containsExactly(10);
         });
     }
 

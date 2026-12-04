@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import java.io.IOException;
 
 /** Collects the fields of a new project and creates it in one request when {@link #send()} is called. */
@@ -61,7 +62,7 @@ public final class ProjectDraft {
      * @return this draft
      * @throws NullPointerException if {@code visibility} is {@code null}
      */
-    public ProjectDraft visibility(final Visibility visibility) {
+    public ProjectDraft visibility(final GitLabVisibility visibility) {
         form.put("visibility", requireNonNull(visibility, "visibility").value());
         return this;
     }

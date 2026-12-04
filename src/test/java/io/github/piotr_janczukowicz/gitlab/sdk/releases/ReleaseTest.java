@@ -15,7 +15,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelease;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksCreateLinkType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -136,7 +136,8 @@ class ReleaseTest {
     @Test
     void links_shouldListLinks_whenGitLabReturnsThem() throws IOException {
         when(gitLab.releaseLinks().list(ID, TAG).stream())
-                .thenReturn(Stream.of(link(1, "a", "other"), link(2, "b", "package")));
+                .thenReturn(Stream.of(
+                        link(1, "a", GitLabReleaseLinkType.OTHER), link(2, "b", GitLabReleaseLinkType.PACKAGE)));
 
         final List<ReleaseLink> result = sut.links().toList();
 
@@ -149,7 +150,7 @@ class ReleaseTest {
         when(gitLab.releaseLinks().list(ID, TAG).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
-                    return link(id, "n", "other");
+                    return link(id, "n", GitLabReleaseLinkType.OTHER);
                 }));
 
         final Stream<ReleaseLink> stream = sut.links();
@@ -161,7 +162,7 @@ class ReleaseTest {
 
     @Test
     void link_shouldReturnLoadedLink_whenGitLabHasIt() throws IOException {
-        final GitLabReleaseLink loaded = link(5, "a", "other");
+        final GitLabReleaseLink loaded = link(5, "a", GitLabReleaseLinkType.OTHER);
         when(gitLab.releaseLinks().get(ID, TAG, 5L)).thenReturn(Optional.of(loaded));
 
         final Optional<ReleaseLink> found = sut.link(5);
@@ -184,7 +185,7 @@ class ReleaseTest {
 
     @Test
     void createLink_shouldSendNameAndUrl_whenNoType() throws IOException {
-        final GitLabReleaseLink created = link(9, "bin", "other");
+        final GitLabReleaseLink created = link(9, "bin", GitLabReleaseLinkType.OTHER);
         final GitLabProjectReleaseLinksCreatePayload payload = GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
                 .name("bin")
                 .url("https://dl.example/bin")
@@ -201,11 +202,11 @@ class ReleaseTest {
 
     @Test
     void createLink_shouldSendNameUrlAndType_whenPayloadGiven() throws IOException {
-        final GitLabReleaseLink created = link(9, "bin", "package");
+        final GitLabReleaseLink created = link(9, "bin", GitLabReleaseLinkType.PACKAGE);
         final GitLabProjectReleaseLinksCreatePayload payload = GitLabProjectReleaseLinksCreatePayloadBuilder.builder()
                 .name("bin")
                 .url("https://dl.example/bin")
-                .linkType(GitLabProjectReleaseLinksCreateLinkType.PACKAGE)
+                .linkType(GitLabReleaseLinkType.PACKAGE)
                 .build();
         when(gitLab.releaseLinks().create(ID, TAG, payload)).thenReturn(created);
 

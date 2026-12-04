@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridge;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabTestReportSummaryEntity;
@@ -57,23 +58,12 @@ public final class Pipeline {
     }
 
     /**
-     * Returns the pipeline status.
+     * Returns the pipeline status as the client decoded it. The client maps a status it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
      * @return the status
-     * @throws IllegalArgumentException if GitLab returns a status this SDK does not know; {@link #statusName()} still
-     *     returns it
      */
-    public PipelineStatus status() {
-        return PipelineStatus.of(statusName());
-    }
-
-    /**
-     * Returns the pipeline status as GitLab sent it, for example {@code running}. Use it when {@link #status()} throws
-     * {@link IllegalArgumentException} because GitLab returned a status this SDK does not know yet.
-     *
-     * @return the raw status value
-     */
-    public String statusName() {
+    public GitLabPipelineStatus status() {
         return requireNonNull(response.status(), "status");
     }
 

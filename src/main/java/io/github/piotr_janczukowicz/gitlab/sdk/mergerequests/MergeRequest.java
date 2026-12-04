@@ -10,6 +10,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipeline;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiff;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateRequestsDiscussionsPayload;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateRequestsDiscussionsPayloadBuilder;
@@ -120,23 +121,12 @@ public final class MergeRequest {
     }
 
     /**
-     * Returns the merge request state.
+     * Returns the merge request state as the client decoded it. The client maps a state it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the state
-     * @throws IllegalArgumentException if GitLab returns a state other than {@code opened}, {@code closed},
-     *     {@code locked} or {@code merged}; {@link #stateName()} still returns it
+     * @return the merge request state
      */
-    public MergeRequestState state() {
-        return MergeRequestState.of(stateName());
-    }
-
-    /**
-     * Returns the state exactly as GitLab spelled it, such as {@code opened}. Use it when {@link #state()} throws
-     * {@link IllegalArgumentException} because GitLab returned a state this SDK does not know yet.
-     *
-     * @return the raw state name
-     */
-    public String stateName() {
+    public GitLabMergeRequestState state() {
         return requireNonNull(response.state(), "state");
     }
 

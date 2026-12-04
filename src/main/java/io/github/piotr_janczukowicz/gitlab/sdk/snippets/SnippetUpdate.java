@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.snippets;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import java.io.IOException;
 
 /**
@@ -58,7 +59,7 @@ public final class SnippetUpdate {
      * @return this update
      * @throws NullPointerException if {@code visibility} is {@code null}
      */
-    public SnippetUpdate visibility(final SnippetVisibility visibility) {
+    public SnippetUpdate visibility(final GitLabVisibility visibility) {
         changes.setVisibility(visibility);
         return this;
     }

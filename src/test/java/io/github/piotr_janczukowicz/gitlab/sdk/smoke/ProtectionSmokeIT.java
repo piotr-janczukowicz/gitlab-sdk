@@ -4,9 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Branch;
-import io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectedAccess;
 import io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectedBranch;
 import io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectedTag;
 import java.io.IOException;
@@ -38,8 +38,8 @@ class ProtectionSmokeIT {
         project.createBranch(name, defaultBranch);
         SmokeCleanup.run(
                 () -> {
-                    final ProtectedBranch protectedBranch =
-                            project.protectBranch(name, ProtectedAccess.MAINTAINER, ProtectedAccess.MAINTAINER);
+                    final ProtectedBranch protectedBranch = project.protectBranch(
+                            name, GitLabProtectedRefAccessLevel.MAINTAINER, GitLabProtectedRefAccessLevel.MAINTAINER);
                     final ProtectedBranch forcePush = protectedBranch.allowForcePush(true);
                     final Optional<ProtectedBranch> loaded = project.protectedBranch(name);
                     final boolean listed =
@@ -49,8 +49,10 @@ class ProtectionSmokeIT {
 
                     assertSoftly(softly -> {
                         softly.assertThat(protectedBranch.name()).isEqualTo(name);
-                        softly.assertThat(protectedBranch.pushAccess()).containsExactly(ProtectedAccess.MAINTAINER);
-                        softly.assertThat(protectedBranch.mergeAccess()).containsExactly(ProtectedAccess.MAINTAINER);
+                        softly.assertThat(protectedBranch.pushAccess())
+                                .containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
+                        softly.assertThat(protectedBranch.mergeAccess())
+                                .containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
                         softly.assertThat(protectedBranch.allowsForcePush()).isFalse();
                         softly.assertThat(forcePush.allowsForcePush()).isTrue();
                         softly.assertThat(loaded)
@@ -78,7 +80,7 @@ class ProtectionSmokeIT {
     void protectedTag_shouldRoundTrip_whenProtectedAndUnprotected() throws IOException {
         final Project project = ENV.sandbox();
         final String pattern = "smoke-" + ENV.runId() + "-*";
-        final ProtectedTag created = project.protectTag(pattern, ProtectedAccess.MAINTAINER);
+        final ProtectedTag created = project.protectTag(pattern, GitLabProtectedRefAccessLevel.MAINTAINER);
         SmokeCleanup.run(
                 () -> {
                     final Optional<ProtectedTag> loaded = project.protectedTag(pattern);
@@ -89,7 +91,8 @@ class ProtectionSmokeIT {
 
                     assertSoftly(softly -> {
                         softly.assertThat(created.name()).isEqualTo(pattern);
-                        softly.assertThat(created.createAccess()).containsExactly(ProtectedAccess.MAINTAINER);
+                        softly.assertThat(created.createAccess())
+                                .containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
                         softly.assertThat(loaded).map(ProtectedTag::name).contains(pattern);
                         softly.assertThat(listed).isTrue();
                         softly.assertThat(afterUnprotect).isEmpty();

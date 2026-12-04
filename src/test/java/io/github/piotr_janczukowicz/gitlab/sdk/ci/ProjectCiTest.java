@@ -16,10 +16,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsGetArtifactsDownloadFilter;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsListJobsFilter;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsListJobsFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsListJobsScope;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesCreatePayloadBuilder;
@@ -48,7 +49,7 @@ class ProjectCiTest {
 
     @Test
     void pipeline_shouldReturnLoadedPipeline_whenGitLabHasIt() throws IOException {
-        final GitLabCiPipelineWithMetadata response = pipeline(5L, "running");
+        final GitLabCiPipelineWithMetadata response = pipeline(5L, GitLabPipelineStatus.RUNNING);
         when(gitLab.pipelines().get(ID, 5L)).thenReturn(Optional.of(response));
 
         final Optional<Pipeline> found = sut.pipeline(5L);
@@ -72,7 +73,7 @@ class ProjectCiTest {
     @Test
     void pipeline_shouldPassNumericProjectIdUnchanged_whenProjectIsNumeric() throws IOException {
         final GitLab other = mock(GitLab.class, RETURNS_DEEP_STUBS);
-        when(other.pipelines().get("42", 3L)).thenReturn(Optional.of(pipeline(3L, "success")));
+        when(other.pipelines().get("42", 3L)).thenReturn(Optional.of(pipeline(3L, GitLabPipelineStatus.SUCCESS)));
 
         final Optional<Pipeline> found = GitLabSdk.of(other).project("42").pipeline(3L);
 
@@ -82,8 +83,8 @@ class ProjectCiTest {
     @Test
     void pipelines_shouldLoadEachItem_whenListReturnsBasicRecords() throws IOException {
         when(gitLab.pipelines().listProject(ID).stream()).thenReturn(Stream.of(basicPipeline(1L), basicPipeline(2L)));
-        when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, "success")));
-        when(gitLab.pipelines().get(ID, 2L)).thenReturn(Optional.of(pipeline(2L, "failed")));
+        when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, GitLabPipelineStatus.SUCCESS)));
+        when(gitLab.pipelines().get(ID, 2L)).thenReturn(Optional.of(pipeline(2L, GitLabPipelineStatus.FAILED)));
 
         final List<Pipeline> result = sut.pipelines().toList();
 
@@ -91,7 +92,7 @@ class ProjectCiTest {
             softly.assertThat(result).extracting(Pipeline::id).containsExactly(1L, 2L);
             softly.assertThat(result)
                     .extracting(Pipeline::status)
-                    .containsExactly(PipelineStatus.SUCCESS, PipelineStatus.FAILED);
+                    .containsExactly(GitLabPipelineStatus.SUCCESS, GitLabPipelineStatus.FAILED);
         });
     }
 
@@ -99,9 +100,9 @@ class ProjectCiTest {
     void pipelines_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
         when(gitLab.pipelines().listProject(ID).stream())
                 .thenReturn(Stream.of(basicPipeline(1L), basicPipeline(2L), basicPipeline(3L)));
-        when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, "success")));
+        when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, GitLabPipelineStatus.SUCCESS)));
         when(gitLab.pipelines().get(ID, 2L)).thenReturn(Optional.empty());
-        when(gitLab.pipelines().get(ID, 3L)).thenReturn(Optional.of(pipeline(3L, "success")));
+        when(gitLab.pipelines().get(ID, 3L)).thenReturn(Optional.of(pipeline(3L, GitLabPipelineStatus.SUCCESS)));
 
         final List<Pipeline> result = sut.pipelines().toList();
 
@@ -124,7 +125,7 @@ class ProjectCiTest {
                 .ref("main")
                 .build();
         when(gitLab.pipelines().listProject(ID, filter).stream()).thenReturn(Stream.of(basicPipeline(1L)));
-        when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, "success")));
+        when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, GitLabPipelineStatus.SUCCESS)));
 
         final List<Pipeline> result = sut.pipelines(filter).toList();
 
@@ -142,7 +143,7 @@ class ProjectCiTest {
     void createPipeline_shouldSendRefAndLoadPipeline_whenRefIsGiven() throws IOException {
         when(gitLab.pipelines().create(any(String.class), any(GitLabProjectPipelinesCreatePayload.class)))
                 .thenReturn(createdPipeline(9L));
-        final GitLabCiPipelineWithMetadata loaded = pipeline(9L, "created");
+        final GitLabCiPipelineWithMetadata loaded = pipeline(9L, GitLabPipelineStatus.CREATED);
         when(gitLab.pipelines().get(ID, 9L)).thenReturn(Optional.of(loaded));
 
         final Pipeline created = sut.createPipeline("main");
@@ -177,7 +178,7 @@ class ProjectCiTest {
 
     @Test
     void job_shouldReturnLoadedJob_whenGitLabHasIt() throws IOException {
-        when(gitLab.jobs().project().get(ID, 4L)).thenReturn(Optional.of(job(4L, "build", "running")));
+        when(gitLab.jobs().project().get(ID, 4L)).thenReturn(Optional.of(job(4L, "build", GitLabJobStatus.RUNNING)));
 
         final Optional<Job> found = sut.job(4L);
 
@@ -200,7 +201,8 @@ class ProjectCiTest {
     @Test
     void jobs_shouldListJobsOfProject_whenGitLabReturnsThem() throws IOException {
         when(gitLab.jobs().project().listJobs(ID).stream())
-                .thenReturn(Stream.of(job(1L, "build", "success"), job(2L, "test", "failed")));
+                .thenReturn(
+                        Stream.of(job(1L, "build", GitLabJobStatus.SUCCESS), job(2L, "test", GitLabJobStatus.FAILED)));
 
         final List<Job> result = sut.jobs().toList();
 
@@ -210,10 +212,11 @@ class ProjectCiTest {
     @Test
     void jobs_shouldPassFilter_whenGiven() throws IOException {
         final GitLabProjectJobsListJobsFilter filter = GitLabProjectJobsListJobsFilterBuilder.builder()
-                .scope(List.of(GitLabProjectJobsListJobsScope.FAILED))
+                .scope(List.of(GitLabJobStatus.FAILED))
                 .ref("main")
                 .build();
-        when(gitLab.jobs().project().listJobs(ID, filter).stream()).thenReturn(Stream.of(job(2L, "test", "failed")));
+        when(gitLab.jobs().project().listJobs(ID, filter).stream())
+                .thenReturn(Stream.of(job(2L, "test", GitLabJobStatus.FAILED)));
 
         final List<Job> result = sut.jobs(filter).toList();
 

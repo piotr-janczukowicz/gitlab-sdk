@@ -1,5 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -13,7 +14,7 @@ import org.jspecify.annotations.Nullable;
 record WikiPageChanges(
         @Nullable String title,
         @Nullable String content,
-        @Nullable WikiFormat format) {
+        @Nullable GitLabWikiFormat format) {
 
     @Override
     public String toString() {

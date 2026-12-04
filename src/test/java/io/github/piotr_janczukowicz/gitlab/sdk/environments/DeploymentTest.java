@@ -16,12 +16,13 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeploymentStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentApproval;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentExtended;
+import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentWriteStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsApprovalPayload;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsApprovalStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsUpdateStatus;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabTierException;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -44,7 +45,7 @@ class DeploymentTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final GitLabDeploymentExtended response = deployment(DEPLOYMENT_ID, "running");
+    private final GitLabDeploymentExtended response = deployment(DEPLOYMENT_ID, GitLabDeploymentStatus.RUNNING);
     private final Deployment sut = new Deployment(project, response);
 
     @Test
@@ -55,20 +56,9 @@ class DeploymentTest {
             softly.assertThat(sut.iid()).isEqualTo(109L);
             softly.assertThat(sut.ref()).isEqualTo("main");
             softly.assertThat(sut.sha()).isEqualTo("abc123");
-            softly.assertThat(sut.status()).isEqualTo(DeploymentStatus.RUNNING);
-            softly.assertThat(sut.statusName()).isEqualTo("running");
+            softly.assertThat(sut.status()).isEqualTo(GitLabDeploymentStatus.RUNNING);
             softly.assertThat(sut.response()).isSameAs(response);
         });
-    }
-
-    @Test
-    void status_shouldThrowIllegalArgumentException_whenUnknown() {
-        final Deployment odd = new Deployment(project, deployment(DEPLOYMENT_ID, "paused"));
-
-        final Throwable thrown = catchThrowable(odd::status);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        assertThat(odd.statusName()).isEqualTo("paused");
     }
 
     @Test
@@ -83,11 +73,12 @@ class DeploymentTest {
 
     @Test
     void refresh_shouldReturnNewDeployment_whenGitLabHasIt() throws IOException {
-        when(gitLab.deployments().get(ID, DEPLOYMENT_ID)).thenReturn(Optional.of(deployment(DEPLOYMENT_ID, "success")));
+        when(gitLab.deployments().get(ID, DEPLOYMENT_ID))
+                .thenReturn(Optional.of(deployment(DEPLOYMENT_ID, GitLabDeploymentStatus.SUCCESS)));
 
         final Deployment result = sut.refresh();
 
-        assertThat(result.status()).isEqualTo(DeploymentStatus.SUCCESS);
+        assertThat(result.status()).isEqualTo(GitLabDeploymentStatus.SUCCESS);
     }
 
     @Test
@@ -102,45 +93,41 @@ class DeploymentTest {
     @Test
     void updateStatus_shouldSendStatusAndReturnAnswer_whenStatusIsSettable() throws IOException {
         when(gitLab.deployments().update(eq(ID), eq(DEPLOYMENT_ID), any(GitLabProjectDeploymentsUpdatePayload.class)))
-                .thenReturn(deployment(DEPLOYMENT_ID, "success"));
+                .thenReturn(deployment(DEPLOYMENT_ID, GitLabDeploymentStatus.SUCCESS));
 
-        final Deployment result = sut.updateStatus(DeploymentStatus.SUCCESS);
+        final Deployment result = sut.updateStatus(GitLabDeploymentWriteStatus.SUCCESS);
 
         final ArgumentCaptor<GitLabProjectDeploymentsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDeploymentsUpdatePayload.class);
         verify(gitLab.deployments()).update(eq(ID), eq(DEPLOYMENT_ID), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().status()).isEqualTo(GitLabProjectDeploymentsUpdateStatus.SUCCESS);
-            softly.assertThat(result.status()).isEqualTo(DeploymentStatus.SUCCESS);
+            softly.assertThat(payload.getValue().status()).isEqualTo(GitLabDeploymentWriteStatus.SUCCESS);
+            softly.assertThat(result.status()).isEqualTo(GitLabDeploymentStatus.SUCCESS);
         });
     }
 
     @Test
     void refresh_shouldLoadTheDeployment_whenChainedAfterUpdateStatus() throws IOException {
         when(gitLab.deployments().update(eq(ID), eq(DEPLOYMENT_ID), any(GitLabProjectDeploymentsUpdatePayload.class)))
-                .thenReturn(deployment(DEPLOYMENT_ID, "success"));
-        when(gitLab.deployments().get(ID, DEPLOYMENT_ID)).thenReturn(Optional.of(deployment(DEPLOYMENT_ID, "failed")));
+                .thenReturn(deployment(DEPLOYMENT_ID, GitLabDeploymentStatus.SUCCESS));
+        when(gitLab.deployments().get(ID, DEPLOYMENT_ID))
+                .thenReturn(Optional.of(deployment(DEPLOYMENT_ID, GitLabDeploymentStatus.FAILED)));
 
-        final Deployment result = sut.updateStatus(DeploymentStatus.SUCCESS).refresh();
+        final Deployment result =
+                sut.updateStatus(GitLabDeploymentWriteStatus.SUCCESS).refresh();
 
         assertSoftly(softly -> {
             softly.assertThat(result.id()).isEqualTo(DEPLOYMENT_ID);
-            softly.assertThat(result.status()).isEqualTo(DeploymentStatus.FAILED);
+            softly.assertThat(result.status()).isEqualTo(GitLabDeploymentStatus.FAILED);
         });
         verify(gitLab.deployments()).get(ID, DEPLOYMENT_ID);
     }
 
     @Test
-    void updateStatus_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenStatusIsNullOrUnsupported() {
-        final Throwable created = catchThrowable(() -> sut.updateStatus(DeploymentStatus.CREATED));
-        final Throwable skipped = catchThrowable(() -> sut.updateStatus(DeploymentStatus.SKIPPED));
-        final Throwable blocked = catchThrowable(() -> sut.updateStatus(DeploymentStatus.BLOCKED));
+    void updateStatus_shouldThrowNullPointerException_whenStatusIsNull() {
         final Throwable nothing = catchThrowable(() -> sut.updateStatus(null));
 
         assertSoftly(softly -> {
-            softly.assertThat(created).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(skipped).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(blocked).isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(nothing).isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab);

@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlankElements;
 
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsUpdatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorAuthMethod;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import java.util.Collection;
@@ -49,8 +50,8 @@ public final class RemoteMirrorUpdate {
      * @return this update
      * @throws NullPointerException if {@code method} is {@code null}
      */
-    public RemoteMirrorUpdate authMethod(final MirrorAuthMethod method) {
-        payload.authMethod(requireNonNull(method, "method").value());
+    public RemoteMirrorUpdate authMethod(final GitLabRemoteMirrorAuthMethod method) {
+        payload.authMethod(requireNonNull(method, "method"));
         return changed();
     }
 

@@ -30,7 +30,6 @@ class CreatedDeployTokenTest {
             softly.assertThat(sut.token()).isEqualTo(SECRET);
             softly.assertThat(sut.deployToken().id()).isEqualTo(9L);
             softly.assertThat(sut.deployToken().name()).isEqualTo("ci");
-            softly.assertThat(sut.deployToken().scopes()).containsExactly(DeployTokenScope.READ_REPOSITORY);
             softly.assertThat(sut.deployToken().project().id()).isEqualTo(PROJECT_ID);
             softly.assertThat(sut.deployToken().response().toString()).doesNotContain(SECRET);
         });

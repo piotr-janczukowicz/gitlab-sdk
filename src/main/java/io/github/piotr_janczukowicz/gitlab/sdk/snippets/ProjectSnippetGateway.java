@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.snippets;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsApi;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
@@ -8,7 +9,6 @@ import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnip
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileAction;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateVisibility;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -38,7 +38,7 @@ final class ProjectSnippetGateway {
     }
 
     GitLabProjectSnippet update(final long snippetId, final SnippetValues.Changes changes) throws IOException {
-        final SnippetVisibility visibility = changes.visibility();
+        final GitLabVisibility visibility = changes.visibility();
         final List<SnippetValues.FileChange> files = changes.files();
         return api().update(
                         id,
@@ -46,10 +46,7 @@ final class ProjectSnippetGateway {
                         GitLabProjectSnippetsUpdatePayloadBuilder.builder()
                                 .title(changes.title())
                                 .description(changes.description())
-                                .visibility(
-                                        visibility == null
-                                                ? null
-                                                : GitLabProjectSnippetsUpdateVisibility.of(visibility.value()))
+                                .visibility(visibility)
                                 .files(
                                         files.isEmpty()
                                                 ? null

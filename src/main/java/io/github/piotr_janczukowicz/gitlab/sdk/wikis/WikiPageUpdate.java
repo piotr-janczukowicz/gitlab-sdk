@@ -3,6 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 import org.jspecify.annotations.Nullable;
@@ -19,7 +20,7 @@ public final class WikiPageUpdate {
     private final UpdateState state = new UpdateState();
     private @Nullable String title;
     private @Nullable String content;
-    private @Nullable WikiFormat format;
+    private @Nullable GitLabWikiFormat format;
 
     /**
      * Starts a change of one page. Applications normally get it from {@link WikiPage#update()}. Nothing is sent until
@@ -65,7 +66,7 @@ public final class WikiPageUpdate {
      * @return this update
      * @throws NullPointerException if {@code format} is {@code null}
      */
-    public WikiPageUpdate format(final WikiFormat format) {
+    public WikiPageUpdate format(final GitLabWikiFormat format) {
         this.format = requireNonNull(format, "format");
         return changed();
     }

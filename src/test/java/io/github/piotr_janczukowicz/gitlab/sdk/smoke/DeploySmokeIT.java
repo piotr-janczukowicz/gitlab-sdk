@@ -3,11 +3,11 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.CreatedDeployToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployKey;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployToken;
-import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -73,7 +73,7 @@ class DeploySmokeIT {
     void deployToken_shouldRoundTrip_whenCreatedListedAndDeleted() throws IOException {
         final Project project = ENV.sandbox();
         final CreatedDeployToken created =
-                project.createDeployToken(ENV.name("token"), List.of(DeployTokenScope.READ_REPOSITORY));
+                project.createDeployToken(ENV.name("token"), List.of(GitLabDeployTokenScope.READ_REPOSITORY));
         final DeployToken token = created.deployToken();
         SmokeCleanup.run(
                 () -> {
@@ -86,7 +86,6 @@ class DeploySmokeIT {
 
                     assertSoftly(softly -> {
                         softly.assertThat(token.name()).isEqualTo(ENV.name("token"));
-                        softly.assertThat(token.scopes()).containsExactly(DeployTokenScope.READ_REPOSITORY);
                         softly.assertThat(secret).isNotBlank();
                         softly.assertThat(printed).doesNotContain(secret);
                         softly.assertThat(reloaded).map(DeployToken::id).contains(token.id());

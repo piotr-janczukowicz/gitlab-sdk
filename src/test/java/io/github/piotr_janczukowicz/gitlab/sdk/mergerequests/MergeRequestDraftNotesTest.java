@@ -14,6 +14,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabDraftNote;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabProjectDraftNotesBulkPublishPayload;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabProjectDraftNotesBulkPublishPayloadBuilder;
@@ -35,8 +36,8 @@ class MergeRequestDraftNotesTest {
     private static final long IID = 7L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final MergeRequest sut =
-            new MergeRequest(GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Fix", "opened"));
+    private final MergeRequest sut = new MergeRequest(
+            GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED));
 
     @Test
     void draftNotes_shouldMapEachItemToItsMergeRequest_whenListed() throws IOException {

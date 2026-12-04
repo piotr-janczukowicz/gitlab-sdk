@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabEnvironment;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsStopPayload;
@@ -85,21 +86,12 @@ public final class Environment {
     }
 
     /**
-     * Returns the tier of the environment.
+     * Returns the tier of the environment as the client decoded it. The client maps a tier it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
      * @return the tier, or empty when GitLab sent none
-     * @throws IllegalArgumentException if GitLab sent a tier the SDK does not know; {@link #tierName()} still works
      */
-    public Optional<EnvironmentTier> tier() {
-        return tierName().map(EnvironmentTier::of);
-    }
-
-    /**
-     * Returns the tier of the environment as GitLab spells it, such as {@code production}.
-     *
-     * @return the raw tier name, or empty when GitLab sent none
-     */
-    public Optional<String> tierName() {
+    public Optional<GitLabEnvironmentTier> tier() {
         return Optional.ofNullable(response.tier());
     }
 

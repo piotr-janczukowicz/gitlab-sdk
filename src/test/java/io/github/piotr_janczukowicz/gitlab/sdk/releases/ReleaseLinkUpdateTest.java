@@ -16,7 +16,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdateLinkType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -34,7 +34,7 @@ class ReleaseLinkUpdateTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Release release = new Release(GitLabSdk.of(gitLab).project(ID), release(TAG));
-    private final ReleaseLink link = new ReleaseLink(release, link(5, "bin", "other"));
+    private final ReleaseLink link = new ReleaseLink(release, link(5, "bin", GitLabReleaseLinkType.OTHER));
 
     private GitLabProjectReleaseLinksUpdatePayload sent() throws IOException {
         final ArgumentCaptor<GitLabProjectReleaseLinksUpdatePayload> payload =
@@ -60,7 +60,7 @@ class ReleaseLinkUpdateTest {
 
     @Test
     void send_shouldSendOnlySetFields_whenNameAndUrlSet() throws IOException {
-        stubUpdate(link(5, "new", "other"));
+        stubUpdate(link(5, "new", GitLabReleaseLinkType.OTHER));
 
         link.update().name("new").url("https://dl.example/new").send();
 
@@ -76,34 +76,34 @@ class ReleaseLinkUpdateTest {
 
     @Test
     void send_shouldSendType_whenTypeSet() throws IOException {
-        stubUpdate(link(5, "bin", "image"));
+        stubUpdate(link(5, "bin", GitLabReleaseLinkType.IMAGE));
 
-        link.update().name("bin").type(ReleaseLinkType.IMAGE).send();
+        link.update().name("bin").type(GitLabReleaseLinkType.IMAGE).send();
 
         final GitLabProjectReleaseLinksUpdatePayload payload = sent();
         assertSoftly(softly -> {
-            softly.assertThat(payload.linkType()).isEqualTo(GitLabProjectReleaseLinksUpdateLinkType.IMAGE);
+            softly.assertThat(payload.linkType()).isEqualTo(GitLabReleaseLinkType.IMAGE);
             softly.assertThat(payload.name()).isEqualTo("bin");
         });
     }
 
     @ParameterizedTest
-    @EnumSource(ReleaseLinkType.class)
-    void type_shouldMapToCoreUpdateEnum_whenTypeIsAny(final ReleaseLinkType type) throws IOException {
-        stubUpdate(link(5, "bin", type.value()));
+    @EnumSource(GitLabReleaseLinkType.class)
+    void type_shouldMapToCoreUpdateEnum_whenTypeIsAny(final GitLabReleaseLinkType type) throws IOException {
+        stubUpdate(link(5, "bin", type));
 
         link.update().name("bin").type(type).send();
 
-        final GitLabProjectReleaseLinksUpdateLinkType sent = sent().linkType();
+        final GitLabReleaseLinkType sent = sent().linkType();
         assertSoftly(softly -> {
-            softly.assertThat(sent).isEqualTo(GitLabProjectReleaseLinksUpdateLinkType.valueOf(type.name()));
+            softly.assertThat(sent).isEqualTo(GitLabReleaseLinkType.valueOf(type.name()));
             softly.assertThat(sent.value()).isEqualTo(type.value());
         });
     }
 
     @Test
     void send_shouldReturnLinkFromAnswer_whenSent() throws IOException {
-        final GitLabReleaseLink answer = link(5, "new", "other");
+        final GitLabReleaseLink answer = link(5, "new", GitLabReleaseLinkType.OTHER);
         stubUpdate(answer);
 
         final ReleaseLink result = link.update().name("new").send();

@@ -14,6 +14,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessAndCatalog;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithCatalogBuilder;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
@@ -59,7 +60,7 @@ class ProjectUpdateTest {
     void send_shouldSendOnlySetFields_whenSomeAreSet() throws IOException {
         coreAnswers();
 
-        sut.update().name("zażółć").visibility(Visibility.PUBLIC).send();
+        sut.update().name("zażółć").visibility(GitLabVisibility.PUBLIC).send();
 
         final String body = sentBody();
         assertSoftly(softly -> {

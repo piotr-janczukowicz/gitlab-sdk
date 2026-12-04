@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMember;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -75,25 +76,13 @@ public final class Member {
     }
 
     /**
-     * Returns the access level.
+     * Returns the access level as the client decoded it. The client maps an access level it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the level
-     * @throws IllegalArgumentException if GitLab returns a level the SDK does not know; {@link #accessLevelValue()}
-     *     still gives the number
+     * @return the access level
      */
-    public AccessLevel accessLevel() {
-        return AccessLevel.of(accessLevelValue());
-    }
-
-    /**
-     * Returns the access level as the raw number GitLab returned, an escape hatch for a level {@link AccessLevel} does
-     * not know.
-     *
-     * @return the access level number
-     * @throws NullPointerException if GitLab omits {@code access_level}
-     */
-    public int accessLevelValue() {
-        return MemberValues.accessLevelValue(response.accessLevel());
+    public GitLabAccessLevel accessLevel() {
+        return requireNonNull(response.accessLevel(), "accessLevel");
     }
 
     /**

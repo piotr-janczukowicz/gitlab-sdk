@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.MapUtils.orEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import java.io.IOException;
 import java.util.Map;
@@ -61,21 +62,12 @@ public final class WikiPage {
     }
 
     /**
-     * Returns the markup format.
+     * Returns the markup format as the client decoded it. The client maps a format it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the format, or empty when GitLab sent none
-     * @throws IllegalArgumentException if the SDK does not know the format; {@link #formatName()} gives the raw name
+     * @return the markup format, or empty when GitLab sends none
      */
-    public Optional<WikiFormat> format() {
-        return formatName().map(WikiFormat::of);
-    }
-
-    /**
-     * Returns the markup format as GitLab spells it, such as {@code markdown}.
-     *
-     * @return the raw name, or empty when GitLab sent none
-     */
-    public Optional<String> formatName() {
+    public Optional<GitLabWikiFormat> format() {
         return Optional.ofNullable(response.format());
     }
 

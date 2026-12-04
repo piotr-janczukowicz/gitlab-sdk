@@ -22,10 +22,10 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippetBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -68,7 +68,7 @@ class PersonalSnippetsTest {
                 .id(42L)
                 .title("Ut praesentium non et atque.")
                 .description("description")
-                .visibility("internal")
+                .visibility(GitLabVisibility.INTERNAL)
                 .author(author())
                 .createdAt(Instant.parse("2026-11-13T09:00:00Z"))
                 .updatedAt(Instant.parse("2026-11-13T10:00:00Z"))
@@ -152,7 +152,7 @@ class PersonalSnippetsTest {
                 ArgumentCaptor.forClass(GitLabCodeSnippetsCreatePayload.class);
         when(gitLab.codeSnippets().create(sent.capture())).thenReturn(personalSnippet(3L));
 
-        final PersonalSnippet result = sut.create("test", SnippetVisibility.PRIVATE, "dir/add.rb", CONTENT);
+        final PersonalSnippet result = sut.create("test", GitLabVisibility.PRIVATE, "dir/add.rb", CONTENT);
 
         final GitLabCodeSnippetsCreatePayload payload = sent.getValue();
         assertSoftly(softly -> {
@@ -176,28 +176,25 @@ class PersonalSnippetsTest {
                 ArgumentCaptor.forClass(GitLabCodeSnippetsCreatePayload.class);
         when(gitLab.codeSnippets().create(sent.capture())).thenReturn(personalSnippet(3L));
 
-        for (final SnippetVisibility visibility : SnippetVisibility.values()) {
+        for (final GitLabVisibility visibility : GitLabVisibility.values()) {
             sut.create("test", visibility, "add.rb", CONTENT);
         }
 
         assertThat(sent.getAllValues())
                 .extracting(GitLabCodeSnippetsCreatePayload::visibility)
-                .containsExactly(
-                        GitLabCodeSnippetsCreateVisibility.PRIVATE,
-                        GitLabCodeSnippetsCreateVisibility.INTERNAL,
-                        GitLabCodeSnippetsCreateVisibility.PUBLIC);
+                .containsExactly(GitLabVisibility.values());
     }
 
     @Test
     void create_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenAnArgumentIsInvalid() {
         assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(() -> sut.create(" ", SnippetVisibility.PRIVATE, "add.rb", CONTENT)))
+            softly.assertThat(catchThrowable(() -> sut.create(" ", GitLabVisibility.PRIVATE, "add.rb", CONTENT)))
                     .isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(catchThrowable(() -> sut.create("test", null, "add.rb", CONTENT)))
                     .isInstanceOf(NullPointerException.class);
-            softly.assertThat(catchThrowable(() -> sut.create("test", SnippetVisibility.PRIVATE, " ", CONTENT)))
+            softly.assertThat(catchThrowable(() -> sut.create("test", GitLabVisibility.PRIVATE, " ", CONTENT)))
                     .isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(catchThrowable(() -> sut.create("test", SnippetVisibility.PRIVATE, "add.rb", null)))
+            softly.assertThat(catchThrowable(() -> sut.create("test", GitLabVisibility.PRIVATE, "add.rb", null)))
                     .isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab.codeSnippets());

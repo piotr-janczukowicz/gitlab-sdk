@@ -22,10 +22,11 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateLinkType;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateTargetIssueIid;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateTargetProjectId;
@@ -59,7 +60,7 @@ class IssueTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final GitLabIssue response = issue(IID, "Broken", "opened");
+    private final GitLabIssue response = issue(IID, "Broken", GitLabIssueState.OPENED);
     private final Issue sut = new Issue(project, response);
 
     @Test
@@ -67,7 +68,7 @@ class IssueTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.iid()).isEqualTo(IID);
             softly.assertThat(sut.title()).isEqualTo("Broken");
-            softly.assertThat(sut.state()).isEqualTo(IssueState.OPENED);
+            softly.assertThat(sut.state()).isEqualTo(GitLabIssueState.OPENED);
             softly.assertThat(sut.project()).isSameAs(project);
             softly.assertThat(sut.response()).isSameAs(response);
             softly.assertThat(sut.description()).isEmpty();
@@ -92,30 +93,14 @@ class IssueTest {
 
     @Test
     void state_shouldReturnClosed_whenGitLabSaysClosed() {
-        final Issue closed = new Issue(project, issue(IID, "Broken", "closed"));
+        final Issue closed = new Issue(project, issue(IID, "Broken", GitLabIssueState.CLOSED));
 
-        assertThat(closed.state()).isEqualTo(IssueState.CLOSED);
-    }
-
-    @Test
-    void state_shouldThrowIllegalArgumentException_whenUnknownState() {
-        final Issue unknown = new Issue(project, issue(IID, "Broken", "locked"));
-
-        final Throwable thrown = catchThrowable(unknown::state);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("locked");
-    }
-
-    @Test
-    void stateName_shouldReturnRawValue_whenStateIsUnknown() {
-        final Issue sut = new Issue(project, issue(IID, "Broken", "locked"));
-
-        assertThat(sut.stateName()).isEqualTo("locked");
+        assertThat(closed.state()).isEqualTo(GitLabIssueState.CLOSED);
     }
 
     @Test
     void close_shouldSendStateEventCloseAndReturnNewIssue_whenCalled() throws IOException {
-        final GitLabIssue closed = issue(IID, "Broken", "closed");
+        final GitLabIssue closed = issue(IID, "Broken", GitLabIssueState.CLOSED);
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
                 .thenReturn(closed);
 
@@ -135,7 +120,7 @@ class IssueTest {
     @Test
     void reopen_shouldSendStateEventReopen_whenCalled() throws IOException {
         when(gitLab.issues().project().update(eq(ID), eq(IID), any(GitLabProjectIssuesUpdatePayload.class)))
-                .thenReturn(issue(IID, "Broken", "opened"));
+                .thenReturn(issue(IID, "Broken", GitLabIssueState.OPENED));
 
         sut.reopen();
 
@@ -326,9 +311,11 @@ class IssueTest {
     void links_shouldLoadEachLinkAndSkipOneThatIsGone_whenListed() throws IOException {
         when(gitLab.issueLinks().list(ID, IID).stream())
                 .thenReturn(Stream.of(relatedIssue(11L), relatedIssue(12L), relatedIssue(13L)));
-        when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.of(issueLink(11L, "relates_to")));
+        when(gitLab.issueLinks().get(ID, IID, "11"))
+                .thenReturn(Optional.of(issueLink(11L, GitLabIssueLinkType.RELATES_TO)));
         when(gitLab.issueLinks().get(ID, IID, "12")).thenReturn(Optional.empty());
-        when(gitLab.issueLinks().get(ID, IID, "13")).thenReturn(Optional.of(issueLink(13L, "blocks")));
+        when(gitLab.issueLinks().get(ID, IID, "13"))
+                .thenReturn(Optional.of(issueLink(13L, GitLabIssueLinkType.BLOCKS)));
 
         final List<IssueLink> links = sut.links().toList();
 
@@ -347,7 +334,7 @@ class IssueTest {
                     return relatedIssue(id);
                 }));
         when(gitLab.issueLinks().get(eq(ID), eq(IID), any(String.class)))
-                .thenReturn(Optional.of(issueLink(1L, "relates_to")));
+                .thenReturn(Optional.of(issueLink(1L, GitLabIssueLinkType.RELATES_TO)));
 
         final Stream<IssueLink> links = sut.links();
 
@@ -368,7 +355,7 @@ class IssueTest {
 
     @Test
     void link_shouldReturnLink_whenGitLabHasIt() throws IOException {
-        final GitLabIssueLink loaded = issueLink(11L, "relates_to");
+        final GitLabIssueLink loaded = issueLink(11L, GitLabIssueLinkType.RELATES_TO);
         when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.of(loaded));
 
         final Optional<IssueLink> found = sut.link(11L);
@@ -387,12 +374,12 @@ class IssueTest {
 
     @Test
     void linkTo_shouldSendTargetAndType_whenTargetIsInAnotherProject() throws IOException {
-        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
-        final GitLabIssueLink created = issueLink(21L, "blocks");
+        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", GitLabIssueState.OPENED));
+        final GitLabIssueLink created = issueLink(21L, GitLabIssueLinkType.BLOCKS);
         when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(created);
 
-        final IssueLink result = sut.linkTo(target, IssueLinkType.BLOCKS);
+        final IssueLink result = sut.linkTo(target, GitLabIssueLinkType.BLOCKS);
 
         final ArgumentCaptor<GitLabProjectIssueLinksCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectIssueLinksCreatePayload.class);
@@ -402,7 +389,7 @@ class IssueTest {
                     .isEqualTo(GitLabProjectIssueLinksCreateTargetProjectId.of("99"));
             softly.assertThat(payload.getValue().targetIssueIid())
                     .isEqualTo(GitLabProjectIssueLinksCreateTargetIssueIid.of(3L));
-            softly.assertThat(payload.getValue().linkType()).isEqualTo(GitLabProjectIssueLinksCreateLinkType.BLOCKS);
+            softly.assertThat(payload.getValue().linkType()).isEqualTo(GitLabIssueLinkType.BLOCKS);
             softly.assertThat(result.response()).isSameAs(created);
             softly.assertThat(result.issue()).isSameAs(sut);
         });
@@ -410,11 +397,11 @@ class IssueTest {
 
     @Test
     void linkTo_shouldMakeOneRequest_whenAnswerCarriesAnId() throws IOException {
-        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
+        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", GitLabIssueState.OPENED));
         when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
-                .thenReturn(issueLink(21L, "relates_to"));
+                .thenReturn(issueLink(21L, GitLabIssueLinkType.RELATES_TO));
 
-        final IssueLink result = sut.linkTo(target, IssueLinkType.RELATES_TO);
+        final IssueLink result = sut.linkTo(target, GitLabIssueLinkType.RELATES_TO);
 
         assertThat(result.id()).isEqualTo(21L);
         verify(gitLab.issueLinks(), never()).list(ID, IID);
@@ -422,26 +409,26 @@ class IssueTest {
 
     @Test
     void linkTo_shouldResolveIdThroughList_whenAnswerHasNoIdAndTargetHasNoProjectId() throws IOException {
-        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
-        final GitLabIssueLink created =
-                GitLabIssueLinkBuilder.builder().linkType("blocks").build();
+        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", GitLabIssueState.OPENED));
+        final GitLabIssueLink created = GitLabIssueLinkBuilder.builder()
+                .linkType(GitLabIssueLinkType.BLOCKS)
+                .build();
         when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(created);
         when(gitLab.issueLinks().list(ID, IID))
                 .thenReturn(
                         List.of(relatedIssue(null, 3L, 99L), relatedIssue(30L, 9L, 99L), relatedIssue(31L, 3L, 99L)));
 
-        final IssueLink result = sut.linkTo(target, IssueLinkType.BLOCKS);
+        final IssueLink result = sut.linkTo(target, GitLabIssueLinkType.BLOCKS);
 
         assertSoftly(softly -> {
             softly.assertThat(result.id()).isEqualTo(31L);
-            softly.assertThat(result.typeName()).isEqualTo("blocks");
         });
     }
 
     @Test
     void linkTo_shouldResolveIdByTargetProject_whenAnswerHasNoIdAndTargetKnowsItsProject() throws IOException {
-        final GitLabIssue targetResponse = GitLabIssueBuilder.builder(issue(3L, "Other", "opened"))
+        final GitLabIssue targetResponse = GitLabIssueBuilder.builder(issue(3L, "Other", GitLabIssueState.OPENED))
                 .projectId(99L)
                 .build();
         final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), targetResponse);
@@ -450,19 +437,19 @@ class IssueTest {
         when(gitLab.issueLinks().list(ID, IID))
                 .thenReturn(List.of(relatedIssue(40L, 3L, 98L), relatedIssue(41L, 3L, 99L)));
 
-        final IssueLink result = sut.linkTo(target, IssueLinkType.RELATES_TO);
+        final IssueLink result = sut.linkTo(target, GitLabIssueLinkType.RELATES_TO);
 
         assertThat(result.id()).isEqualTo(41L);
     }
 
     @Test
     void linkTo_shouldThrowIllegalStateException_whenAnswerHasNoIdAndListDoesNotShowTheLink() throws IOException {
-        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", "opened"));
+        final Issue target = new Issue(GitLabSdk.of(gitLab).project("99"), issue(3L, "Other", GitLabIssueState.OPENED));
         when(gitLab.issueLinks().create(eq(ID), eq(IID), any(GitLabProjectIssueLinksCreatePayload.class)))
                 .thenReturn(GitLabIssueLinkBuilder.builder().build());
         when(gitLab.issueLinks().list(ID, IID)).thenReturn(List.of(relatedIssue(30L, 9L, 99L)));
 
-        final Throwable thrown = catchThrowable(() -> sut.linkTo(target, IssueLinkType.RELATES_TO));
+        final Throwable thrown = catchThrowable(() -> sut.linkTo(target, GitLabIssueLinkType.RELATES_TO));
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("issue 7");
     }
@@ -472,7 +459,7 @@ class IssueTest {
         final GitLab untouched = mock(GitLab.class);
         final Issue other = new Issue(GitLabSdk.of(untouched).project(ID), response);
 
-        final Throwable noTarget = catchThrowable(() -> other.linkTo(null, IssueLinkType.RELATES_TO));
+        final Throwable noTarget = catchThrowable(() -> other.linkTo(null, GitLabIssueLinkType.RELATES_TO));
         final Throwable noType = catchThrowable(() -> other.linkTo(other, null));
 
         assertSoftly(softly -> {
@@ -526,7 +513,7 @@ class IssueTest {
 
     @Test
     void move_shouldReturnIssueInTargetProject_whenCalled() throws IOException {
-        final GitLabIssue moved = issue(2L, "Broken", "opened");
+        final GitLabIssue moved = issue(2L, "Broken", GitLabIssueState.OPENED);
         when(gitLab.issues().project().move(eq(ID), eq(IID), any(GitLabProjectIssuesMovePayload.class)))
                 .thenReturn(moved);
 
@@ -551,7 +538,7 @@ class IssueTest {
 
     @Test
     void refresh_shouldReturnNewIssue_whenGitLabHasIt() throws IOException {
-        final GitLabIssue reloaded = issue(IID, "Renamed", "opened");
+        final GitLabIssue reloaded = issue(IID, "Renamed", GitLabIssueState.OPENED);
         when(gitLab.issues().project().get(ID, IID)).thenReturn(Optional.of(reloaded));
 
         final Issue refreshed = sut.refresh();

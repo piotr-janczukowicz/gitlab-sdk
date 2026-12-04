@@ -10,9 +10,9 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.events.GitLabEvent;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabUserProjectsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabTemplateType;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
-import io.github.piotr_janczukowicz.gitlab.sdk.TemplateType;
 import io.github.piotr_janczukowicz.gitlab.sdk.User;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.Email;
 import io.github.piotr_janczukowicz.gitlab.sdk.account.GpgKey;
@@ -107,12 +107,12 @@ class AccountSmokeIT {
     void templates_shouldListAndLoadOne_whenGitLabHasLicenseTemplates() throws IOException {
         final Project sandbox = ENV.sandbox();
         final Optional<GitLabTemplateList> first =
-                sandbox.templates(TemplateType.LICENSES).findFirst();
+                sandbox.templates(GitLabTemplateType.LICENSES).findFirst();
         assumeTrue(first.isPresent(), "the instance lists no license templates");
 
-        final Optional<GitLabTemplate> loaded =
-                sandbox.template(TemplateType.LICENSES, first.orElseThrow().key());
-        final Optional<GitLabTemplate> missing = sandbox.template(TemplateType.LICENSES, ENV.name("missing"));
+        final Optional<GitLabTemplate> loaded = sandbox.template(
+                GitLabTemplateType.LICENSES, first.orElseThrow().key());
+        final Optional<GitLabTemplate> missing = sandbox.template(GitLabTemplateType.LICENSES, ENV.name("missing"));
 
         assertSoftly(softly -> {
             softly.assertThat(loaded).isPresent();

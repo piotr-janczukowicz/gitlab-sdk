@@ -2,12 +2,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk.tokens;
 
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithToken;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenResourceType;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
-import java.util.Optional;
 
 /** Values and conversions shared by the classes of the tokens package. */
 final class TokenValues {
@@ -18,16 +15,6 @@ final class TokenValues {
 
     static List<String> scopeNames(final GitLabResourceAccessToken response) {
         return ListUtils.copyNonNull(response.scopes());
-    }
-
-    static List<AccessTokenScope> scopes(final GitLabResourceAccessToken response) {
-        return scopeNames(response).stream().map(AccessTokenScope::of).toList();
-    }
-
-    static Optional<AccessLevel> level(final GitLabResourceAccessToken response) {
-        return Optional.ofNullable(response.accessLevel())
-                .filter(level -> level != GitLabResourceAccessTokenAccessLevel.UNRECOGNIZED)
-                .map(level -> AccessLevel.of(level.value()));
     }
 
     static GitLabResourceAccessToken withoutSecret(final GitLabResourceAccessTokenWithToken created) {
@@ -45,10 +32,7 @@ final class TokenValues {
                 created.active(),
                 created.granular(),
                 created.expiresAt(),
-                created.accessLevel() == null
-                        ? null
-                        : GitLabResourceAccessTokenAccessLevel.valueOf(
-                                created.accessLevel().name()),
+                created.accessLevel(),
                 created.resourceType() == null
                         ? null
                         : GitLabResourceAccessTokenResourceType.valueOf(

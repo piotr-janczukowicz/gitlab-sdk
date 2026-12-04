@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -78,22 +79,12 @@ public final class ReleaseLink {
     }
 
     /**
-     * Returns the type of the link.
+     * Returns the link type as the client decoded it. The client maps a type it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the type, or empty when the response has none
-     * @throws IllegalArgumentException if the SDK does not know the type in the response; {@link #typeName()} gives the
-     *     raw name
+     * @return the link type, or empty when GitLab sends none
      */
-    public Optional<ReleaseLinkType> type() {
-        return Optional.ofNullable(response.linkType()).map(ReleaseLinkType::of);
-    }
-
-    /**
-     * Returns the type of the link as GitLab spelled it, whether or not the SDK knows it.
-     *
-     * @return the raw type, or empty when the response has none
-     */
-    public Optional<String> typeName() {
+    public Optional<GitLabReleaseLinkType> type() {
         return Optional.ofNullable(response.linkType());
     }
 

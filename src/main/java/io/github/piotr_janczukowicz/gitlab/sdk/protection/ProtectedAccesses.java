@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.protection;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccess;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.util.ListUtils;
 import java.util.List;
 import java.util.Objects;
@@ -14,22 +15,15 @@ final class ProtectedAccesses {
     }
 
     /**
-     * The access level numbers of the plain role rules. A rule of a user, group, deploy key or member role is skipped,
-     * although GitLab sends a level with it, and so is an entry without a level. Never throws.
+     * The levels of the plain role rules. A rule of a user, group, deploy key or member role is skipped, although
+     * GitLab sends a level with it, and so is an entry without a level.
      */
-    static List<Integer> accessValues(final @Nullable List<GitLabProtectedRefAccess> entries) {
+    static List<GitLabProtectedRefAccessLevel> accesses(final @Nullable List<GitLabProtectedRefAccess> entries) {
         return ListUtils.orEmpty(entries).stream()
                 .filter(ProtectedAccesses::isPlainRole)
                 .map(GitLabProtectedRefAccess::accessLevel)
                 .filter(Objects::nonNull)
                 .toList();
-    }
-
-    /**
-     * The levels of the entries; throws {@link IllegalArgumentException} for a number {@link ProtectedAccess} lacks.
-     */
-    static List<ProtectedAccess> accesses(final @Nullable List<GitLabProtectedRefAccess> entries) {
-        return accessValues(entries).stream().map(ProtectedAccess::of).toList();
     }
 
     private static boolean isPlainRole(final GitLabProtectedRefAccess entry) {

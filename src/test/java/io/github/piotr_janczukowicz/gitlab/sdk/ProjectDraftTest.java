@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProjectBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccessAndCatalog;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -61,7 +62,7 @@ class ProjectDraftTest {
                 .path("demo")
                 .namespaceId(7L)
                 .description("opis")
-                .visibility(Visibility.INTERNAL)
+                .visibility(GitLabVisibility.INTERNAL)
                 .defaultBranch("trunk")
                 .initializeWithReadme(true)
                 .send();

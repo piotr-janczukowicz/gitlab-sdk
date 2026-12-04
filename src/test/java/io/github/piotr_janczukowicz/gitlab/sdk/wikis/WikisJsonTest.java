@@ -7,6 +7,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBasic;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
@@ -107,7 +108,7 @@ class WikisJsonTest {
             softly.assertThat(sut.slug()).isEqualTo("home");
             softly.assertThat(sut.title()).isEqualTo("home");
             softly.assertThat(sut.content()).contains("home page");
-            softly.assertThat(sut.format()).contains(WikiFormat.MARKDOWN);
+            softly.assertThat(sut.format()).contains(GitLabWikiFormat.MARKDOWN);
             softly.assertThat(sut.encoding()).contains("UTF-8");
             softly.assertThat(sut.response().wikiPageMetaId()).isEqualTo(21L);
             softly.assertThat(sut.frontMatter()).containsEntry("title", "home");
@@ -134,7 +135,7 @@ class WikisJsonTest {
             softly.assertThat(listed)
                     .extracting(GitLabWikiPageBasic::slug)
                     .containsExactly("deploy", "development", "home", "dir/page");
-            softly.assertThat(listed.getFirst().format()).isEqualTo("markdown");
+            softly.assertThat(listed.getFirst().format()).isEqualTo(GitLabWikiFormat.MARKDOWN);
             softly.assertThat(listed.getLast().wikiPageMetaId()).isEqualTo(22L);
             softly.assertThat(pages).extracting(WikiPage::slug).containsExactly("home");
         });

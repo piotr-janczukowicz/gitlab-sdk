@@ -7,6 +7,7 @@ import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackage;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageType;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabPackageFile;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -58,7 +59,7 @@ class PackagesJsonTest {
             softly.assertThat(sut.id()).isEqualTo(1L);
             softly.assertThat(sut.name()).isEqualTo("com/mycompany/my-app");
             softly.assertThat(sut.version()).contains("1.0-SNAPSHOT");
-            softly.assertThat(sut.type()).isEqualTo(PackageType.MAVEN);
+            softly.assertThat(sut.type()).isEqualTo(GitLabPackageType.MAVEN);
             softly.assertThat(sut.status()).isEqualTo("default");
             softly.assertThat(sut.createdAt()).isEqualTo(Instant.parse("2019-11-27T03:37:38.711Z"));
             softly.assertThat(sut.lastDownloadedAt()).contains(Instant.parse("2019-12-01T10:00:00Z"));

@@ -15,6 +15,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectPipelineRefTriggerPayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -39,7 +40,7 @@ class ProjectTriggerPipelineTest {
     void triggerPipeline_shouldSendTokenAndVariablesForTheRefAndLoadPipeline_whenGiven() throws IOException {
         when(gitLab.projects().project().pipelineRefTrigger(anyString(), anyString(), any()))
                 .thenReturn(createdPipeline(9L));
-        final GitLabCiPipelineWithMetadata loaded = pipeline(9L, "created");
+        final GitLabCiPipelineWithMetadata loaded = pipeline(9L, GitLabPipelineStatus.CREATED);
         when(gitLab.pipelines().get(ID, 9L)).thenReturn(Optional.of(loaded));
 
         final Pipeline triggered = sut.triggerPipeline(TOKEN, "release/1.x", Map.of("DEPLOY", "yes"));
@@ -58,7 +59,7 @@ class ProjectTriggerPipelineTest {
     void triggerPipeline_shouldSendNoVariables_whenOverloadWithoutThem() throws IOException {
         when(gitLab.projects().project().pipelineRefTrigger(anyString(), anyString(), any()))
                 .thenReturn(createdPipeline(9L));
-        when(gitLab.pipelines().get(ID, 9L)).thenReturn(Optional.of(pipeline(9L, "created")));
+        when(gitLab.pipelines().get(ID, 9L)).thenReturn(Optional.of(pipeline(9L, GitLabPipelineStatus.CREATED)));
 
         sut.triggerPipeline(TOKEN, "main");
 

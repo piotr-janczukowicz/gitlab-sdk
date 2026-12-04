@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkType;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
 
@@ -48,24 +49,12 @@ public final class IssueLink {
     }
 
     /**
-     * Returns the kind of the link.
+     * Returns the link type as the client decoded it. The client maps a type it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the type
-     * @throws IllegalArgumentException if GitLab returns a type this SDK does not know; {@link #typeName()} still
-     *     returns it
+     * @return the link type
      */
-    public IssueLinkType type() {
-        return IssueLinkType.of(typeName());
-    }
-
-    /**
-     * Returns the kind of the link exactly as GitLab spelled it, such as {@code relates_to}. Use it when
-     * {@link #type()} throws {@link IllegalArgumentException} because GitLab returned a type this SDK does not know
-     * yet.
-     *
-     * @return the raw type name
-     */
-    public String typeName() {
+    public GitLabIssueLinkType type() {
         return requireNonNull(response.linkType(), "linkType");
     }
 

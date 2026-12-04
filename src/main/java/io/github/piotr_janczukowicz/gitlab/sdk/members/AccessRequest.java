@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabAccessRequester;
 import io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabProjectAccessRequestsApprovePayload;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -66,9 +67,9 @@ public final class AccessRequest {
      * @throws NullPointerException if {@code level} is {@code null}
      * @throws IOException if the transport fails
      */
-    public Member approve(final AccessLevel level) throws IOException {
-        final GitLabProjectAccessRequestsApprovePayload payload = new GitLabProjectAccessRequestsApprovePayload(
-                requireNonNull(level, "level").value());
+    public Member approve(final GitLabAccessLevel level) throws IOException {
+        final GitLabProjectAccessRequestsApprovePayload payload =
+                new GitLabProjectAccessRequestsApprovePayload(requireNonNull(level, "level"));
         return new Member(project, gitLab().accessRequests().project().approve(project.id(), userId(), payload));
     }
 

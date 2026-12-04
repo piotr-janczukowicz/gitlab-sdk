@@ -17,11 +17,9 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreateVariableType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesUpdateVariablePayload;
-import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
-import io.github.piotr_janczukowicz.gitlab.sdk.variables.VariableType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.Optional;
@@ -46,7 +44,7 @@ class ScheduleVariableTest {
         final GitLabCiVariable response = GitLabCiVariableBuilder.builder()
                 .key("K")
                 .value(SECRET)
-                .variableType("file")
+                .variableType(GitLabVariableType.FILE)
                 .build();
 
         final ScheduleVariable sut = sut(response);
@@ -54,8 +52,7 @@ class ScheduleVariableTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.key()).isEqualTo("K");
             softly.assertThat(sut.value()).contains(SECRET);
-            softly.assertThat(sut.type()).isEqualTo(VariableType.FILE);
-            softly.assertThat(sut.typeName()).isEqualTo("file");
+            softly.assertThat(sut.type()).isEqualTo(GitLabVariableType.FILE);
             softly.assertThat(sut.schedule()).isSameAs(schedule);
             softly.assertThat(sut.response()).isSameAs(response);
         });
@@ -67,25 +64,12 @@ class ScheduleVariableTest {
     }
 
     @Test
-    void type_shouldThrowIllegalArgumentException_whenUnknown() {
-        final ScheduleVariable sut = sut(
-                GitLabCiVariableBuilder.builder().key("K").variableType("weird").build());
-
-        assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(sut::type)).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.typeName()).isEqualTo("weird");
-        });
-    }
-
-    @Test
     void variableType_shouldExistInCoreEnums_whenLooped() {
-        for (final VariableType type : VariableType.values()) {
+        for (final GitLabVariableType type : GitLabVariableType.values()) {
             assertSoftly(softly -> {
-                softly.assertThat(GitLabProjectPipelineSchedulesCreateVariableType.valueOf(type.name())
-                                .value())
+                softly.assertThat(GitLabVariableType.valueOf(type.name()).value())
                         .isEqualTo(type.value());
-                softly.assertThat(GitLabProjectPipelineSchedulesUpdateVariableType.valueOf(type.name())
-                                .value())
+                softly.assertThat(GitLabVariableType.valueOf(type.name()).value())
                         .isEqualTo(type.value());
             });
         }
@@ -124,15 +108,14 @@ class ScheduleVariableTest {
         when(gitLab.pipelineSchedules().updateVariable(eq(ID), eq(7L), eq("K"), any()))
                 .thenReturn(variable("K", ""));
 
-        sut(variable("K", "v")).update().value("").type(VariableType.FILE).send();
+        sut(variable("K", "v")).update().value("").type(GitLabVariableType.FILE).send();
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesUpdateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesUpdateVariablePayload.class);
         verify(gitLab.pipelineSchedules()).updateVariable(eq(ID), eq(7L), eq("K"), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().value()).isEmpty();
-            softly.assertThat(payload.getValue().variableType())
-                    .isEqualTo(GitLabProjectPipelineSchedulesUpdateVariableType.FILE);
+            softly.assertThat(payload.getValue().variableType()).isEqualTo(GitLabVariableType.FILE);
         });
     }
 

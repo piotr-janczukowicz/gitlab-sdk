@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
-import io.github.piotr_janczukowicz.gitlab.sdk.Visibility;
 import java.io.IOException;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeAll;
@@ -34,7 +34,7 @@ class ManagementSmokeIT {
                 .newProject(name)
                 .namespaceId(namespaceId)
                 .description("created by a smoke test")
-                .visibility(Visibility.PRIVATE)
+                .visibility(GitLabVisibility.PRIVATE)
                 .send();
         SmokeCleanup.run(
                 () -> {

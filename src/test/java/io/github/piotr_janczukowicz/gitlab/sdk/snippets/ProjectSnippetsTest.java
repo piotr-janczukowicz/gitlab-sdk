@@ -18,11 +18,11 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -117,7 +117,7 @@ class ProjectSnippetsTest {
                 ArgumentCaptor.forClass(GitLabProjectSnippetsCreatePayload.class);
         when(gitLab.projectSnippets().create(eq(ID), sent.capture())).thenReturn(projectSnippet(3L));
 
-        final Snippet result = sut.create("test", SnippetVisibility.PRIVATE, "dir/add.rb", CONTENT);
+        final Snippet result = sut.create("test", GitLabVisibility.PRIVATE, "dir/add.rb", CONTENT);
 
         final GitLabProjectSnippetsCreatePayload payload = sent.getValue();
         assertSoftly(softly -> {
@@ -141,28 +141,25 @@ class ProjectSnippetsTest {
                 ArgumentCaptor.forClass(GitLabProjectSnippetsCreatePayload.class);
         when(gitLab.projectSnippets().create(eq(ID), sent.capture())).thenReturn(projectSnippet(3L));
 
-        for (final SnippetVisibility visibility : SnippetVisibility.values()) {
+        for (final GitLabVisibility visibility : GitLabVisibility.values()) {
             sut.create("test", visibility, "add.rb", CONTENT);
         }
 
         assertThat(sent.getAllValues())
                 .extracting(GitLabProjectSnippetsCreatePayload::visibility)
-                .containsExactly(
-                        GitLabProjectSnippetsCreateVisibility.PRIVATE,
-                        GitLabProjectSnippetsCreateVisibility.INTERNAL,
-                        GitLabProjectSnippetsCreateVisibility.PUBLIC);
+                .containsExactly(GitLabVisibility.values());
     }
 
     @Test
     void create_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenAnArgumentIsInvalid() {
         assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(() -> sut.create(" ", SnippetVisibility.PRIVATE, "add.rb", CONTENT)))
+            softly.assertThat(catchThrowable(() -> sut.create(" ", GitLabVisibility.PRIVATE, "add.rb", CONTENT)))
                     .isInstanceOf(IllegalArgumentException.class);
             softly.assertThat(catchThrowable(() -> sut.create("test", null, "add.rb", CONTENT)))
                     .isInstanceOf(NullPointerException.class);
-            softly.assertThat(catchThrowable(() -> sut.create("test", SnippetVisibility.PRIVATE, " ", CONTENT)))
+            softly.assertThat(catchThrowable(() -> sut.create("test", GitLabVisibility.PRIVATE, " ", CONTENT)))
                     .isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(catchThrowable(() -> sut.create("test", SnippetVisibility.PRIVATE, "add.rb", null)))
+            softly.assertThat(catchThrowable(() -> sut.create("test", GitLabVisibility.PRIVATE, "add.rb", null)))
                     .isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab.projectSnippets());
@@ -172,7 +169,7 @@ class ProjectSnippetsTest {
     void create_shouldPassPayloadThrough_whenPayloadGiven() throws IOException {
         final GitLabProjectSnippetsCreatePayload payload = GitLabProjectSnippetsCreatePayloadBuilder.builder()
                 .title("two files")
-                .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
+                .visibility(GitLabVisibility.PRIVATE)
                 .files(List.of(
                         GitLabProjectSnippetsCreateFileBuilder.builder()
                                 .filePath("a.txt")

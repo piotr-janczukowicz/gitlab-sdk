@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachmentBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBasicBuilder;
@@ -30,7 +31,7 @@ final class WikisFixtures {
         return GitLabWikiPageBasicBuilder.builder()
                 .slug(slug)
                 .title(titleOf(slug))
-                .format("markdown")
+                .format(GitLabWikiFormat.MARKDOWN)
                 .build();
     }
 
@@ -38,7 +39,7 @@ final class WikisFixtures {
         return GitLabWikiPageBuilder.builder()
                 .slug(slug)
                 .title(titleOf(slug))
-                .format("markdown")
+                .format(GitLabWikiFormat.MARKDOWN)
                 .content(CONTENT)
                 .encoding("UTF-8")
                 .build();

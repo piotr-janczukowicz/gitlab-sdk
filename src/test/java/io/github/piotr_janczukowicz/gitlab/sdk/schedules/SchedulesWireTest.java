@@ -9,8 +9,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
-import io.github.piotr_janczukowicz.gitlab.sdk.variables.VariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
@@ -50,7 +50,7 @@ class SchedulesWireTest {
                 post(
                         "PipelineSchedule.createVariable(key, value, type)",
                         S + "/variables",
-                        sdk -> scheduleOf(sdk).createVariable("KEY", "value", VariableType.ENV_VAR)),
+                        sdk -> scheduleOf(sdk).createVariable("KEY", "value", GitLabVariableType.ENV_VAR)),
                 get(
                         "PipelineSchedule.variable(key)",
                         S + "/variables/KEY",

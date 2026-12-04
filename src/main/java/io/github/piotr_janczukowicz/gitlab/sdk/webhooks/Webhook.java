@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectHook;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -94,13 +95,12 @@ public final class Webhook {
     /**
      * Asks GitLab to send a test event ({@code POST /projects/{id}/hooks/{hook_id}/test/{trigger}}).
      *
-     * @param event the event to test
-     * @throws NullPointerException if {@code event} is {@code null}
+     * @param trigger the event to test
+     * @throws NullPointerException if {@code trigger} is {@code null}
      * @throws IOException if the transport fails
      */
-    public void test(final WebhookEvent event) throws IOException {
-        gitLab().projectWebhooks()
-                .createTest(project.id(), id(), requireNonNull(event, "event").projectTrigger());
+    public void test(final GitLabProjectWebhooksCreateTestTrigger trigger) throws IOException {
+        gitLab().projectWebhooks().createTest(project.id(), id(), requireNonNull(trigger, "trigger"));
     }
 
     /**

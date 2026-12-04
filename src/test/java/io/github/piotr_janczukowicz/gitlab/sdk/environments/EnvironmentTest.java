@@ -15,6 +15,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeploymentStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabEnvironment;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsStopPayload;
@@ -51,8 +53,7 @@ class EnvironmentTest {
             softly.assertThat(sut.description()).contains("The live one");
             softly.assertThat(sut.kubernetesNamespace()).contains("prod-ns");
             softly.assertThat(sut.fluxResourcePath()).contains("path/to/flux");
-            softly.assertThat(sut.tier()).contains(EnvironmentTier.PRODUCTION);
-            softly.assertThat(sut.tierName()).contains("production");
+            softly.assertThat(sut.tier()).contains(GitLabEnvironmentTier.PRODUCTION);
             softly.assertThat(sut.response()).isSameAs(response);
         });
     }
@@ -67,18 +68,7 @@ class EnvironmentTest {
             softly.assertThat(bare.kubernetesNamespace()).isEmpty();
             softly.assertThat(bare.fluxResourcePath()).isEmpty();
             softly.assertThat(bare.tier()).isEmpty();
-            softly.assertThat(bare.tierName()).isEmpty();
         });
-    }
-
-    @Test
-    void tier_shouldThrowIllegalArgumentException_whenUnknown() {
-        final Environment odd = new Environment(project, environment(ENV_ID, "dev", "qa"));
-
-        final Throwable thrown = catchThrowable(odd::tier);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        assertThat(odd.tierName()).contains("qa");
     }
 
     @Test
@@ -93,11 +83,12 @@ class EnvironmentTest {
 
     @Test
     void refresh_shouldReturnNewEnvironment_whenGitLabHasIt() throws IOException {
-        when(gitLab.environments().get(ID, ENV_ID)).thenReturn(Optional.of(environment(ENV_ID, "production", "other")));
+        when(gitLab.environments().get(ID, ENV_ID))
+                .thenReturn(Optional.of(environment(ENV_ID, "production", GitLabEnvironmentTier.OTHER)));
 
         final Environment result = sut.refresh();
 
-        assertThat(result.tier()).contains(EnvironmentTier.OTHER);
+        assertThat(result.tier()).contains(GitLabEnvironmentTier.OTHER);
     }
 
     @Test
@@ -112,7 +103,7 @@ class EnvironmentTest {
     @Test
     void stop_shouldSendNoForce_whenCalledWithoutArgument() throws IOException {
         when(gitLab.environments().stop(eq(ID), eq(ENV_ID), any(GitLabProjectEnvironmentsStopPayload.class)))
-                .thenReturn(environment(ENV_ID, "production", "production"));
+                .thenReturn(environment(ENV_ID, "production", GitLabEnvironmentTier.PRODUCTION));
 
         final Environment result = sut.stop();
 
@@ -128,7 +119,7 @@ class EnvironmentTest {
     @Test
     void stop_shouldSendForce_whenForceIsGiven() throws IOException {
         when(gitLab.environments().stop(eq(ID), eq(ENV_ID), any(GitLabProjectEnvironmentsStopPayload.class)))
-                .thenReturn(environment(ENV_ID, "production", "production"));
+                .thenReturn(environment(ENV_ID, "production", GitLabEnvironmentTier.PRODUCTION));
 
         sut.stop(true);
         sut.stop(false);
@@ -153,8 +144,8 @@ class EnvironmentTest {
     void deployments_shouldFilterByNameAndLoadEachItem_whenListReturnsSmallerRecord() throws IOException {
         when(gitLab.deployments().list(eq(ID), any(GitLabProjectDeploymentsListFilter.class)).stream())
                 .thenReturn(Stream.of(listedDeployment(1), listedDeployment(2)));
-        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, "success")));
-        when(gitLab.deployments().get(ID, 2L)).thenReturn(Optional.of(deployment(2, "failed")));
+        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, GitLabDeploymentStatus.SUCCESS)));
+        when(gitLab.deployments().get(ID, 2L)).thenReturn(Optional.of(deployment(2, GitLabDeploymentStatus.FAILED)));
 
         final List<Deployment> result = sut.deployments().toList();
 
@@ -166,7 +157,7 @@ class EnvironmentTest {
             softly.assertThat(result).extracting(Deployment::id).containsExactly(1L, 2L);
             softly.assertThat(result)
                     .extracting(Deployment::status)
-                    .containsExactly(DeploymentStatus.SUCCESS, DeploymentStatus.FAILED);
+                    .containsExactly(GitLabDeploymentStatus.SUCCESS, GitLabDeploymentStatus.FAILED);
         });
     }
 }

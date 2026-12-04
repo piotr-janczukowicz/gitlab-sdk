@@ -1,11 +1,10 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.tokens;
 
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithToken;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithTokenResourceType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessTokenResourceType;
 import java.time.Instant;
@@ -39,7 +38,7 @@ final class TokensFixtures {
                 .userId(99L)
                 .expiresAt(EXPIRES)
                 .lastUsedAt(LAST_USED)
-                .accessLevel(GitLabResourceAccessTokenAccessLevel.MAINTAINER)
+                .accessLevel(GitLabAccessLevel.MAINTAINER)
                 .resourceType(GitLabResourceAccessTokenResourceType.PROJECT)
                 .resourceId(42L)
                 .build();
@@ -61,7 +60,7 @@ final class TokensFixtures {
                 .active(true)
                 .revoked(false)
                 .expiresAt(EXPIRES)
-                .accessLevel(GitLabResourceAccessTokenWithTokenAccessLevel.DEVELOPER)
+                .accessLevel(GitLabAccessLevel.DEVELOPER)
                 .resourceType(GitLabResourceAccessTokenWithTokenResourceType.PROJECT)
                 .resourceId(42L)
                 .token(SECRET)

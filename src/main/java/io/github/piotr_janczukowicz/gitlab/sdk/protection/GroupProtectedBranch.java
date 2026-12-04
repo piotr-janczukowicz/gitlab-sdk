@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupProtectedBranch;
@@ -78,46 +79,20 @@ public final class GroupProtectedBranch {
      * Returns the access levels allowed to push. Only role-based rules are listed; rules of a user, a group, a deploy
      * key or a member role are skipped and stay available from {@link #response()}.
      *
-     * @return the levels, empty when GitLab returned none
-     * @throws IllegalArgumentException if GitLab returns a level the SDK does not know; {@link #pushAccessValues()}
-     *     still gives the numbers
+     * @return the levels, empty when GitLab returned none; a level the client does not know is {@code UNRECOGNIZED}
      */
-    public List<ProtectedAccess> pushAccess() {
+    public List<GitLabProtectedRefAccessLevel> pushAccess() {
         return ProtectedAccesses.accesses(response.pushAccessLevels());
-    }
-
-    /**
-     * Returns the access level numbers allowed to push as GitLab returned them, an escape hatch for a level
-     * {@link ProtectedAccess} does not know. Only role-based rules are listed; rules of a user, a group, a deploy key
-     * or a member role are skipped and stay available from {@link #response()}.
-     *
-     * @return the numbers, empty when GitLab returned none
-     */
-    public List<Integer> pushAccessValues() {
-        return ProtectedAccesses.accessValues(response.pushAccessLevels());
     }
 
     /**
      * Returns the access levels allowed to merge. Only role-based rules are listed; rules of a user, a group, a deploy
      * key or a member role are skipped and stay available from {@link #response()}.
      *
-     * @return the levels, empty when GitLab returned none
-     * @throws IllegalArgumentException if GitLab returns a level the SDK does not know; {@link #mergeAccessValues()}
-     *     still gives the numbers
+     * @return the levels, empty when GitLab returned none; a level the client does not know is {@code UNRECOGNIZED}
      */
-    public List<ProtectedAccess> mergeAccess() {
+    public List<GitLabProtectedRefAccessLevel> mergeAccess() {
         return ProtectedAccesses.accesses(response.mergeAccessLevels());
-    }
-
-    /**
-     * Returns the access level numbers allowed to merge as GitLab returned them, an escape hatch for a level
-     * {@link ProtectedAccess} does not know. Only role-based rules are listed; rules of a user, a group, a deploy key
-     * or a member role are skipped and stay available from {@link #response()}.
-     *
-     * @return the numbers, empty when GitLab returned none
-     */
-    public List<Integer> mergeAccessValues() {
-        return ProtectedAccesses.accessValues(response.mergeAccessLevels());
     }
 
     /**

@@ -18,10 +18,9 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreateFormat;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdateFormat;
 import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabTier;
@@ -121,11 +120,11 @@ class GroupWikiTest {
         final GitLabGroupWikisCreatePayload expected = GitLabGroupWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content(CONTENT)
-                .format(GitLabGroupWikisCreateFormat.ORG)
+                .format(GitLabWikiFormat.ORG)
                 .build();
         when(gitLab.groupWikis().create(ID, expected)).thenReturn(page("Guide"));
 
-        final WikiPage created = sut.create("Guide", CONTENT, WikiFormat.ORG);
+        final WikiPage created = sut.create("Guide", CONTENT, GitLabWikiFormat.ORG);
 
         assertThat(created.slug()).isEqualTo("Guide");
         verify(gitLab.groupWikis()).create(ID, expected);
@@ -164,14 +163,14 @@ class GroupWikiTest {
     void update_shouldSendFormat_whenSet() throws IOException {
         final GitLabGroupWikisUpdatePayload expected = GitLabGroupWikisUpdatePayloadBuilder.builder()
                 .content("* Org")
-                .format(GitLabGroupWikisUpdateFormat.ORG)
+                .format(GitLabWikiFormat.ORG)
                 .build();
         when(gitLab.groupWikis().update(ID, "home", expected)).thenReturn(page("home"));
 
         new WikiPage(sut, page("home"))
                 .update()
                 .content("* Org")
-                .format(WikiFormat.ORG)
+                .format(GitLabWikiFormat.ORG)
                 .send();
 
         verify(gitLab.groupWikis()).update(ID, "home", expected);

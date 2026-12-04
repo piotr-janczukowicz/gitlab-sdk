@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -29,12 +30,12 @@ class MergeRequestUpdateTest {
     private static final long IID = 7L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final MergeRequest mergeRequest =
-            new MergeRequest(GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Old", "opened"));
+    private final MergeRequest mergeRequest = new MergeRequest(
+            GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Old", GitLabMergeRequestState.OPENED));
 
     @Test
     void send_shouldSendOnlySetFields_whenTitleAndLabelsAreSet() throws IOException {
-        final GitLabMergeRequest updated = mergeRequest(IID, "New", "opened");
+        final GitLabMergeRequest updated = mergeRequest(IID, "New", GitLabMergeRequestState.OPENED);
         when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
@@ -61,7 +62,7 @@ class MergeRequestUpdateTest {
         when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
-                .thenReturn(mergeRequest(IID, "Old", "opened"));
+                .thenReturn(mergeRequest(IID, "Old", GitLabMergeRequestState.OPENED));
 
         mergeRequest.update().description("Text").targetBranch("release").send();
 
@@ -79,7 +80,7 @@ class MergeRequestUpdateTest {
         when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
-                .thenReturn(mergeRequest(IID, "Old", "opened"));
+                .thenReturn(mergeRequest(IID, "Old", GitLabMergeRequestState.OPENED));
 
         mergeRequest
                 .update()
@@ -104,7 +105,7 @@ class MergeRequestUpdateTest {
         when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
-                .thenReturn(mergeRequest(IID, "Old", "opened"));
+                .thenReturn(mergeRequest(IID, "Old", GitLabMergeRequestState.OPENED));
 
         mergeRequest.update().clearMilestone().send();
 
@@ -119,7 +120,7 @@ class MergeRequestUpdateTest {
         when(gitLab.mergeRequests()
                         .project()
                         .update(eq(ID), eq(IID), any(GitLabProjectMergeRequestsUpdatePayload.class)))
-                .thenReturn(mergeRequest(IID, "Old", "opened"));
+                .thenReturn(mergeRequest(IID, "Old", GitLabMergeRequestState.OPENED));
 
         mergeRequest
                 .update()
@@ -157,8 +158,8 @@ class MergeRequestUpdateTest {
     @Test
     void send_shouldThrowIllegalStateException_whenNothingSet() {
         final GitLab untouched = mock(GitLab.class);
-        final MergeRequest other =
-                new MergeRequest(GitLabSdk.of(untouched).project(ID), mergeRequest(IID, "Old", "opened"));
+        final MergeRequest other = new MergeRequest(
+                GitLabSdk.of(untouched).project(ID), mergeRequest(IID, "Old", GitLabMergeRequestState.OPENED));
 
         final Throwable thrown = catchThrowable(() -> other.update().send());
 

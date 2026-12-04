@@ -3,13 +3,14 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeploymentStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
+import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentWriteStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Branch;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.Deployment;
-import io.github.piotr_janczukowicz.gitlab.sdk.environments.DeploymentStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.environments.Environment;
-import io.github.piotr_janczukowicz.gitlab.sdk.environments.EnvironmentTier;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
@@ -51,7 +52,7 @@ class EnvironmentsSmokeIT {
         SmokeCleanup.run(
                 () -> {
                     final Environment updated = created.update()
-                            .tier(EnvironmentTier.STAGING)
+                            .tier(GitLabEnvironmentTier.STAGING)
                             .description("smoke")
                             .send();
                     final Environment reloaded = updated.refresh();
@@ -65,7 +66,7 @@ class EnvironmentsSmokeIT {
 
                     assertSoftly(softly -> {
                         softly.assertThat(created.name()).isEqualTo(name);
-                        softly.assertThat(updated.tier()).contains(EnvironmentTier.STAGING);
+                        softly.assertThat(updated.tier()).contains(GitLabEnvironmentTier.STAGING);
                         softly.assertThat(updated.description()).contains("smoke");
                         softly.assertThat(reloaded.description()).contains("smoke");
                         softly.assertThat(listed).isTrue();
@@ -99,9 +100,10 @@ class EnvironmentsSmokeIT {
         SmokeCleanup.run(
                 () -> {
                     final Deployment first =
-                            project.createDeployment(name, sha, defaultBranch, DeploymentStatus.RUNNING);
-                    final Deployment succeeded = first.updateStatus(DeploymentStatus.SUCCESS);
-                    final Deployment second = project.createDeployment(name, sha, otherRef, DeploymentStatus.SUCCESS);
+                            project.createDeployment(name, sha, defaultBranch, GitLabDeploymentWriteStatus.RUNNING);
+                    final Deployment succeeded = first.updateStatus(GitLabDeploymentWriteStatus.SUCCESS);
+                    final Deployment second =
+                            project.createDeployment(name, sha, otherRef, GitLabDeploymentWriteStatus.SUCCESS);
                     final List<Deployment> listed =
                             environment.deployments().limit(10).toList();
                     final Optional<Deployment> loaded = project.deployment(first.id());
@@ -109,8 +111,8 @@ class EnvironmentsSmokeIT {
                     final Optional<Deployment> afterDelete = project.deployment(first.id());
 
                     assertSoftly(softly -> {
-                        softly.assertThat(first.status()).isEqualTo(DeploymentStatus.RUNNING);
-                        softly.assertThat(succeeded.status()).isEqualTo(DeploymentStatus.SUCCESS);
+                        softly.assertThat(first.status()).isEqualTo(GitLabDeploymentStatus.RUNNING);
+                        softly.assertThat(succeeded.status()).isEqualTo(GitLabDeploymentStatus.SUCCESS);
                         softly.assertThat(second.sha()).isEqualTo(sha);
                         softly.assertThat(listed).extracting(Deployment::id).contains(first.id(), second.id());
                         softly.assertThat(loaded).map(Deployment::id).contains(first.id());

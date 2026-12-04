@@ -72,17 +72,7 @@ public final class DeployToken {
     }
 
     /**
-     * Returns the scopes of the token.
-     *
-     * @return the scopes; empty when the response has none
-     * @throws IllegalArgumentException if the response holds a scope the SDK does not know; use {@link #scopeNames()}
-     */
-    public List<DeployTokenScope> scopes() {
-        return DeployValues.scopes(response);
-    }
-
-    /**
-     * Returns the scopes of the token as GitLab spells them. This never fails for a scope the SDK does not know.
+     * Returns the scopes of the token as GitLab spells them, for example {@code read_repository}.
      *
      * @return the scope names; empty when the response has none
      */

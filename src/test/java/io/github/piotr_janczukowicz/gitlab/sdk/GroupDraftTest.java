@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDetail;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -76,7 +77,7 @@ class GroupDraftTest {
         sdk.newGroup("Team", "team")
                 .parentId(5L)
                 .description("d")
-                .visibility(Visibility.PRIVATE)
+                .visibility(GitLabVisibility.PRIVATE)
                 .send();
 
         final String body = sentBody();

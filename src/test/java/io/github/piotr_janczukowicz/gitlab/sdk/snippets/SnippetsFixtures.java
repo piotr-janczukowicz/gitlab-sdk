@@ -6,6 +6,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippetBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetBuilder;
 import java.util.List;
@@ -34,7 +35,7 @@ final class SnippetsFixtures {
                 .id(id)
                 .title("test " + id)
                 .description("Ruby test snippet")
-                .visibility("private")
+                .visibility(GitLabVisibility.PRIVATE)
                 .author(author())
                 .webUrl("http://example.com/example/example/snippets/" + id)
                 .files(oneFile())
@@ -50,7 +51,7 @@ final class SnippetsFixtures {
                 .id(id)
                 .title("test " + id)
                 .description("Ruby test snippet")
-                .visibility("private")
+                .visibility(GitLabVisibility.PRIVATE)
                 .author(author())
                 .webUrl("http://example.com/snippets/" + id)
                 .files(oneFile())
@@ -65,7 +66,7 @@ final class SnippetsFixtures {
         return GitLabSnippetBuilder.builder()
                 .id(id)
                 .title("test " + id)
-                .visibility("internal")
+                .visibility(GitLabVisibility.INTERNAL)
                 .files(oneFile())
                 .build();
     }

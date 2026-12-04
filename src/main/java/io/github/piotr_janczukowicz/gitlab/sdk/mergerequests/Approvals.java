@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.gitlab.sdk.mergerequests;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestApprovals;
-import java.util.Optional;
 import java.util.OptionalInt;
 
 /**
@@ -41,10 +40,10 @@ public final class Approvals {
     /**
      * Tells whether the merge request has all the approvals it needs.
      *
-     * @return {@code true} when approved, empty when GitLab does not say
+     * @return {@code true} when approved, {@code false} when not approved or when GitLab does not say
      */
-    public Optional<Boolean> approved() {
-        return Optional.ofNullable(response.approved());
+    public boolean isApproved() {
+        return Boolean.TRUE.equals(response.approved());
     }
 
     /**
@@ -70,10 +69,10 @@ public final class Approvals {
     /**
      * Tells whether the authenticated user has approved the merge request.
      *
-     * @return {@code true} when approved by the user, empty when GitLab does not say
+     * @return {@code true} when approved by the user, {@code false} when not or when GitLab does not say
      */
-    public Optional<Boolean> userHasApproved() {
-        return Optional.ofNullable(response.userHasApproved());
+    public boolean userHasApproved() {
+        return Boolean.TRUE.equals(response.userHasApproved());
     }
 
     /**

@@ -11,9 +11,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageType;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabProjectPackagesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabProjectPackagesListFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabProjectPackagesListPackageType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -72,7 +72,7 @@ class ProjectPackagesTest {
     @Test
     void packages_shouldPassFilter_whenGiven() throws IOException {
         final GitLabProjectPackagesListFilter filter = GitLabProjectPackagesListFilterBuilder.builder()
-                .packageType(GitLabProjectPackagesListPackageType.NPM)
+                .packageType(GitLabPackageType.NPM)
                 .build();
         when(gitLab.packages().list(ID, filter).stream()).thenReturn(Stream.of(pkg(1)));
 

@@ -4,10 +4,12 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupLabel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupLabelBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStatsBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNote;
@@ -16,6 +18,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabRelatedIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabRelatedIssueBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
@@ -33,7 +36,7 @@ final class IssuesFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static GitLabIssue issue(final long iid, final String title, final String state) {
+    static GitLabIssue issue(final long iid, final String title, final GitLabIssueState state) {
         return GitLabIssueBuilder.builder().iid(iid).title(title).state(state).build();
     }
 
@@ -46,7 +49,7 @@ final class IssuesFixtures {
                 .build();
     }
 
-    static GitLabIssueLink issueLink(final long id, final String linkType) {
+    static GitLabIssueLink issueLink(final long id, final GitLabIssueLinkType linkType) {
         return GitLabIssueLinkBuilder.builder().id(id).linkType(linkType).build();
     }
 
@@ -77,7 +80,7 @@ final class IssuesFixtures {
         return GitLabMergeRequestBuilder.builder()
                 .iid(iid)
                 .title("m" + iid)
-                .state("opened")
+                .state(GitLabMergeRequestState.OPENED)
                 .build();
     }
 

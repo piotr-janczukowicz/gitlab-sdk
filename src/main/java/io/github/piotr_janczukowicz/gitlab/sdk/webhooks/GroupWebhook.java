@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupHook;
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -95,13 +96,12 @@ public final class GroupWebhook {
     /**
      * Asks GitLab to send a test event ({@code POST /groups/{id}/hooks/{hook_id}/test/{trigger}}). Premium.
      *
-     * @param event the event to test
-     * @throws NullPointerException if {@code event} is {@code null}
+     * @param trigger the event to test
+     * @throws NullPointerException if {@code trigger} is {@code null}
      * @throws IOException if the transport fails
      */
-    public void test(final WebhookEvent event) throws IOException {
-        gitLab().groupWebhooks()
-                .createTest(group.id(), id(), requireNonNull(event, "event").groupTrigger());
+    public void test(final GitLabGroupWebhooksCreateTestTrigger trigger) throws IOException {
+        gitLab().groupWebhooks().createTest(group.id(), id(), requireNonNull(trigger, "trigger"));
     }
 
     /**

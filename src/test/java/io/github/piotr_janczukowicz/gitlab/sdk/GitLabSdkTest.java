@@ -12,6 +12,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
@@ -248,7 +249,7 @@ class GitLabSdkTest {
                 .iid(iid)
                 .projectId(projectId)
                 .title("t")
-                .state("opened")
+                .state(GitLabIssueState.OPENED)
                 .build();
     }
 }

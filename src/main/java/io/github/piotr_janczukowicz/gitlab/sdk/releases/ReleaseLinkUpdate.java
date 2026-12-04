@@ -3,7 +3,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.releases;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdateLinkType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
@@ -62,9 +62,8 @@ public final class ReleaseLinkUpdate {
      * @return this update
      * @throws NullPointerException if {@code type} is {@code null}
      */
-    public ReleaseLinkUpdate type(final ReleaseLinkType type) {
-        payload.linkType(GitLabProjectReleaseLinksUpdateLinkType.of(
-                requireNonNull(type, "type").value()));
+    public ReleaseLinkUpdate type(final GitLabReleaseLinkType type) {
+        payload.linkType(requireNonNull(type, "type"));
         return changed();
     }
 

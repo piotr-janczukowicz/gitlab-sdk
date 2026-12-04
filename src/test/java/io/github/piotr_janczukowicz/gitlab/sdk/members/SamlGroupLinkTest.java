@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlDeleteFilter;
@@ -33,7 +34,7 @@ class SamlGroupLinkTest {
     private static GitLabSamlGroupLink link(final String provider) {
         return GitLabSamlGroupLinkBuilder.builder()
                 .name("engineering")
-                .accessLevel(30)
+                .accessLevel(GitLabAccessLevel.DEVELOPER)
                 .provider(provider)
                 .build();
     }
@@ -45,7 +46,7 @@ class SamlGroupLinkTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.group().id()).isEqualTo(ID);
             softly.assertThat(sut.name()).isEqualTo("engineering");
-            softly.assertThat(sut.accessLevel()).isEqualTo(AccessLevel.DEVELOPER);
+            softly.assertThat(sut.accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
             softly.assertThat(sut.provider()).contains("saml-main");
         });
     }
@@ -53,16 +54,6 @@ class SamlGroupLinkTest {
     @Test
     void provider_shouldBeEmpty_whenResponseHasNone() {
         assertThat(sut(link(null)).provider()).isEmpty();
-    }
-
-    @Test
-    void accessLevel_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        final SamlGroupLink sut = sut(
-                GitLabSamlGroupLinkBuilder.builder().name("x").accessLevel(77).build());
-
-        final Throwable thrown = catchThrowable(sut::accessLevel);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -84,13 +75,13 @@ class SamlGroupLinkTest {
         when(gitLab.saml().get(ID, "engineering", new GitLabGroupSamlGetFilter("saml-main")))
                 .thenReturn(Optional.of(GitLabSamlGroupLinkBuilder.builder()
                         .name("engineering")
-                        .accessLevel(40)
+                        .accessLevel(GitLabAccessLevel.MAINTAINER)
                         .provider("saml-main")
                         .build()));
 
         final SamlGroupLink refreshed = sut(link("saml-main")).refresh();
 
-        assertThat(refreshed.accessLevel()).isEqualTo(AccessLevel.MAINTAINER);
+        assertThat(refreshed.accessLevel()).isEqualTo(GitLabAccessLevel.MAINTAINER);
     }
 
     @Test

@@ -24,6 +24,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -125,7 +126,7 @@ class GroupMilestonesTest {
         final GitLabMilestone created = milestone(7, "v1");
         final GitLabGroupMilestonesCreatePayload payload = GitLabGroupMilestonesCreatePayloadBuilder.builder()
                 .title("v1")
-                .dueDate("2026-12-31")
+                .dueDate(LocalDate.of(2026, 12, 31))
                 .build();
         when(gitLab.groupMilestones().create(ID, payload)).thenReturn(created);
 

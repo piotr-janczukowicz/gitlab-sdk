@@ -4,6 +4,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelease;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 
 /** Builds the core records for the tests of the release objects. */
 final class ReleasesFixtures {
@@ -19,7 +20,7 @@ final class ReleasesFixtures {
                 .build();
     }
 
-    static GitLabReleaseLink link(final long id, final String name, final String linkType) {
+    static GitLabReleaseLink link(final long id, final String name, final GitLabReleaseLinkType linkType) {
         return GitLabReleaseLinkBuilder.builder()
                 .id(id)
                 .name(name)

@@ -8,6 +8,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerManager;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRunnerType;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetails;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -48,7 +49,7 @@ class RunnerJsonTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(1L);
             softly.assertThat(sut.tags()).containsExactly("a", "b");
-            softly.assertThat(sut.type()).contains(RunnerType.PROJECT_TYPE);
+            softly.assertThat(sut.type()).contains(GitLabRunnerType.PROJECT_TYPE);
             softly.assertThat(sut.isPaused()).isFalse();
             softly.assertThat(sut.isOnline()).isTrue();
             softly.assertThat(sut.status()).isEqualTo("online");

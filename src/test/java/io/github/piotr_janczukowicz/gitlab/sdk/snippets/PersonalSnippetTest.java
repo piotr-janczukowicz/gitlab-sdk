@@ -21,6 +21,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippetBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -55,8 +56,7 @@ class PersonalSnippetTest {
             softly.assertThat(sut.id()).isEqualTo(42L);
             softly.assertThat(sut.title()).isEqualTo("test 42");
             softly.assertThat(sut.description()).contains("Ruby test snippet");
-            softly.assertThat(sut.visibility()).contains(SnippetVisibility.PRIVATE);
-            softly.assertThat(sut.visibilityName()).contains("private");
+            softly.assertThat(sut.visibility()).contains(GitLabVisibility.PRIVATE);
             softly.assertThat(sut.author()).contains(author());
             softly.assertThat(sut.webUrl()).contains("http://example.com/snippets/42");
             softly.assertThat(sut.files()).extracting(SnippetFile::path).containsExactly("add.rb");
@@ -72,28 +72,9 @@ class PersonalSnippetTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.description()).isEmpty();
             softly.assertThat(sut.visibility()).isEmpty();
-            softly.assertThat(sut.visibilityName()).isEmpty();
             softly.assertThat(sut.author()).isEmpty();
             softly.assertThat(sut.webUrl()).isEmpty();
             softly.assertThat(sut.files()).isEmpty();
-        });
-    }
-
-    @Test
-    void visibility_shouldThrowIllegalArgumentException_whenUnknown() {
-        final PersonalSnippet sut = new PersonalSnippet(
-                snippets,
-                GitLabPersonalSnippetBuilder.builder()
-                        .id(42L)
-                        .title("t")
-                        .visibility("secret")
-                        .build());
-
-        final Throwable thrown = catchThrowable(sut::visibility);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.visibilityName()).contains("secret");
         });
     }
 

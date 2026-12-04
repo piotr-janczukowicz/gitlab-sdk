@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.packages;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageType;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabPackageFile;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabPackageFileBuilder;
 import java.time.Instant;
@@ -20,7 +21,7 @@ final class PackagesFixtures {
         return GitLabPackageBuilder.builder()
                 .id(id)
                 .name("my-lib")
-                .packageType("npm")
+                .packageType(GitLabPackageType.NPM)
                 .status("default")
                 .createdAt(CREATED)
                 .build();

@@ -15,6 +15,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabGroupAccessRequestsApprovePayload;
 import io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabProjectAccessRequestsApprovePayload;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -49,16 +50,16 @@ class AccessRequestTest {
         when(gitLab.accessRequests()
                         .project()
                         .approve(eq(PROJECT_ID), eq(5L), any(GitLabProjectAccessRequestsApprovePayload.class)))
-                .thenReturn(member(5L, "ann", 30));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.DEVELOPER));
 
-        final Member result = projectRequest.approve(AccessLevel.DEVELOPER);
+        final Member result = projectRequest.approve(GitLabAccessLevel.DEVELOPER);
 
         final ArgumentCaptor<GitLabProjectAccessRequestsApprovePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectAccessRequestsApprovePayload.class);
         verify(gitLab.accessRequests().project()).approve(eq(PROJECT_ID), eq(5L), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(30);
-            softly.assertThat(result.accessLevel()).isEqualTo(AccessLevel.DEVELOPER);
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
+            softly.assertThat(result.accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
             softly.assertThat(result.userId()).isEqualTo(5L);
         });
         verify(gitLab.members().project(), never()).get(any(String.class), any(Long.class));
@@ -69,15 +70,15 @@ class AccessRequestTest {
         when(gitLab.accessRequests()
                         .group()
                         .approve(eq(GROUP_ID), eq(6L), any(GitLabGroupAccessRequestsApprovePayload.class)))
-                .thenReturn(member(6L, "bob", 20));
+                .thenReturn(member(6L, "bob", GitLabAccessLevel.REPORTER));
 
-        final GroupMember result = groupRequest.approve(AccessLevel.REPORTER);
+        final GroupMember result = groupRequest.approve(GitLabAccessLevel.REPORTER);
 
         final ArgumentCaptor<GitLabGroupAccessRequestsApprovePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupAccessRequestsApprovePayload.class);
         verify(gitLab.accessRequests().group()).approve(eq(GROUP_ID), eq(6L), payload.capture());
-        assertThat(payload.getValue().accessLevel()).isEqualTo(20);
-        assertThat(result.accessLevel()).isEqualTo(AccessLevel.REPORTER);
+        assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
+        assertThat(result.accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
     }
 
     @Test

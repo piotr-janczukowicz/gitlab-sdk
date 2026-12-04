@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.environments;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsUpdateTier;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import io.github.piotr_janczukowicz.json.OptionalNull;
 import java.io.IOException;
@@ -51,9 +51,8 @@ public final class EnvironmentUpdate {
      * @return this update
      * @throws NullPointerException if {@code tier} is {@code null}
      */
-    public EnvironmentUpdate tier(final EnvironmentTier tier) {
-        payload.tier(GitLabProjectEnvironmentsUpdateTier.valueOf(
-                requireNonNull(tier, "tier").name()));
+    public EnvironmentUpdate tier(final GitLabEnvironmentTier tier) {
+        payload.tier(requireNonNull(tier, "tier"));
         return changed();
     }
 

@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -42,7 +43,7 @@ class WikisWireTest {
                 post(
                         "Wiki.create(title, content, format) of a project",
                         P,
-                        sdk -> sdk.project("42").wiki().create("title", "content", WikiFormat.MARKDOWN)),
+                        sdk -> sdk.project("42").wiki().create("title", "content", GitLabWikiFormat.MARKDOWN)),
                 post(
                         "Wiki.uploadAttachment(fileName, content) of a project",
                         P + "/attachments",
@@ -75,7 +76,7 @@ class WikisWireTest {
                 post(
                         "Wiki.create(title, content, format) of a group",
                         G,
-                        sdk -> sdk.group("7").wiki().create("title", "content", WikiFormat.MARKDOWN)),
+                        sdk -> sdk.group("7").wiki().create("title", "content", GitLabWikiFormat.MARKDOWN)),
                 post(
                         "Wiki.uploadAttachment(fileName, content) of a group",
                         G + "/attachments",

@@ -7,10 +7,10 @@ import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUp
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileAction;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippetBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippet;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -42,17 +42,14 @@ final class PersonalSnippetGateway {
     }
 
     GitLabPersonalSnippet update(final long snippetId, final SnippetValues.Changes changes) throws IOException {
-        final SnippetVisibility visibility = changes.visibility();
+        final GitLabVisibility visibility = changes.visibility();
         final List<SnippetValues.FileChange> files = changes.files();
         return api().update(
                         snippetId,
                         GitLabCodeSnippetsUpdatePayloadBuilder.builder()
                                 .title(changes.title())
                                 .description(changes.description())
-                                .visibility(
-                                        visibility == null
-                                                ? null
-                                                : GitLabCodeSnippetsUpdateVisibility.of(visibility.value()))
+                                .visibility(visibility)
                                 .files(
                                         files.isEmpty()
                                                 ? null

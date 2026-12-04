@@ -12,10 +12,6 @@ final class DeployValues {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static List<DeployTokenScope> scopes(final GitLabDeployToken response) {
-        return scopeNames(response).stream().map(DeployTokenScope::of).toList();
-    }
-
     static List<String> scopeNames(final GitLabDeployToken response) {
         return ListUtils.copyNonNull(response.scopes());
     }

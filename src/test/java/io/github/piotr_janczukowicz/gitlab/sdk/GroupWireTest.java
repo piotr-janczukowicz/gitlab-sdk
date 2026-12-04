@@ -4,7 +4,11 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.delete;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabAccessTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesCreatePayloadBuilder;
@@ -15,10 +19,6 @@ import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilt
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabGroupIssuesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabGroupMergeRequestsListFilter;
-import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
-import io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectedAccess;
-import io.github.piotr_janczukowicz.gitlab.sdk.tokens.AccessTokenScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
@@ -58,7 +58,7 @@ class GroupWireTest {
                 post(
                         "Group.share(groupId, level)",
                         G + "/share",
-                        sdk -> group(sdk).share(9, AccessLevel.DEVELOPER)),
+                        sdk -> group(sdk).share(9, GitLabAccessLevel.DEVELOPER)),
                 delete(
                         "Group.unshare(groupId)",
                         G + "/share/9",
@@ -69,11 +69,11 @@ class GroupWireTest {
                 post(
                         "Group.addMember(userId, level)",
                         G + "/members",
-                        sdk -> group(sdk).addMember(9, AccessLevel.DEVELOPER)),
+                        sdk -> group(sdk).addMember(9, GitLabAccessLevel.DEVELOPER)),
                 post(
                         "Group.addMember(username, level)",
                         G + "/members",
-                        sdk -> group(sdk).addMember("jane", AccessLevel.DEVELOPER)),
+                        sdk -> group(sdk).addMember("jane", GitLabAccessLevel.DEVELOPER)),
                 post(
                         "Group.requestAccess()",
                         G + "/access_requests",
@@ -120,7 +120,7 @@ class GroupWireTest {
                 post(
                         "Group.createDeployToken(name, scopes)",
                         G + "/deploy_tokens",
-                        sdk -> group(sdk).createDeployToken("name", List.of(DeployTokenScope.READ_REPOSITORY))),
+                        sdk -> group(sdk).createDeployToken("name", List.of(GitLabDeployTokenScope.READ_REPOSITORY))),
                 get(
                         "Group.protectedBranches()",
                         G + "/protected_branches",
@@ -136,7 +136,11 @@ class GroupWireTest {
                 post(
                         "Group.protectBranch(name, push, merge)",
                         G + "/protected_branches",
-                        sdk -> group(sdk).protectBranch("main", ProtectedAccess.MAINTAINER, ProtectedAccess.DEVELOPER)),
+                        sdk -> group(sdk)
+                                .protectBranch(
+                                        "main",
+                                        GitLabProtectedRefAccessLevel.MAINTAINER,
+                                        GitLabProtectedRefAccessLevel.DEVELOPER)),
                 get("Group.milestones()", G + "/milestones", sdk -> group(sdk).milestones()),
                 get(
                         "Group.milestones(filter)",
@@ -255,9 +259,9 @@ class GroupWireTest {
                         sdk -> group(sdk)
                                 .createAccessToken(
                                         "name",
-                                        List.of(AccessTokenScope.API),
+                                        List.of(GitLabAccessTokenScope.API),
                                         LocalDate.parse("2030-01-01"),
-                                        AccessLevel.DEVELOPER)),
+                                        GitLabAccessLevel.DEVELOPER)),
                 get(
                         "Group.approvalRules()",
                         G + "/approval_rules",
@@ -285,11 +289,11 @@ class GroupWireTest {
                 post(
                         "Group.addLdapLink(provider, cn, level)",
                         G + "/ldap_group_links",
-                        sdk -> group(sdk).addLdapLink("ldap", "devs", AccessLevel.DEVELOPER)),
+                        sdk -> group(sdk).addLdapLink("ldap", "devs", GitLabAccessLevel.DEVELOPER)),
                 post(
                         "Group.addLdapFilterLink(provider, filter, level)",
                         G + "/ldap_group_links",
-                        sdk -> group(sdk).addLdapFilterLink("ldap", "(cn=devs)", AccessLevel.DEVELOPER)),
+                        sdk -> group(sdk).addLdapFilterLink("ldap", "(cn=devs)", GitLabAccessLevel.DEVELOPER)),
                 delete(
                         "Group.deleteLdapLink(provider, cn)",
                         G + "/ldap_group_links",
@@ -313,11 +317,11 @@ class GroupWireTest {
                 post(
                         "Group.addSamlLink(name, level)",
                         G + "/saml_group_links",
-                        sdk -> group(sdk).addSamlLink("devs", AccessLevel.DEVELOPER)),
+                        sdk -> group(sdk).addSamlLink("devs", GitLabAccessLevel.DEVELOPER)),
                 post(
                         "Group.addSamlLink(name, level, provider)",
                         G + "/saml_group_links",
-                        sdk -> group(sdk).addSamlLink("devs", AccessLevel.DEVELOPER, "saml")),
+                        sdk -> group(sdk).addSamlLink("devs", GitLabAccessLevel.DEVELOPER, "saml")),
                 delete(
                         "Group.deleteSamlLink(name)",
                         G + "/saml_group_links/devs",

@@ -3,11 +3,11 @@ package io.github.piotr_janczukowicz.gitlab.sdk.snippets;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 /** Values and conversions shared by the project and the personal snippet classes. */
@@ -41,10 +41,6 @@ final class SnippetValues {
         return List.copyOf(result);
     }
 
-    static Optional<SnippetVisibility> visibility(final @Nullable String name) {
-        return Optional.ofNullable(name).map(SnippetVisibility::of);
-    }
-
     /**
      * One file change of an update, with the wire name of its action ({@code create}, {@code update}, {@code delete} or
      * {@code move}). Its {@code toString()} never prints the content.
@@ -71,7 +67,7 @@ final class SnippetValues {
         private final List<FileChange> files = new ArrayList<>();
         private @Nullable String title;
         private @Nullable String description;
-        private @Nullable SnippetVisibility visibility;
+        private @Nullable GitLabVisibility visibility;
 
         void setTitle(final String value) {
             title = requireNotBlank(value, TITLE);
@@ -83,7 +79,7 @@ final class SnippetValues {
             state.mark();
         }
 
-        void setVisibility(final SnippetVisibility value) {
+        void setVisibility(final GitLabVisibility value) {
             visibility = requireNonNull(value, VISIBILITY);
             state.mark();
         }
@@ -122,7 +118,7 @@ final class SnippetValues {
             return description;
         }
 
-        @Nullable SnippetVisibility visibility() {
+        @Nullable GitLabVisibility visibility() {
             return visibility;
         }
 

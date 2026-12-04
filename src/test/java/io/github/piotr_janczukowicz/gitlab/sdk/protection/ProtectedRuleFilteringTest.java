@@ -10,6 +10,7 @@ import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccess;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.stream.Stream;
@@ -25,10 +26,10 @@ class ProtectedRuleFilteringTest {
 
     static Stream<GitLabProtectedRefAccess> notPlainRoleRules() {
         return Stream.of(
-                rule(40, 5L, null, null, null),
-                rule(40, null, 6L, null, null),
-                rule(40, null, null, 7L, null),
-                rule(40, null, null, null, 8L),
+                rule(GitLabProtectedRefAccessLevel.MAINTAINER, 5L, null, null, null),
+                rule(GitLabProtectedRefAccessLevel.MAINTAINER, null, 6L, null, null),
+                rule(GitLabProtectedRefAccessLevel.MAINTAINER, null, null, 7L, null),
+                rule(GitLabProtectedRefAccessLevel.MAINTAINER, null, null, null, 8L),
                 rule(null, null, null, null, null),
                 rule(null, 5L, null, null, null));
     }
@@ -37,13 +38,12 @@ class ProtectedRuleFilteringTest {
     @MethodSource("notPlainRoleRules")
     void pushAccess_shouldSkipEntry_whenProjectBranchRuleIsNotPlainRole(final GitLabProtectedRefAccess rule) {
         final ProtectedBranch sut = new ProtectedBranch(
-                GitLabSdk.of(gitLab).project("my-group/demo"), branchWithRules(rule, rule(30, null, null, null, null)));
+                GitLabSdk.of(gitLab).project("my-group/demo"),
+                branchWithRules(rule, rule(GitLabProtectedRefAccessLevel.DEVELOPER, null, null, null, null)));
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.pushAccess()).containsExactly(ProtectedAccess.DEVELOPER);
-            softly.assertThat(sut.pushAccessValues()).containsExactly(30);
-            softly.assertThat(sut.mergeAccess()).containsExactly(ProtectedAccess.DEVELOPER);
-            softly.assertThat(sut.mergeAccessValues()).containsExactly(30);
+            softly.assertThat(sut.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
+            softly.assertThat(sut.mergeAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
         });
     }
 
@@ -51,13 +51,12 @@ class ProtectedRuleFilteringTest {
     @MethodSource("notPlainRoleRules")
     void pushAccess_shouldSkipEntry_whenGroupBranchRuleIsNotPlainRole(final GitLabProtectedRefAccess rule) {
         final GroupProtectedBranch sut = new GroupProtectedBranch(
-                GitLabSdk.of(gitLab).group("my-group"), groupBranchWithRules(rule, rule(30, null, null, null, null)));
+                GitLabSdk.of(gitLab).group("my-group"),
+                groupBranchWithRules(rule, rule(GitLabProtectedRefAccessLevel.DEVELOPER, null, null, null, null)));
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.pushAccess()).containsExactly(ProtectedAccess.DEVELOPER);
-            softly.assertThat(sut.pushAccessValues()).containsExactly(30);
-            softly.assertThat(sut.mergeAccess()).containsExactly(ProtectedAccess.DEVELOPER);
-            softly.assertThat(sut.mergeAccessValues()).containsExactly(30);
+            softly.assertThat(sut.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
+            softly.assertThat(sut.mergeAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
         });
     }
 
@@ -65,22 +64,22 @@ class ProtectedRuleFilteringTest {
     @MethodSource("notPlainRoleRules")
     void createAccess_shouldSkipEntry_whenTagRuleIsNotPlainRole(final GitLabProtectedRefAccess rule) {
         final ProtectedTag sut = new ProtectedTag(
-                GitLabSdk.of(gitLab).project("my-group/demo"), tagWithRules(rule, rule(30, null, null, null, null)));
+                GitLabSdk.of(gitLab).project("my-group/demo"),
+                tagWithRules(rule, rule(GitLabProtectedRefAccessLevel.DEVELOPER, null, null, null, null)));
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.createAccess()).containsExactly(ProtectedAccess.DEVELOPER);
-            softly.assertThat(sut.createAccessValues()).containsExactly(30);
+            softly.assertThat(sut.createAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
         });
     }
 
     @Test
     void pushAccess_shouldKeepEntry_whenRuleIsPlainRoleOnly() {
         final ProtectedBranch sut = new ProtectedBranch(
-                GitLabSdk.of(gitLab).project("my-group/demo"), branchWithRules(rule(40, null, null, null, null)));
+                GitLabSdk.of(gitLab).project("my-group/demo"),
+                branchWithRules(rule(GitLabProtectedRefAccessLevel.MAINTAINER, null, null, null, null)));
 
         assertSoftly(softly -> {
-            softly.assertThat(sut.pushAccess()).containsExactly(ProtectedAccess.MAINTAINER);
-            softly.assertThat(sut.pushAccessValues()).containsExactly(40);
+            softly.assertThat(sut.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
         });
     }
 }

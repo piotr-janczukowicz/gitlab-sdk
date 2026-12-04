@@ -6,7 +6,6 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.tokens.TokensFixtures.SECR
 import static io.github.piotr_janczukowicz.gitlab.sdk.tokens.TokensFixtures.created;
 import static io.github.piotr_janczukowicz.gitlab.sdk.tokens.TokensFixtures.fullToken;
 import static io.github.piotr_janczukowicz.gitlab.sdk.tokens.TokensFixtures.token;
-import static io.github.piotr_janczukowicz.gitlab.sdk.tokens.TokensFixtures.tokenWithScopes;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -19,13 +18,12 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensRotatePayload;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -57,13 +55,12 @@ class GroupAccessTokenTest {
             softly.assertThat(sut.name()).isEqualTo("ci");
             softly.assertThat(sut.group().id()).isEqualTo(ID);
             softly.assertThat(sut.description()).contains("for the pipeline");
-            softly.assertThat(sut.scopes()).containsExactly(AccessTokenScope.API, AccessTokenScope.READ_REPOSITORY);
             softly.assertThat(sut.scopeNames()).containsExactly("api", "read_repository");
             softly.assertThat(sut.isActive()).isTrue();
             softly.assertThat(sut.isRevoked()).isFalse();
             softly.assertThat(sut.expiresAt()).contains(EXPIRES);
             softly.assertThat(sut.lastUsedAt()).contains(LAST_USED);
-            softly.assertThat(sut.accessLevel()).contains(AccessLevel.MAINTAINER);
+            softly.assertThat(sut.accessLevel()).contains(GitLabAccessLevel.MAINTAINER);
             softly.assertThat(sut.userId()).hasValue(99L);
         });
     }
@@ -74,7 +71,6 @@ class GroupAccessTokenTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.description()).isEmpty();
-            softly.assertThat(sut.scopes()).isEmpty();
             softly.assertThat(sut.scopeNames()).isEmpty();
             softly.assertThat(sut.isActive()).isFalse();
             softly.assertThat(sut.isRevoked()).isFalse();
@@ -82,18 +78,6 @@ class GroupAccessTokenTest {
             softly.assertThat(sut.lastUsedAt()).isEmpty();
             softly.assertThat(sut.accessLevel()).isEmpty();
             softly.assertThat(sut.userId()).isEmpty();
-        });
-    }
-
-    @Test
-    void scopes_shouldThrowIllegalArgumentException_whenScopeIsUnknownButScopeNamesWork() {
-        final GroupAccessToken sut = sut(tokenWithScopes(7L, List.of("api", "future_scope")));
-
-        final Throwable thrown = catchThrowable(sut::scopes);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.scopeNames()).containsExactly("api", "future_scope");
         });
     }
 

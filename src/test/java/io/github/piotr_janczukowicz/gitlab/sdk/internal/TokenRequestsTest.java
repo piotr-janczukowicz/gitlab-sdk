@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
-import io.github.piotr_janczukowicz.gitlab.sdk.tokens.AccessTokenScope;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabAccessTokenScope;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
@@ -27,14 +27,14 @@ class TokenRequestsTest {
 
     @Test
     void requireScopes_shouldReturnAnImmutableCopy_whenScopesAreGiven() {
-        final List<AccessTokenScope> source = new ArrayList<>(Arrays.asList(AccessTokenScope.API));
+        final List<GitLabAccessTokenScope> source = new ArrayList<>(Arrays.asList(GitLabAccessTokenScope.API));
 
-        final List<AccessTokenScope> result = TokenRequests.requireScopes(source);
-        source.add(AccessTokenScope.READ_API);
+        final List<GitLabAccessTokenScope> result = TokenRequests.requireScopes(source);
+        source.add(GitLabAccessTokenScope.READ_API);
 
         assertSoftly(softly -> {
-            softly.assertThat(result).containsExactly(AccessTokenScope.API);
-            softly.assertThat(catchThrowable(() -> result.add(AccessTokenScope.READ_API)))
+            softly.assertThat(result).containsExactly(GitLabAccessTokenScope.API);
+            softly.assertThat(catchThrowable(() -> result.add(GitLabAccessTokenScope.READ_API)))
                     .isInstanceOf(UnsupportedOperationException.class);
         });
     }
@@ -50,7 +50,7 @@ class TokenRequestsTest {
     void requireScopes_shouldThrowNullPointerException_whenScopesOrAScopeIsNull() {
         final Throwable nullScopes = catchThrowable(() -> TokenRequests.requireScopes(null));
         final Throwable nullScope =
-                catchThrowable(() -> TokenRequests.requireScopes(Arrays.asList((AccessTokenScope) null)));
+                catchThrowable(() -> TokenRequests.requireScopes(Arrays.asList((GitLabAccessTokenScope) null)));
 
         assertSoftly(softly -> {
             softly.assertThat(nullScopes).isInstanceOf(NullPointerException.class);

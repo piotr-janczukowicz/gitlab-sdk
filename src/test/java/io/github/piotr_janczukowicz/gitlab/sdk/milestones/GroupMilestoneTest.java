@@ -19,6 +19,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneState;
 import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdateStateEvent;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -53,9 +54,9 @@ class GroupMilestoneTest {
                 .iid(3L)
                 .title("v1")
                 .description("Goals")
-                .state("closed")
-                .dueDate("2026-12-31")
-                .startDate("2026-01-01")
+                .state(GitLabMilestoneState.CLOSED)
+                .dueDate(LocalDate.of(2026, 12, 31))
+                .startDate(LocalDate.of(2026, 1, 1))
                 .expired(true)
                 .build();
 
@@ -66,8 +67,7 @@ class GroupMilestoneTest {
             softly.assertThat(result.iid()).isEqualTo(3L);
             softly.assertThat(result.title()).isEqualTo("v1");
             softly.assertThat(result.description()).contains("Goals");
-            softly.assertThat(result.state()).isEqualTo(MilestoneState.CLOSED);
-            softly.assertThat(result.stateName()).isEqualTo("closed");
+            softly.assertThat(result.state()).isEqualTo(GitLabMilestoneState.CLOSED);
             softly.assertThat(result.dueDate()).contains(LocalDate.of(2026, 12, 31));
             softly.assertThat(result.startDate()).contains(LocalDate.of(2026, 1, 1));
             softly.assertThat(result.isExpired()).isTrue();
@@ -87,51 +87,10 @@ class GroupMilestoneTest {
     }
 
     @Test
-    void dueDate_shouldBeEmpty_whenBlankOrAbsent() {
-        final GroupMilestone blank = new GroupMilestone(
-                group,
-                GitLabMilestoneBuilder.builder(response)
-                        .dueDate("  ")
-                        .startDate("")
-                        .build());
-
+    void dates_shouldBeEmpty_whenAbsent() {
         assertSoftly(softly -> {
             softly.assertThat(sut.dueDate()).isEmpty();
             softly.assertThat(sut.startDate()).isEmpty();
-            softly.assertThat(blank.dueDate()).isEmpty();
-            softly.assertThat(blank.startDate()).isEmpty();
-        });
-    }
-
-    @Test
-    void dueDate_shouldThrowIllegalStateException_whenMalformed() {
-        final GroupMilestone broken = new GroupMilestone(
-                group,
-                GitLabMilestoneBuilder.builder(response)
-                        .dueDate("31.12.2026")
-                        .startDate("soon")
-                        .build());
-
-        assertSoftly(softly -> {
-            softly.assertThatThrownBy(broken::dueDate)
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("31.12.2026");
-            softly.assertThatThrownBy(broken::startDate)
-                    .isInstanceOf(IllegalStateException.class)
-                    .hasMessageContaining("soon");
-        });
-    }
-
-    @Test
-    void state_shouldThrowIllegalArgumentException_whenUnknown() {
-        final GroupMilestone odd = new GroupMilestone(
-                group, GitLabMilestoneBuilder.builder(response).state("paused").build());
-
-        assertSoftly(softly -> {
-            softly.assertThatThrownBy(odd::state)
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("paused");
-            softly.assertThat(odd.stateName()).isEqualTo("paused");
         });
     }
 
@@ -182,8 +141,9 @@ class GroupMilestoneTest {
 
     @Test
     void close_shouldSendCloseStateEvent_whenCalled() throws IOException {
-        final GitLabMilestone closed =
-                GitLabMilestoneBuilder.builder(response).state("closed").build();
+        final GitLabMilestone closed = GitLabMilestoneBuilder.builder(response)
+                .state(GitLabMilestoneState.CLOSED)
+                .build();
         when(gitLab.groupMilestones().update(eq(ID), eq(MILESTONE_ID), any(GitLabGroupMilestonesUpdatePayload.class)))
                 .thenReturn(closed);
 
@@ -194,7 +154,7 @@ class GroupMilestoneTest {
             softly.assertThat(payload.stateEvent()).isEqualTo(GitLabGroupMilestonesUpdateStateEvent.CLOSE);
             softly.assertThat(payload.title()).isNull();
             softly.assertThat(result.response()).isSameAs(closed);
-            softly.assertThat(sut.state()).isEqualTo(MilestoneState.ACTIVE);
+            softly.assertThat(sut.state()).isEqualTo(GitLabMilestoneState.ACTIVE);
         });
         verify(gitLab.groupMilestones(), never()).get(any(String.class), any(Long.class));
     }

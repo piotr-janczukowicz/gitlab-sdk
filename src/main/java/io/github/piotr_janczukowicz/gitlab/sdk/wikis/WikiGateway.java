@@ -1,6 +1,7 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBasic;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
@@ -19,7 +20,7 @@ interface WikiGateway {
 
     Optional<GitLabWikiPage> page(String slug) throws IOException;
 
-    GitLabWikiPage create(String title, String content, @Nullable WikiFormat format) throws IOException;
+    GitLabWikiPage create(String title, String content, @Nullable GitLabWikiFormat format) throws IOException;
 
     GitLabWikiPage update(String slug, WikiPageChanges changes) throws IOException;
 

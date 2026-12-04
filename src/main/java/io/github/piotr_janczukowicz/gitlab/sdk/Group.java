@@ -8,22 +8,21 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreateAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabAccessTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groupbadges.GitLabGroupBadgesGetRenderFilter;
 import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.grouplabels.GitLabGroupLabelsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreateMergeAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePushAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesCreatePayload;
@@ -34,14 +33,12 @@ import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateApprovalR
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDetail;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackagesFilter;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilter;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupShareGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupSharePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupSharePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupTransferPayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabGroupIssuesListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreateGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksDeleteFilter;
@@ -50,7 +47,6 @@ import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreateP
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabGroupMergeRequestsListFilter;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreateAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlDeleteFilter;
@@ -61,14 +57,12 @@ import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundExcept
 import io.github.piotr_janczukowicz.gitlab.sdk.approvals.GroupApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.sdk.audit.AuditEvents;
 import io.github.piotr_janczukowicz.gitlab.sdk.badges.GroupBadge;
-import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.GroupCreatedDeployToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.deploy.GroupDeployToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.TokenRequests;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.GroupLabel;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.GroupAccessRequest;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.GroupMember;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.LdapGroupLink;
@@ -77,12 +71,10 @@ import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.GroupMilestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.packages.ProjectPackage;
 import io.github.piotr_janczukowicz.gitlab.sdk.protection.GroupProtectedBranch;
-import io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectedAccess;
 import io.github.piotr_janczukowicz.gitlab.sdk.pushrules.GroupPushRules;
 import io.github.piotr_janczukowicz.gitlab.sdk.registry.RegistryRepository;
 import io.github.piotr_janczukowicz.gitlab.sdk.runners.Runner;
 import io.github.piotr_janczukowicz.gitlab.sdk.runners.RunnerToken;
-import io.github.piotr_janczukowicz.gitlab.sdk.tokens.AccessTokenScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.tokens.GroupAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.tokens.GroupCreatedAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.variables.GroupVariable;
@@ -243,11 +235,10 @@ public final class Group {
      * @throws NullPointerException if {@code level} is {@code null}
      * @throws IOException if the transport fails
      */
-    public Group share(final long groupId, final AccessLevel level) throws IOException {
+    public Group share(final long groupId, final GitLabAccessLevel level) throws IOException {
         final GitLabGroupSharePayload payload = GitLabGroupSharePayloadBuilder.builder()
                 .groupId(groupId)
-                .groupAccess(GitLabGroupShareGroupAccess.of(
-                        requireNonNull(level, LEVEL).value()))
+                .groupAccess(requireNonNull(level, LEVEL))
                 .build();
         return new Group(sdk, id, sdk.gitLab().groups().share(id, payload));
     }
@@ -310,7 +301,7 @@ public final class Group {
      * @throws NullPointerException if {@code level} is {@code null}
      * @throws IOException if the transport fails
      */
-    public GroupMember addMember(final long userId, final AccessLevel level) throws IOException {
+    public GroupMember addMember(final long userId, final GitLabAccessLevel level) throws IOException {
         return createMember(userId, null, level);
     }
 
@@ -324,7 +315,7 @@ public final class Group {
      * @throws IllegalArgumentException if {@code username} is blank
      * @throws IOException if the transport fails
      */
-    public GroupMember addMember(final String username, final AccessLevel level) throws IOException {
+    public GroupMember addMember(final String username, final GitLabAccessLevel level) throws IOException {
         return createMember(null, requireNotBlank(username, "username"), level);
     }
 
@@ -516,15 +507,14 @@ public final class Group {
      * @throws IllegalArgumentException if {@code name} is blank, or {@code scopes} is empty
      * @throws IOException if the transport fails
      */
-    public GroupCreatedDeployToken createDeployToken(final String name, final Collection<DeployTokenScope> scopes)
+    public GroupCreatedDeployToken createDeployToken(final String name, final Collection<GitLabDeployTokenScope> scopes)
             throws IOException {
         requireNotBlank(name, NAME);
         requireNonEmpty(scopes, "scopes");
         final GitLabGroupDeployTokensCreatePayload payload = GitLabGroupDeployTokensCreatePayloadBuilder.builder()
                 .name(name)
                 .scopes(scopes.stream()
-                        .map(scope -> GitLabGroupDeployTokensCreateScope.valueOf(
-                                requireNonNull(scope, "scope").name()))
+                        .map(scope -> requireNonNull(scope, "scope"))
                         .toList())
                 .build();
         return new GroupCreatedDeployToken(
@@ -591,15 +581,14 @@ public final class Group {
      * @throws IOException if the transport fails
      */
     public GroupProtectedBranch protectBranch(
-            final String name, final ProtectedAccess push, final ProtectedAccess merge) throws IOException {
+            final String name, final GitLabProtectedRefAccessLevel push, final GitLabProtectedRefAccessLevel merge)
+            throws IOException {
         requireNotBlank(name, NAME);
         final GitLabGroupLevelProtectedBranchesCreatePayloadBuilder builder =
                 GitLabGroupLevelProtectedBranchesCreatePayloadBuilder.builder()
                         .name(name)
-                        .pushAccessLevel(GitLabGroupLevelProtectedBranchesCreatePushAccessLevel.of(
-                                requireNonNull(push, "push").value()))
-                        .mergeAccessLevel(GitLabGroupLevelProtectedBranchesCreateMergeAccessLevel.of(
-                                requireNonNull(merge, "merge").value()));
+                        .pushAccessLevel(requireNonNull(push, "push"))
+                        .mergeAccessLevel(requireNonNull(merge, "merge"));
         return new GroupProtectedBranch(
                 this, sdk.gitLab().groupLevelProtectedBranches().create(id, builder.build()));
     }
@@ -1100,24 +1089,20 @@ public final class Group {
      * @param level the role of the token in the group
      * @return the new token with its secret
      * @throws NullPointerException if {@code name}, {@code scopes}, a scope or {@code level} is {@code null}
-     * @throws IllegalArgumentException if {@code name} is blank, no scope is given, or the role is not one a token can
-     *     have
+     * @throws IllegalArgumentException if {@code name} is blank or no scope is given
      * @throws IOException if the transport fails
      */
     public GroupCreatedAccessToken createAccessToken(
             final String name,
-            final Collection<AccessTokenScope> scopes,
+            final Collection<GitLabAccessTokenScope> scopes,
             final @Nullable LocalDate expiresAt,
-            final AccessLevel level)
+            final GitLabAccessLevel level)
             throws IOException {
         final GitLabGroupAccessTokensCreatePayloadBuilder payload =
                 GitLabGroupAccessTokensCreatePayloadBuilder.builder()
                         .name(requireNotBlank(name, NAME))
-                        .scopes(TokenRequests.requireScopes(scopes).stream()
-                                .map(scope -> GitLabGroupAccessTokensCreateScope.valueOf(scope.name()))
-                                .toList())
-                        .accessLevel(GitLabGroupAccessTokensCreateAccessLevel.of(
-                                requireNonNull(level, "level").value()))
+                        .scopes(TokenRequests.requireScopes(scopes))
+                        .accessLevel(requireNonNull(level, "level"))
                         .expiresAt(expiresAt);
         return new GroupCreatedAccessToken(
                 this, sdk.gitLab().accessTokens().group().create(id, payload.build()));
@@ -1228,7 +1213,7 @@ public final class Group {
 
     /**
      * Links an LDAP group, named by its CN, to the group ({@code POST /groups/{id}/ldap_group_links}). Premium, as
-     * above. The role can be any {@link AccessLevel}.
+     * above. The role can be any {@link GitLabAccessLevel}.
      *
      * @param provider the name of the LDAP provider, which GitLab requires
      * @param cn the CN of the LDAP group
@@ -1238,7 +1223,7 @@ public final class Group {
      * @throws IllegalArgumentException if {@code provider} or {@code cn} is blank
      * @throws IOException if the transport fails
      */
-    public LdapGroupLink addLdapLink(final String provider, final String cn, final AccessLevel level)
+    public LdapGroupLink addLdapLink(final String provider, final String cn, final GitLabAccessLevel level)
             throws IOException {
         return createLdapLink(
                 GitLabGroupLdapGroupLinksCreatePayloadBuilder.builder().cn(requireNotBlank(cn, "cn")), provider, level);
@@ -1256,7 +1241,7 @@ public final class Group {
      * @throws IllegalArgumentException if {@code provider} or {@code filter} is blank
      * @throws IOException if the transport fails
      */
-    public LdapGroupLink addLdapFilterLink(final String provider, final String filter, final AccessLevel level)
+    public LdapGroupLink addLdapFilterLink(final String provider, final String filter, final GitLabAccessLevel level)
             throws IOException {
         return createLdapLink(
                 GitLabGroupLdapGroupLinksCreatePayloadBuilder.builder().filter(requireNotBlank(filter, "filter")),
@@ -1353,7 +1338,7 @@ public final class Group {
 
     /**
      * Links a SAML group to the group ({@code POST /groups/{id}/saml_group_links}). Premium, as above. The role can be
-     * any {@link AccessLevel}.
+     * any {@link GitLabAccessLevel}.
      *
      * @param name the name of the SAML group
      * @param level the role the members of the SAML group get
@@ -1362,7 +1347,7 @@ public final class Group {
      * @throws IllegalArgumentException if {@code name} is blank
      * @throws IOException if the transport fails
      */
-    public SamlGroupLink addSamlLink(final String name, final AccessLevel level) throws IOException {
+    public SamlGroupLink addSamlLink(final String name, final GitLabAccessLevel level) throws IOException {
         return createSamlLink(GitLabGroupSamlCreatePayloadBuilder.builder(), name, level);
     }
 
@@ -1377,7 +1362,7 @@ public final class Group {
      * @throws IllegalArgumentException if {@code name} or {@code provider} is blank
      * @throws IOException if the transport fails
      */
-    public SamlGroupLink addSamlLink(final String name, final AccessLevel level, final String provider)
+    public SamlGroupLink addSamlLink(final String name, final GitLabAccessLevel level, final String provider)
             throws IOException {
         return createSamlLink(
                 GitLabGroupSamlCreatePayloadBuilder.builder().provider(requireNotBlank(provider, PROVIDER)),
@@ -1428,31 +1413,32 @@ public final class Group {
     }
 
     private LdapGroupLink createLdapLink(
-            final GitLabGroupLdapGroupLinksCreatePayloadBuilder builder, final String provider, final AccessLevel level)
+            final GitLabGroupLdapGroupLinksCreatePayloadBuilder builder,
+            final String provider,
+            final GitLabAccessLevel level)
             throws IOException {
         final GitLabGroupLdapGroupLinksCreatePayload payload = builder.provider(requireNotBlank(provider, PROVIDER))
-                .groupAccess(GitLabGroupLdapGroupLinksCreateGroupAccess.of(
-                        requireNonNull(level, LEVEL).value()))
+                .groupAccess(requireNonNull(level, LEVEL))
                 .build();
         return new LdapGroupLink(this, sdk.gitLab().ldapGroupLinks().create(id, payload));
     }
 
     private SamlGroupLink createSamlLink(
-            final GitLabGroupSamlCreatePayloadBuilder builder, final String name, final AccessLevel level)
+            final GitLabGroupSamlCreatePayloadBuilder builder, final String name, final GitLabAccessLevel level)
             throws IOException {
         final GitLabGroupSamlCreatePayload payload = builder.samlGroupName(requireNotBlank(name, NAME))
-                .accessLevel(GitLabGroupSamlCreateAccessLevel.of(
-                        requireNonNull(level, LEVEL).value()))
+                .accessLevel(requireNonNull(level, LEVEL))
                 .build();
         return new SamlGroupLink(this, sdk.gitLab().saml().create(id, payload));
     }
 
     private GroupMember createMember(
-            final @Nullable Long userId, final @Nullable String username, final AccessLevel level) throws IOException {
+            final @Nullable Long userId, final @Nullable String username, final GitLabAccessLevel level)
+            throws IOException {
         final GitLabGroupMembersCreatePayload payload = GitLabGroupMembersCreatePayloadBuilder.builder()
                 .userId(userId == null ? null : GitLabGroupMembersCreateUserId.of(userId.longValue()))
                 .username(username)
-                .accessLevel(requireNonNull(level, LEVEL).value())
+                .accessLevel(requireNonNull(level, LEVEL))
                 .build();
         return new GroupMember(this, sdk.gitLab().members().group().create(id, payload));
     }

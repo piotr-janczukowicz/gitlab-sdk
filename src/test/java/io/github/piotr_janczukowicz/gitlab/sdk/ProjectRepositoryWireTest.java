@@ -5,11 +5,11 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.repositories.GitLabProjectRepositoriesGetChangelogFilter;
 import io.github.piotr_janczukowicz.gitlab.api.tags.GitLabProjectTagsListFilter;
-import io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectedAccess;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
@@ -135,7 +135,10 @@ class ProjectRepositoryWireTest {
                         "Project.protectBranch(name, push, merge)",
                         P + "/protected_branches",
                         sdk -> project(sdk)
-                                .protectBranch("main", ProtectedAccess.MAINTAINER, ProtectedAccess.DEVELOPER)),
+                                .protectBranch(
+                                        "main",
+                                        GitLabProtectedRefAccessLevel.MAINTAINER,
+                                        GitLabProtectedRefAccessLevel.DEVELOPER)),
                 get(
                         "Project.protectedTags()",
                         P + "/protected_tags",
@@ -147,7 +150,7 @@ class ProjectRepositoryWireTest {
                 post(
                         "Project.protectTag(name, create)",
                         P + "/protected_tags",
-                        sdk -> project(sdk).protectTag("v1", ProtectedAccess.MAINTAINER)),
+                        sdk -> project(sdk).protectTag("v1", GitLabProtectedRefAccessLevel.MAINTAINER)),
                 get(
                         "Project.tags()",
                         P + "/repository/tags",

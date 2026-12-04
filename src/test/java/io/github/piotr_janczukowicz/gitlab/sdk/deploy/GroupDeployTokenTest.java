@@ -1,7 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.deploy;
 
 import static io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployFixtures.token;
-import static io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployFixtures.tokenWithScopes;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -49,22 +48,11 @@ class GroupDeployTokenTest {
             softly.assertThat(sut.name()).isEqualTo("ci");
             softly.assertThat(sut.username()).contains("deployer");
             softly.assertThat(sut.expiresAt()).isEmpty();
-            softly.assertThat(sut.scopes()).containsExactly(DeployTokenScope.READ_PACKAGE_REGISTRY);
             softly.assertThat(sut.scopeNames()).containsExactly("read_package_registry");
             softly.assertThat(sut.isRevoked()).isFalse();
             softly.assertThat(sut.isExpired()).isFalse();
             softly.assertThat(sut.group().id()).isEqualTo(GROUP_ID);
         });
-    }
-
-    @Test
-    void scopes_shouldThrowIllegalArgumentException_whenUnknownScope() {
-        final GroupDeployToken sut = sut(tokenWithScopes(9L, "ci", List.of("launch_rockets")));
-
-        final Throwable thrown = catchThrowable(sut::scopes);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-        assertThat(sut.scopeNames()).containsExactly("launch_rockets");
     }
 
     @Test

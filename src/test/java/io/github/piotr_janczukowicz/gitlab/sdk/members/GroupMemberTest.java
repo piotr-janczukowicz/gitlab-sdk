@@ -14,6 +14,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMember;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -36,30 +37,20 @@ class GroupMemberTest {
 
     @Test
     void accessors_shouldReadResponse_whenLevelIsKnown() {
-        final GroupMember sut = sut(member(5L, "ann", 40));
+        final GroupMember sut = sut(member(5L, "ann", GitLabAccessLevel.MAINTAINER));
 
         assertSoftly(softly -> {
             softly.assertThat(sut.userId()).isEqualTo(5L);
             softly.assertThat(sut.username()).isEqualTo("ann");
-            softly.assertThat(sut.accessLevel()).isEqualTo(AccessLevel.MAINTAINER);
-            softly.assertThat(sut.accessLevelValue()).isEqualTo(40);
+            softly.assertThat(sut.accessLevel()).isEqualTo(GitLabAccessLevel.MAINTAINER);
             softly.assertThat(sut.group().id()).isEqualTo(ID);
         });
     }
 
     @Test
-    void accessLevelValue_shouldReturnRawInt_whenLevelUnknown() {
-        final GroupMember sut = sut(member(5L, "ann", 35));
-
-        final Throwable thrown = catchThrowable(sut::accessLevel);
-
-        assertThat(sut.accessLevelValue()).isEqualTo(35);
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-    }
-
-    @Test
     void expiresAt_shouldBeEmpty_whenAbsent() {
-        assertThat(sut(member(5L, "ann", 30)).expiresAt()).isEmpty();
+        assertThat(sut(member(5L, "ann", GitLabAccessLevel.DEVELOPER)).expiresAt())
+                .isEmpty();
     }
 
     @Test
@@ -70,22 +61,23 @@ class GroupMemberTest {
 
     @Test
     void remove_shouldCallDelete_whenCalled() throws IOException {
-        sut(member(5L, "ann", 30)).remove();
+        sut(member(5L, "ann", GitLabAccessLevel.DEVELOPER)).remove();
 
         verify(gitLab.members().group()).delete(ID, 5L);
     }
 
     @Test
     void refresh_shouldReturnLoadedMember_whenPresent() throws IOException {
-        when(gitLab.members().group().get(ID, 5L)).thenReturn(Optional.of(member(5L, "ann", 50)));
+        when(gitLab.members().group().get(ID, 5L)).thenReturn(Optional.of(member(5L, "ann", GitLabAccessLevel.OWNER)));
 
-        assertThat(sut(member(5L, "ann", 30)).refresh().accessLevel()).isEqualTo(AccessLevel.OWNER);
+        assertThat(sut(member(5L, "ann", GitLabAccessLevel.DEVELOPER)).refresh().accessLevel())
+                .isEqualTo(GitLabAccessLevel.OWNER);
     }
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenGone() throws IOException {
         when(gitLab.members().group().get(ID, 5L)).thenReturn(Optional.empty());
-        final GroupMember sut = sut(member(5L, "ann", 30));
+        final GroupMember sut = sut(member(5L, "ann", GitLabAccessLevel.DEVELOPER));
 
         final Throwable thrown = catchThrowable(sut::refresh);
 
@@ -94,21 +86,25 @@ class GroupMemberTest {
 
     @Test
     void refresh_shouldUseGetAll_whenMemberCameFromAllMembers() throws IOException {
-        when(gitLab.members().group().listAll(ID).stream()).thenReturn(Stream.of(member(5L, "ann", 30)));
-        when(gitLab.members().group().getAll(ID, 5L)).thenReturn(Optional.of(member(5L, "ann", 50)));
+        when(gitLab.members().group().listAll(ID).stream())
+                .thenReturn(Stream.of(member(5L, "ann", GitLabAccessLevel.DEVELOPER)));
+        when(gitLab.members().group().getAll(ID, 5L))
+                .thenReturn(Optional.of(member(5L, "ann", GitLabAccessLevel.OWNER)));
         final GroupMember sut =
                 GitLabSdk.of(gitLab).group(ID).allMembers().findFirst().orElseThrow();
 
         final GroupMember refreshed = sut.refresh();
 
-        assertThat(refreshed.accessLevel()).isEqualTo(AccessLevel.OWNER);
+        assertThat(refreshed.accessLevel()).isEqualTo(GitLabAccessLevel.OWNER);
         verify(gitLab.members().group(), never()).get(any(String.class), any(Long.class));
     }
 
     @Test
     void refresh_shouldKeepUsingGetAll_whenRefreshedMemberCameFromAllMembers() throws IOException {
-        when(gitLab.members().group().listAll(ID).stream()).thenReturn(Stream.of(member(5L, "ann", 30)));
-        when(gitLab.members().group().getAll(ID, 5L)).thenReturn(Optional.of(member(5L, "ann", 50)));
+        when(gitLab.members().group().listAll(ID).stream())
+                .thenReturn(Stream.of(member(5L, "ann", GitLabAccessLevel.DEVELOPER)));
+        when(gitLab.members().group().getAll(ID, 5L))
+                .thenReturn(Optional.of(member(5L, "ann", GitLabAccessLevel.OWNER)));
         final GroupMember sut =
                 GitLabSdk.of(gitLab).group(ID).allMembers().findFirst().orElseThrow();
 
@@ -120,9 +116,9 @@ class GroupMemberTest {
 
     @Test
     void refresh_shouldUseGet_whenMemberIsDirect() throws IOException {
-        when(gitLab.members().group().get(ID, 5L)).thenReturn(Optional.of(member(5L, "ann", 50)));
+        when(gitLab.members().group().get(ID, 5L)).thenReturn(Optional.of(member(5L, "ann", GitLabAccessLevel.OWNER)));
 
-        sut(member(5L, "ann", 30)).refresh();
+        sut(member(5L, "ann", GitLabAccessLevel.DEVELOPER)).refresh();
 
         verify(gitLab.members().group()).get(ID, 5L);
         verify(gitLab.members().group(), never()).getAll(any(String.class), any(Long.class));
@@ -130,7 +126,8 @@ class GroupMemberTest {
 
     @Test
     void refresh_shouldThrowIllegalStateException_whenInheritedMemberIsGone() throws IOException {
-        when(gitLab.members().group().listAll(ID).stream()).thenReturn(Stream.of(member(5L, "ann", 30)));
+        when(gitLab.members().group().listAll(ID).stream())
+                .thenReturn(Stream.of(member(5L, "ann", GitLabAccessLevel.DEVELOPER)));
         when(gitLab.members().group().getAll(ID, 5L)).thenReturn(Optional.empty());
         final GroupMember sut =
                 GitLabSdk.of(gitLab).group(ID).allMembers().findFirst().orElseThrow();
@@ -142,7 +139,7 @@ class GroupMemberTest {
 
     @Test
     void response_shouldReturnRecord_whenCalled() {
-        final GitLabMember record = member(5L, "ann", 30);
+        final GitLabMember record = member(5L, "ann", GitLabAccessLevel.DEVELOPER);
 
         assertThat(sut(record).response()).isSameAs(record);
     }

@@ -16,12 +16,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupLevelProtectedBranchesCreatePushAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreateMergeAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesCreatePushAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.protectedtags.GitLabProjectProtectedTagsCreateAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedtags.GitLabProjectProtectedTagsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
@@ -119,21 +116,22 @@ class ProjectProtectionTest {
     @Test
     void protectBranch_shouldSendNameAndLevels_whenLevelsGiven() throws IOException {
         when(gitLab.protectedBranches().create(eq(PROJECT_ID), any(GitLabProjectProtectedBranchesCreatePayload.class)))
-                .thenReturn(branch("release/1.x", 40, 30));
+                .thenReturn(branch(
+                        "release/1.x",
+                        GitLabProtectedRefAccessLevel.MAINTAINER,
+                        GitLabProtectedRefAccessLevel.DEVELOPER));
 
-        final ProtectedBranch result =
-                project.protectBranch("release/1.x", ProtectedAccess.MAINTAINER, ProtectedAccess.DEVELOPER);
+        final ProtectedBranch result = project.protectBranch(
+                "release/1.x", GitLabProtectedRefAccessLevel.MAINTAINER, GitLabProtectedRefAccessLevel.DEVELOPER);
 
         final ArgumentCaptor<GitLabProjectProtectedBranchesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProtectedBranchesCreatePayload.class);
         verify(gitLab.protectedBranches()).create(eq(PROJECT_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("release/1.x");
-            softly.assertThat(payload.getValue().pushAccessLevel())
-                    .isEqualTo(GitLabProjectProtectedBranchesCreatePushAccessLevel.MAINTAINER);
-            softly.assertThat(payload.getValue().mergeAccessLevel())
-                    .isEqualTo(GitLabProjectProtectedBranchesCreateMergeAccessLevel.DEVELOPER);
-            softly.assertThat(result.pushAccess()).containsExactly(ProtectedAccess.MAINTAINER);
+            softly.assertThat(payload.getValue().pushAccessLevel()).isEqualTo(GitLabProtectedRefAccessLevel.MAINTAINER);
+            softly.assertThat(payload.getValue().mergeAccessLevel()).isEqualTo(GitLabProtectedRefAccessLevel.DEVELOPER);
+            softly.assertThat(result.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
         });
     }
 
@@ -156,9 +154,11 @@ class ProjectProtectionTest {
     @Test
     void protectBranch_shouldThrowNullPointerException_whenAccessIsNull() {
         assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(() -> project.protectBranch("main", null, ProtectedAccess.DEVELOPER)))
+            softly.assertThat(catchThrowable(
+                            () -> project.protectBranch("main", null, GitLabProtectedRefAccessLevel.DEVELOPER)))
                     .isInstanceOf(NullPointerException.class);
-            softly.assertThat(catchThrowable(() -> project.protectBranch("main", ProtectedAccess.DEVELOPER, null)))
+            softly.assertThat(catchThrowable(
+                            () -> project.protectBranch("main", GitLabProtectedRefAccessLevel.DEVELOPER, null)))
                     .isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab.protectedBranches());
@@ -166,8 +166,8 @@ class ProjectProtectionTest {
 
     @Test
     void protectBranch_shouldThrowIllegalArgumentException_whenNameIsBlankWithLevels() {
-        final Throwable thrown =
-                catchThrowable(() -> project.protectBranch("", ProtectedAccess.DEVELOPER, ProtectedAccess.DEVELOPER));
+        final Throwable thrown = catchThrowable(() -> project.protectBranch(
+                "", GitLabProtectedRefAccessLevel.DEVELOPER, GitLabProtectedRefAccessLevel.DEVELOPER));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
@@ -217,9 +217,9 @@ class ProjectProtectionTest {
     @Test
     void protectTag_shouldSendCreateAccessLevel_whenLevelGiven() throws IOException {
         when(gitLab.protectedTags().create(eq(PROJECT_ID), any(GitLabProjectProtectedTagsCreatePayload.class)))
-                .thenReturn(tag("v*", 40));
+                .thenReturn(tag("v*", GitLabProtectedRefAccessLevel.MAINTAINER));
 
-        final ProtectedTag result = project.protectTag("v*", ProtectedAccess.MAINTAINER);
+        final ProtectedTag result = project.protectTag("v*", GitLabProtectedRefAccessLevel.MAINTAINER);
 
         final ArgumentCaptor<GitLabProjectProtectedTagsCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectProtectedTagsCreatePayload.class);
@@ -227,14 +227,15 @@ class ProjectProtectionTest {
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().name()).isEqualTo("v*");
             softly.assertThat(payload.getValue().createAccessLevel())
-                    .isEqualTo(GitLabProjectProtectedTagsCreateAccessLevel.MAINTAINER);
-            softly.assertThat(result.createAccess()).containsExactly(ProtectedAccess.MAINTAINER);
+                    .isEqualTo(GitLabProtectedRefAccessLevel.MAINTAINER);
+            softly.assertThat(result.createAccess()).containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
         });
     }
 
     @Test
     void protectTag_shouldThrowIllegalArgumentException_whenNameIsBlank() {
-        final Throwable thrown = catchThrowable(() -> project.protectTag(" ", ProtectedAccess.MAINTAINER));
+        final Throwable thrown =
+                catchThrowable(() -> project.protectTag(" ", GitLabProtectedRefAccessLevel.MAINTAINER));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
         verifyNoInteractions(gitLab.protectedTags());
@@ -243,7 +244,7 @@ class ProjectProtectionTest {
     @Test
     void protectTag_shouldThrowNullPointerException_whenArgumentIsNull() {
         assertSoftly(softly -> {
-            softly.assertThat(catchThrowable(() -> project.protectTag(null, ProtectedAccess.MAINTAINER)))
+            softly.assertThat(catchThrowable(() -> project.protectTag(null, GitLabProtectedRefAccessLevel.MAINTAINER)))
                     .isInstanceOf(NullPointerException.class);
             softly.assertThat(catchThrowable(() -> project.protectTag("v*", null)))
                     .isInstanceOf(NullPointerException.class);
@@ -318,19 +319,20 @@ class ProjectProtectionTest {
     void protectBranch_shouldSendNameAndLevels_whenGroupLevelsGiven() throws IOException {
         when(gitLab.groupLevelProtectedBranches()
                         .create(eq(GROUP_ID), any(GitLabGroupLevelProtectedBranchesCreatePayload.class)))
-                .thenReturn(groupBranch("main", 60, 40));
+                .thenReturn(groupBranch(
+                        "main", GitLabProtectedRefAccessLevel.ADMINISTRATOR, GitLabProtectedRefAccessLevel.MAINTAINER));
 
-        final GroupProtectedBranch result =
-                group.protectBranch("main", ProtectedAccess.ADMINISTRATOR, ProtectedAccess.MAINTAINER);
+        final GroupProtectedBranch result = group.protectBranch(
+                "main", GitLabProtectedRefAccessLevel.ADMINISTRATOR, GitLabProtectedRefAccessLevel.MAINTAINER);
 
         final ArgumentCaptor<GitLabGroupLevelProtectedBranchesCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLevelProtectedBranchesCreatePayload.class);
         verify(gitLab.groupLevelProtectedBranches()).create(eq(GROUP_ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().pushAccessLevel())
-                    .isEqualTo(GitLabGroupLevelProtectedBranchesCreatePushAccessLevel.ADMINISTRATOR);
+                    .isEqualTo(GitLabProtectedRefAccessLevel.ADMINISTRATOR);
             softly.assertThat(payload.getValue().mergeAccessLevel().value()).isEqualTo(40);
-            softly.assertThat(result.pushAccess()).containsExactly(ProtectedAccess.ADMINISTRATOR);
+            softly.assertThat(result.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.ADMINISTRATOR);
         });
     }
 
@@ -346,7 +348,8 @@ class ProjectProtectionTest {
     void protectBranch_shouldThrowNullPointerException_whenGroupArgumentIsNull() {
         assertSoftly(softly -> {
             softly.assertThat(catchThrowable(() -> group.protectBranch(null))).isInstanceOf(NullPointerException.class);
-            softly.assertThat(catchThrowable(() -> group.protectBranch("main", null, ProtectedAccess.DEVELOPER)))
+            softly.assertThat(catchThrowable(
+                            () -> group.protectBranch("main", null, GitLabProtectedRefAccessLevel.DEVELOPER)))
                     .isInstanceOf(NullPointerException.class);
         });
         verifyNoInteractions(gitLab.groupLevelProtectedBranches());

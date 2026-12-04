@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -62,22 +63,12 @@ public final class PersonalSnippet {
     }
 
     /**
-     * Returns who can see the snippet.
+     * Returns the visibility as the client decoded it. The client maps a visibility it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the visibility, or empty when GitLab sent none
-     * @throws IllegalArgumentException if the SDK does not know the visibility; {@link #visibilityName()} gives the raw
-     *     name
+     * @return the visibility, or empty when GitLab sends none
      */
-    public Optional<SnippetVisibility> visibility() {
-        return SnippetValues.visibility(response.visibility());
-    }
-
-    /**
-     * Returns the visibility as GitLab spells it, such as {@code private}.
-     *
-     * @return the raw name, or empty when GitLab sent none
-     */
-    public Optional<String> visibilityName() {
+    public Optional<GitLabVisibility> visibility() {
         return Optional.ofNullable(response.visibility());
     }
 

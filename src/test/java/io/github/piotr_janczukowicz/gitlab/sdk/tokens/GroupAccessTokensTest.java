@@ -15,14 +15,13 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreateAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabAccessTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensListFilterBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.time.LocalDate;
@@ -101,18 +100,17 @@ class GroupAccessTokensTest {
 
         final GroupCreatedAccessToken result = group.createAccessToken(
                 "ci",
-                List.of(AccessTokenScope.API, AccessTokenScope.READ_REPOSITORY),
+                List.of(GitLabAccessTokenScope.API, GitLabAccessTokenScope.READ_REPOSITORY),
                 LocalDate.of(2026, 12, 31),
-                AccessLevel.DEVELOPER);
+                GitLabAccessLevel.DEVELOPER);
 
         final GitLabGroupAccessTokensCreatePayload payload = sentCreate();
         assertSoftly(softly -> {
             softly.assertThat(payload.name()).isEqualTo("ci");
             softly.assertThat(payload.scopes())
-                    .containsExactly(
-                            GitLabGroupAccessTokensCreateScope.API, GitLabGroupAccessTokensCreateScope.READ_REPOSITORY);
+                    .containsExactly(GitLabAccessTokenScope.API, GitLabAccessTokenScope.READ_REPOSITORY);
             softly.assertThat(payload.expiresAt()).isEqualTo(LocalDate.of(2026, 12, 31));
-            softly.assertThat(payload.accessLevel()).isEqualTo(GitLabGroupAccessTokensCreateAccessLevel.DEVELOPER);
+            softly.assertThat(payload.accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
             softly.assertThat(result.token()).isEqualTo(SECRET);
             softly.assertThat(result.accessToken().id()).isEqualTo(8L);
         });
@@ -122,17 +120,17 @@ class GroupAccessTokensTest {
     void createAccessToken_shouldSendNoExpiry_whenExpiryIsNull() throws IOException {
         stubCreate();
 
-        group.createAccessToken("ci", List.of(AccessTokenScope.API), null, AccessLevel.MAINTAINER);
+        group.createAccessToken("ci", List.of(GitLabAccessTokenScope.API), null, GitLabAccessLevel.MAINTAINER);
 
         assertThat(sentCreate().expiresAt()).isNull();
     }
 
     @Test
     void createAccessToken_shouldThrowIllegalArgumentException_whenNameBlankOrNoScope() {
-        final Throwable blank = catchThrowable(
-                () -> group.createAccessToken(" ", List.of(AccessTokenScope.API), null, AccessLevel.DEVELOPER));
+        final Throwable blank = catchThrowable(() ->
+                group.createAccessToken(" ", List.of(GitLabAccessTokenScope.API), null, GitLabAccessLevel.DEVELOPER));
         final Throwable none =
-                catchThrowable(() -> group.createAccessToken("ci", List.of(), null, AccessLevel.DEVELOPER));
+                catchThrowable(() -> group.createAccessToken("ci", List.of(), null, GitLabAccessLevel.DEVELOPER));
 
         assertSoftly(softly -> {
             softly.assertThat(blank).isInstanceOf(IllegalArgumentException.class);
@@ -144,27 +142,16 @@ class GroupAccessTokensTest {
     @Test
     void createAccessToken_shouldThrowNullPointerException_whenArgumentIsNull() {
         final Throwable nullScopes =
-                catchThrowable(() -> group.createAccessToken("ci", null, null, AccessLevel.DEVELOPER));
+                catchThrowable(() -> group.createAccessToken("ci", null, null, GitLabAccessLevel.DEVELOPER));
         final Throwable nullScope = catchThrowable(() -> group.createAccessToken(
-                "ci", java.util.Arrays.asList(AccessTokenScope.API, null), null, AccessLevel.DEVELOPER));
+                "ci", java.util.Arrays.asList(GitLabAccessTokenScope.API, null), null, GitLabAccessLevel.DEVELOPER));
         final Throwable nullLevel =
-                catchThrowable(() -> group.createAccessToken("ci", List.of(AccessTokenScope.API), null, null));
+                catchThrowable(() -> group.createAccessToken("ci", List.of(GitLabAccessTokenScope.API), null, null));
 
         assertSoftly(softly -> {
             softly.assertThat(nullScopes).isInstanceOf(NullPointerException.class);
             softly.assertThat(nullScope).isInstanceOf(NullPointerException.class);
             softly.assertThat(nullLevel).isInstanceOf(NullPointerException.class);
-        });
-        verifyNoInteractions(gitLab);
-    }
-
-    @Test
-    void createAccessToken_shouldThrowIllegalArgumentException_whenLevelIsNotOneATokenCanHave() {
-        final Throwable minimal = catchThrowable(
-                () -> group.createAccessToken("ci", List.of(AccessTokenScope.API), null, AccessLevel.MINIMAL_ACCESS));
-
-        assertSoftly(softly -> {
-            softly.assertThat(minimal).isInstanceOf(IllegalArgumentException.class);
         });
         verifyNoInteractions(gitLab);
     }

@@ -7,6 +7,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreateTestTrigger;
+import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -31,7 +33,7 @@ class WebhooksWireTest {
                 post(
                         "Webhook.test(event)",
                         H + "/test/push_events",
-                        sdk -> hookOf(sdk).test(WebhookEvent.PUSH)),
+                        sdk -> hookOf(sdk).test(GitLabProjectWebhooksCreateTestTrigger.PUSH_EVENTS)),
                 delete("Webhook.delete()", H, sdk -> hookOf(sdk).delete()),
                 get("Webhook.refresh()", H, sdk -> hookOf(sdk).refresh()),
                 put(
@@ -41,7 +43,7 @@ class WebhooksWireTest {
                 post(
                         "GroupWebhook.test(event)",
                         GH + "/test/push_events",
-                        sdk -> groupHookOf(sdk).test(WebhookEvent.PUSH)),
+                        sdk -> groupHookOf(sdk).test(GitLabGroupWebhooksCreateTestTrigger.PUSH_EVENTS)),
                 delete("GroupWebhook.delete()", GH, sdk -> groupHookOf(sdk).delete()),
                 get("GroupWebhook.refresh()", GH, sdk -> groupHookOf(sdk).refresh()),
                 put(

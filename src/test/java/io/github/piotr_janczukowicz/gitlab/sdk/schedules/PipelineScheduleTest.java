@@ -18,13 +18,13 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadataBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiPipelineScheduleDetails;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreateVariablePayload;
-import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
-import io.github.piotr_janczukowicz.gitlab.sdk.variables.VariableType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.time.Instant;
@@ -82,7 +82,7 @@ class PipelineScheduleTest {
         when(gitLab.pipelines().get(ID, 55L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(55L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .ref("main")
                         .build()));
 
@@ -96,7 +96,7 @@ class PipelineScheduleTest {
         when(gitLab.pipelines().get(ID, 55L))
                 .thenReturn(Optional.of(GitLabCiPipelineWithMetadataBuilder.builder()
                         .id(55L)
-                        .status("success")
+                        .status(GitLabPipelineStatus.SUCCESS)
                         .ref("main")
                         .build()));
         final PipelineSchedule sut = sut(fullSchedule(7));
@@ -188,7 +188,7 @@ class PipelineScheduleTest {
     void createVariable_shouldSendKeyValueAndType_whenTypeGiven() throws IOException {
         when(gitLab.pipelineSchedules().createVariable(eq(ID), eq(7L), any())).thenReturn(variable("K", SECRET));
 
-        final ScheduleVariable result = sut(schedule(7)).createVariable("K", SECRET, VariableType.FILE);
+        final ScheduleVariable result = sut(schedule(7)).createVariable("K", SECRET, GitLabVariableType.FILE);
 
         final ArgumentCaptor<GitLabProjectPipelineSchedulesCreateVariablePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectPipelineSchedulesCreateVariablePayload.class);
@@ -196,8 +196,7 @@ class PipelineScheduleTest {
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().key()).isEqualTo("K");
             softly.assertThat(payload.getValue().value()).isEqualTo(SECRET);
-            softly.assertThat(payload.getValue().variableType())
-                    .isEqualTo(GitLabProjectPipelineSchedulesCreateVariableType.FILE);
+            softly.assertThat(payload.getValue().variableType()).isEqualTo(GitLabVariableType.FILE);
             softly.assertThat(result.key()).isEqualTo("K");
         });
     }

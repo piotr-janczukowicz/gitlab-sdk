@@ -18,6 +18,8 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirror;
+import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorAuthMethod;
+import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorUpdateStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -58,14 +60,14 @@ class RemoteMirrorTest {
             softly.assertThat(sut.project().id()).isEqualTo(ID);
             softly.assertThat(sut.url()).isEqualTo(URL_WITH_CREDENTIALS);
             softly.assertThat(sut.isEnabled()).isTrue();
-            softly.assertThat(sut.updateStatus()).contains("finished");
+            softly.assertThat(sut.updateStatus()).contains(GitLabRemoteMirrorUpdateStatus.FINISHED);
             softly.assertThat(sut.lastUpdateAt()).contains(UPDATED);
             softly.assertThat(sut.lastUpdateStartedAt()).contains(UPDATED.minusSeconds(5));
             softly.assertThat(sut.lastSuccessfulUpdateAt()).contains(UPDATED);
             softly.assertThat(sut.lastError()).contains("none yet");
             softly.assertThat(sut.mirrorsOnlyProtectedBranches()).isTrue();
             softly.assertThat(sut.keepsDivergentRefs()).isTrue();
-            softly.assertThat(sut.authMethod()).contains("password");
+            softly.assertThat(sut.authMethod()).contains(GitLabRemoteMirrorAuthMethod.PASSWORD);
             softly.assertThat(sut.hostKeyFingerprints()).containsExactly("SHA256:abc", "SHA256:def");
             softly.assertThat(sut.mirrorBranchRegex()).contains("^release/");
         });
@@ -131,7 +133,7 @@ class RemoteMirrorTest {
         sut(remote(5L))
                 .update()
                 .enabled(false)
-                .authMethod(MirrorAuthMethod.SSH_PUBLIC_KEY)
+                .authMethod(GitLabRemoteMirrorAuthMethod.SSH_PUBLIC_KEY)
                 .keepDivergentRefs(true)
                 .onlyProtectedBranches(true)
                 .hostKeys(List.of("host-key-one", "host-key-two"))
@@ -140,7 +142,7 @@ class RemoteMirrorTest {
         final GitLabProjectRemoteMirrorsUpdatePayload payload = sentUpdate();
         assertSoftly(softly -> {
             softly.assertThat(payload.enabled()).isFalse();
-            softly.assertThat(payload.authMethod()).isEqualTo("ssh_public_key");
+            softly.assertThat(payload.authMethod()).isEqualTo(GitLabRemoteMirrorAuthMethod.SSH_PUBLIC_KEY);
             softly.assertThat(payload.keepDivergentRefs()).isTrue();
             softly.assertThat(payload.onlyProtectedBranches()).isTrue();
             softly.assertThat(payload.hostKeys()).containsExactly("host-key-one", "host-key-two");

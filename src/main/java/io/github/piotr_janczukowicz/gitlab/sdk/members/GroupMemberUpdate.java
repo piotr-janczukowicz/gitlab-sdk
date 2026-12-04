@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.members;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import io.github.piotr_janczukowicz.json.OptionalNull;
@@ -37,8 +38,8 @@ public final class GroupMemberUpdate {
      * @return this update
      * @throws NullPointerException if {@code level} is {@code null}
      */
-    public GroupMemberUpdate accessLevel(final AccessLevel level) {
-        payload.accessLevel(requireNonNull(level, "level").value());
+    public GroupMemberUpdate accessLevel(final GitLabAccessLevel level) {
+        payload.accessLevel(requireNonNull(level, "level"));
         levelSet = true;
         return changed();
     }
@@ -79,7 +80,7 @@ public final class GroupMemberUpdate {
     public GroupMember send() throws IOException {
         state.requireChange();
         if (!levelSet) {
-            payload.accessLevel(member.accessLevel().value());
+            payload.accessLevel(member.accessLevel());
         }
         return member.apply(payload.build());
     }

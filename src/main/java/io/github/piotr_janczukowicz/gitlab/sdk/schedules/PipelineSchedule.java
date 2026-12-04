@@ -7,14 +7,13 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiPipelineScheduleDetails;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreateVariablePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesCreateVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.ci.Pipeline;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.variables.VariableType;
 import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
@@ -216,13 +215,12 @@ public final class PipelineSchedule {
      * @throws IllegalArgumentException if {@code key} is blank
      * @throws IOException if the transport fails
      */
-    public ScheduleVariable createVariable(final String key, final String value, final VariableType type)
+    public ScheduleVariable createVariable(final String key, final String value, final GitLabVariableType type)
             throws IOException {
         return create(GitLabProjectPipelineSchedulesCreateVariablePayloadBuilder.builder()
                 .key(requireNotBlank(key, "key"))
                 .value(requireNonNull(value, "value"))
-                .variableType(GitLabProjectPipelineSchedulesCreateVariableType.valueOf(
-                        requireNonNull(type, "type").name())));
+                .variableType(requireNonNull(type, "type")));
     }
 
     /**

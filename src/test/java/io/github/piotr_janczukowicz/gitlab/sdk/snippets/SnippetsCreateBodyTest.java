@@ -7,10 +7,9 @@ import static io.github.piotr_janczukowicz.http.HttpHeaderNames.CONTENT_TYPE;
 
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.client.GitLabClient;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -37,7 +36,7 @@ class SnippetsCreateBodyTest {
         HTTP.stub(HttpMethod.POST, PROJECT_SNIPPETS, json(projectSnippet(1)));
 
         try (GitLabClient client = StubServerFixtures.client(HTTP)) {
-            GitLabSdk.of(client).project("42").snippets().create("t", SnippetVisibility.PRIVATE, "dir/a.rb", "puts 1");
+            GitLabSdk.of(client).project("42").snippets().create("t", GitLabVisibility.PRIVATE, "dir/a.rb", "puts 1");
         }
 
         HTTP.verifyBody(
@@ -56,7 +55,7 @@ class SnippetsCreateBodyTest {
                     .snippets()
                     .create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                             .title("t")
-                            .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
+                            .visibility(GitLabVisibility.PRIVATE)
                             .files(List.of(
                                     GitLabProjectSnippetsCreateFileBuilder.builder()
                                             .filePath("a.txt")
@@ -80,7 +79,7 @@ class SnippetsCreateBodyTest {
         HTTP.stub(HttpMethod.POST, PERSONAL_SNIPPETS, json(personalSnippet(1)));
 
         try (GitLabClient client = StubServerFixtures.client(HTTP)) {
-            GitLabSdk.of(client).snippets().create("t", SnippetVisibility.PRIVATE, "dir/a.rb", "puts 1");
+            GitLabSdk.of(client).snippets().create("t", GitLabVisibility.PRIVATE, "dir/a.rb", "puts 1");
         }
 
         HTTP.verifyBody(
@@ -98,7 +97,7 @@ class SnippetsCreateBodyTest {
                     .snippets()
                     .create(GitLabCodeSnippetsCreatePayloadBuilder.builder()
                             .title("t")
-                            .visibility(GitLabCodeSnippetsCreateVisibility.PRIVATE)
+                            .visibility(GitLabVisibility.PRIVATE)
                             .files(List.of(
                                     GitLabCodeSnippetsCreateFileBuilder.builder()
                                             .filePath("a.txt")

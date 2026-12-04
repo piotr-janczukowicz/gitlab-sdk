@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.variables;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -51,7 +51,8 @@ public final class VariableUpdate {
      * @param enabled {@code true} to protect
      * @return this update
      */
-    public VariableUpdate protectedValue(final boolean enabled) {
+    @SuppressWarnings("PMD.LinguisticNaming")
+    public VariableUpdate isProtected(final boolean enabled) {
         payload.isProtected(enabled);
         return changed();
     }
@@ -85,9 +86,8 @@ public final class VariableUpdate {
      * @return this update
      * @throws NullPointerException if {@code type} is {@code null}
      */
-    public VariableUpdate type(final VariableType type) {
-        payload.variableType(GitLabProjectLevelVariablesUpdateVariableType.valueOf(
-                requireNonNull(type, "type").name()));
+    public VariableUpdate type(final GitLabVariableType type) {
+        payload.variableType(requireNonNull(type, "type"));
         return changed();
     }
 

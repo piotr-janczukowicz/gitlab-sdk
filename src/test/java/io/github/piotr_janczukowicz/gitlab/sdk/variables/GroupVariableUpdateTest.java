@@ -15,8 +15,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -98,10 +98,10 @@ class GroupVariableUpdateTest {
         plainVariable
                 .update()
                 .value("n")
-                .protectedValue(true)
+                .isProtected(true)
                 .masked(true)
                 .raw(true)
-                .type(VariableType.FILE)
+                .type(GitLabVariableType.FILE)
                 .description("d")
                 .send();
 
@@ -110,7 +110,7 @@ class GroupVariableUpdateTest {
             softly.assertThat(sent.isProtected()).isTrue();
             softly.assertThat(sent.masked()).isTrue();
             softly.assertThat(sent.raw()).isTrue();
-            softly.assertThat(sent.variableType()).isEqualTo(GitLabGroupLevelVariablesUpdateVariableType.FILE);
+            softly.assertThat(sent.variableType()).isEqualTo(GitLabVariableType.FILE);
             softly.assertThat(sent.description()).isEqualTo("d");
         });
     }

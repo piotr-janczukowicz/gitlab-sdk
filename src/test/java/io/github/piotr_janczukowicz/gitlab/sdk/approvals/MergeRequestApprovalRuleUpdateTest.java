@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabMergeRequestApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabMergeRequestApprovalRuleBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayload;
@@ -42,7 +43,7 @@ class MergeRequestApprovalRuleUpdateTest {
                 GitLabMergeRequestBuilder.builder()
                         .iid(IID)
                         .title("t")
-                        .state("opened")
+                        .state(GitLabMergeRequestState.OPENED)
                         .build());
         return new MergeRequestApprovalRule(
                 mergeRequest,

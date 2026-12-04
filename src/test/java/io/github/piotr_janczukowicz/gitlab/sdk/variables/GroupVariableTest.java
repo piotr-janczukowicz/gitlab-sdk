@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.gitlab.sdk.variables;
 import static io.github.piotr_janczukowicz.gitlab.sdk.variables.VariablesFixtures.SECRET;
 import static io.github.piotr_janczukowicz.gitlab.sdk.variables.VariablesFixtures.scoped;
 import static io.github.piotr_janczukowicz.gitlab.sdk.variables.VariablesFixtures.variable;
-import static io.github.piotr_janczukowicz.gitlab.sdk.variables.VariablesFixtures.withType;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -15,6 +14,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -37,7 +37,7 @@ class GroupVariableTest {
         final GroupVariable sut = sut(GitLabCiVariableBuilder.builder()
                 .key("K")
                 .value(SECRET)
-                .variableType("file")
+                .variableType(GitLabVariableType.FILE)
                 .isProtected(true)
                 .masked(true)
                 .raw(true)
@@ -49,8 +49,7 @@ class GroupVariableTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.key()).isEqualTo("K");
             softly.assertThat(sut.value()).contains(SECRET);
-            softly.assertThat(sut.type()).isEqualTo(VariableType.FILE);
-            softly.assertThat(sut.typeName()).isEqualTo("file");
+            softly.assertThat(sut.type()).isEqualTo(GitLabVariableType.FILE);
             softly.assertThat(sut.isProtected()).isTrue();
             softly.assertThat(sut.isMasked()).isTrue();
             softly.assertThat(sut.isRaw()).isTrue();
@@ -80,7 +79,7 @@ class GroupVariableTest {
     void value_shouldBeEmpty_whenHidden() {
         final GroupVariable sut = sut(GitLabCiVariableBuilder.builder()
                 .key("K")
-                .variableType("env_var")
+                .variableType(GitLabVariableType.ENV_VAR)
                 .hidden(true)
                 .build());
 
@@ -89,19 +88,7 @@ class GroupVariableTest {
 
     @Test
     void type_shouldMapEnvVar_whenEnvVar() {
-        assertThat(sut(variable("K", "v")).type()).isEqualTo(VariableType.ENV_VAR);
-    }
-
-    @Test
-    void type_shouldThrowIllegalArgumentException_whenUnknown() {
-        final GroupVariable sut = sut(withType("K", "other"));
-
-        final Throwable thrown = catchThrowable(sut::type);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.typeName()).isEqualTo("other");
-        });
+        assertThat(sut(variable("K", "v")).type()).isEqualTo(GitLabVariableType.ENV_VAR);
     }
 
     @Test

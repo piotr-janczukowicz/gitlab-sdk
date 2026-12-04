@@ -57,26 +57,26 @@ public final class GroupMilestoneUpdate {
     }
 
     /**
-     * Sets the due date, sent as {@code yyyy-MM-dd}.
+     * Sets the due date.
      *
      * @param dueDate the due date
      * @return this update
      * @throws NullPointerException if {@code dueDate} is {@code null}
      */
     public GroupMilestoneUpdate dueDate(final LocalDate dueDate) {
-        payload.dueDate(MilestoneValues.isoDate(dueDate, "dueDate"));
+        payload.dueDate(requireNonNull(dueDate, "dueDate"));
         return changed();
     }
 
     /**
-     * Sets the start date, sent as {@code yyyy-MM-dd}.
+     * Sets the start date.
      *
      * @param startDate the start date
      * @return this update
      * @throws NullPointerException if {@code startDate} is {@code null}
      */
     public GroupMilestoneUpdate startDate(final LocalDate startDate) {
-        payload.startDate(MilestoneValues.isoDate(startDate, "startDate"));
+        payload.startDate(requireNonNull(startDate, "startDate"));
         return changed();
     }
 

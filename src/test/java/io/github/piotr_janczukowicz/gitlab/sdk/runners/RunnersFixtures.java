@@ -6,12 +6,11 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerManager;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerManagerBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerWithUuid;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerWithUuidBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerWithUuidRunnerType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRunnerType;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProject;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProjectBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetails;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsRunnerType;
 import java.time.Instant;
 import java.util.List;
 
@@ -28,7 +27,7 @@ final class RunnersFixtures {
         return GitLabCiRunnerWithUuidBuilder.builder()
                 .id(id)
                 .description("shared")
-                .runnerType(GitLabCiRunnerWithUuidRunnerType.PROJECT_TYPE)
+                .runnerType(GitLabRunnerType.PROJECT_TYPE)
                 .build();
     }
 
@@ -36,7 +35,7 @@ final class RunnersFixtures {
         return GitLabCiRunnerDetailsBuilder.builder()
                 .id(id)
                 .status("online")
-                .runnerType(GitLabCiRunnerDetailsRunnerType.PROJECT_TYPE)
+                .runnerType(GitLabRunnerType.PROJECT_TYPE)
                 .build();
     }
 

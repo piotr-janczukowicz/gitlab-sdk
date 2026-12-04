@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedtags.GitLabProtectedTag;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -58,23 +59,10 @@ public final class ProtectedTag {
      * Returns the access levels allowed to create the tag. Only role-based rules are listed; rules of a user, a group,
      * a deploy key or a member role are skipped and stay available from {@link #response()}.
      *
-     * @return the levels, empty when GitLab returned none
-     * @throws IllegalArgumentException if GitLab returns a level the SDK does not know; {@link #createAccessValues()}
-     *     still gives the numbers
+     * @return the levels, empty when GitLab returned none; a level the client does not know is {@code UNRECOGNIZED}
      */
-    public List<ProtectedAccess> createAccess() {
+    public List<GitLabProtectedRefAccessLevel> createAccess() {
         return ProtectedAccesses.accesses(response.createAccessLevels());
-    }
-
-    /**
-     * Returns the access level numbers allowed to create the tag as GitLab returned them, an escape hatch for a level
-     * {@link ProtectedAccess} does not know. Only role-based rules are listed; rules of a user, a group, a deploy key
-     * or a member role are skipped and stay available from {@link #response()}.
-     *
-     * @return the numbers, empty when GitLab returned none
-     */
-    public List<Integer> createAccessValues() {
-        return ProtectedAccesses.accessValues(response.createAccessLevels());
     }
 
     /**

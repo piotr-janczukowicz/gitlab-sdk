@@ -25,8 +25,7 @@ import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepin
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingTask;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetailsBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesGetType;
-import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabProjectTemplatesListType;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabTemplateType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.LinkedHashMap;
@@ -103,13 +102,13 @@ class ProjectListsTest {
     @Test
     void templates_shouldBeLazyAndSingleUse_whenNotConsumed() throws IOException {
         final AtomicInteger consumed = new AtomicInteger();
-        when(gitLab.projectTemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
+        when(gitLab.projectTemplates().list(ID, GitLabTemplateType.LICENSES).stream())
                 .thenReturn(Stream.of("MIT", "Apache").map(key -> {
                     consumed.incrementAndGet();
                     return GitLabTemplateListBuilder.builder().key(key).build();
                 }));
 
-        final Stream<GitLabTemplateList> templates = sut.templates(TemplateType.LICENSES);
+        final Stream<GitLabTemplateList> templates = sut.templates(GitLabTemplateType.LICENSES);
         final int beforeConsuming = consumed.get();
         final List<GitLabTemplateList> first = templates.limit(1).toList();
         final Throwable thrown = catchThrowable(templates::toList);
@@ -243,11 +242,11 @@ class ProjectListsTest {
     void templates_shouldListWithMatchingCoreType_whenTypeIsGiven() throws IOException {
         final GitLabTemplateList template =
                 GitLabTemplateListBuilder.builder().key("MIT").name("MIT").build();
-        when(gitLab.projectTemplates().list(ID, GitLabProjectTemplatesListType.LICENSES).stream())
+        when(gitLab.projectTemplates().list(ID, GitLabTemplateType.LICENSES).stream())
                 .thenReturn(Stream.of(template));
 
         final List<GitLabTemplateList> templates =
-                sut.templates(TemplateType.LICENSES).toList();
+                sut.templates(GitLabTemplateType.LICENSES).toList();
 
         assertThat(templates).singleElement().isSameAs(template);
     }
@@ -263,26 +262,26 @@ class ProjectListsTest {
     void template_shouldLoadWithMatchingCoreType_whenFound() throws IOException {
         final GitLabTemplate template =
                 GitLabTemplateBuilder.builder().name("Java").content("*.class").build();
-        when(gitLab.projectTemplates().get(ID, GitLabProjectTemplatesGetType.GITIGNORES, "Java"))
+        when(gitLab.projectTemplates().get(ID, GitLabTemplateType.GITIGNORES, "Java"))
                 .thenReturn(Optional.of(template));
 
-        final Optional<GitLabTemplate> found = sut.template(TemplateType.GITIGNORES, "Java");
+        final Optional<GitLabTemplate> found = sut.template(GitLabTemplateType.GITIGNORES, "Java");
 
         assertThat(found).containsSame(template);
     }
 
     @Test
     void template_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
-        when(gitLab.projectTemplates().get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug"))
+        when(gitLab.projectTemplates().get(ID, GitLabTemplateType.ISSUES, "Bug"))
                 .thenReturn(Optional.empty());
 
-        assertThat(sut.template(TemplateType.ISSUES, "Bug")).isEmpty();
-        verify(gitLab.projectTemplates()).get(ID, GitLabProjectTemplatesGetType.ISSUES, "Bug");
+        assertThat(sut.template(GitLabTemplateType.ISSUES, "Bug")).isEmpty();
+        verify(gitLab.projectTemplates()).get(ID, GitLabTemplateType.ISSUES, "Bug");
     }
 
     @Test
     void template_shouldThrowIllegalArgumentException_whenNameIsBlank() {
-        final Throwable thrown = catchThrowable(() -> sut.template(TemplateType.ISSUES, " "));
+        final Throwable thrown = catchThrowable(() -> sut.template(GitLabTemplateType.ISSUES, " "));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }

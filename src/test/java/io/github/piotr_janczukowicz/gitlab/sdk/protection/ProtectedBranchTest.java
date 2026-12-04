@@ -16,6 +16,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedBranch;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedbranches.GitLabProjectProtectedBranchesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -45,16 +46,15 @@ class ProtectedBranchTest {
 
     @Test
     void accessors_shouldReadResponse_whenPopulated() {
-        final ProtectedBranch sut = sut(branch("main", 40, 30));
+        final ProtectedBranch sut =
+                sut(branch("main", GitLabProtectedRefAccessLevel.MAINTAINER, GitLabProtectedRefAccessLevel.DEVELOPER));
 
         assertSoftly(softly -> {
             softly.assertThat(sut.name()).isEqualTo("main");
             softly.assertThat(sut.allowsForcePush()).isFalse();
             softly.assertThat(sut.requiresCodeOwnerApproval()).isTrue();
-            softly.assertThat(sut.pushAccess()).containsExactly(ProtectedAccess.MAINTAINER);
-            softly.assertThat(sut.pushAccessValues()).containsExactly(40);
-            softly.assertThat(sut.mergeAccess()).containsExactly(ProtectedAccess.DEVELOPER);
-            softly.assertThat(sut.mergeAccessValues()).containsExactly(30);
+            softly.assertThat(sut.pushAccess()).containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
+            softly.assertThat(sut.mergeAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
             softly.assertThat(sut.project().id()).isEqualTo(ID);
         });
     }
@@ -75,33 +75,7 @@ class ProtectedBranchTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.pushAccess()).isEmpty();
-            softly.assertThat(sut.pushAccessValues()).isEmpty();
             softly.assertThat(sut.mergeAccess()).isEmpty();
-            softly.assertThat(sut.mergeAccessValues()).isEmpty();
-        });
-    }
-
-    @Test
-    void pushAccess_shouldThrowIllegalArgumentException_whenUnknownLevel() {
-        final ProtectedBranch sut = sut(branch("main", 20, 40));
-
-        final Throwable thrown = catchThrowable(sut::pushAccess);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.pushAccessValues()).containsExactly(20);
-        });
-    }
-
-    @Test
-    void mergeAccess_shouldThrowIllegalArgumentException_whenUnknownLevel() {
-        final ProtectedBranch sut = sut(branch("main", 40, 10));
-
-        final Throwable thrown = catchThrowable(sut::mergeAccess);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.mergeAccessValues()).containsExactly(10);
         });
     }
 

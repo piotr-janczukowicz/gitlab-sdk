@@ -16,8 +16,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreateScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -79,7 +79,7 @@ class GroupDeployTest {
                 .thenReturn(created(9L, "ci"));
 
         final GroupCreatedDeployToken result = group.createDeployToken(
-                "ci", List.of(DeployTokenScope.READ_REPOSITORY, DeployTokenScope.WRITE_REGISTRY));
+                "ci", List.of(GitLabDeployTokenScope.READ_REPOSITORY, GitLabDeployTokenScope.WRITE_REGISTRY));
 
         final ArgumentCaptor<GitLabGroupDeployTokensCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupDeployTokensCreatePayload.class);
@@ -89,9 +89,7 @@ class GroupDeployTest {
             softly.assertThat(result.deployToken().id()).isEqualTo(9L);
             softly.assertThat(payload.getValue().name()).isEqualTo("ci");
             softly.assertThat(payload.getValue().scopes())
-                    .containsExactly(
-                            GitLabGroupDeployTokensCreateScope.READ_REPOSITORY,
-                            GitLabGroupDeployTokensCreateScope.WRITE_REGISTRY);
+                    .containsExactly(GitLabDeployTokenScope.READ_REPOSITORY, GitLabDeployTokenScope.WRITE_REGISTRY);
         });
     }
 
@@ -106,7 +104,7 @@ class GroupDeployTest {
     @Test
     void createDeployToken_shouldThrowIllegalArgumentException_whenNameIsBlank() {
         final Throwable thrown =
-                catchThrowable(() -> group.createDeployToken(" ", List.of(DeployTokenScope.READ_REPOSITORY)));
+                catchThrowable(() -> group.createDeployToken(" ", List.of(GitLabDeployTokenScope.READ_REPOSITORY)));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
         verifyNoInteractions(gitLab);
@@ -115,10 +113,10 @@ class GroupDeployTest {
     @Test
     void createDeployToken_shouldThrowNullPointerException_whenNameScopesOrScopeIsNull() {
         final Throwable nullName =
-                catchThrowable(() -> group.createDeployToken(null, List.of(DeployTokenScope.READ_REPOSITORY)));
+                catchThrowable(() -> group.createDeployToken(null, List.of(GitLabDeployTokenScope.READ_REPOSITORY)));
         final Throwable nullArray = catchThrowable(() -> group.createDeployToken("ci", null));
         final Throwable nullScope =
-                catchThrowable(() -> group.createDeployToken("ci", Arrays.asList((DeployTokenScope) null)));
+                catchThrowable(() -> group.createDeployToken("ci", Arrays.asList((GitLabDeployTokenScope) null)));
 
         assertSoftly(softly -> {
             softly.assertThat(nullName).isInstanceOf(NullPointerException.class);

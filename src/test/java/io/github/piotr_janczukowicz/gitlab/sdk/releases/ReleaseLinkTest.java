@@ -13,13 +13,14 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.EnumSource;
 
 @UnitTest
 class ReleaseLinkTest {
@@ -29,7 +30,7 @@ class ReleaseLinkTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Release release = new Release(GitLabSdk.of(gitLab).project(ID), release(TAG));
-    private final GitLabReleaseLink response = link(5, "bin", "package");
+    private final GitLabReleaseLink response = link(5, "bin", GitLabReleaseLinkType.PACKAGE);
     private final ReleaseLink sut = new ReleaseLink(release, response);
 
     @Test
@@ -39,7 +40,7 @@ class ReleaseLinkTest {
                 .name("bin")
                 .url("https://dl.example/bin")
                 .directAssetUrl("https://gl.example/direct/bin")
-                .linkType("runbook")
+                .linkType(GitLabReleaseLinkType.RUNBOOK)
                 .build();
 
         final ReleaseLink result = new ReleaseLink(release, full);
@@ -49,8 +50,7 @@ class ReleaseLinkTest {
             softly.assertThat(result.name()).isEqualTo("bin");
             softly.assertThat(result.url()).isEqualTo("https://dl.example/bin");
             softly.assertThat(result.directAssetUrl()).contains("https://gl.example/direct/bin");
-            softly.assertThat(result.type()).contains(ReleaseLinkType.RUNBOOK);
-            softly.assertThat(result.typeName()).contains("runbook");
+            softly.assertThat(result.type()).contains(GitLabReleaseLinkType.RUNBOOK);
             softly.assertThat(result.release()).isSameAs(release);
             softly.assertThat(result.response()).isSameAs(full);
         });
@@ -62,24 +62,11 @@ class ReleaseLinkTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"other,OTHER", "runbook,RUNBOOK", "package,PACKAGE", "image,IMAGE"})
-    void type_shouldMapValue_whenKnown(final String wire, final ReleaseLinkType expected) {
-        final ReleaseLink result = new ReleaseLink(release, link(1, "a", wire));
+    @EnumSource(GitLabReleaseLinkType.class)
+    void type_shouldReturnClientType_whenKnown(final GitLabReleaseLinkType expected) {
+        final ReleaseLink result = new ReleaseLink(release, link(1, "a", expected));
 
         assertThat(result.type()).contains(expected);
-    }
-
-    @Test
-    void type_shouldThrowIllegalArgumentException_whenUnknown() {
-        final ReleaseLink result = new ReleaseLink(release, link(1, "a", "sbom"));
-
-        final Throwable thrown = catchThrowable(result::type);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(thrown).hasMessageContaining("sbom");
-            softly.assertThat(result.typeName()).contains("sbom");
-        });
     }
 
     @Test
@@ -89,13 +76,12 @@ class ReleaseLinkTest {
 
         assertSoftly(softly -> {
             softly.assertThat(result.type()).isEmpty();
-            softly.assertThat(result.typeName()).isEmpty();
         });
     }
 
     @Test
     void refresh_shouldReturnReloadedLink_whenGitLabHasIt() throws IOException {
-        final GitLabReleaseLink reloaded = link(5, "bin", "image");
+        final GitLabReleaseLink reloaded = link(5, "bin", GitLabReleaseLinkType.IMAGE);
         when(gitLab.releaseLinks().get(ID, TAG, 5L)).thenReturn(Optional.of(reloaded));
 
         final ReleaseLink result = sut.refresh();

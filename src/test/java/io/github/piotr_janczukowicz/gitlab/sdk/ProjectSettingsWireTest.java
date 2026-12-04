@@ -5,8 +5,12 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabAccessTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabProjectAccessTokensListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentWriteStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabProjectPackagesListFilter;
@@ -18,10 +22,6 @@ import io.github.piotr_janczukowicz.gitlab.api.projectpushrules.GitLabProjectPus
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabProjectRunnersListFilter;
-import io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployTokenScope;
-import io.github.piotr_janczukowicz.gitlab.sdk.environments.DeploymentStatus;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
-import io.github.piotr_janczukowicz.gitlab.sdk.tokens.AccessTokenScope;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
@@ -98,7 +98,7 @@ class ProjectSettingsWireTest {
                 post(
                         "Project.createDeployToken(name, scopes)",
                         P + "/deploy_tokens",
-                        sdk -> project(sdk).createDeployToken("name", List.of(DeployTokenScope.READ_REPOSITORY))),
+                        sdk -> project(sdk).createDeployToken("name", List.of(GitLabDeployTokenScope.READ_REPOSITORY))),
                 get(
                         "Project.milestones()",
                         P + "/milestones",
@@ -181,7 +181,8 @@ class ProjectSettingsWireTest {
                 post(
                         "Project.createDeployment(environment, sha, ref, status)",
                         P + "/deployments",
-                        sdk -> project(sdk).createDeployment("production", "abc123", "main", DeploymentStatus.RUNNING)),
+                        sdk -> project(sdk)
+                                .createDeployment("production", "abc123", "main", GitLabDeploymentWriteStatus.RUNNING)),
                 get(
                         "Project.pipelineSchedules()",
                         P + "/pipeline_schedules",
@@ -297,9 +298,9 @@ class ProjectSettingsWireTest {
                         sdk -> project(sdk)
                                 .createAccessToken(
                                         "name",
-                                        List.of(AccessTokenScope.API),
+                                        List.of(GitLabAccessTokenScope.API),
                                         LocalDate.parse("2030-01-01"),
-                                        AccessLevel.DEVELOPER)),
+                                        GitLabAccessLevel.DEVELOPER)),
                 get(
                         "Project.remoteMirrors()",
                         P + "/remote_mirrors",

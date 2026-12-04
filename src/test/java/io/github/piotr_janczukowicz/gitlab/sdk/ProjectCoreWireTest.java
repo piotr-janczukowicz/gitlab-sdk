@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.events.GitLabProjectEventsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabProjectIssuesListFilter;
@@ -15,7 +16,7 @@ import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeR
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesListProjectFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingTask;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.projecttemplates.GitLabTemplateType;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
 import io.github.piotr_janczukowicz.test.http.StubHttpServer;
@@ -60,7 +61,7 @@ class ProjectCoreWireTest {
                 post(
                         "Project.share(groupId, level)",
                         P + "/share",
-                        sdk -> project(sdk).share(9, AccessLevel.DEVELOPER)),
+                        sdk -> project(sdk).share(9, GitLabAccessLevel.DEVELOPER)),
                 delete(
                         "Project.unshare(groupId)",
                         P + "/share/9",
@@ -93,11 +94,11 @@ class ProjectCoreWireTest {
                 get(
                         "Project.templates(type)",
                         P + "/templates/issues",
-                        sdk -> project(sdk).templates(TemplateType.ISSUES)),
+                        sdk -> project(sdk).templates(GitLabTemplateType.ISSUES)),
                 get(
                         "Project.template(type, name)",
                         P + "/templates/licenses/mit",
-                        sdk -> project(sdk).template(TemplateType.LICENSES, "mit")),
+                        sdk -> project(sdk).template(GitLabTemplateType.LICENSES, "mit")),
                 get("Project.members()", P + "/members", sdk -> project(sdk).members()),
                 get(
                         "Project.allMembers()",
@@ -110,11 +111,11 @@ class ProjectCoreWireTest {
                 post(
                         "Project.addMember(userId, level)",
                         P + "/members",
-                        sdk -> project(sdk).addMember(9, AccessLevel.DEVELOPER)),
+                        sdk -> project(sdk).addMember(9, GitLabAccessLevel.DEVELOPER)),
                 post(
                         "Project.addMember(username, level)",
                         P + "/members",
-                        sdk -> project(sdk).addMember("jane", AccessLevel.DEVELOPER)),
+                        sdk -> project(sdk).addMember("jane", GitLabAccessLevel.DEVELOPER)),
                 post(
                         "Project.requestAccess()",
                         P + "/access_requests",

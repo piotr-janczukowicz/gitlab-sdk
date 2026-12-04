@@ -130,7 +130,7 @@ class CommitMetadataTest {
                 .build();
         when(gitLab.commits().create(ID, SHA, payload)).thenReturn(commitStatus(9L, "running", "default"));
 
-        final CommitStatus result = sut.createStatus(CommitStatusState.RUNNING);
+        final CommitStatus result = sut.createStatus(GitLabProjectCommitsCreateState.RUNNING);
 
         assertSoftly(softly -> {
             softly.assertThat(result.id()).hasValue(9L);
@@ -141,7 +141,7 @@ class CommitMetadataTest {
 
     @Test
     void createStatus_shouldThrowNullPointerException_whenStateIsNull() throws IOException {
-        final Throwable thrown = catchThrowable(() -> sut.createStatus((CommitStatusState) null));
+        final Throwable thrown = catchThrowable(() -> sut.createStatus((GitLabProjectCommitsCreateState) null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class);
         verify(gitLab.commits(), never()).create(any(), any(), any());
@@ -207,7 +207,8 @@ class CommitMetadataTest {
         when(gitLab.commits().createComment(ID, SHA, payload))
                 .thenReturn(commitNote("Nice", "src/App.java", 11, "old"));
 
-        final CommitComment result = sut.comment("Nice", "src/App.java", 11, CommitLineType.OLD);
+        final CommitComment result =
+                sut.comment("Nice", "src/App.java", 11, GitLabProjectCommitsCreateCommentLineType.OLD);
 
         assertSoftly(softly -> {
             softly.assertThat(result.path()).contains("src/App.java");
@@ -220,10 +221,13 @@ class CommitMetadataTest {
     void comment_shouldThrowBeforeAnyRequest_whenArgumentsAreInvalid() throws IOException {
         final Throwable nullBody = catchThrowable(() -> sut.comment(null));
         final Throwable blankBody = catchThrowable(() -> sut.comment(" "));
-        final Throwable blankPath = catchThrowable(() -> sut.comment("x", " ", 1, CommitLineType.NEW));
-        final Throwable zeroLine = catchThrowable(() -> sut.comment("x", "a", 0, CommitLineType.NEW));
+        final Throwable blankPath =
+                catchThrowable(() -> sut.comment("x", " ", 1, GitLabProjectCommitsCreateCommentLineType.NEW));
+        final Throwable zeroLine =
+                catchThrowable(() -> sut.comment("x", "a", 0, GitLabProjectCommitsCreateCommentLineType.NEW));
         final Throwable nullType = catchThrowable(() -> sut.comment("x", "a", 1, null));
-        final Throwable nullPath = catchThrowable(() -> sut.comment("x", null, 1, CommitLineType.NEW));
+        final Throwable nullPath =
+                catchThrowable(() -> sut.comment("x", null, 1, GitLabProjectCommitsCreateCommentLineType.NEW));
 
         assertSoftly(softly -> {
             softly.assertThat(nullBody).isInstanceOf(NullPointerException.class);

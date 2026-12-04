@@ -14,8 +14,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsUpdateTier;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.json.OptionalNull;
@@ -33,8 +33,8 @@ class EnvironmentUpdateTest {
     private static final long ENV_ID = 7L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final Environment sut =
-            new Environment(GitLabSdk.of(gitLab).project(ID), environment(ENV_ID, "production", "production"));
+    private final Environment sut = new Environment(
+            GitLabSdk.of(gitLab).project(ID), environment(ENV_ID, "production", GitLabEnvironmentTier.PRODUCTION));
 
     @Test
     void send_shouldThrowIllegalStateException_whenNothingSet() {
@@ -49,22 +49,23 @@ class EnvironmentUpdateTest {
     @Test
     void send_shouldSendOnlySetFields_whenOnlyTierIsSet() throws IOException {
         when(gitLab.environments().update(eq(ID), eq(ENV_ID), any(GitLabProjectEnvironmentsUpdatePayload.class)))
-                .thenReturn(environment(ENV_ID, "production", "staging"));
+                .thenReturn(environment(ENV_ID, "production", GitLabEnvironmentTier.STAGING));
 
-        final Environment result = sut.update().tier(EnvironmentTier.STAGING).send();
+        final Environment result =
+                sut.update().tier(GitLabEnvironmentTier.STAGING).send();
 
         final ArgumentCaptor<GitLabProjectEnvironmentsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectEnvironmentsUpdatePayload.class);
         verify(gitLab.environments()).update(eq(ID), eq(ENV_ID), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().tier()).isEqualTo(GitLabProjectEnvironmentsUpdateTier.STAGING);
+            softly.assertThat(payload.getValue().tier()).isEqualTo(GitLabEnvironmentTier.STAGING);
             softly.assertThat(payload.getValue().externalUrl()).isNull();
             softly.assertThat(payload.getValue().description()).isNull();
             softly.assertThat(payload.getValue().kubernetesNamespace()).isNull();
             softly.assertThat(payload.getValue().fluxResourcePath()).isNull();
             softly.assertThat(payload.getValue().clusterAgentId()).isNull();
             softly.assertThat(payload.getValue().autoStopSetting()).isNull();
-            softly.assertThat(result.tier()).contains(EnvironmentTier.STAGING);
+            softly.assertThat(result.tier()).contains(GitLabEnvironmentTier.STAGING);
         });
         verify(gitLab.environments(), never()).get(any(String.class), any(Long.class));
     }
@@ -73,7 +74,7 @@ class EnvironmentUpdateTest {
     void send_shouldSendEveryField_whenAllAreSet() throws IOException {
         final GitLabProjectEnvironmentsUpdatePayload payload = send(u -> u.externalUrl("https://e.example")
                 .description("d")
-                .tier(EnvironmentTier.TESTING)
+                .tier(GitLabEnvironmentTier.TESTING)
                 .kubernetesNamespace("ns")
                 .fluxResourcePath("flux")
                 .clusterAgentId(5L));
@@ -81,7 +82,7 @@ class EnvironmentUpdateTest {
         assertSoftly(softly -> {
             softly.assertThat(payload.externalUrl()).isEqualTo("https://e.example");
             softly.assertThat(payload.description()).isEqualTo("d");
-            softly.assertThat(payload.tier()).isEqualTo(GitLabProjectEnvironmentsUpdateTier.TESTING);
+            softly.assertThat(payload.tier()).isEqualTo(GitLabEnvironmentTier.TESTING);
             softly.assertThat(payload.kubernetesNamespace()).isEqualTo(OptionalNull.of("ns"));
             softly.assertThat(payload.fluxResourcePath()).isEqualTo(OptionalNull.of("flux"));
             softly.assertThat(payload.clusterAgentId()).isEqualTo(OptionalNull.of(5L));
@@ -203,7 +204,7 @@ class EnvironmentUpdateTest {
     private GitLabProjectEnvironmentsUpdatePayload send(final UnaryOperator<EnvironmentUpdate> change)
             throws IOException {
         when(gitLab.environments().update(eq(ID), eq(ENV_ID), any(GitLabProjectEnvironmentsUpdatePayload.class)))
-                .thenReturn(environment(ENV_ID, "production", "production"));
+                .thenReturn(environment(ENV_ID, "production", GitLabEnvironmentTier.PRODUCTION));
         change.apply(sut.update()).send();
         final ArgumentCaptor<GitLabProjectEnvironmentsUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectEnvironmentsUpdatePayload.class);

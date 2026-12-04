@@ -48,8 +48,6 @@ class RunnersSmokeIT {
             softly.assertThat(refreshed.id()).isEqualTo(first.id());
             softly.assertThat(first.tags()).doesNotContainNull();
             softly.assertThat(first.type()).isPresent();
-            softly.assertThat(first.typeName())
-                    .hasValueSatisfying(name -> softly.assertThat(name).isNotBlank());
             softly.assertThat(first.status()).isNotBlank();
             softly.assertThat(loaded).map(Runner::tags).contains(first.tags());
         });

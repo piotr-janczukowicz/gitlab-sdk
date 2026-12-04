@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.internal;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 
-import io.github.piotr_janczukowicz.gitlab.sdk.tokens.AccessTokenScope;
+import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabAccessTokenScope;
 import java.util.Collection;
 import java.util.List;
 
@@ -21,7 +21,7 @@ public final class TokenRequests {
      * @throws NullPointerException if the collection or a scope is {@code null}
      * @throws IllegalArgumentException if no scope is given
      */
-    public static List<AccessTokenScope> requireScopes(final Collection<AccessTokenScope> scopes) {
+    public static List<GitLabAccessTokenScope> requireScopes(final Collection<GitLabAccessTokenScope> scopes) {
         return List.copyOf(requireNonEmpty(scopes, "scopes"));
     }
 }

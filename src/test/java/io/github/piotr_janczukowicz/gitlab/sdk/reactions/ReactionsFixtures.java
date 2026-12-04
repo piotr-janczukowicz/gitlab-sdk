@@ -8,8 +8,10 @@ import static org.mockito.Mockito.verify;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAwardEmoji;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAwardEmojiBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNote;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNoteBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
@@ -29,7 +31,7 @@ final class ReactionsFixtures {
         return GitLabIssueBuilder.builder()
                 .iid(iid)
                 .title("Broken")
-                .state("opened")
+                .state(GitLabIssueState.OPENED)
                 .build();
     }
 
@@ -37,7 +39,7 @@ final class ReactionsFixtures {
         return GitLabMergeRequestBuilder.builder()
                 .iid(iid)
                 .title("Fix")
-                .state("opened")
+                .state(GitLabMergeRequestState.OPENED)
                 .build();
     }
 

@@ -2,8 +2,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.sdk.wikis.Wiki;
-import io.github.piotr_janczukowicz.gitlab.sdk.wikis.WikiFormat;
 import io.github.piotr_janczukowicz.gitlab.sdk.wikis.WikiPage;
 import java.io.IOException;
 import java.util.Optional;
@@ -57,7 +57,6 @@ class WikisSmokeIT {
 
                     assertSoftly(softly -> {
                         softly.assertThat(created.slug()).startsWith(prefix);
-                        softly.assertThat(created.formatName()).isPresent();
                         softly.assertThat(found).map(WikiPage::slug).contains(created.slug());
                         softly.assertThat(edited.content()).contains("Edited by the smoke tests.");
                         softly.assertThat(moved.slug()).startsWith(prefix).isNotEqualTo(created.slug());
@@ -77,7 +76,8 @@ class WikisSmokeIT {
         final String title = "smoke-" + ENV.runId() + "/group-page";
         SmokeSkips.probe(
                 "the wiki of the sandbox group", () -> wiki.all().limit(5).toList());
-        final WikiPage created = wiki.create(title, "Created by the gitlab-sdk smoke tests.", WikiFormat.MARKDOWN);
+        final WikiPage created =
+                wiki.create(title, "Created by the gitlab-sdk smoke tests.", GitLabWikiFormat.MARKDOWN);
         SmokeCleanup.run(
                 () -> {
                     final Optional<WikiPage> found = wiki.find(created.slug());

@@ -12,6 +12,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -36,8 +37,8 @@ class WikiPageUpdateTest {
 
     @Test
     void send_shouldThrowIllegalStateException_whenOnlyFormatIsSet() throws IOException {
-        final Throwable thrown =
-                catchThrowable(() -> page.update().format(WikiFormat.ASCIIDOC).send());
+        final Throwable thrown = catchThrowable(
+                () -> page.update().format(GitLabWikiFormat.ASCIIDOC).send());
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("title or the content");
         verify(gitLab.projectWikis(), never()).update(anyString(), anyString(), any());
@@ -71,7 +72,7 @@ class WikiPageUpdateTest {
 
     @Test
     void toString_shouldNotPrintContent_whenChangesHoldContent() {
-        final WikiPageChanges withContent = new WikiPageChanges("Home", SECRET, WikiFormat.MARKDOWN);
+        final WikiPageChanges withContent = new WikiPageChanges("Home", SECRET, GitLabWikiFormat.MARKDOWN);
         final WikiPageChanges withoutContent = new WikiPageChanges(null, null, null);
 
         assertSoftly(softly -> {

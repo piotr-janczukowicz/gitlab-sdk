@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksDeleteFilterBuilder;
@@ -32,7 +33,7 @@ class LdapGroupLinkTest {
         return GitLabLdapGroupLinkBuilder.builder()
                 .cn("developers")
                 .provider("ldapmain")
-                .groupAccess(30)
+                .groupAccess(GitLabAccessLevel.DEVELOPER)
                 .memberRoleId(4L)
                 .build();
     }
@@ -41,7 +42,7 @@ class LdapGroupLinkTest {
         return GitLabLdapGroupLinkBuilder.builder()
                 .filter("(memberOf=cn=ops)")
                 .provider("ldapmain")
-                .groupAccess(40)
+                .groupAccess(GitLabAccessLevel.MAINTAINER)
                 .build();
     }
 
@@ -54,7 +55,7 @@ class LdapGroupLinkTest {
             softly.assertThat(sut.cn()).contains("developers");
             softly.assertThat(sut.filter()).isEmpty();
             softly.assertThat(sut.provider()).isEqualTo("ldapmain");
-            softly.assertThat(sut.accessLevel()).isEqualTo(AccessLevel.DEVELOPER);
+            softly.assertThat(sut.accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
         });
     }
 
@@ -65,21 +66,8 @@ class LdapGroupLinkTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.cn()).isEmpty();
             softly.assertThat(sut.filter()).contains("(memberOf=cn=ops)");
-            softly.assertThat(sut.accessLevel()).isEqualTo(AccessLevel.MAINTAINER);
+            softly.assertThat(sut.accessLevel()).isEqualTo(GitLabAccessLevel.MAINTAINER);
         });
-    }
-
-    @Test
-    void accessLevel_shouldThrowIllegalArgumentException_whenValueIsUnknown() {
-        final LdapGroupLink sut = sut(GitLabLdapGroupLinkBuilder.builder()
-                .cn("x")
-                .provider("p")
-                .groupAccess(77)
-                .build());
-
-        final Throwable thrown = catchThrowable(sut::accessLevel);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
@@ -112,7 +100,7 @@ class LdapGroupLinkTest {
     void delete_shouldThrowIllegalStateExceptionWithoutARequest_whenLinkHasNeitherCnNorFilter() {
         final LdapGroupLink sut = sut(GitLabLdapGroupLinkBuilder.builder()
                 .provider("ldapmain")
-                .groupAccess(30)
+                .groupAccess(GitLabAccessLevel.DEVELOPER)
                 .build());
 
         final Throwable thrown = catchThrowable(sut::delete);

@@ -10,8 +10,8 @@ import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabResourceAccessTokenWithToken;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import org.junit.jupiter.api.Test;
 
@@ -39,10 +39,9 @@ class GroupCreatedAccessTokenTest {
             softly.assertThat(token.id()).isEqualTo(8L);
             softly.assertThat(token.name()).isEqualTo("ci");
             softly.assertThat(token.group().id()).isEqualTo(ID);
-            softly.assertThat(token.scopes()).containsExactly(AccessTokenScope.API);
             softly.assertThat(token.isActive()).isTrue();
             softly.assertThat(token.expiresAt()).contains(EXPIRES);
-            softly.assertThat(token.accessLevel()).contains(AccessLevel.DEVELOPER);
+            softly.assertThat(token.accessLevel()).contains(GitLabAccessLevel.DEVELOPER);
         });
     }
 

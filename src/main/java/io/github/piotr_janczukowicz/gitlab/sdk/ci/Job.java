@@ -7,6 +7,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJob;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsCancelPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsPlayPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsRetryPayloadBuilder;
@@ -70,23 +71,12 @@ public final class Job {
     }
 
     /**
-     * Returns the job status.
+     * Returns the job status as the client decoded it. The client maps a status it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
      * @return the status
-     * @throws IllegalArgumentException if GitLab returns a status this SDK does not know; {@link #statusName()} still
-     *     returns it
      */
-    public JobStatus status() {
-        return JobStatus.of(statusName());
-    }
-
-    /**
-     * Returns the job status as GitLab sent it, for example {@code running}. Use it when {@link #status()} throws
-     * {@link IllegalArgumentException} because GitLab returned a status this SDK does not know yet.
-     *
-     * @return the raw status value
-     */
-    public String statusName() {
+    public GitLabJobStatus status() {
         return requireNonNull(response.status(), "status");
     }
 

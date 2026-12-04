@@ -7,6 +7,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.delete;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -93,10 +95,10 @@ class CiWireTest {
     }
 
     private static Job jobOf(final GitLabSdk sdk) {
-        return new Job(sdk.project("42"), job(5, "build", "success"));
+        return new Job(sdk.project("42"), job(5, "build", GitLabJobStatus.SUCCESS));
     }
 
     private static Pipeline pipelineOf(final GitLabSdk sdk) {
-        return new Pipeline(sdk.project("42"), pipeline(5, "success"));
+        return new Pipeline(sdk.project("42"), pipeline(5, GitLabPipelineStatus.SUCCESS));
     }
 }

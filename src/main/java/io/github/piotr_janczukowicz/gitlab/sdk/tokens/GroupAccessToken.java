@@ -6,10 +6,10 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensRotatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensRotatePayloadBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -77,17 +77,7 @@ public final class GroupAccessToken {
     }
 
     /**
-     * Returns the scopes of the token.
-     *
-     * @return the scopes; empty when the response has none
-     * @throws IllegalArgumentException if the response holds a scope the SDK does not know; use {@link #scopeNames()}
-     */
-    public List<AccessTokenScope> scopes() {
-        return TokenValues.scopes(response);
-    }
-
-    /**
-     * Returns the scopes of the token as GitLab spells them. This never fails for a scope the SDK does not know.
+     * Returns the scopes of the token as GitLab spells them, for example {@code read_api}.
      *
      * @return the scope names; empty when the response has none
      */
@@ -136,8 +126,8 @@ public final class GroupAccessToken {
      *
      * @return the role, or empty when the response has none
      */
-    public Optional<AccessLevel> accessLevel() {
-        return TokenValues.level(response);
+    public Optional<GitLabAccessLevel> accessLevel() {
+        return Optional.ofNullable(response.accessLevel());
     }
 
     /**

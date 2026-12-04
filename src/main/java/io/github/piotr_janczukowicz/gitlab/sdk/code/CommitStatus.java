@@ -49,7 +49,7 @@ public final class CommitStatus {
 
     /**
      * Returns the status as GitLab spells it. A listed status can be any status of a CI job, such as {@code created} or
-     * {@code manual}, not only a state that {@link CommitStatusState} can set, so the raw name is returned.
+     * {@code manual}, so the raw name is returned.
      *
      * @return the status, or empty when GitLab does not return one
      */

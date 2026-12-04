@@ -14,6 +14,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabGroupMembersUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
@@ -37,8 +38,10 @@ class MemberUpdateTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final GitLabSdk sdk = GitLabSdk.of(gitLab);
-    private final Member projectMember = new Member(sdk.project(PROJECT_ID), member(5L, "ann", 30));
-    private final GroupMember groupMember = new GroupMember(sdk.group(GROUP_ID), member(5L, "ann", 30));
+    private final Member projectMember =
+            new Member(sdk.project(PROJECT_ID), member(5L, "ann", GitLabAccessLevel.DEVELOPER));
+    private final GroupMember groupMember =
+            new GroupMember(sdk.group(GROUP_ID), member(5L, "ann", GitLabAccessLevel.DEVELOPER));
 
     @Test
     void send_shouldThrowIllegalStateException_whenNothingSet() {
@@ -53,19 +56,19 @@ class MemberUpdateTest {
     @Test
     void send_shouldSendOnlySetFields_whenOnlyLevelIsSet() throws IOException {
         when(gitLab.members().project().update(eq(PROJECT_ID), eq(5L), any(GitLabProjectMembersUpdatePayload.class)))
-                .thenReturn(member(5L, "ann", 40));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.MAINTAINER));
 
         final Member result =
-                projectMember.update().accessLevel(AccessLevel.MAINTAINER).send();
+                projectMember.update().accessLevel(GitLabAccessLevel.MAINTAINER).send();
 
         final ArgumentCaptor<GitLabProjectMembersUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMembersUpdatePayload.class);
         verify(gitLab.members().project()).update(eq(PROJECT_ID), eq(5L), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(40);
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.MAINTAINER);
             softly.assertThat(payload.getValue().expiresAt()).isNull();
             softly.assertThat(payload.getValue().memberRoleId()).isNull();
-            softly.assertThat(result.accessLevel()).isEqualTo(AccessLevel.MAINTAINER);
+            softly.assertThat(result.accessLevel()).isEqualTo(GitLabAccessLevel.MAINTAINER);
         });
         verify(gitLab.members().project(), never()).get(any(String.class), any(Long.class));
     }
@@ -73,7 +76,7 @@ class MemberUpdateTest {
     @Test
     void send_shouldSendStartOfDayUtc_whenExpiresAtIsSet() throws IOException {
         when(gitLab.members().project().update(eq(PROJECT_ID), eq(5L), any(GitLabProjectMembersUpdatePayload.class)))
-                .thenReturn(member(5L, "ann", 30));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.DEVELOPER));
 
         projectMember.update().expiresAt(LocalDate.of(2027, 3, 1)).send();
 
@@ -82,7 +85,7 @@ class MemberUpdateTest {
         verify(gitLab.members().project()).update(eq(PROJECT_ID), eq(5L), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().expiresAt()).isEqualTo(OptionalNull.of(START_OF_DAY));
-            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(30);
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
         });
     }
 
@@ -108,11 +111,11 @@ class MemberUpdateTest {
     @Test
     void send_shouldSendOnlySetFields_whenGroupMemberLevelAndExpiryAreSet() throws IOException {
         when(gitLab.members().group().update(eq(GROUP_ID), eq(5L), any(GitLabGroupMembersUpdatePayload.class)))
-                .thenReturn(member(5L, "ann", 20));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.REPORTER));
 
         final GroupMember result = groupMember
                 .update()
-                .accessLevel(AccessLevel.REPORTER)
+                .accessLevel(GitLabAccessLevel.REPORTER)
                 .expiresAt(LocalDate.of(2027, 3, 1))
                 .send();
 
@@ -120,10 +123,10 @@ class MemberUpdateTest {
                 ArgumentCaptor.forClass(GitLabGroupMembersUpdatePayload.class);
         verify(gitLab.members().group()).update(eq(GROUP_ID), eq(5L), payload.capture());
         assertSoftly(softly -> {
-            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(20);
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
             softly.assertThat(payload.getValue().expiresAt()).isEqualTo(OptionalNull.of(START_OF_DAY));
             softly.assertThat(payload.getValue().memberRoleId()).isNull();
-            softly.assertThat(result.accessLevel()).isEqualTo(AccessLevel.REPORTER);
+            softly.assertThat(result.accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
         });
         verify(gitLab.members().group(), never()).get(any(String.class), any(Long.class));
     }
@@ -131,7 +134,7 @@ class MemberUpdateTest {
     private GitLabProjectMembersUpdatePayload sendProject(final java.util.function.UnaryOperator<MemberUpdate> change)
             throws IOException {
         when(gitLab.members().project().update(eq(PROJECT_ID), eq(5L), any(GitLabProjectMembersUpdatePayload.class)))
-                .thenReturn(member(5L, "ann", 30));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.DEVELOPER));
         change.apply(projectMember.update()).send();
         final ArgumentCaptor<GitLabProjectMembersUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMembersUpdatePayload.class);
@@ -142,7 +145,7 @@ class MemberUpdateTest {
     private GitLabGroupMembersUpdatePayload sendGroup(final java.util.function.UnaryOperator<GroupMemberUpdate> change)
             throws IOException {
         when(gitLab.members().group().update(eq(GROUP_ID), eq(5L), any(GitLabGroupMembersUpdatePayload.class)))
-                .thenReturn(member(5L, "ann", 30));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.DEVELOPER));
         change.apply(groupMember.update()).send();
         final ArgumentCaptor<GitLabGroupMembersUpdatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupMembersUpdatePayload.class);
@@ -184,14 +187,14 @@ class MemberUpdateTest {
 
     @Test
     void send_shouldNotSendExpiry_whenOnlyAccessLevelIsSet() throws IOException {
-        final GitLabProjectMembersUpdatePayload payload = sendProject(u -> u.accessLevel(AccessLevel.REPORTER));
+        final GitLabProjectMembersUpdatePayload payload = sendProject(u -> u.accessLevel(GitLabAccessLevel.REPORTER));
 
         assertThat(payload.expiresAt()).isNull();
     }
 
     @Test
     void send_shouldNotSendExpiry_whenOnlyAccessLevelIsSetOnGroupMember() throws IOException {
-        final GitLabGroupMembersUpdatePayload payload = sendGroup(u -> u.accessLevel(AccessLevel.REPORTER));
+        final GitLabGroupMembersUpdatePayload payload = sendGroup(u -> u.accessLevel(GitLabAccessLevel.REPORTER));
 
         assertThat(payload.expiresAt()).isNull();
     }
@@ -246,8 +249,8 @@ class MemberUpdateTest {
 
     @Test
     void send_shouldOmitExpiry_whenOnlyAccessLevelIsSet() throws IOException {
-        final String project = json(sendProject(u -> u.accessLevel(AccessLevel.REPORTER)));
-        final String group = json(sendGroup(u -> u.accessLevel(AccessLevel.REPORTER)));
+        final String project = json(sendProject(u -> u.accessLevel(GitLabAccessLevel.REPORTER)));
+        final String group = json(sendGroup(u -> u.accessLevel(GitLabAccessLevel.REPORTER)));
 
         assertSoftly(softly -> {
             softly.assertThat(project).doesNotContain("expires_at").contains("\"access_level\":20");

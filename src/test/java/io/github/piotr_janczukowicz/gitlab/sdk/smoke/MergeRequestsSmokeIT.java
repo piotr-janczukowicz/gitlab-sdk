@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiff;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -13,7 +14,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.DiffVersion;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.DraftNote;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequestNote;
-import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequestState;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.List;
@@ -84,8 +84,8 @@ class MergeRequestsSmokeIT {
                                             .contains(note.id());
                                     softly.assertThat(edited.body()).contains("smoke comment, edited");
                                     softly.assertThat(updated.title()).isEqualTo(ENV.name("merge-request-updated"));
-                                    softly.assertThat(closed.state()).isEqualTo(MergeRequestState.CLOSED);
-                                    softly.assertThat(reopened.state()).isEqualTo(MergeRequestState.OPENED);
+                                    softly.assertThat(closed.state()).isEqualTo(GitLabMergeRequestState.CLOSED);
+                                    softly.assertThat(reopened.state()).isEqualTo(GitLabMergeRequestState.OPENED);
                                     softly.assertThat(reloaded)
                                             .map(MergeRequest::iid)
                                             .contains(merge.iid());

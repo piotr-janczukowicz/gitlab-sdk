@@ -7,6 +7,7 @@ import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestApprovalState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestApprovalStateBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabMergeRequestApprovalStateRule;
@@ -26,7 +27,7 @@ class ApprovalStateTest {
             GitLabMergeRequestBuilder.builder()
                     .iid(1L)
                     .title("t")
-                    .state("opened")
+                    .state(GitLabMergeRequestState.OPENED)
                     .build());
 
     @Test

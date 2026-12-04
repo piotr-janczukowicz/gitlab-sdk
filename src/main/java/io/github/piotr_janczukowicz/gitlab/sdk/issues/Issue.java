@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateIssuesDiscussionsPayload;
@@ -14,7 +15,7 @@ import io.github.piotr_janczukowicz.gitlab.api.emojireactions.GitLabProjectEmoji
 import io.github.piotr_janczukowicz.gitlab.api.emojireactions.GitLabProjectEmojiReactionsCreateIssuesAwardEmojiPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateLinkType;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabProjectIssueLinksCreateTargetIssueIid;
@@ -107,23 +108,12 @@ public final class Issue {
     }
 
     /**
-     * Returns the issue state.
+     * Returns the issue state as the client decoded it. The client maps a state it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the state
-     * @throws IllegalArgumentException if GitLab returns a state other than {@code opened} or {@code closed};
-     *     {@link #stateName()} still returns it
+     * @return the issue state
      */
-    public IssueState state() {
-        return IssueState.of(stateName());
-    }
-
-    /**
-     * Returns the state exactly as GitLab spelled it, such as {@code opened}. Use it when {@link #state()} throws
-     * {@link IllegalArgumentException} because GitLab returned a state this SDK does not know yet.
-     *
-     * @return the raw state name
-     */
-    public String stateName() {
+    public GitLabIssueState state() {
         return requireNonNull(response.state(), "state");
     }
 
@@ -371,11 +361,11 @@ public final class Issue {
 
     /**
      * Links the issue to another issue ({@code POST /projects/{id}/issues/{issue_iid}/links}). The target may be in
-     * another project. The link type is read from this issue: {@link IssueLinkType#BLOCKS} means this issue blocks the
-     * target. GitLab's answer to the create request carries no link id, so when it has none this method makes one extra
-     * request ({@code GET /projects/{id}/issues/{issue_iid}/links}) and takes the id from the entry of the target; the
-     * returned link therefore always has a usable {@link IssueLink#id()}. This is the one exception to one core
-     * operation per method.
+     * another project. The link type is read from this issue: {@link GitLabIssueLinkType#BLOCKS} means this issue
+     * blocks the target. GitLab's answer to the create request carries no link id, so when it has none this method
+     * makes one extra request ({@code GET /projects/{id}/issues/{issue_iid}/links}) and takes the id from the entry of
+     * the target; the returned link therefore always has a usable {@link IssueLink#id()}. This is the one exception to
+     * one core operation per method.
      *
      * @param target the issue to link to
      * @param type the kind of link
@@ -384,14 +374,13 @@ public final class Issue {
      * @throws IllegalStateException if the answer has no link id and the list does not show the new link
      * @throws IOException if the transport fails
      */
-    public IssueLink linkTo(final Issue target, final IssueLinkType type) throws IOException {
+    public IssueLink linkTo(final Issue target, final GitLabIssueLinkType type) throws IOException {
         final Issue linked = requireNonNull(target, "target");
         final GitLabProjectIssueLinksCreatePayload payload = GitLabProjectIssueLinksCreatePayloadBuilder.builder()
                 .targetProjectId(GitLabProjectIssueLinksCreateTargetProjectId.of(
                         linked.project().id()))
                 .targetIssueIid(GitLabProjectIssueLinksCreateTargetIssueIid.of(linked.iid()))
-                .linkType(GitLabProjectIssueLinksCreateLinkType.of(
-                        requireNonNull(type, "type").value()))
+                .linkType(requireNonNull(type, "type"))
                 .build();
         final GitLabIssueLink created = gitLab().issueLinks().create(project.id(), iid(), payload);
         if (created.id() != null) {

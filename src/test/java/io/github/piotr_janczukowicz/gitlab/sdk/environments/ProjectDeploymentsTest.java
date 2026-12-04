@@ -14,8 +14,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeploymentStatus;
+import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentWriteStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsCreatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsCreateStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -40,8 +41,8 @@ class ProjectDeploymentsTest {
     @Test
     void deployments_shouldLoadEachItem_whenListReturnsSmallerRecord() throws IOException {
         when(gitLab.deployments().list(ID).stream()).thenReturn(Stream.of(listedDeployment(1), listedDeployment(2)));
-        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, "success")));
-        when(gitLab.deployments().get(ID, 2L)).thenReturn(Optional.of(deployment(2, "failed")));
+        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, GitLabDeploymentStatus.SUCCESS)));
+        when(gitLab.deployments().get(ID, 2L)).thenReturn(Optional.of(deployment(2, GitLabDeploymentStatus.FAILED)));
 
         final List<Deployment> result = project.deployments().toList();
 
@@ -53,9 +54,9 @@ class ProjectDeploymentsTest {
     void deployments_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
         when(gitLab.deployments().list(ID).stream())
                 .thenReturn(Stream.of(listedDeployment(1), listedDeployment(2), listedDeployment(3)));
-        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, "success")));
+        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, GitLabDeploymentStatus.SUCCESS)));
         when(gitLab.deployments().get(ID, 2L)).thenReturn(Optional.empty());
-        when(gitLab.deployments().get(ID, 3L)).thenReturn(Optional.of(deployment(3, "success")));
+        when(gitLab.deployments().get(ID, 3L)).thenReturn(Optional.of(deployment(3, GitLabDeploymentStatus.SUCCESS)));
 
         final List<Deployment> result = project.deployments().toList();
 
@@ -70,7 +71,8 @@ class ProjectDeploymentsTest {
                     consumed.incrementAndGet();
                     return listedDeployment(id);
                 }));
-        when(gitLab.deployments().get(eq(ID), any(Long.class))).thenReturn(Optional.of(deployment(1, "success")));
+        when(gitLab.deployments().get(eq(ID), any(Long.class)))
+                .thenReturn(Optional.of(deployment(1, GitLabDeploymentStatus.SUCCESS)));
 
         final Stream<Deployment> stream = project.deployments();
 
@@ -85,7 +87,7 @@ class ProjectDeploymentsTest {
                 .environment("prod")
                 .build();
         when(gitLab.deployments().list(ID, filter).stream()).thenReturn(Stream.of(listedDeployment(1)));
-        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, "success")));
+        when(gitLab.deployments().get(ID, 1L)).thenReturn(Optional.of(deployment(1, GitLabDeploymentStatus.SUCCESS)));
 
         final List<Deployment> result = project.deployments(filter).toList();
 
@@ -109,7 +111,7 @@ class ProjectDeploymentsTest {
 
     @Test
     void deployment_shouldReturnDeployment_whenPresent() throws IOException {
-        when(gitLab.deployments().get(ID, 9L)).thenReturn(Optional.of(deployment(9, "running")));
+        when(gitLab.deployments().get(ID, 9L)).thenReturn(Optional.of(deployment(9, GitLabDeploymentStatus.RUNNING)));
 
         assertThat(project.deployment(9L)).get().satisfies(d -> {
             assertThat(d.id()).isEqualTo(9L);
@@ -120,9 +122,10 @@ class ProjectDeploymentsTest {
     @Test
     void createDeployment_shouldSendStatus_whenStatusIsSettable() throws IOException {
         when(gitLab.deployments().create(eq(ID), any(GitLabProjectDeploymentsCreatePayload.class)))
-                .thenReturn(deployment(10, "running"));
+                .thenReturn(deployment(10, GitLabDeploymentStatus.RUNNING));
 
-        final Deployment result = project.createDeployment("production", "abc123", "main", DeploymentStatus.RUNNING);
+        final Deployment result =
+                project.createDeployment("production", "abc123", "main", GitLabDeploymentWriteStatus.RUNNING);
 
         final ArgumentCaptor<GitLabProjectDeploymentsCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectDeploymentsCreatePayload.class);
@@ -132,30 +135,21 @@ class ProjectDeploymentsTest {
             softly.assertThat(payload.getValue().sha()).isEqualTo("abc123");
             softly.assertThat(payload.getValue().ref()).isEqualTo("main");
             softly.assertThat(payload.getValue().tag()).isFalse();
-            softly.assertThat(payload.getValue().status()).isEqualTo(GitLabProjectDeploymentsCreateStatus.RUNNING);
-            softly.assertThat(result.status()).isEqualTo(DeploymentStatus.RUNNING);
+            softly.assertThat(payload.getValue().status()).isEqualTo(GitLabDeploymentWriteStatus.RUNNING);
+            softly.assertThat(result.status()).isEqualTo(GitLabDeploymentStatus.RUNNING);
         });
     }
 
     @Test
-    void createDeployment_shouldThrowIllegalArgumentException_whenStatusIsUnsupported() {
-        final Throwable thrown = catchThrowable(
-                () -> project.createDeployment("production", "abc123", "main", DeploymentStatus.BLOCKED));
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("running");
-        verifyNoInteractions(gitLab);
-    }
-
-    @Test
     void createDeployment_shouldThrowBeforeCoreCall_whenAnArgumentIsBlankOrNull() {
-        final Throwable environment =
-                catchThrowable(() -> project.createDeployment(" ", "abc123", "main", DeploymentStatus.RUNNING));
-        final Throwable sha =
-                catchThrowable(() -> project.createDeployment("production", "", "main", DeploymentStatus.RUNNING));
-        final Throwable ref =
-                catchThrowable(() -> project.createDeployment("production", "abc123", " ", DeploymentStatus.RUNNING));
-        final Throwable nullEnvironment =
-                catchThrowable(() -> project.createDeployment(null, "abc123", "main", DeploymentStatus.RUNNING));
+        final Throwable environment = catchThrowable(
+                () -> project.createDeployment(" ", "abc123", "main", GitLabDeploymentWriteStatus.RUNNING));
+        final Throwable sha = catchThrowable(
+                () -> project.createDeployment("production", "", "main", GitLabDeploymentWriteStatus.RUNNING));
+        final Throwable ref = catchThrowable(
+                () -> project.createDeployment("production", "abc123", " ", GitLabDeploymentWriteStatus.RUNNING));
+        final Throwable nullEnvironment = catchThrowable(
+                () -> project.createDeployment(null, "abc123", "main", GitLabDeploymentWriteStatus.RUNNING));
         final Throwable nullStatus =
                 catchThrowable(() -> project.createDeployment("production", "abc123", "main", null));
 

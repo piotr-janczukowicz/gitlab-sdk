@@ -1,7 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.deploy;
 
 import static io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployFixtures.token;
-import static io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployFixtures.tokenWithScopes;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -52,8 +51,6 @@ class DeployTokenTest {
             softly.assertThat(sut.name()).isEqualTo("ci");
             softly.assertThat(sut.username()).contains("deployer");
             softly.assertThat(sut.expiresAt()).contains(expires);
-            softly.assertThat(sut.scopes())
-                    .containsExactly(DeployTokenScope.READ_REPOSITORY, DeployTokenScope.WRITE_REGISTRY);
             softly.assertThat(sut.scopeNames()).containsExactly("read_repository", "write_registry");
             softly.assertThat(sut.isRevoked()).isTrue();
             softly.assertThat(sut.isExpired()).isTrue();
@@ -68,21 +65,10 @@ class DeployTokenTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.username()).isEmpty();
             softly.assertThat(sut.expiresAt()).isEmpty();
-            softly.assertThat(sut.scopes()).isEmpty();
             softly.assertThat(sut.scopeNames()).isEmpty();
             softly.assertThat(sut.isRevoked()).isFalse();
             softly.assertThat(sut.isExpired()).isFalse();
         });
-    }
-
-    @Test
-    void scopes_shouldThrowIllegalArgumentException_whenUnknownScope() {
-        final DeployToken sut = sut(tokenWithScopes(9L, "ci", List.of("read_repository", "launch_rockets")));
-
-        final Throwable thrown = catchThrowable(sut::scopes);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("launch_rockets");
-        assertThat(sut.scopeNames()).containsExactly("read_repository", "launch_rockets");
     }
 
     @Test

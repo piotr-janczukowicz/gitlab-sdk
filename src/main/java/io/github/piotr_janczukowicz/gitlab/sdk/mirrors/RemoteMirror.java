@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabMirrorHostKey;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabProjectRemoteMirrorsUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirror;
+import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorAuthMethod;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorUpdateStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -77,12 +78,13 @@ public final class RemoteMirror {
     }
 
     /**
-     * Returns the state of the last update, as GitLab spells it.
+     * Returns the state of the last update as the client decoded it. The client maps a state it does not know to its
+     * own {@code UNRECOGNIZED} constant.
      *
      * @return the status, or empty when the response has none
      */
-    public Optional<String> updateStatus() {
-        return Optional.ofNullable(response.updateStatus()).map(GitLabRemoteMirrorUpdateStatus::value);
+    public Optional<GitLabRemoteMirrorUpdateStatus> updateStatus() {
+        return Optional.ofNullable(response.updateStatus());
     }
 
     /**
@@ -140,12 +142,12 @@ public final class RemoteMirror {
     }
 
     /**
-     * Returns how GitLab authenticates to the target, as GitLab spells it. Use {@link MirrorAuthMethod#of(String)} to
-     * turn it into a value.
+     * Returns how GitLab authenticates to the target as the client decoded it. The client maps a method it does not
+     * know to its own {@code UNRECOGNIZED} constant.
      *
      * @return the method, or empty when the response has none
      */
-    public Optional<String> authMethod() {
+    public Optional<GitLabRemoteMirrorAuthMethod> authMethod() {
         return Optional.ofNullable(response.authMethod());
     }
 

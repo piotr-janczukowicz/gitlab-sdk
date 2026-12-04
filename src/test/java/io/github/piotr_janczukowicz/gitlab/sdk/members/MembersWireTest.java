@@ -6,6 +6,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.delete;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -32,7 +33,7 @@ class MembersWireTest {
                 put(
                         "AccessRequest.approve(level)",
                         P + "/access_requests/9/approve",
-                        sdk -> accessRequest(sdk).approve(AccessLevel.DEVELOPER)),
+                        sdk -> accessRequest(sdk).approve(GitLabAccessLevel.DEVELOPER)),
                 delete(
                         "AccessRequest.deny()",
                         P + "/access_requests/9",
@@ -40,7 +41,7 @@ class MembersWireTest {
                 put(
                         "GroupAccessRequest.approve(level)",
                         G + "/access_requests/9/approve",
-                        sdk -> groupAccessRequest(sdk).approve(AccessLevel.DEVELOPER)),
+                        sdk -> groupAccessRequest(sdk).approve(GitLabAccessLevel.DEVELOPER)),
                 delete(
                         "GroupAccessRequest.deny()",
                         G + "/access_requests/9",
@@ -52,7 +53,7 @@ class MembersWireTest {
                         P + "/members/9",
                         sdk -> memberOf(sdk)
                                 .update()
-                                .accessLevel(AccessLevel.MAINTAINER)
+                                .accessLevel(GitLabAccessLevel.MAINTAINER)
                                 .send()),
                 delete(
                         "GroupMember.remove()",
@@ -67,7 +68,7 @@ class MembersWireTest {
                         G + "/members/9",
                         sdk -> groupMember(sdk)
                                 .update()
-                                .accessLevel(AccessLevel.MAINTAINER)
+                                .accessLevel(GitLabAccessLevel.MAINTAINER)
                                 .send()),
                 delete(
                         "LdapGroupLink.delete()",
@@ -77,7 +78,7 @@ class MembersWireTest {
                                         GitLabLdapGroupLinkBuilder.builder()
                                                 .provider("ldap")
                                                 .cn("devs")
-                                                .groupAccess(30)
+                                                .groupAccess(GitLabAccessLevel.DEVELOPER)
                                                 .build())
                                 .delete()),
                 delete(
@@ -105,11 +106,11 @@ class MembersWireTest {
     }
 
     private static Member memberOf(final GitLabSdk sdk) {
-        return new Member(sdk.project("42"), member(9, "jane", 30));
+        return new Member(sdk.project("42"), member(9, "jane", GitLabAccessLevel.DEVELOPER));
     }
 
     private static GroupMember groupMember(final GitLabSdk sdk) {
-        return new GroupMember(sdk.group("7"), member(9, "jane", 30));
+        return new GroupMember(sdk.group("7"), member(9, "jane", GitLabAccessLevel.DEVELOPER));
     }
 
     private static SamlGroupLink samlLink(final GitLabSdk sdk) {
@@ -117,7 +118,7 @@ class MembersWireTest {
                 sdk.group("7"),
                 GitLabSamlGroupLinkBuilder.builder()
                         .name("devs")
-                        .accessLevel(30)
+                        .accessLevel(GitLabAccessLevel.DEVELOPER)
                         .build());
     }
 }

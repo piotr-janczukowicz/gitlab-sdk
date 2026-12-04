@@ -55,13 +55,13 @@ class DependencyTest {
             softly.assertThat(sut.filePath()).contains("Gemfile.lock");
             softly.assertThat(sut.vulnerabilities()).containsExactly(advisory());
             softly.assertThat(sut.licenses()).containsExactly(license());
-            softly.assertThat(sut.malware()).contains(false);
+            softly.assertThat(sut.isMalware()).isFalse();
             softly.assertThat(sut.response()).isSameAs(response);
         });
     }
 
     @Test
-    void accessors_shouldBeEmpty_whenFieldsAreAbsent() {
+    void accessors_shouldBeEmptyOrFalse_whenFieldsAreAbsent() {
         final Dependency sut = new Dependency(dependencies, bareDependency("rails"));
 
         assertSoftly(softly -> {
@@ -70,7 +70,7 @@ class DependencyTest {
             softly.assertThat(sut.filePath()).isEmpty();
             softly.assertThat(sut.vulnerabilities()).isEmpty();
             softly.assertThat(sut.licenses()).isEmpty();
-            softly.assertThat(sut.malware()).isEmpty();
+            softly.assertThat(sut.isMalware()).isFalse();
         });
     }
 
@@ -80,7 +80,7 @@ class DependencyTest {
                 dependencies,
                 GitLabDependencyBuilder.builder().name("evil").malware(true).build());
 
-        assertThat(sut.malware()).contains(true);
+        assertThat(sut.isMalware()).isTrue();
     }
 
     @Test

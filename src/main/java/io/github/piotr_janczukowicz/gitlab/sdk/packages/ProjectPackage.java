@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackage;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -98,21 +99,12 @@ public final class ProjectPackage {
     }
 
     /**
-     * Returns the type of the package.
+     * Returns the package type as the client decoded it. The client maps a type it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the type
-     * @throws IllegalArgumentException if the SDK does not know the type; {@link #typeName()} gives the raw name
+     * @return the package type
      */
-    public PackageType type() {
-        return PackageType.of(typeName());
-    }
-
-    /**
-     * Returns the type of the package as GitLab sent it, such as {@code maven}.
-     *
-     * @return the raw name
-     */
-    public String typeName() {
+    public GitLabPackageType type() {
         return requireNonNull(response.packageType(), "packageType");
     }
 

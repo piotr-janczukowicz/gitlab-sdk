@@ -13,6 +13,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabProjectEnvironmentsListFilter;
@@ -41,7 +42,7 @@ class ProjectEnvironmentsTest {
         when(gitLab.environments().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
-                    return environment(id, "e" + id, "other");
+                    return environment(id, "e" + id, GitLabEnvironmentTier.OTHER);
                 }));
 
         final Stream<Environment> environments = project.environments();
@@ -60,7 +61,7 @@ class ProjectEnvironmentsTest {
                 .name("prod")
                 .build();
         when(gitLab.environments().list(ID, filter).stream())
-                .thenReturn(Stream.of(environment(1, "prod", "production")));
+                .thenReturn(Stream.of(environment(1, "prod", GitLabEnvironmentTier.PRODUCTION)));
 
         final Stream<Environment> result = project.environments(filter);
 
@@ -86,7 +87,8 @@ class ProjectEnvironmentsTest {
 
     @Test
     void environment_shouldReturnEnvironment_whenPresent() throws IOException {
-        when(gitLab.environments().get(ID, 7L)).thenReturn(Optional.of(environment(7, "prod", "production")));
+        when(gitLab.environments().get(ID, 7L))
+                .thenReturn(Optional.of(environment(7, "prod", GitLabEnvironmentTier.PRODUCTION)));
 
         assertThat(project.environment(7L)).get().satisfies(e -> {
             assertThat(e.name()).isEqualTo("prod");

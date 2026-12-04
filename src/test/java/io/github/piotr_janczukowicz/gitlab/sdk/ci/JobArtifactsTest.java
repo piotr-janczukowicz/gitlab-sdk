@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJob;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
 import io.github.piotr_janczukowicz.gitlab.api.jobsartifacts.GitLabCiJobArtifactEntry;
 import io.github.piotr_janczukowicz.gitlab.api.jobsartifacts.GitLabCiJobArtifactEntryBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.jobsartifacts.GitLabCiJobArtifactEntryType;
@@ -43,7 +44,7 @@ class JobArtifactsTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final Job sut = new Job(project, job(JOB_ID, "build", "success"));
+    private final Job sut = new Job(project, job(JOB_ID, "build", GitLabJobStatus.SUCCESS));
 
     private static GitLabCiJobArtifactEntry entry(final String name) {
         return GitLabCiJobArtifactEntryBuilder.builder()
@@ -156,7 +157,7 @@ class JobArtifactsTest {
 
     @Test
     void keepArtifacts_shouldReturnJobFromAnswer_whenGitLabKeeps() throws IOException {
-        final GitLabCiJob kept = job(JOB_ID, "build", "success");
+        final GitLabCiJob kept = job(JOB_ID, "build", GitLabJobStatus.SUCCESS);
         when(gitLab.jobsArtifacts().keep(ID, JOB_ID)).thenReturn(kept);
 
         final Job result = sut.keepArtifacts();

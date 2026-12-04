@@ -11,14 +11,13 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.members.GitLabProjectMembersCreateUserId;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectGroupLinkBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectShareGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectSharePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -45,7 +44,7 @@ class ProjectMembersTest {
         when(gitLab.members().project().list(ID).stream())
                 .thenReturn(Stream.of(1L, 2L, 3L).map(id -> {
                     consumed.incrementAndGet();
-                    return member(id, "u" + id, 30);
+                    return member(id, "u" + id, GitLabAccessLevel.DEVELOPER);
                 }));
 
         final Stream<Member> members = sut.members();
@@ -60,7 +59,8 @@ class ProjectMembersTest {
 
     @Test
     void allMembers_shouldListInheritedMembers_whenCalled() throws IOException {
-        when(gitLab.members().project().listAll(ID).stream()).thenReturn(Stream.of(member(9L, "inherited", 50)));
+        when(gitLab.members().project().listAll(ID).stream())
+                .thenReturn(Stream.of(member(9L, "inherited", GitLabAccessLevel.OWNER)));
 
         final Stream<Member> members = sut.allMembers();
 
@@ -78,7 +78,8 @@ class ProjectMembersTest {
 
     @Test
     void member_shouldReturnMember_whenPresent() throws IOException {
-        when(gitLab.members().project().get(ID, 5L)).thenReturn(Optional.of(member(5L, "ann", 30)));
+        when(gitLab.members().project().get(ID, 5L))
+                .thenReturn(Optional.of(member(5L, "ann", GitLabAccessLevel.DEVELOPER)));
 
         assertThat(sut.member(5L)).get().satisfies(m -> assertThat(m.username()).isEqualTo("ann"));
     }
@@ -86,16 +87,16 @@ class ProjectMembersTest {
     @Test
     void addMember_shouldSendUserIdAndLevelValue_whenCalled() throws IOException {
         when(gitLab.members().project().create(eq(ID), any(GitLabProjectMembersCreatePayload.class)))
-                .thenReturn(member(5L, "ann", 30));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.DEVELOPER));
 
-        final Member result = sut.addMember(5L, AccessLevel.DEVELOPER);
+        final Member result = sut.addMember(5L, GitLabAccessLevel.DEVELOPER);
 
         final ArgumentCaptor<GitLabProjectMembersCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMembersCreatePayload.class);
         verify(gitLab.members().project()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().userId()).isEqualTo(GitLabProjectMembersCreateUserId.of(5L));
-            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(30);
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
             softly.assertThat(payload.getValue().username()).isNull();
             softly.assertThat(result.userId()).isEqualTo(5L);
         });
@@ -104,9 +105,9 @@ class ProjectMembersTest {
     @Test
     void addMember_shouldSendUsername_whenGivenUsername() throws IOException {
         when(gitLab.members().project().create(eq(ID), any(GitLabProjectMembersCreatePayload.class)))
-                .thenReturn(member(5L, "ann", 20));
+                .thenReturn(member(5L, "ann", GitLabAccessLevel.REPORTER));
 
-        sut.addMember("ann", AccessLevel.REPORTER);
+        sut.addMember("ann", GitLabAccessLevel.REPORTER);
 
         final ArgumentCaptor<GitLabProjectMembersCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectMembersCreatePayload.class);
@@ -114,13 +115,13 @@ class ProjectMembersTest {
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().username()).isEqualTo("ann");
             softly.assertThat(payload.getValue().userId()).isNull();
-            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(20);
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
         });
     }
 
     @Test
     void addMember_shouldThrowIllegalArgumentException_whenUsernameIsBlank() {
-        final Throwable thrown = catchThrowable(() -> sut.addMember(" ", AccessLevel.GUEST));
+        final Throwable thrown = catchThrowable(() -> sut.addMember(" ", GitLabAccessLevel.GUEST));
 
         assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
     }
@@ -155,27 +156,19 @@ class ProjectMembersTest {
         when(gitLab.projects().project().share(eq(ID), any(GitLabProjectSharePayload.class)))
                 .thenReturn(GitLabProjectGroupLinkBuilder.builder()
                         .groupId(9L)
-                        .groupAccess(30)
+                        .groupAccess(GitLabAccessLevel.DEVELOPER)
                         .build());
 
-        final ProjectGroupLink link = sut.share(9L, AccessLevel.DEVELOPER);
+        final ProjectGroupLink link = sut.share(9L, GitLabAccessLevel.DEVELOPER);
 
         final ArgumentCaptor<GitLabProjectSharePayload> payload =
                 ArgumentCaptor.forClass(GitLabProjectSharePayload.class);
         verify(gitLab.projects().project()).share(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().groupId()).isEqualTo(9L);
-            softly.assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabProjectShareGroupAccess.N_30);
+            softly.assertThat(payload.getValue().groupAccess()).isEqualTo(GitLabAccessLevel.DEVELOPER);
             softly.assertThat(link.groupId()).isEqualTo(9L);
             softly.assertThat(link.project()).isSameAs(sut);
         });
-    }
-
-    @Test
-    void share_shouldThrowIllegalArgumentException_whenLevelIsMinimalAccess() {
-        final Throwable thrown = catchThrowable(() -> sut.share(9L, AccessLevel.MINIMAL_ACCESS));
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("MINIMAL_ACCESS");
-        verifyNoInteractions(gitLab);
     }
 }

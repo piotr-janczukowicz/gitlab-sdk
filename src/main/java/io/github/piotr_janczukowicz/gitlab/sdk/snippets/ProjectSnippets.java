@@ -3,11 +3,11 @@ package io.github.piotr_janczukowicz.gitlab.sdk.snippets;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFile;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -79,10 +79,10 @@ public final class ProjectSnippets {
      * @throws IOException if the transport fails
      */
     public Snippet create(
-            final String title, final SnippetVisibility visibility, final String filePath, final String content)
+            final String title, final GitLabVisibility visibility, final String filePath, final String content)
             throws IOException {
         final String checkedTitle = requireNotBlank(title, SnippetValues.TITLE);
-        final SnippetVisibility checkedVisibility = requireNonNull(visibility, SnippetValues.VISIBILITY);
+        final GitLabVisibility checkedVisibility = requireNonNull(visibility, SnippetValues.VISIBILITY);
         final String checkedPath = requireNotBlank(filePath, SnippetValues.FILE_PATH);
         final GitLabProjectSnippetsCreateFile file = GitLabProjectSnippetsCreateFileBuilder.builder()
                 .filePath(checkedPath)
@@ -90,7 +90,7 @@ public final class ProjectSnippets {
                 .build();
         return create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                 .title(checkedTitle)
-                .visibility(GitLabProjectSnippetsCreateVisibility.of(checkedVisibility.value()))
+                .visibility(checkedVisibility)
                 .files(List.of(file))
                 .build());
     }

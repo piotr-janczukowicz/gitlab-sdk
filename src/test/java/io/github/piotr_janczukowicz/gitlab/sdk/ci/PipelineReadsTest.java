@@ -13,6 +13,7 @@ import static org.mockito.Mockito.when;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridge;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridgeBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesApi;
@@ -37,7 +38,7 @@ class PipelineReadsTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final Pipeline sut = new Pipeline(project, pipeline(PIPELINE_ID, "success"));
+    private final Pipeline sut = new Pipeline(project, pipeline(PIPELINE_ID, GitLabPipelineStatus.SUCCESS));
 
     @Test
     void variables_shouldReturnTheVariablesOfThisPipeline_whenGitLabListsThem() throws IOException {

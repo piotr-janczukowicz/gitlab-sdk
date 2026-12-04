@@ -3,16 +3,15 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.client.exception.GitLabNotFoundException;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.PersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.PersonalSnippets;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.ProjectSnippets;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.Snippet;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.SnippetFile;
-import io.github.piotr_janczukowicz.gitlab.sdk.snippets.SnippetVisibility;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -51,7 +50,7 @@ class SnippetsSmokeIT {
         final String title = "smoke-" + ENV.runId();
         final Snippet created = snippets.create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                 .title(title)
-                .visibility(GitLabProjectSnippetsCreateVisibility.PRIVATE)
+                .visibility(GitLabVisibility.PRIVATE)
                 .files(List.of(
                         GitLabProjectSnippetsCreateFileBuilder.builder()
                                 .filePath("first.txt")
@@ -80,7 +79,7 @@ class SnippetsSmokeIT {
 
                     assertSoftly(softly -> {
                         softly.assertThat(created.title()).isEqualTo(title);
-                        softly.assertThat(created.visibility()).contains(SnippetVisibility.PRIVATE);
+                        softly.assertThat(created.visibility()).contains(GitLabVisibility.PRIVATE);
                         softly.assertThat(created.files())
                                 .extracting(SnippetFile::path)
                                 .containsExactlyInAnyOrder("first.txt", "dir/second.rb");
@@ -109,7 +108,6 @@ class SnippetsSmokeIT {
         assertSoftly(softly -> {
             softly.assertThat(found).map(PersonalSnippet::id).contains(first.id());
             softly.assertThat(found).map(PersonalSnippet::title).contains(first.title());
-            softly.assertThat(first.visibilityName()).isPresent();
         });
     }
 

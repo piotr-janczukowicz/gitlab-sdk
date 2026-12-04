@@ -13,6 +13,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiff;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDiffBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasicBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
@@ -39,7 +40,8 @@ class MergeRequestReadingTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final MergeRequest sut = new MergeRequest(project, mergeRequest(IID, "Fix", "opened"));
+    private final MergeRequest sut =
+            new MergeRequest(project, mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED));
 
     @Test
     void diffs_shouldReturnTheCoreRecordsUnwrapped_whenTheMergeRequestHasChanges() throws IOException {
@@ -151,7 +153,8 @@ class MergeRequestReadingTest {
     @Test
     void closesIssues_shouldKeepTheProject_whenTheSummaryNamesTheProjectById() throws IOException {
         final Project numeric = GitLabSdk.of(gitLab).project("42");
-        final MergeRequest inNumeric = new MergeRequest(numeric, mergeRequest(IID, "Fix", "opened"));
+        final MergeRequest inNumeric =
+                new MergeRequest(numeric, mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED));
         when(gitLab.mergeRequests().project().listClosesIssues("42", IID).stream())
                 .thenReturn(Stream.of(basicIssue(5L, 42L)));
         when(gitLab.issues().project().get("42", 5L))

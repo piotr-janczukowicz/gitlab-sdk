@@ -9,6 +9,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreateCommentLineType;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsCreateState;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -62,7 +63,7 @@ class CodeWireTest {
                 post(
                         "Commit.createStatus(state)",
                         "/projects/42/statuses/abc123",
-                        sdk -> commitOf(sdk).createStatus(CommitStatusState.SUCCESS)),
+                        sdk -> commitOf(sdk).createStatus(GitLabProjectCommitsCreateState.SUCCESS)),
                 post(
                         "Commit.createStatus(payload)",
                         "/projects/42/statuses/abc123",
@@ -78,7 +79,8 @@ class CodeWireTest {
                 post(
                         "Commit.comment(body, path, line, lineType)",
                         C + "/comments",
-                        sdk -> commitOf(sdk).comment("body", "a.txt", 3, CommitLineType.NEW)),
+                        sdk -> commitOf(sdk)
+                                .comment("body", "a.txt", 3, GitLabProjectCommitsCreateCommentLineType.NEW)),
                 get(
                         "Commit.mergeRequests()",
                         C + "/merge_requests",

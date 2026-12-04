@@ -3,12 +3,12 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkType;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.IssueLink;
-import io.github.piotr_janczukowicz.gitlab.sdk.issues.IssueLinkType;
-import io.github.piotr_janczukowicz.gitlab.sdk.issues.IssueState;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Label;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Note;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.TimeStats;
@@ -53,8 +53,8 @@ class IssuesSmokeIT {
                         softly.assertThat(edited.body()).contains("smoke comment, edited");
                         softly.assertThat(updated.title()).isEqualTo(ENV.name("issue-updated"));
                         softly.assertThat(updated.description()).contains("changed by a smoke test");
-                        softly.assertThat(closed.state()).isEqualTo(IssueState.CLOSED);
-                        softly.assertThat(reopened.state()).isEqualTo(IssueState.OPENED);
+                        softly.assertThat(closed.state()).isEqualTo(GitLabIssueState.CLOSED);
+                        softly.assertThat(reopened.state()).isEqualTo(GitLabIssueState.OPENED);
                         softly.assertThat(reloaded).map(Issue::iid).contains(created.iid());
                         softly.assertThat(created.title()).isEqualTo(ENV.name("issue"));
                     });
@@ -129,7 +129,7 @@ class IssuesSmokeIT {
                                 final List<IssueLink> before = SmokeSkips.probe(
                                         "issue links",
                                         () -> source.links().limit(20).toList());
-                                final IssueLink link = source.linkTo(target, IssueLinkType.RELATES_TO);
+                                final IssueLink link = source.linkTo(target, GitLabIssueLinkType.RELATES_TO);
                                 final Optional<IssueLink> loaded = source.link(link.id());
                                 final List<IssueLink> listed =
                                         source.links().limit(20).toList();
@@ -138,7 +138,7 @@ class IssuesSmokeIT {
 
                                 assertSoftly(softly -> {
                                     softly.assertThat(before).isEmpty();
-                                    softly.assertThat(link.type()).isEqualTo(IssueLinkType.RELATES_TO);
+                                    softly.assertThat(link.type()).isEqualTo(GitLabIssueLinkType.RELATES_TO);
                                     softly.assertThat(loaded).map(IssueLink::id).contains(link.id());
                                     softly.assertThat(listed)
                                             .extracting(IssueLink::id)

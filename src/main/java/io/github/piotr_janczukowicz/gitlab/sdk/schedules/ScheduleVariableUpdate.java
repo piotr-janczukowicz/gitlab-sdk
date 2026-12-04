@@ -2,10 +2,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk.schedules;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesUpdateVariablePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabProjectPipelineSchedulesUpdateVariableType;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
-import io.github.piotr_janczukowicz.gitlab.sdk.variables.VariableType;
 import java.io.IOException;
 
 /**
@@ -49,9 +48,8 @@ public final class ScheduleVariableUpdate {
      * @return this update
      * @throws NullPointerException if {@code type} is {@code null}
      */
-    public ScheduleVariableUpdate type(final VariableType type) {
-        payload.variableType(GitLabProjectPipelineSchedulesUpdateVariableType.valueOf(
-                requireNonNull(type, "type").name()));
+    public ScheduleVariableUpdate type(final GitLabVariableType type) {
+        payload.variableType(requireNonNull(type, "type"));
         return changed();
     }
 

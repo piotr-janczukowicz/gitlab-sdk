@@ -3,8 +3,8 @@ package io.github.piotr_janczukowicz.gitlab.sdk.protection;
 import static io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectionFixtures.access;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.lang.reflect.Constructor;
 import java.util.List;
@@ -24,17 +24,11 @@ class ProtectedAccessesTest {
     }
 
     @Test
-    void accessValues_shouldReturnEmpty_whenListIsNull() {
-        assertSoftly(softly -> {
-            softly.assertThat(ProtectedAccesses.accessValues(null)).isEmpty();
-            softly.assertThat(ProtectedAccesses.accesses(null)).isEmpty();
-        });
-    }
-
-    @Test
     void accesses_shouldMapEveryEntry_whenLevelsAreKnown() {
-        final List<ProtectedAccess> levels = ProtectedAccesses.accesses(List.of(access(30), access(60)));
+        final List<GitLabProtectedRefAccessLevel> levels = ProtectedAccesses.accesses(List.of(
+                access(GitLabProtectedRefAccessLevel.DEVELOPER), access(GitLabProtectedRefAccessLevel.ADMINISTRATOR)));
 
-        assertThat(levels).containsExactly(ProtectedAccess.DEVELOPER, ProtectedAccess.ADMINISTRATOR);
+        assertThat(levels)
+                .containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER, GitLabProtectedRefAccessLevel.ADMINISTRATOR);
     }
 }

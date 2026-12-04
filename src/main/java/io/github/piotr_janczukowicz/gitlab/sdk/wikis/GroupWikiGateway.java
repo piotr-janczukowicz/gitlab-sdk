@@ -2,12 +2,11 @@ package io.github.piotr_janczukowicz.gitlab.sdk.wikis;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBasic;
 import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisApi;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreateFormat;
 import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdateFormat;
 import io.github.piotr_janczukowicz.gitlab.api.groupwikis.GitLabGroupWikisUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import java.io.IOException;
@@ -37,27 +36,27 @@ final class GroupWikiGateway implements WikiGateway {
     }
 
     @Override
-    public GitLabWikiPage create(final String title, final String content, final @Nullable WikiFormat format)
+    public GitLabWikiPage create(final String title, final String content, final @Nullable GitLabWikiFormat format)
             throws IOException {
         return api().create(
                         id,
                         GitLabGroupWikisCreatePayloadBuilder.builder()
                                 .title(title)
                                 .content(content)
-                                .format(format == null ? null : GitLabGroupWikisCreateFormat.of(format.value()))
+                                .format(format)
                                 .build());
     }
 
     @Override
     public GitLabWikiPage update(final String slug, final WikiPageChanges changes) throws IOException {
-        final WikiFormat format = changes.format();
+        final GitLabWikiFormat format = changes.format();
         return api().update(
                         id,
                         slug,
                         GitLabGroupWikisUpdatePayloadBuilder.builder()
                                 .title(changes.title())
                                 .content(changes.content())
-                                .format(format == null ? null : GitLabGroupWikisUpdateFormat.of(format.value()))
+                                .format(format)
                                 .build());
     }
 

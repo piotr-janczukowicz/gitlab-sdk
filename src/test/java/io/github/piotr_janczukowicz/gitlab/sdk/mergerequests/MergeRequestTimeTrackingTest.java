@@ -15,6 +15,7 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsAddSpentTimePayload;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsTimeEstimatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -33,8 +34,8 @@ class MergeRequestTimeTrackingTest {
     private static final long IID = 7L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final MergeRequest sut =
-            new MergeRequest(GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Fix", "opened"));
+    private final MergeRequest sut = new MergeRequest(
+            GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED));
 
     @Test
     void timeStats_shouldWrapResponse_whenGitLabHasIt() throws IOException {
@@ -78,7 +79,8 @@ class MergeRequestTimeTrackingTest {
     @Test
     void estimateTime_shouldThrowIllegalArgumentException_whenDurationIsNegative() {
         final GitLab untouched = mock(GitLab.class);
-        final MergeRequest other = new MergeRequest(GitLabSdk.of(untouched).project(ID), mergeRequest(IID, "t", "x"));
+        final MergeRequest other = new MergeRequest(
+                GitLabSdk.of(untouched).project(ID), mergeRequest(IID, "t", GitLabMergeRequestState.OPENED));
 
         final Throwable thrown = catchThrowable(() -> other.estimateTime(Duration.ofSeconds(-1)));
 
@@ -140,7 +142,8 @@ class MergeRequestTimeTrackingTest {
     @Test
     void addSpentTime_shouldThrowIllegalArgumentException_whenDurationIsNegative() {
         final GitLab untouched = mock(GitLab.class);
-        final MergeRequest other = new MergeRequest(GitLabSdk.of(untouched).project(ID), mergeRequest(IID, "t", "x"));
+        final MergeRequest other = new MergeRequest(
+                GitLabSdk.of(untouched).project(ID), mergeRequest(IID, "t", GitLabMergeRequestState.OPENED));
 
         final Throwable thrown = catchThrowable(() -> other.addSpentTime(Duration.ofSeconds(-1)));
 

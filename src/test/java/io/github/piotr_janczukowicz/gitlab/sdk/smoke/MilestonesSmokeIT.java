@@ -2,9 +2,9 @@ package io.github.piotr_janczukowicz.gitlab.sdk.smoke;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneState;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.Milestone;
-import io.github.piotr_janczukowicz.gitlab.sdk.milestones.MilestoneState;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -52,8 +52,8 @@ class MilestonesSmokeIT {
                         softly.assertThat(updated.description()).contains("changed by a smoke test");
                         softly.assertThat(updated.startDate()).contains(start);
                         softly.assertThat(updated.dueDate()).contains(due);
-                        softly.assertThat(closed.state()).isEqualTo(MilestoneState.CLOSED);
-                        softly.assertThat(reopened.state()).isEqualTo(MilestoneState.ACTIVE);
+                        softly.assertThat(closed.state()).isEqualTo(GitLabMilestoneState.CLOSED);
+                        softly.assertThat(reopened.state()).isEqualTo(GitLabMilestoneState.ACTIVE);
                         softly.assertThat(loaded).map(Milestone::id).contains(created.id());
                         softly.assertThat(issues).isZero();
                         softly.assertThat(mergeRequests).isZero();

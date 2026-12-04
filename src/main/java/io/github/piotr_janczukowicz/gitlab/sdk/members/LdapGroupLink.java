@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.members;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLink;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import java.io.IOException;
@@ -70,11 +71,10 @@ public final class LdapGroupLink {
     /**
      * Returns the role the members of the LDAP group get.
      *
-     * @return the role
-     * @throws IllegalArgumentException if the response holds a level the SDK does not know; use {@link #response()}
+     * @return the role as the client decoded it; a level it does not know is {@code UNRECOGNIZED}
      */
-    public AccessLevel accessLevel() {
-        return AccessLevel.of(requireNonNull(response.groupAccess(), "groupAccess"));
+    public GitLabAccessLevel accessLevel() {
+        return requireNonNull(response.groupAccess(), "groupAccess");
     }
 
     /**

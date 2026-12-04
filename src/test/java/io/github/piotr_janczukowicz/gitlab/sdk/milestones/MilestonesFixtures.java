@@ -2,12 +2,15 @@ package io.github.piotr_janczukowicz.gitlab.sdk.milestones;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasicBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneState;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssue;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
 import org.jspecify.annotations.Nullable;
@@ -24,7 +27,7 @@ final class MilestonesFixtures {
                 .id(id)
                 .iid(id + 100)
                 .title(title)
-                .state("active")
+                .state(GitLabMilestoneState.ACTIVE)
                 .build();
     }
 
@@ -36,7 +39,7 @@ final class MilestonesFixtures {
         return GitLabIssueBuilder.builder()
                 .iid(iid)
                 .title("i" + iid)
-                .state("opened")
+                .state(GitLabIssueState.OPENED)
                 .build();
     }
 
@@ -51,7 +54,7 @@ final class MilestonesFixtures {
         return GitLabMergeRequestBuilder.builder()
                 .iid(iid)
                 .title("m" + iid)
-                .state("opened")
+                .state(GitLabMergeRequestState.OPENED)
                 .build();
     }
 }

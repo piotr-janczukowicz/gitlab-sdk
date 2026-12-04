@@ -4,6 +4,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedBranch;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedBranchBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccess;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupProtectedBranch;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelprotectedbranches.GitLabGroupProtectedBranchBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.protectedtags.GitLabProtectedTag;
@@ -17,13 +18,13 @@ final class ProtectionFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
-    static GitLabProtectedRefAccess access(final int level) {
+    static GitLabProtectedRefAccess access(final GitLabProtectedRefAccessLevel level) {
         return GitLabProtectedRefAccessBuilder.builder().accessLevel(level).build();
     }
 
     /** An entry with every field that decides its kind; null leaves the field out. */
     static GitLabProtectedRefAccess rule(
-            final Integer level,
+            final GitLabProtectedRefAccessLevel level,
             final Long userId,
             final Long groupId,
             final Long deployKeyId,
@@ -41,7 +42,8 @@ final class ProtectionFixtures {
         return GitLabProtectedBranchBuilder.builder().id(1L).name(name).build();
     }
 
-    static GitLabProtectedBranch branch(final String name, final int push, final int merge) {
+    static GitLabProtectedBranch branch(
+            final String name, final GitLabProtectedRefAccessLevel push, final GitLabProtectedRefAccessLevel merge) {
         return GitLabProtectedBranchBuilder.builder()
                 .id(1L)
                 .name(name)
@@ -97,7 +99,8 @@ final class ProtectionFixtures {
         return GitLabGroupProtectedBranchBuilder.builder().id(1L).name(name).build();
     }
 
-    static GitLabGroupProtectedBranch groupBranch(final String name, final int push, final int merge) {
+    static GitLabGroupProtectedBranch groupBranch(
+            final String name, final GitLabProtectedRefAccessLevel push, final GitLabProtectedRefAccessLevel merge) {
         return GitLabGroupProtectedBranchBuilder.builder()
                 .id(1L)
                 .name(name)
@@ -128,7 +131,7 @@ final class ProtectionFixtures {
         return GitLabProtectedTagBuilder.builder().name(name).build();
     }
 
-    static GitLabProtectedTag tag(final String name, final int create) {
+    static GitLabProtectedTag tag(final String name, final GitLabProtectedRefAccessLevel create) {
         return GitLabProtectedTagBuilder.builder()
                 .name(name)
                 .createAccessLevels(List.of(access(create)))

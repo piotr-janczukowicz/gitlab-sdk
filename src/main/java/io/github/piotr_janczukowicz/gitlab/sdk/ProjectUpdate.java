@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.UpdateState;
 import java.io.IOException;
 
@@ -75,7 +76,7 @@ public final class ProjectUpdate {
      * @return this update
      * @throws NullPointerException if {@code visibility} is {@code null}
      */
-    public ProjectUpdate visibility(final Visibility visibility) {
+    public ProjectUpdate visibility(final GitLabVisibility visibility) {
         return put("visibility", requireNonNull(visibility, "visibility").value());
     }
 

@@ -4,8 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
-import io.github.piotr_janczukowicz.gitlab.sdk.members.AccessLevel;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.Member;
 import java.io.IOException;
 import java.util.Optional;
@@ -44,7 +44,6 @@ class MembersSmokeIT {
             softly.assertThat(loaded)
                     .map(Member::userId)
                     .contains(first.orElseThrow().userId());
-            softly.assertThat(refreshed.accessLevelValue()).isPositive();
             softly.assertThat(refreshed.username()).isNotBlank();
         });
     }
@@ -62,20 +61,21 @@ class MembersSmokeIT {
         assumeTrue(userId > 0, SmokeEnvironment.USER_ID_VARIABLE + " is not set");
         final Project project = ENV.sandbox();
         assumeTrue(project.member(userId).isEmpty(), "the second user is already a direct member of the sandbox");
-        final Member added = project.addMember(userId, AccessLevel.DEVELOPER);
+        final Member added = project.addMember(userId, GitLabAccessLevel.DEVELOPER);
         SmokeCleanup.run(
                 () -> {
-                    final Member changed =
-                            added.update().accessLevel(AccessLevel.REPORTER).send();
+                    final Member changed = added.update()
+                            .accessLevel(GitLabAccessLevel.REPORTER)
+                            .send();
                     final Optional<Member> reloaded = project.member(userId);
                     changed.remove();
                     final Optional<Member> afterRemove = project.member(userId);
 
                     assertSoftly(softly -> {
                         softly.assertThat(added.userId()).isEqualTo(userId);
-                        softly.assertThat(added.accessLevel()).isEqualTo(AccessLevel.DEVELOPER);
-                        softly.assertThat(changed.accessLevel()).isEqualTo(AccessLevel.REPORTER);
-                        softly.assertThat(reloaded).map(Member::accessLevel).contains(AccessLevel.REPORTER);
+                        softly.assertThat(added.accessLevel()).isEqualTo(GitLabAccessLevel.DEVELOPER);
+                        softly.assertThat(changed.accessLevel()).isEqualTo(GitLabAccessLevel.REPORTER);
+                        softly.assertThat(reloaded).map(Member::accessLevel).contains(GitLabAccessLevel.REPORTER);
                         softly.assertThat(afterRemove).isEmpty();
                     });
                 },

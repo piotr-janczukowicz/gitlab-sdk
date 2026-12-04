@@ -12,8 +12,10 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLink;
 import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -28,29 +30,19 @@ class IssueLinkTest {
     private static final long LINK_ID = 11L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final Issue issue = new Issue(GitLabSdk.of(gitLab).project(ID), issue(IID, "Broken", "opened"));
-    private final GitLabIssueLink response = issueLink(LINK_ID, "is_blocked_by");
+    private final Issue issue =
+            new Issue(GitLabSdk.of(gitLab).project(ID), issue(IID, "Broken", GitLabIssueState.OPENED));
+    private final GitLabIssueLink response = issueLink(LINK_ID, GitLabIssueLinkType.IS_BLOCKED_BY);
     private final IssueLink sut = new IssueLink(issue, response);
 
     @Test
     void accessors_shouldReturnResponseValues_whenLinkIsLoaded() {
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(LINK_ID);
-            softly.assertThat(sut.type()).isEqualTo(IssueLinkType.IS_BLOCKED_BY);
-            softly.assertThat(sut.typeName()).isEqualTo("is_blocked_by");
+            softly.assertThat(sut.type()).isEqualTo(GitLabIssueLinkType.IS_BLOCKED_BY);
             softly.assertThat(sut.issue()).isSameAs(issue);
             softly.assertThat(sut.response()).isSameAs(response);
         });
-    }
-
-    @Test
-    void type_shouldThrowIllegalArgumentException_whenUnknownType() {
-        final IssueLink unknown = new IssueLink(issue, issueLink(LINK_ID, "duplicates"));
-
-        final Throwable thrown = catchThrowable(unknown::type);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("duplicates");
-        assertThat(unknown.typeName()).isEqualTo("duplicates");
     }
 
     @Test
@@ -85,7 +77,7 @@ class IssueLinkTest {
 
     @Test
     void refresh_shouldReturnNewObject_whenLinkStillExists() throws IOException {
-        final GitLabIssueLink reloaded = issueLink(LINK_ID, "blocks");
+        final GitLabIssueLink reloaded = issueLink(LINK_ID, GitLabIssueLinkType.BLOCKS);
         when(gitLab.issueLinks().get(ID, IID, "11")).thenReturn(Optional.of(reloaded));
 
         final IssueLink result = sut.refresh();
@@ -110,7 +102,8 @@ class IssueLinkTest {
     void constructor_shouldMakeNoRequest_whenLinkIsWrapped() {
         final GitLab untouched = mock(GitLab.class);
 
-        new IssueLink(new Issue(GitLabSdk.of(untouched).project(ID), issue(IID, "t", "opened")), response);
+        new IssueLink(
+                new Issue(GitLabSdk.of(untouched).project(ID), issue(IID, "t", GitLabIssueState.OPENED)), response);
 
         verifyNoInteractions(untouched);
     }

@@ -12,7 +12,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackageType;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPackageType;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackagesFilter;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListPackagesFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -82,7 +82,7 @@ class GroupPackagesTest {
     @Test
     void packages_shouldPassFilter_whenGiven() throws IOException {
         final GitLabGroupListPackagesFilter filter = GitLabGroupListPackagesFilterBuilder.builder()
-                .packageType(GitLabGroupListPackageType.NPM)
+                .packageType(GitLabPackageType.NPM)
                 .build();
         when(gitLab.groups().listPackages(ID, filter).stream()).thenReturn(Stream.of(groupPkg(1, 11)));
 

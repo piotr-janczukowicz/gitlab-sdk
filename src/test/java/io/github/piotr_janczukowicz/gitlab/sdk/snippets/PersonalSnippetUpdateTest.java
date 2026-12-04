@@ -20,7 +20,7 @@ import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUp
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileAction;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsUpdateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -58,14 +58,14 @@ class PersonalSnippetUpdateTest {
         final PersonalSnippet result = snippet.update()
                 .title("renamed")
                 .description("new description")
-                .visibility(SnippetVisibility.PUBLIC)
+                .visibility(GitLabVisibility.PUBLIC)
                 .send();
 
         final GitLabCodeSnippetsUpdatePayload payload = sent.getValue();
         assertSoftly(softly -> {
             softly.assertThat(payload.title()).isEqualTo("renamed");
             softly.assertThat(payload.description()).isEqualTo("new description");
-            softly.assertThat(payload.visibility()).isEqualTo(GitLabCodeSnippetsUpdateVisibility.PUBLIC);
+            softly.assertThat(payload.visibility()).isEqualTo(GitLabVisibility.PUBLIC);
             softly.assertThat(payload.files()).isNull();
             softly.assertThat(payload.content()).isNull();
             softly.assertThat(payload.fileName()).isNull();

@@ -10,6 +10,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.protectedtags.GitLabProtectedTag;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
@@ -32,12 +33,11 @@ class ProtectedTagTest {
 
     @Test
     void accessors_shouldReadResponse_whenPopulated() {
-        final ProtectedTag sut = sut(tag("v*", 40));
+        final ProtectedTag sut = sut(tag("v*", GitLabProtectedRefAccessLevel.MAINTAINER));
 
         assertSoftly(softly -> {
             softly.assertThat(sut.name()).isEqualTo("v*");
-            softly.assertThat(sut.createAccess()).containsExactly(ProtectedAccess.MAINTAINER);
-            softly.assertThat(sut.createAccessValues()).containsExactly(40);
+            softly.assertThat(sut.createAccess()).containsExactly(GitLabProtectedRefAccessLevel.MAINTAINER);
             softly.assertThat(sut.project().id()).isEqualTo(ID);
         });
     }
@@ -48,19 +48,6 @@ class ProtectedTagTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.createAccess()).isEmpty();
-            softly.assertThat(sut.createAccessValues()).isEmpty();
-        });
-    }
-
-    @Test
-    void createAccess_shouldThrowIllegalArgumentException_whenUnknownLevel() {
-        final ProtectedTag sut = sut(tag("v*", 20));
-
-        final Throwable thrown = catchThrowable(sut::createAccess);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.createAccessValues()).containsExactly(20);
         });
     }
 
@@ -73,11 +60,13 @@ class ProtectedTagTest {
 
     @Test
     void refresh_shouldReturnLoadedTag_whenPresent() throws IOException {
-        when(gitLab.protectedTags().get(ID, "v*")).thenReturn(Optional.of(tag("v*", 30)));
+        when(gitLab.protectedTags().get(ID, "v*"))
+                .thenReturn(Optional.of(tag("v*", GitLabProtectedRefAccessLevel.DEVELOPER)));
 
-        final ProtectedTag refreshed = sut(tag("v*", 40)).refresh();
+        final ProtectedTag refreshed =
+                sut(tag("v*", GitLabProtectedRefAccessLevel.MAINTAINER)).refresh();
 
-        assertThat(refreshed.createAccess()).containsExactly(ProtectedAccess.DEVELOPER);
+        assertThat(refreshed.createAccess()).containsExactly(GitLabProtectedRefAccessLevel.DEVELOPER);
     }
 
     @Test

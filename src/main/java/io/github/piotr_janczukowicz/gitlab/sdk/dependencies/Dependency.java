@@ -95,10 +95,10 @@ public final class Dependency {
     /**
      * Returns whether GitLab flags the dependency as malware.
      *
-     * @return the flag, or empty when GitLab sent none
+     * @return {@code true} when flagged, {@code false} when not flagged or when GitLab sent no flag
      */
-    public Optional<Boolean> malware() {
-        return Optional.ofNullable(response.malware());
+    public boolean isMalware() {
+        return Boolean.TRUE.equals(response.malware());
     }
 
     /**

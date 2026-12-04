@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -35,7 +36,7 @@ class VariablesJsonTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.key()).isEqualTo("DEPLOY_URL");
             softly.assertThat(sut.value()).contains("https://example.com");
-            softly.assertThat(sut.type()).isEqualTo(VariableType.ENV_VAR);
+            softly.assertThat(sut.type()).isEqualTo(GitLabVariableType.ENV_VAR);
             softly.assertThat(sut.environmentScope()).contains("production");
             softly.assertThat(sut.isProtected()).isTrue();
             softly.assertThat(sut.isMasked()).isTrue();
@@ -56,7 +57,7 @@ class VariablesJsonTest {
             softly.assertThat(sut.isHidden()).isTrue();
             softly.assertThat(sut.isRaw()).isTrue();
             softly.assertThat(sut.isProtected()).isFalse();
-            softly.assertThat(sut.type()).isEqualTo(VariableType.FILE);
+            softly.assertThat(sut.type()).isEqualTo(GitLabVariableType.FILE);
             softly.assertThat(sut.environmentScope()).contains("*");
             softly.assertThat(sut.description()).contains("Deploy key");
         });
@@ -73,7 +74,6 @@ class VariablesJsonTest {
             softly.assertThat(sut.value()).isEmpty();
             softly.assertThat(sut.isHidden()).isTrue();
             softly.assertThat(sut.isMasked()).isTrue();
-            softly.assertThat(sut.typeName()).isEqualTo("file");
             softly.assertThat(sut.environmentScope()).contains("*");
         });
     }

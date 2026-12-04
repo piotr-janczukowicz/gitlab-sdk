@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.grouplevelvariables.GitLabGroupLevelVariablesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -67,21 +68,12 @@ public final class GroupVariable {
     }
 
     /**
-     * Returns the type of the variable.
+     * Returns the variable type as the client decoded it. The client maps a type it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
-     * @return the type
-     * @throws IllegalArgumentException if GitLab sent a type the SDK does not know; {@link #typeName()} still works
+     * @return the variable type
      */
-    public VariableType type() {
-        return VariableType.of(typeName());
-    }
-
-    /**
-     * Returns the type of the variable as GitLab spells it, such as {@code env_var}.
-     *
-     * @return the raw type name
-     */
-    public String typeName() {
+    public GitLabVariableType type() {
         return requireNonNull(response.variableType(), "variableType");
     }
 

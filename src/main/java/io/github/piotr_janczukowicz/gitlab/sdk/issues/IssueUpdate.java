@@ -133,7 +133,7 @@ public final class IssueUpdate {
      * @throws NullPointerException if {@code dueDate} is {@code null}
      */
     public IssueUpdate dueDate(final LocalDate dueDate) {
-        payload.dueDate(requireNonNull(dueDate, "dueDate").toString());
+        payload.dueDate(requireNonNull(dueDate, "dueDate"));
         return changed();
     }
 

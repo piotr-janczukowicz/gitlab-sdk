@@ -7,7 +7,7 @@ import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCr
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
@@ -80,10 +80,10 @@ public final class PersonalSnippets {
      * @throws IOException if the transport fails
      */
     public PersonalSnippet create(
-            final String title, final SnippetVisibility visibility, final String filePath, final String content)
+            final String title, final GitLabVisibility visibility, final String filePath, final String content)
             throws IOException {
         final String checkedTitle = requireNotBlank(title, SnippetValues.TITLE);
-        final SnippetVisibility checkedVisibility = requireNonNull(visibility, SnippetValues.VISIBILITY);
+        final GitLabVisibility checkedVisibility = requireNonNull(visibility, SnippetValues.VISIBILITY);
         final String checkedPath = requireNotBlank(filePath, SnippetValues.FILE_PATH);
         final GitLabCodeSnippetsCreateFile file = GitLabCodeSnippetsCreateFileBuilder.builder()
                 .filePath(checkedPath)
@@ -91,7 +91,7 @@ public final class PersonalSnippets {
                 .build();
         return create(GitLabCodeSnippetsCreatePayloadBuilder.builder()
                 .title(checkedTitle)
-                .visibility(GitLabCodeSnippetsCreateVisibility.of(checkedVisibility.value()))
+                .visibility(checkedVisibility)
                 .files(List.of(file))
                 .build());
     }

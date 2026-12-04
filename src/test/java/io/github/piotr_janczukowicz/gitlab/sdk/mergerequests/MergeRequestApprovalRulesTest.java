@@ -13,6 +13,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabMergeRequestApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabMergeRequestApprovalRuleBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabProjectMergeRequestApprovalsCreateMergeRequestsApprovalRulePayload;
@@ -42,7 +43,8 @@ class MergeRequestApprovalRulesTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final MergeRequest sut = new MergeRequest(project, mergeRequest(IID, "Fix", "opened"));
+    private final MergeRequest sut =
+            new MergeRequest(project, mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED));
 
     @Test
     void approvalState_shouldWrapResponse_whenGitLabHasIt() throws IOException {

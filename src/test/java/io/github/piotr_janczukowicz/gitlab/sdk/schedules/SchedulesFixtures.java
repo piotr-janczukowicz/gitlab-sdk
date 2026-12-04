@@ -4,8 +4,10 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasicBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiPipelineSchedule;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiPipelineScheduleBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiPipelineScheduleDetails;
@@ -59,14 +61,17 @@ final class SchedulesFixtures {
     }
 
     static GitLabCiPipelineBasic pipelineBasic(final long id) {
-        return GitLabCiPipelineBasicBuilder.builder().id(id).status("success").build();
+        return GitLabCiPipelineBasicBuilder.builder()
+                .id(id)
+                .status(GitLabPipelineStatus.SUCCESS)
+                .build();
     }
 
     static GitLabCiVariable variable(final String key, final String value) {
         return GitLabCiVariableBuilder.builder()
                 .key(key)
                 .value(value)
-                .variableType("env_var")
+                .variableType(GitLabVariableType.ENV_VAR)
                 .build();
     }
 

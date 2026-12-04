@@ -14,6 +14,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabDraftNote;
 import io.github.piotr_janczukowicz.gitlab.api.draftnotes.GitLabProjectDraftNotesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -30,8 +31,8 @@ class DraftNoteUpdateTest {
     private static final long DRAFT_ID = 5L;
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
-    private final MergeRequest mergeRequest =
-            new MergeRequest(GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Fix", "opened"));
+    private final MergeRequest mergeRequest = new MergeRequest(
+            GitLabSdk.of(gitLab).project(ID), mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED));
     private final DraftNote draftNote = new DraftNote(mergeRequest, draftNote(DRAFT_ID, "Old"));
 
     @Test

@@ -7,6 +7,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabReleaseLinkType;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
@@ -83,6 +84,6 @@ class ReleasesWireTest {
     }
 
     private static ReleaseLink linkOf(final GitLabSdk sdk) {
-        return new ReleaseLink(releaseOf(sdk), link(9, "name", "other"));
+        return new ReleaseLink(releaseOf(sdk), link(9, "name", GitLabReleaseLinkType.OTHER));
     }
 }

@@ -4,6 +4,7 @@ import io.github.piotr_janczukowicz.gitlab.api.pullmirroring.GitLabPullMirror;
 import io.github.piotr_janczukowicz.gitlab.api.pullmirroring.GitLabPullMirrorBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabMirrorHostKeyBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirror;
+import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorAuthMethod;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.remotemirrors.GitLabRemoteMirrorUpdateStatus;
 import java.time.Instant;
@@ -40,7 +41,7 @@ final class MirrorsFixtures {
                 .lastError("none yet")
                 .onlyProtectedBranches(true)
                 .keepDivergentRefs(true)
-                .authMethod("password")
+                .authMethod(GitLabRemoteMirrorAuthMethod.PASSWORD)
                 .hostKeys(List.of(
                         GitLabMirrorHostKeyBuilder.builder()
                                 .fingerprintSha256("SHA256:abc")

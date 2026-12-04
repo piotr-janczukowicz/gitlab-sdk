@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.http.HttpHeaderNames.CONTENT_TYPE;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupLabelBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.issues.GitLabIssueBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.labels.GitLabProjectLabelBuilder;
@@ -80,7 +81,7 @@ class WireFlowTest {
                 json(GitLabIssueBuilder.builder()
                         .iid(7L)
                         .title("t")
-                        .state("opened")
+                        .state(GitLabIssueState.OPENED)
                         .build()));
         HTTP.stub(
                 HttpMethod.PUT,
@@ -88,7 +89,7 @@ class WireFlowTest {
                 json(GitLabIssueBuilder.builder()
                         .iid(7L)
                         .title("t")
-                        .state("opened")
+                        .state(GitLabIssueState.OPENED)
                         .build()));
 
         try (GitLabClient client = StubServerFixtures.client(HTTP)) {
@@ -109,7 +110,7 @@ class WireFlowTest {
                 json(GitLabIssueBuilder.builder()
                         .iid(7L)
                         .title("t")
-                        .state("opened")
+                        .state(GitLabIssueState.OPENED)
                         .build()));
         HTTP.stub(
                 HttpMethod.PUT,
@@ -117,7 +118,7 @@ class WireFlowTest {
                 json(GitLabIssueBuilder.builder()
                         .iid(7L)
                         .title("t")
-                        .state("opened")
+                        .state(GitLabIssueState.OPENED)
                         .build()));
 
         try (GitLabClient client = StubServerFixtures.client(HTTP)) {

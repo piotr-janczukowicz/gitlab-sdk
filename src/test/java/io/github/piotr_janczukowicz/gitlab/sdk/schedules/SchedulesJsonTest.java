@@ -6,13 +6,13 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiInputValue;
 import io.github.piotr_janczukowicz.gitlab.api.pipelineschedules.GitLabCiPipelineScheduleDetails;
 import io.github.piotr_janczukowicz.gitlab.api.pipelinetriggers.GitLabTrigger;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
-import io.github.piotr_janczukowicz.gitlab.sdk.variables.VariableType;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -67,7 +67,8 @@ class SchedulesJsonTest {
                             owner -> softly.assertThat(owner.username()).isEqualTo("john_smith"));
             softly.assertThat(sut.variables())
                     .extracting(ScheduleVariable::key, ScheduleVariable::type)
-                    .containsExactly(tuple("TARGET", VariableType.ENV_VAR), tuple("CONFIG", VariableType.FILE));
+                    .containsExactly(
+                            tuple("TARGET", GitLabVariableType.ENV_VAR), tuple("CONFIG", GitLabVariableType.FILE));
             softly.assertThat(sut.variables().getFirst().value()).contains("staging");
             softly.assertThat(sut.response().lastPipeline().id()).isEqualTo(332L);
             softly.assertThat(sut.response().inputs()).hasSize(4);

@@ -5,6 +5,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneState;
 import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdateStateEvent;
@@ -89,42 +90,31 @@ public final class Milestone {
     }
 
     /**
-     * Returns the state.
+     * Returns the state as the client decoded it. The client maps a state it does not know to its own
+     * {@code UNRECOGNIZED} constant.
      *
      * @return the state
-     * @throws IllegalArgumentException if GitLab returned a state the SDK does not know; see {@link #stateName()}
      */
-    public MilestoneState state() {
+    public GitLabMilestoneState state() {
         return MilestoneValues.state(response);
-    }
-
-    /**
-     * Returns the state exactly as GitLab spelled it, such as {@code active}.
-     *
-     * @return the raw state name
-     */
-    public String stateName() {
-        return MilestoneValues.stateName(response);
     }
 
     /**
      * Returns the due date.
      *
-     * @return the date, or empty when GitLab sent none or a blank one
-     * @throws IllegalStateException if GitLab sent a value that is not an ISO date; the message names the value
+     * @return the date, or empty when GitLab sent none
      */
     public Optional<LocalDate> dueDate() {
-        return MilestoneValues.date(response.dueDate(), "due date");
+        return Optional.ofNullable(response.dueDate());
     }
 
     /**
      * Returns the start date.
      *
-     * @return the date, or empty when GitLab sent none or a blank one
-     * @throws IllegalStateException if GitLab sent a value that is not an ISO date; the message names the value
+     * @return the date, or empty when GitLab sent none
      */
     public Optional<LocalDate> startDate() {
-        return MilestoneValues.date(response.startDate(), "start date");
+        return Optional.ofNullable(response.startDate());
     }
 
     /**

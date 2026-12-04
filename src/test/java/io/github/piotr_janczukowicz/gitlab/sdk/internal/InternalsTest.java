@@ -6,6 +6,7 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.mockito.Mockito.mock;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMember;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMemberBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -24,8 +25,11 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class InternalsTest {
 
-    private static final GitLabMember MEMBER =
-            GitLabMemberBuilder.builder().id(7L).username("ann").accessLevel(30).build();
+    private static final GitLabMember MEMBER = GitLabMemberBuilder.builder()
+            .id(7L)
+            .username("ann")
+            .accessLevel(GitLabAccessLevel.DEVELOPER)
+            .build();
 
     @Test
     void gitLab_shouldReturnTheClientOfTheSdk_whenTheSdkIsCreated() {

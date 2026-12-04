@@ -16,6 +16,8 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJob;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasicBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsCancelPayload;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsPlayPayload;
 import io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabProjectJobsRetryPayload;
@@ -23,9 +25,9 @@ import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -36,7 +38,7 @@ class JobTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final GitLabCiJob response = job(JOB_ID, "build", "running");
+    private final GitLabCiJob response = job(JOB_ID, "build", GitLabJobStatus.RUNNING);
     private final Job sut = new Job(project, response);
 
     @Test
@@ -44,7 +46,7 @@ class JobTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(JOB_ID);
             softly.assertThat(sut.name()).isEqualTo("build");
-            softly.assertThat(sut.status()).isEqualTo(JobStatus.RUNNING);
+            softly.assertThat(sut.status()).isEqualTo(GitLabJobStatus.RUNNING);
             softly.assertThat(sut.stage()).isEmpty();
             softly.assertThat(sut.project()).isSameAs(project);
             softly.assertThat(sut.response()).isSameAs(response);
@@ -52,51 +54,17 @@ class JobTest {
     }
 
     @Test
-    void status_shouldMapAllCoreValues_whenGitLabReturnsThem() {
-        final List<JobStatus> statuses = Stream.of(
-                        "created",
-                        "waiting_for_resource",
-                        "preparing",
-                        "waiting_for_callback",
-                        "pending",
-                        "running",
-                        "success",
-                        "failed",
-                        "canceling",
-                        "canceled",
-                        "skipped",
-                        "manual",
-                        "scheduled")
+    void status_shouldReturnClientStatus_whenGitLabReturnsIt() {
+        final List<GitLabJobStatus> statuses = Arrays.stream(GitLabJobStatus.values())
                 .map(value -> new Job(project, job(JOB_ID, "build", value)).status())
                 .toList();
 
-        assertThat(statuses).containsExactly(JobStatus.values());
-    }
-
-    @Test
-    void statusName_shouldReturnRawValue_whenStatusIsUnknownToTheSdk() {
-        final Job unknown = new Job(project, job(JOB_ID, "build", "UNRECOGNIZED"));
-
-        assertThat(unknown.statusName()).isEqualTo("UNRECOGNIZED");
-    }
-
-    @Test
-    void statusName_shouldReturnRawValue_whenStatusIsKnown() {
-        assertThat(sut.statusName()).isEqualTo("running");
-    }
-
-    @Test
-    void status_shouldThrowIllegalArgumentException_whenUnrecognized() {
-        final Job unknown = new Job(project, job(JOB_ID, "build", "UNRECOGNIZED"));
-
-        final Throwable thrown = catchThrowable(unknown::status);
-
-        assertThat(thrown).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("UNRECOGNIZED");
+        assertThat(statuses).containsExactly(GitLabJobStatus.values());
     }
 
     @Test
     void retry_shouldReturnNewJob_whenGitLabRetries() throws IOException {
-        final GitLabCiJob retried = job(JOB_ID + 1, "build", "pending");
+        final GitLabCiJob retried = job(JOB_ID + 1, "build", GitLabJobStatus.PENDING);
         when(gitLab.jobs().project().retry(eqId(), eqJob(), any(GitLabProjectJobsRetryPayload.class)))
                 .thenReturn(retried);
 
@@ -110,7 +78,7 @@ class JobTest {
 
     @Test
     void cancel_shouldReturnNewJob_whenGitLabCancels() throws IOException {
-        final GitLabCiJob canceled = job(JOB_ID, "build", "canceled");
+        final GitLabCiJob canceled = job(JOB_ID, "build", GitLabJobStatus.CANCELED);
         when(gitLab.jobs().project().cancel(eqId(), eqJob(), any(GitLabProjectJobsCancelPayload.class)))
                 .thenReturn(canceled);
 
@@ -118,13 +86,13 @@ class JobTest {
 
         assertSoftly(softly -> {
             softly.assertThat(result.response()).isSameAs(canceled);
-            softly.assertThat(result.status()).isEqualTo(JobStatus.CANCELED);
+            softly.assertThat(result.status()).isEqualTo(GitLabJobStatus.CANCELED);
         });
     }
 
     @Test
     void erase_shouldReturnNewJob_whenGitLabErases() throws IOException {
-        final GitLabCiJob erased = job(JOB_ID, "build", "success");
+        final GitLabCiJob erased = job(JOB_ID, "build", GitLabJobStatus.SUCCESS);
         when(gitLab.jobs().project().erase(ID, JOB_ID)).thenReturn(erased);
 
         final Job result = sut.erase();
@@ -135,8 +103,8 @@ class JobTest {
     @Test
     void play_shouldLoadJobAfterPlay_whenGitLabReturnsBasicRecord() throws IOException {
         when(gitLab.jobs().project().play(eqId(), eqJob(), any(GitLabProjectJobsPlayPayload.class)))
-                .thenReturn(basicJob(JOB_ID, "pending"));
-        final GitLabCiJob loaded = job(JOB_ID, "build", "pending");
+                .thenReturn(basicJob(JOB_ID, GitLabJobStatus.PENDING));
+        final GitLabCiJob loaded = job(JOB_ID, "build", GitLabJobStatus.PENDING);
         when(gitLab.jobs().project().get(ID, JOB_ID)).thenReturn(Optional.of(loaded));
 
         final Job result = sut.play();
@@ -150,7 +118,7 @@ class JobTest {
     @Test
     void play_shouldThrowIllegalStateException_whenGoneAfterPlay() throws IOException {
         when(gitLab.jobs().project().play(eqId(), eqJob(), any(GitLabProjectJobsPlayPayload.class)))
-                .thenReturn(basicJob(JOB_ID, "pending"));
+                .thenReturn(basicJob(JOB_ID, GitLabJobStatus.PENDING));
         when(gitLab.jobs().project().get(ID, JOB_ID)).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(sut::play);
@@ -161,7 +129,7 @@ class JobTest {
     @Test
     void pipeline_shouldLoadPipelineOfJob_whenJobBelongsToPipeline() throws IOException {
         final Job inPipeline = new Job(project, jobOfPipeline(JOB_ID, 5L));
-        when(gitLab.pipelines().get(ID, 5L)).thenReturn(Optional.of(pipeline(5L, "success")));
+        when(gitLab.pipelines().get(ID, 5L)).thenReturn(Optional.of(pipeline(5L, GitLabPipelineStatus.SUCCESS)));
 
         final Optional<Pipeline> found = inPipeline.pipeline();
 
@@ -192,7 +160,7 @@ class JobTest {
 
     @Test
     void refresh_shouldReturnNewJob_whenGitLabHasIt() throws IOException {
-        final GitLabCiJob reloaded = job(JOB_ID, "build", "success");
+        final GitLabCiJob reloaded = job(JOB_ID, "build", GitLabJobStatus.SUCCESS);
         when(gitLab.jobs().project().get(ID, JOB_ID)).thenReturn(Optional.of(reloaded));
 
         final Job refreshed = sut.refresh();

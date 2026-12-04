@@ -47,7 +47,6 @@ class PackagesAndRegistrySmokeIT {
             softly.assertThat(loaded).map(ProjectPackage::id).contains(first.id());
             softly.assertThat(refreshed.id()).isEqualTo(first.id());
             softly.assertThat(first.type()).isNotNull();
-            softly.assertThat(first.typeName()).isNotBlank();
             softly.assertThat(first.name()).isNotBlank();
             softly.assertThat(first.status()).isNotBlank();
             softly.assertThat(files).extracting(PackageFile::fileName).doesNotContainNull();

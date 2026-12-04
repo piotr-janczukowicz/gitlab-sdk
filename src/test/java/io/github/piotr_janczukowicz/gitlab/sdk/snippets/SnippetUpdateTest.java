@@ -17,11 +17,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFile;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileAction;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateFileBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdatePayload;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsUpdateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -62,14 +62,14 @@ class SnippetUpdateTest {
         final Snippet result = snippet.update()
                 .title("renamed")
                 .description("")
-                .visibility(SnippetVisibility.INTERNAL)
+                .visibility(GitLabVisibility.INTERNAL)
                 .send();
 
         final GitLabProjectSnippetsUpdatePayload payload = sent.getValue();
         assertSoftly(softly -> {
             softly.assertThat(payload.title()).isEqualTo("renamed");
             softly.assertThat(payload.description()).isEmpty();
-            softly.assertThat(payload.visibility()).isEqualTo(GitLabProjectSnippetsUpdateVisibility.INTERNAL);
+            softly.assertThat(payload.visibility()).isEqualTo(GitLabVisibility.INTERNAL);
             softly.assertThat(payload.files()).isNull();
             softly.assertThat(payload.content()).isNull();
             softly.assertThat(payload.fileName()).isNull();

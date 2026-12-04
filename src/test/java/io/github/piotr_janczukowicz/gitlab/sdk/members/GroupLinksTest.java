@@ -12,14 +12,13 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLinkBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLink;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSamlGroupLinkBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreateGroupAccess;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.ldapgrouplinks.GitLabGroupLdapGroupLinksDeleteFilterBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreateAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlDeleteFilter;
 import io.github.piotr_janczukowicz.gitlab.api.saml.GitLabGroupSamlGetFilter;
@@ -42,7 +41,7 @@ class GroupLinksTest {
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Group group = GitLabSdk.of(gitLab).group(ID);
 
-    private static GitLabLdapGroupLink ldap(final String cn, final int level) {
+    private static GitLabLdapGroupLink ldap(final String cn, final GitLabAccessLevel level) {
         return GitLabLdapGroupLinkBuilder.builder()
                 .cn(cn)
                 .provider("ldapmain")
@@ -50,7 +49,7 @@ class GroupLinksTest {
                 .build();
     }
 
-    private static GitLabSamlGroupLink saml(final String name, final int level) {
+    private static GitLabSamlGroupLink saml(final String name, final GitLabAccessLevel level) {
         return GitLabSamlGroupLinkBuilder.builder()
                 .name(name)
                 .accessLevel(level)
@@ -59,7 +58,8 @@ class GroupLinksTest {
 
     @Test
     void ldapLinks_shouldWrapEveryLink_whenGitLabListsTwo() throws IOException {
-        when(gitLab.ldapGroupLinks().list(ID)).thenReturn(List.of(ldap("a", 30), ldap("b", 40)));
+        when(gitLab.ldapGroupLinks().list(ID))
+                .thenReturn(List.of(ldap("a", GitLabAccessLevel.DEVELOPER), ldap("b", GitLabAccessLevel.MAINTAINER)));
 
         final List<LdapGroupLink> links = group.ldapLinks().toList();
 
@@ -68,10 +68,10 @@ class GroupLinksTest {
     }
 
     @ParameterizedTest
-    @EnumSource(AccessLevel.class)
-    void addLdapLink_shouldSendProviderCnAndLevel_whenLevelIsGiven(final AccessLevel level) throws IOException {
+    @EnumSource(GitLabAccessLevel.class)
+    void addLdapLink_shouldSendProviderCnAndLevel_whenLevelIsGiven(final GitLabAccessLevel level) throws IOException {
         when(gitLab.ldapGroupLinks().create(eq(ID), any(GitLabGroupLdapGroupLinksCreatePayload.class)))
-                .thenReturn(ldap("devs", level.value()));
+                .thenReturn(ldap("devs", level));
 
         final LdapGroupLink result = group.addLdapLink("ldapmain", "devs", level);
 
@@ -82,9 +82,7 @@ class GroupLinksTest {
             softly.assertThat(payload.getValue().provider()).isEqualTo("ldapmain");
             softly.assertThat(payload.getValue().cn()).isEqualTo("devs");
             softly.assertThat(payload.getValue().filter()).isNull();
-            softly.assertThat(payload.getValue().groupAccess().value()).isEqualTo(level.value());
-            softly.assertThat(payload.getValue().groupAccess())
-                    .isEqualTo(GitLabGroupLdapGroupLinksCreateGroupAccess.of(level.value()));
+            softly.assertThat(payload.getValue().groupAccess()).isEqualTo(level);
             softly.assertThat(result.accessLevel()).isEqualTo(level);
         });
     }
@@ -92,9 +90,9 @@ class GroupLinksTest {
     @Test
     void addLdapFilterLink_shouldSendFilterAndNoCn_whenCalled() throws IOException {
         when(gitLab.ldapGroupLinks().create(eq(ID), any(GitLabGroupLdapGroupLinksCreatePayload.class)))
-                .thenReturn(ldap("x", 30));
+                .thenReturn(ldap("x", GitLabAccessLevel.DEVELOPER));
 
-        group.addLdapFilterLink("ldapmain", "(memberOf=cn=ops)", AccessLevel.DEVELOPER);
+        group.addLdapFilterLink("ldapmain", "(memberOf=cn=ops)", GitLabAccessLevel.DEVELOPER);
 
         final ArgumentCaptor<GitLabGroupLdapGroupLinksCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupLdapGroupLinksCreatePayload.class);
@@ -134,10 +132,10 @@ class GroupLinksTest {
 
     @Test
     void addLdapLink_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenNullOrBlank() {
-        final Throwable blankProvider = catchThrowable(() -> group.addLdapLink(" ", "devs", AccessLevel.GUEST));
-        final Throwable blankCn = catchThrowable(() -> group.addLdapLink("p", " ", AccessLevel.GUEST));
+        final Throwable blankProvider = catchThrowable(() -> group.addLdapLink(" ", "devs", GitLabAccessLevel.GUEST));
+        final Throwable blankCn = catchThrowable(() -> group.addLdapLink("p", " ", GitLabAccessLevel.GUEST));
         final Throwable nullLevel = catchThrowable(() -> group.addLdapLink("p", "devs", null));
-        final Throwable blankFilter = catchThrowable(() -> group.addLdapFilterLink("p", " ", AccessLevel.GUEST));
+        final Throwable blankFilter = catchThrowable(() -> group.addLdapFilterLink("p", " ", GitLabAccessLevel.GUEST));
         final Throwable blankDelete = catchThrowable(() -> group.deleteLdapLink("p", " "));
         final Throwable blankFilterDelete = catchThrowable(() -> group.deleteLdapFilterLink(" ", "f"));
 
@@ -154,7 +152,8 @@ class GroupLinksTest {
 
     @Test
     void samlLinks_shouldWrapEveryLink_whenGitLabListsTwo() throws IOException {
-        when(gitLab.saml().listLinks(ID)).thenReturn(List.of(saml("a", 30), saml("b", 40)));
+        when(gitLab.saml().listLinks(ID))
+                .thenReturn(List.of(saml("a", GitLabAccessLevel.DEVELOPER), saml("b", GitLabAccessLevel.MAINTAINER)));
 
         final List<SamlGroupLink> links = group.samlLinks().toList();
 
@@ -170,7 +169,7 @@ class GroupLinksTest {
 
     @Test
     void samlLink_shouldReturnLink_whenPresent() throws IOException {
-        when(gitLab.saml().get(ID, "a")).thenReturn(Optional.of(saml("a", 40)));
+        when(gitLab.saml().get(ID, "a")).thenReturn(Optional.of(saml("a", GitLabAccessLevel.MAINTAINER)));
 
         assertThat(group.samlLink("a")).get().satisfies(l -> {
             assertThat(l.name()).isEqualTo("a");
@@ -181,7 +180,7 @@ class GroupLinksTest {
     @Test
     void samlLink_shouldPassTheProvider_whenGiven() throws IOException {
         when(gitLab.saml().get(ID, "a", new GitLabGroupSamlGetFilter("saml-main")))
-                .thenReturn(Optional.of(saml("a", 30)));
+                .thenReturn(Optional.of(saml("a", GitLabAccessLevel.DEVELOPER)));
 
         assertThat(group.samlLink("a", "saml-main"))
                 .get()
@@ -189,10 +188,10 @@ class GroupLinksTest {
     }
 
     @ParameterizedTest
-    @EnumSource(AccessLevel.class)
-    void addSamlLink_shouldSendNameAndLevel_whenLevelIsGiven(final AccessLevel level) throws IOException {
+    @EnumSource(GitLabAccessLevel.class)
+    void addSamlLink_shouldSendNameAndLevel_whenLevelIsGiven(final GitLabAccessLevel level) throws IOException {
         when(gitLab.saml().create(eq(ID), any(GitLabGroupSamlCreatePayload.class)))
-                .thenReturn(saml("eng", level.value()));
+                .thenReturn(saml("eng", level));
 
         final SamlGroupLink result = group.addSamlLink("eng", level);
 
@@ -201,8 +200,7 @@ class GroupLinksTest {
         verify(gitLab.saml()).create(eq(ID), payload.capture());
         assertSoftly(softly -> {
             softly.assertThat(payload.getValue().samlGroupName()).isEqualTo("eng");
-            softly.assertThat(payload.getValue().accessLevel())
-                    .isEqualTo(GitLabGroupSamlCreateAccessLevel.of(level.value()));
+            softly.assertThat(payload.getValue().accessLevel()).isEqualTo(level);
             softly.assertThat(payload.getValue().provider()).isNull();
             softly.assertThat(result.accessLevel()).isEqualTo(level);
         });
@@ -211,9 +209,9 @@ class GroupLinksTest {
     @Test
     void addSamlLink_shouldSendProvider_whenGiven() throws IOException {
         when(gitLab.saml().create(eq(ID), any(GitLabGroupSamlCreatePayload.class)))
-                .thenReturn(saml("eng", 30));
+                .thenReturn(saml("eng", GitLabAccessLevel.DEVELOPER));
 
-        group.addSamlLink("eng", AccessLevel.DEVELOPER, "saml-main");
+        group.addSamlLink("eng", GitLabAccessLevel.DEVELOPER, "saml-main");
 
         final ArgumentCaptor<GitLabGroupSamlCreatePayload> payload =
                 ArgumentCaptor.forClass(GitLabGroupSamlCreatePayload.class);
@@ -237,9 +235,9 @@ class GroupLinksTest {
 
     @Test
     void addSamlLink_shouldThrowIllegalArgumentExceptionOrNullPointerException_whenNullOrBlank() {
-        final Throwable blank = catchThrowable(() -> group.addSamlLink(" ", AccessLevel.GUEST));
+        final Throwable blank = catchThrowable(() -> group.addSamlLink(" ", GitLabAccessLevel.GUEST));
         final Throwable nullLevel = catchThrowable(() -> group.addSamlLink("eng", null));
-        final Throwable blankProvider = catchThrowable(() -> group.addSamlLink("eng", AccessLevel.GUEST, " "));
+        final Throwable blankProvider = catchThrowable(() -> group.addSamlLink("eng", GitLabAccessLevel.GUEST, " "));
         final Throwable blankLookup = catchThrowable(() -> group.samlLink(" "));
         final Throwable blankDelete = catchThrowable(() -> group.deleteSamlLink(" "));
 

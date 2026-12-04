@@ -12,9 +12,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPageBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdateFormat;
 import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
@@ -45,8 +44,7 @@ class WikiPageTest {
             softly.assertThat(sut.slug()).isEqualTo("dir/page");
             softly.assertThat(sut.title()).isEqualTo("page");
             softly.assertThat(sut.content()).contains(CONTENT);
-            softly.assertThat(sut.format()).contains(WikiFormat.MARKDOWN);
-            softly.assertThat(sut.formatName()).contains("markdown");
+            softly.assertThat(sut.format()).contains(GitLabWikiFormat.MARKDOWN);
             softly.assertThat(sut.encoding()).contains("UTF-8");
             softly.assertThat(sut.wiki()).isSameAs(wiki);
             softly.assertThat(sut.response()).isSameAs(response);
@@ -60,7 +58,6 @@ class WikiPageTest {
         assertSoftly(softly -> {
             softly.assertThat(sut.content()).isEmpty();
             softly.assertThat(sut.format()).isEmpty();
-            softly.assertThat(sut.formatName()).isEmpty();
             softly.assertThat(sut.encoding()).isEmpty();
         });
     }
@@ -73,22 +70,6 @@ class WikiPageTest {
         assertSoftly(softly -> {
             softly.assertThat(nullWiki).isInstanceOf(NullPointerException.class);
             softly.assertThat(nullResponse).isInstanceOf(NullPointerException.class);
-        });
-    }
-
-    @Test
-    void format_shouldThrowIllegalArgumentException_whenUnknown() {
-        final WikiPage sut = new WikiPage(
-                wiki,
-                GitLabWikiPageBuilder.builder(page("home")).format("textile").build());
-
-        final Throwable thrown = catchThrowable(sut::format);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown)
-                    .isInstanceOf(IllegalArgumentException.class)
-                    .hasMessageContaining("textile");
-            softly.assertThat(sut.formatName()).contains("textile");
         });
     }
 
@@ -171,14 +152,14 @@ class WikiPageTest {
     void update_shouldSendFormat_whenSet() throws IOException {
         final GitLabProjectWikisUpdatePayload expected = GitLabProjectWikisUpdatePayloadBuilder.builder()
                 .content("= Title")
-                .format(GitLabProjectWikisUpdateFormat.ASCIIDOC)
+                .format(GitLabWikiFormat.ASCIIDOC)
                 .build();
         when(gitLab.projectWikis().update(ID, "home", expected)).thenReturn(page("home"));
 
         new WikiPage(wiki, page("home"))
                 .update()
                 .content("= Title")
-                .format(WikiFormat.ASCIIDOC)
+                .format(GitLabWikiFormat.ASCIIDOC)
                 .send();
 
         verify(gitLab.projectWikis()).update(ID, "home", expected);

@@ -9,6 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabPersonalSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabSnippet;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippet;
 import io.github.piotr_janczukowicz.gitlab.json.GitLabJsonCodecs;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -129,7 +130,7 @@ class SnippetsJsonTest {
             softly.assertThat(legacy.files()).isEmpty();
             softly.assertThat(legacy.response().fileName()).isEqualTo("add.rb");
             softly.assertThat(legacy.response().createdAt()).isEqualTo(Instant.parse("2012-06-28T10:52:04Z"));
-            softly.assertThat(withFiles.visibility()).contains(SnippetVisibility.PRIVATE);
+            softly.assertThat(withFiles.visibility()).contains(GitLabVisibility.PRIVATE);
             softly.assertThat(withFiles.files()).extracting(SnippetFile::path).containsExactly("add.rb");
             softly.assertThat(withFiles.files().getFirst().rawUrl())
                     .contains("https://example.com/-/snippets/1/raw/main/add.rb");
@@ -144,7 +145,6 @@ class SnippetsJsonTest {
 
         assertSoftly(softly -> {
             softly.assertThat(sut.id()).isEqualTo(1L);
-            softly.assertThat(sut.visibilityName()).contains("private");
             softly.assertThat(sut.files()).extracting(SnippetFile::path).containsExactly("add.rb");
         });
     }
@@ -160,7 +160,7 @@ class SnippetsJsonTest {
 
         assertSoftly(softly -> {
             softly.assertThat(snippets).extracting(PersonalSnippet::id).containsExactly(42L, 41L);
-            softly.assertThat(snippets.getFirst().visibility()).contains(SnippetVisibility.INTERNAL);
+            softly.assertThat(snippets.getFirst().visibility()).contains(GitLabVisibility.INTERNAL);
             softly.assertThat(snippets.getFirst().description()).isEmpty();
             softly.assertThat(snippets.getFirst().files())
                     .extracting(SnippetFile::path)

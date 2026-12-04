@@ -17,7 +17,6 @@ import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooks
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
-import java.util.Locale;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -70,17 +69,14 @@ class GroupWebhookTest {
     }
 
     @ParameterizedTest
-    @EnumSource(WebhookEvent.class)
-    void test_shouldSendMatchingTrigger_whenEventGiven(final WebhookEvent event) throws IOException {
+    @EnumSource(GitLabGroupWebhooksCreateTestTrigger.class)
+    void test_shouldSendTrigger_whenTriggerGiven(final GitLabGroupWebhooksCreateTestTrigger trigger)
+            throws IOException {
         final GroupWebhook sut = sut(groupHook(7L, URL));
 
-        sut.test(event);
+        sut.test(trigger);
 
-        verify(gitLab.groupWebhooks())
-                .createTest(
-                        ID,
-                        7L,
-                        GitLabGroupWebhooksCreateTestTrigger.of(event.name().toLowerCase(Locale.ROOT) + "_events"));
+        verify(gitLab.groupWebhooks()).createTest(ID, 7L, trigger);
     }
 
     @Test

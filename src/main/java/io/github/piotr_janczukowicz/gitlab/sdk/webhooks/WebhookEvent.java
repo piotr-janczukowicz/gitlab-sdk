@@ -4,10 +4,8 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupHook;
-import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooksUpdatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectHook;
-import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksCreateTestTrigger;
 import io.github.piotr_janczukowicz.gitlab.api.projectwebhooks.GitLabProjectWebhooksUpdatePayloadBuilder;
 import java.util.Collection;
 import java.util.EnumSet;
@@ -16,41 +14,28 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * An event a webhook can be switched on for, limited to the events that GitLab lets both a project webhook and a group
- * webhook choose in a request and trigger as a test. Other events need the core's payload records.
+ * webhook choose in a request. GitLab subscribes to an event with one flag per event, not with a value, so the client
+ * has no enum for it. Other events need the client's payload records.
  */
 public enum WebhookEvent {
     /** Push events. */
-    PUSH("push_events"),
+    PUSH,
     /** Tag push events. */
-    TAG_PUSH("tag_push_events"),
+    TAG_PUSH,
     /** Issue events. */
-    ISSUES("issues_events"),
+    ISSUES,
     /** Comment events. */
-    NOTE("note_events"),
+    NOTE,
     /** Merge request events. */
-    MERGE_REQUESTS("merge_requests_events"),
+    MERGE_REQUESTS,
     /** Job events. */
-    JOB("job_events"),
+    JOB,
     /** Pipeline events. */
-    PIPELINE("pipeline_events"),
+    PIPELINE,
     /** Wiki page events. */
-    WIKI_PAGE("wiki_page_events"),
+    WIKI_PAGE,
     /** Release events. */
-    RELEASES("releases_events");
-
-    private final String trigger;
-
-    WebhookEvent(final String trigger) {
-        this.trigger = trigger;
-    }
-
-    GitLabProjectWebhooksCreateTestTrigger projectTrigger() {
-        return GitLabProjectWebhooksCreateTestTrigger.of(trigger);
-    }
-
-    GitLabGroupWebhooksCreateTestTrigger groupTrigger() {
-        return GitLabGroupWebhooksCreateTestTrigger.of(trigger);
-    }
+    RELEASES;
 
     boolean isOn(final GitLabProjectHook hook) {
         return isTrue(

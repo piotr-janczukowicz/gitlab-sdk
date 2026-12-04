@@ -5,12 +5,13 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeploymentStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentApproval;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentExtended;
+import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabDeploymentWriteStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsApprovalPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsApprovalStatus;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsUpdatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsUpdateStatus;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
@@ -89,21 +90,12 @@ public final class Deployment {
     }
 
     /**
-     * Returns the status of the deployment.
+     * Returns the status of the deployment as the client decoded it. The client maps a status it does not know to its
+     * own {@code UNRECOGNIZED} constant.
      *
      * @return the status
-     * @throws IllegalArgumentException if GitLab sent a status the SDK does not know; {@link #statusName()} still works
      */
-    public DeploymentStatus status() {
-        return DeploymentStatus.of(statusName());
-    }
-
-    /**
-     * Returns the status of the deployment as GitLab spells it, such as {@code success}.
-     *
-     * @return the raw status name
-     */
-    public String statusName() {
+    public GitLabDeploymentStatus status() {
         return requireNonNull(response.status(), "status");
     }
 
@@ -111,24 +103,19 @@ public final class Deployment {
      * Sets the status of the deployment ({@code PUT /projects/{id}/deployments/{deployment_id}}). This object is not
      * changed.
      *
-     * @param status the new status; GitLab accepts only {@link DeploymentStatus#RUNNING},
-     *     {@link DeploymentStatus#SUCCESS}, {@link DeploymentStatus#FAILED} and {@link DeploymentStatus#CANCELED}
+     * @param status the new status: running, success, failed or canceled
      * @return the deployment as GitLab returned it after the update
      * @throws NullPointerException if {@code status} is {@code null}
-     * @throws IllegalArgumentException if GitLab does not accept the status; no request is made
      * @throws IOException if the transport fails
      */
-    public Deployment updateStatus(final DeploymentStatus status) throws IOException {
-        if (!requireNonNull(status, "status").isSettable()) {
-            throw new IllegalArgumentException(
-                    "A deployment status can be set to running, success, failed or canceled, not " + status.value());
-        }
+    public Deployment updateStatus(final GitLabDeploymentWriteStatus status) throws IOException {
+        requireNonNull(status, "status");
         final GitLabDeploymentExtended answer = gitLab().deployments()
                 .update(
                         project.id(),
                         id(),
                         GitLabProjectDeploymentsUpdatePayloadBuilder.builder()
-                                .status(GitLabProjectDeploymentsUpdateStatus.valueOf(status.name()))
+                                .status(status)
                                 .build());
         return new Deployment(project, answer);
     }

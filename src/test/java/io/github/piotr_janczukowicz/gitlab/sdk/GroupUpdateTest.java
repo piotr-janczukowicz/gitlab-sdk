@@ -14,6 +14,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDetail;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
@@ -57,7 +58,7 @@ class GroupUpdateTest {
     void send_shouldSendOnlySetFields_whenSomeAreSet() throws IOException {
         coreAnswers();
 
-        sut.update().name("Zespół").visibility(Visibility.INTERNAL).send();
+        sut.update().name("Zespół").visibility(GitLabVisibility.INTERNAL).send();
 
         final String body = sentBody();
         assertSoftly(softly -> {

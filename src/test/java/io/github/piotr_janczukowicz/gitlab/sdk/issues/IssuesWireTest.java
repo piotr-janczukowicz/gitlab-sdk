@@ -10,6 +10,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.get;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
+import io.github.piotr_janczukowicz.gitlab.api.issuelinks.GitLabIssueLinkType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -78,8 +80,8 @@ class IssuesWireTest {
                         I + "/links",
                         sdk -> issueOf(sdk)
                                 .linkTo(
-                                        new Issue(sdk.project("42"), issue(8, "t", "opened")),
-                                        IssueLinkType.RELATES_TO)),
+                                        new Issue(sdk.project("42"), issue(8, "t", GitLabIssueState.OPENED)),
+                                        GitLabIssueLinkType.RELATES_TO)),
                 get(
                         "Issue.participants()",
                         I + "/participants",
@@ -105,7 +107,7 @@ class IssuesWireTest {
                 delete(
                         "IssueLink.delete()",
                         I + "/links/9",
-                        sdk -> new IssueLink(issueOf(sdk), issueLink(9, "relates_to")).delete()),
+                        sdk -> new IssueLink(issueOf(sdk), issueLink(9, GitLabIssueLinkType.RELATES_TO)).delete()),
                 put("Note.update(body)", I + "/notes/5", sdk -> noteOf(sdk).update("body")),
                 get(
                         "Note.reactions()",
@@ -146,7 +148,7 @@ class IssuesWireTest {
     }
 
     private static Issue issueOf(final GitLabSdk sdk) {
-        return new Issue(sdk.project("42"), issue(7, "title", "opened"));
+        return new Issue(sdk.project("42"), issue(7, "title", GitLabIssueState.OPENED));
     }
 
     private static Note noteOf(final GitLabSdk sdk) {

@@ -21,8 +21,8 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiPage;
-import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreateFormat;
 import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.projectwikis.GitLabProjectWikisCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
@@ -171,11 +171,11 @@ class WikiTest {
         final GitLabProjectWikisCreatePayload expected = GitLabProjectWikisCreatePayloadBuilder.builder()
                 .title("Guide")
                 .content(CONTENT)
-                .format(GitLabProjectWikisCreateFormat.ASCIIDOC)
+                .format(GitLabWikiFormat.ASCIIDOC)
                 .build();
         when(gitLab.projectWikis().create(ID, expected)).thenReturn(page("Guide"));
 
-        final WikiPage created = sut.create("Guide", CONTENT, WikiFormat.ASCIIDOC);
+        final WikiPage created = sut.create("Guide", CONTENT, GitLabWikiFormat.ASCIIDOC);
 
         assertSoftly(softly -> {
             softly.assertThat(created.slug()).isEqualTo("Guide");

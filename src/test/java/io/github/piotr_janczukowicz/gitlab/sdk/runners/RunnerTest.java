@@ -17,10 +17,10 @@ import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerManager;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRunnerType;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProject;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetails;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiRunnerDetailsRunnerType;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
@@ -51,8 +51,7 @@ class RunnerTest {
             softly.assertThat(sut.id()).isEqualTo(7L);
             softly.assertThat(sut.description()).contains("build box");
             softly.assertThat(sut.name()).contains("gitlab-runner");
-            softly.assertThat(sut.type()).contains(RunnerType.PROJECT_TYPE);
-            softly.assertThat(sut.typeName()).contains("project_type");
+            softly.assertThat(sut.type()).contains(GitLabRunnerType.PROJECT_TYPE);
             softly.assertThat(sut.isPaused()).isFalse();
             softly.assertThat(sut.isOnline()).isTrue();
             softly.assertThat(sut.status()).isEqualTo("online");
@@ -70,7 +69,6 @@ class RunnerTest {
             softly.assertThat(sut.description()).isEmpty();
             softly.assertThat(sut.name()).isEmpty();
             softly.assertThat(sut.type()).isEmpty();
-            softly.assertThat(sut.typeName()).isEmpty();
             softly.assertThat(sut.isPaused()).isFalse();
             softly.assertThat(sut.isOnline()).isFalse();
             softly.assertThat(sut.contactedAt()).isEmpty();
@@ -108,20 +106,6 @@ class RunnerTest {
         final Throwable thrown = catchThrowable(() -> tags.add("x"));
 
         assertThat(thrown).isInstanceOf(UnsupportedOperationException.class);
-    }
-
-    @Test
-    void type_shouldThrowIllegalArgumentException_whenUnknown() {
-        final Runner sut = wrap(GitLabCiRunnerDetailsBuilder.builder(runner(7))
-                .runnerType(GitLabCiRunnerDetailsRunnerType.UNRECOGNIZED)
-                .build());
-
-        final Throwable thrown = catchThrowable(sut::type);
-
-        assertSoftly(softly -> {
-            softly.assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
-            softly.assertThat(sut.typeName()).contains("unrecognized");
-        });
     }
 
     @Test

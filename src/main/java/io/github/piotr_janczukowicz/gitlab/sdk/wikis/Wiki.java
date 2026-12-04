@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiAttachment;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabWikiFormat;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
@@ -114,7 +115,7 @@ public final class Wiki {
      * @throws IllegalArgumentException if {@code title} is blank
      * @throws IOException if the transport fails
      */
-    public WikiPage create(final String title, final String content, final WikiFormat format) throws IOException {
+    public WikiPage create(final String title, final String content, final GitLabWikiFormat format) throws IOException {
         return createPage(title, content, requireNonNull(format, "format"));
     }
 
@@ -158,7 +159,7 @@ public final class Wiki {
         return gateway;
     }
 
-    private WikiPage createPage(final String title, final String content, final @Nullable WikiFormat format)
+    private WikiPage createPage(final String title, final String content, final @Nullable GitLabWikiFormat format)
             throws IOException {
         final String checkedTitle = requireNotBlank(title, "title");
         final String checkedContent = requireNonNull(content, "content");

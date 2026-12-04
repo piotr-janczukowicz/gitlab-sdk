@@ -17,6 +17,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsCreatePipelinePayload;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsRebasePayload;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsRebasePayloadBuilder;
@@ -39,12 +40,12 @@ class MergeRequestActionsTest {
 
     private final GitLab gitLab = mock(GitLab.class, RETURNS_DEEP_STUBS);
     private final Project project = GitLabSdk.of(gitLab).project(ID);
-    private final GitLabMergeRequest response = mergeRequest(IID, "Fix", "opened");
+    private final GitLabMergeRequest response = mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED);
     private final MergeRequest sut = new MergeRequest(project, response);
 
     @Test
     void cancelAutoMerge_shouldReturnTheMergeRequestAfterTheChange_whenCalled() throws IOException {
-        final GitLabMergeRequest cancelled = mergeRequest(IID, "Fix", "opened");
+        final GitLabMergeRequest cancelled = mergeRequest(IID, "Fix", GitLabMergeRequestState.OPENED);
         when(gitLab.mergeRequests().project().cancelAutoMerge(ID, IID)).thenReturn(cancelled);
 
         final MergeRequest result = sut.cancelAutoMerge();

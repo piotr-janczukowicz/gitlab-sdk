@@ -8,9 +8,8 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.post;
 import static io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall.put;
 
 import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.codesnippets.GitLabCodeSnippetsCreateVisibility;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreatePayloadBuilder;
-import io.github.piotr_janczukowicz.gitlab.api.projectsnippets.GitLabProjectSnippetsCreateVisibility;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireCall;
 import io.github.piotr_janczukowicz.gitlab.sdk.wire.WireSweep;
@@ -37,14 +36,14 @@ class SnippetsWireTest {
                 post(
                         "PersonalSnippets.create(title, visibility, filePath, content)",
                         "/snippets",
-                        sdk -> sdk.snippets().create("title", SnippetVisibility.PRIVATE, "a.rb", "puts 1")),
+                        sdk -> sdk.snippets().create("title", GitLabVisibility.PRIVATE, "a.rb", "puts 1")),
                 post(
                         "PersonalSnippets.create(payload)",
                         "/snippets",
                         sdk -> sdk.snippets()
                                 .create(GitLabCodeSnippetsCreatePayloadBuilder.builder()
                                         .title("title")
-                                        .visibility(GitLabCodeSnippetsCreateVisibility.of("private"))
+                                        .visibility(GitLabVisibility.of("private"))
                                         .content("puts 1")
                                         .fileName("a.rb")
                                         .build())),
@@ -75,7 +74,7 @@ class SnippetsWireTest {
                         "/projects/42/snippets",
                         sdk -> sdk.project("42")
                                 .snippets()
-                                .create("title", SnippetVisibility.PRIVATE, "a.rb", "puts 1")),
+                                .create("title", GitLabVisibility.PRIVATE, "a.rb", "puts 1")),
                 post(
                         "ProjectSnippets.create(payload)",
                         "/projects/42/snippets",
@@ -83,7 +82,7 @@ class SnippetsWireTest {
                                 .snippets()
                                 .create(GitLabProjectSnippetsCreatePayloadBuilder.builder()
                                         .title("title")
-                                        .visibility(GitLabProjectSnippetsCreateVisibility.of("private"))
+                                        .visibility(GitLabVisibility.of("private"))
                                         .content("puts 1")
                                         .fileName("a.rb")
                                         .build())),
