@@ -35,6 +35,13 @@ class GroupCreatedDeployTokenTest {
     }
 
     @Test
+    void group_shouldReturnTheOwnerOfTheToken_whenGroupToken() {
+        final GroupCreatedDeployToken sut = new GroupCreatedDeployToken(sdk.group(GROUP_ID), created(9L, "ci"));
+
+        assertThat(sut.group().id()).isEqualTo(GROUP_ID);
+    }
+
+    @Test
     void token_shouldExposeTheSecret_whenGroupToken() {
         final GroupCreatedDeployToken sut = new GroupCreatedDeployToken(sdk.group(GROUP_ID), created(9L, "ci"));
 

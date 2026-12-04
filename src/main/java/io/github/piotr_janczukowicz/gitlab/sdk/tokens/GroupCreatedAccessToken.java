@@ -31,6 +31,15 @@ public final class GroupCreatedAccessToken {
     }
 
     /**
+     * Returns the group the token belongs to.
+     *
+     * @return the group
+     */
+    public Group group() {
+        return accessToken.group();
+    }
+
+    /**
      * Returns the token without its secret.
      *
      * @return the access token

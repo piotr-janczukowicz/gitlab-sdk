@@ -28,6 +28,15 @@ public final class GroupCreatedDeployToken {
     }
 
     /**
+     * Returns the group the token belongs to.
+     *
+     * @return the group
+     */
+    public Group group() {
+        return deployToken.group();
+    }
+
+    /**
      * Returns the token without its secret.
      *
      * @return the deploy token

@@ -31,6 +31,15 @@ public final class CreatedAccessToken {
     }
 
     /**
+     * Returns the project the token belongs to.
+     *
+     * @return the project
+     */
+    public Project project() {
+        return accessToken.project();
+    }
+
+    /**
      * Returns the token without its secret.
      *
      * @return the access token

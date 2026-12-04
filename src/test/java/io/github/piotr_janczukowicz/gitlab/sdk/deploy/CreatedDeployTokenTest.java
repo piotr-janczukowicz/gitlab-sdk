@@ -23,6 +23,13 @@ class CreatedDeployTokenTest {
     private final GitLabSdk sdk = GitLabSdk.of(gitLab);
 
     @Test
+    void project_shouldReturnTheOwnerOfTheToken_whenProjectToken() {
+        final CreatedDeployToken sut = new CreatedDeployToken(sdk.project(PROJECT_ID), created(9L, "ci"));
+
+        assertThat(sut.project().id()).isEqualTo(PROJECT_ID);
+    }
+
+    @Test
     void token_shouldExposeTheSecret_whenProjectToken() {
         final CreatedDeployToken sut = new CreatedDeployToken(sdk.project(PROJECT_ID), created(9L, "ci"));
 

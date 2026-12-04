@@ -27,6 +27,11 @@ class GroupCreatedAccessTokenTest {
     }
 
     @Test
+    void group_shouldReturnTheOwnerOfTheToken_whenCreated() {
+        assertThat(sut(created(8L, "ci")).group().id()).isEqualTo(ID);
+    }
+
+    @Test
     void token_shouldReturnSecret_whenCreated() {
         assertThat(sut(created(8L, "ci")).token()).isEqualTo(SECRET);
     }

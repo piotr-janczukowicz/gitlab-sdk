@@ -27,6 +27,11 @@ class CreatedAccessTokenTest {
     }
 
     @Test
+    void project_shouldReturnTheOwnerOfTheToken_whenCreated() {
+        assertThat(sut(created(8L, "ci")).project().id()).isEqualTo(ID);
+    }
+
+    @Test
     void token_shouldReturnSecret_whenCreated() {
         assertThat(sut(created(8L, "ci")).token()).isEqualTo(SECRET);
     }

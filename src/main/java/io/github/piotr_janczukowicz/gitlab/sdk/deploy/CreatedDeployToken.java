@@ -28,6 +28,15 @@ public final class CreatedDeployToken {
     }
 
     /**
+     * Returns the project the token belongs to.
+     *
+     * @return the project
+     */
+    public Project project() {
+        return deployToken.project();
+    }
+
+    /**
      * Returns the token without its secret.
      *
      * @return the deploy token
