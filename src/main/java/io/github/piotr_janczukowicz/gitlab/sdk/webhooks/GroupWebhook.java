@@ -10,7 +10,10 @@ import io.github.piotr_janczukowicz.gitlab.api.groupwebhooks.GitLabGroupWebhooks
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * A webhook of a {@link Group}, as GitLab returned it. Premium: every group webhook operation needs the Premium tier,
@@ -122,6 +125,34 @@ public final class GroupWebhook {
      */
     public GroupWebhook refresh() throws IOException {
         return requirePresent(group.webhook(id()), "Webhook " + id());
+    }
+
+    /**
+     * Returns the description.
+     *
+     * @return the description, or empty when the group webhook has none
+     */
+    public Optional<String> description() {
+        return Optional.ofNullable(response.description());
+    }
+
+    /**
+     * Tells whether GitLab verifies the SSL certificate of the receiver.
+     *
+     * @return {@code true} when GitLab verifies the SSL certificate of the receiver; a missing value counts as
+     *     {@code false}
+     */
+    public boolean isSslVerificationEnabled() {
+        return Boolean.TRUE.equals(response.enableSslVerification());
+    }
+
+    /**
+     * Returns the events the webhook is switched on for, among those {@link WebhookEvent} lists.
+     *
+     * @return the events whose flag is set in the response; a missing flag counts as not set
+     */
+    public Set<WebhookEvent> events() {
+        return Arrays.stream(WebhookEvent.values()).filter(this::isEnabledFor).collect(Collectors.toUnmodifiableSet());
     }
 
     /**

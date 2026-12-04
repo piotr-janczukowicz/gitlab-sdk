@@ -17,6 +17,7 @@ import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.stream.Stream;
 
 /**
@@ -194,6 +195,42 @@ public final class Runner {
      */
     public GitLabCiResetTokenResult resetAuthenticationToken() throws IOException {
         return gitLab().runners().instance().resetAuthenticationTokenById(id());
+    }
+
+    /**
+     * Tells whether the runner picks up jobs without tags.
+     *
+     * @return {@code true} when the runner picks up jobs without tags; a missing value counts as {@code false}
+     */
+    public boolean runsUntagged() {
+        return Boolean.TRUE.equals(response.runUntagged());
+    }
+
+    /**
+     * Tells whether the runner is locked to its current projects.
+     *
+     * @return {@code true} when the runner is locked to its current projects; a missing value counts as {@code false}
+     */
+    public boolean isLocked() {
+        return Boolean.TRUE.equals(response.locked());
+    }
+
+    /**
+     * Returns the maximum job timeout in seconds.
+     *
+     * @return the maximum job timeout in seconds, or empty when the runner has none
+     */
+    public OptionalInt maximumTimeout() {
+        return response.maximumTimeout() == null ? OptionalInt.empty() : OptionalInt.of(response.maximumTimeout());
+    }
+
+    /**
+     * Returns the maintenance note.
+     *
+     * @return the maintenance note, or empty when the runner has none
+     */
+    public Optional<String> maintenanceNote() {
+        return Optional.ofNullable(response.maintenanceNote());
     }
 
     /**

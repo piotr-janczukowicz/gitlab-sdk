@@ -5,14 +5,17 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneWithStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelease;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.releaselinks.GitLabProjectReleaseLinksCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.releases.GitLabProjectReleasesUpdatePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -193,6 +196,15 @@ public final class Release {
      */
     public Release refresh() throws IOException {
         return requirePresent(project.release(tagName()), "Release " + tagName());
+    }
+
+    /**
+     * Returns the milestones the release belongs to.
+     *
+     * @return the milestones the release belongs to, empty when there are none
+     */
+    public List<GitLabMilestoneWithStats> milestones() {
+        return ListUtils.orEmpty(response.milestones());
     }
 
     /**

@@ -4,11 +4,15 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroup;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabMergeRequestApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequestapprovals.GitLabProjectMergeRequestApprovalsUpdateMergeRequestsApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.mergerequests.MergeRequest;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 
@@ -110,6 +114,33 @@ public final class MergeRequestApprovalRule {
      */
     public MergeRequestApprovalRule refresh() throws IOException {
         return requirePresent(mergeRequest.approvalRule(id()), "Approval rule " + id());
+    }
+
+    /**
+     * Returns the users the rule names.
+     *
+     * @return the users the rule names, empty when there are none
+     */
+    public List<GitLabUserBasic> users() {
+        return ListUtils.orEmpty(response.users());
+    }
+
+    /**
+     * Returns the groups the rule names.
+     *
+     * @return the groups the rule names, empty when there are none
+     */
+    public List<GitLabGroup> groups() {
+        return ListUtils.orEmpty(response.groups());
+    }
+
+    /**
+     * Tells whether the rule names groups the caller cannot see.
+     *
+     * @return {@code true} when the rule names groups the caller cannot see; a missing value counts as {@code false}
+     */
+    public boolean containsHiddenGroups() {
+        return Boolean.TRUE.equals(response.containsHiddenGroups());
     }
 
     /**

@@ -130,6 +130,15 @@ public final class GroupLabel {
     }
 
     /**
+     * Tells whether the label is archived.
+     *
+     * @return {@code true} when the label is archived; a missing value counts as {@code false}
+     */
+    public boolean isArchived() {
+        return Boolean.TRUE.equals(response.archived());
+    }
+
+    /**
      * Returns the complete response this object was built from.
      *
      * @return the response record

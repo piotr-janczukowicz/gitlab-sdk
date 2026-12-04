@@ -21,10 +21,12 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommit;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeployment;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplate;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateList;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabProjectContainerRegistryListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.deploykeys.GitLabProjectDeployKeysCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.deploykeys.GitLabProjectDeployKeysCreatePayloadBuilder;
@@ -233,6 +235,66 @@ public final class Project {
      */
     public Project refresh() throws IOException {
         return requirePresent(find(), "Project " + id);
+    }
+
+    /**
+     * Returns the name.
+     *
+     * @return the name, or empty when the project has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<String> name() {
+        return Optional.ofNullable(response().name());
+    }
+
+    /**
+     * Returns the path.
+     *
+     * @return the path, or empty when the project has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<String> path() {
+        return Optional.ofNullable(response().path());
+    }
+
+    /**
+     * Returns the description.
+     *
+     * @return the description, or empty when the project has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<String> description() {
+        return Optional.ofNullable(response().description());
+    }
+
+    /**
+     * Returns the default branch name.
+     *
+     * @return the default branch name, or empty when the project has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<String> defaultBranch() {
+        return Optional.ofNullable(response().defaultBranch());
+    }
+
+    /**
+     * Returns the visibility.
+     *
+     * @return the visibility, or empty when the project has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<GitLabVisibility> visibility() {
+        return Optional.ofNullable(response().visibility());
+    }
+
+    /**
+     * Returns the namespace.
+     *
+     * @return the namespace, or empty when the project has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<GitLabNamespaceBasic> namespace() {
+        return Optional.ofNullable(response().namespace());
     }
 
     /**

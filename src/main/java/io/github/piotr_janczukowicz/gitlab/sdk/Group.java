@@ -15,6 +15,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayloadBuilder;
@@ -89,6 +90,7 @@ import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
@@ -145,6 +147,58 @@ public final class Group {
      */
     public Group refresh() throws IOException {
         return requirePresent(find(), "Group " + id);
+    }
+
+    /**
+     * Returns the name.
+     *
+     * @return the name, or empty when the group has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<String> name() {
+        return Optional.ofNullable(response().name());
+    }
+
+    /**
+     * Returns the path.
+     *
+     * @return the path, or empty when the group has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<String> path() {
+        return Optional.ofNullable(response().path());
+    }
+
+    /**
+     * Returns the description.
+     *
+     * @return the description, or empty when the group has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<String> description() {
+        return Optional.ofNullable(response().description());
+    }
+
+    /**
+     * Returns the visibility.
+     *
+     * @return the visibility, or empty when the group has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public Optional<GitLabVisibility> visibility() {
+        return Optional.ofNullable(response().visibility());
+    }
+
+    /**
+     * Returns the identifier of the parent group.
+     *
+     * @return the identifier of the parent group, or empty when the group has none
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
+     */
+    public OptionalLong parentId() {
+        return response().parentId() == null
+                ? OptionalLong.empty()
+                : OptionalLong.of(response().parentId());
     }
 
     /**

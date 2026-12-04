@@ -12,6 +12,7 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequest;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestState;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateRequestsDiscussionsPayload;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateRequestsDiscussionsPayloadBuilder;
@@ -883,6 +884,72 @@ public final class MergeRequest {
      */
     public MergeRequest refresh() throws IOException {
         return requirePresent(project.mergeRequest(iid()), "Merge request " + iid());
+    }
+
+    /**
+     * Returns the assignees.
+     *
+     * @return the assignees, empty when there are none
+     */
+    public List<GitLabUserBasic> assignees() {
+        return ListUtils.orEmpty(response.assignees());
+    }
+
+    /**
+     * Returns the reviewers.
+     *
+     * @return the reviewers, empty when there are none
+     */
+    public List<GitLabUserBasic> reviewers() {
+        return ListUtils.orEmpty(response.reviewers());
+    }
+
+    /**
+     * Returns the milestone.
+     *
+     * @return the milestone, or empty when the merge request has none
+     */
+    public Optional<GitLabMilestone> milestone() {
+        return Optional.ofNullable(response.milestone());
+    }
+
+    /**
+     * Tells whether the commits are squashed when the merge request is merged.
+     *
+     * @return {@code true} when the commits are squashed when the merge request is merged; a missing value counts as
+     *     {@code false}
+     */
+    public boolean isSquash() {
+        return Boolean.TRUE.equals(response.squash());
+    }
+
+    /**
+     * Tells whether the source branch is removed when the merge request is merged.
+     *
+     * @return {@code true} when the source branch is removed when the merge request is merged; a missing value counts
+     *     as {@code false}
+     */
+    public boolean removesSourceBranchOnMerge() {
+        return Boolean.TRUE.equals(response.forceRemoveSourceBranch());
+    }
+
+    /**
+     * Tells whether the discussion is locked.
+     *
+     * @return {@code true} when the discussion is locked; a missing value counts as {@code false}
+     */
+    public boolean isDiscussionLocked() {
+        return Boolean.TRUE.equals(response.discussionLocked());
+    }
+
+    /**
+     * Tells whether members of the target project may push to the source branch.
+     *
+     * @return {@code true} when members of the target project may push to the source branch; a missing value counts as
+     *     {@code false}
+     */
+    public boolean allowsCollaboration() {
+        return Boolean.TRUE.equals(response.allowCollaboration());
     }
 
     /**

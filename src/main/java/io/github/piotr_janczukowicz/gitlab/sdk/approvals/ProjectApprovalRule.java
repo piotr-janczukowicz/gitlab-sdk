@@ -4,11 +4,16 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroup;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
+import io.github.piotr_janczukowicz.gitlab.sdk.protection.ProtectedBranch;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 
@@ -136,6 +141,35 @@ public final class ProjectApprovalRule {
      */
     public ProjectApprovalRule refresh() throws IOException {
         return requirePresent(project.approvalRule(id()), "Approval rule " + id());
+    }
+
+    /**
+     * Returns the users the rule names.
+     *
+     * @return the users the rule names, empty when there are none
+     */
+    public List<GitLabUserBasic> users() {
+        return ListUtils.orEmpty(response.users());
+    }
+
+    /**
+     * Returns the groups the rule names.
+     *
+     * @return the groups the rule names, empty when there are none
+     */
+    public List<GitLabGroup> groups() {
+        return ListUtils.orEmpty(response.groups());
+    }
+
+    /**
+     * Returns the protected branches the rule applies to.
+     *
+     * @return the protected branches, empty when there are none
+     */
+    public List<ProtectedBranch> protectedBranches() {
+        return ListUtils.orEmpty(response.protectedBranches()).stream()
+                .map(branch -> new ProtectedBranch(project, branch))
+                .toList();
     }
 
     /**

@@ -2,11 +2,15 @@ package io.github.piotr_janczukowicz.gitlab.sdk.approvals;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroup;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupApprovalRule;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateApprovalRulePayload;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
+import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 import java.util.OptionalInt;
 
@@ -114,6 +118,24 @@ public final class GroupApprovalRule {
      */
     public GroupApprovalRuleUpdate update() {
         return new GroupApprovalRuleUpdate(this);
+    }
+
+    /**
+     * Returns the users the rule names.
+     *
+     * @return the users the rule names, empty when there are none
+     */
+    public List<GitLabUserBasic> users() {
+        return ListUtils.orEmpty(response.users());
+    }
+
+    /**
+     * Returns the groups the rule names.
+     *
+     * @return the groups the rule names, empty when there are none
+     */
+    public List<GitLabGroup> groups() {
+        return ListUtils.orEmpty(response.groups());
     }
 
     /**

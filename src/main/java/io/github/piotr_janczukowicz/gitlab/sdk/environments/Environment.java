@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabClusterAgent;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabEnvironmentTier;
 import io.github.piotr_janczukowicz.gitlab.api.deployments.GitLabProjectDeploymentsListFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.environments.GitLabEnvironment;
@@ -202,6 +203,15 @@ public final class Environment {
      */
     public Environment refresh() throws IOException {
         return requirePresent(project.environment(id()), "Environment " + id());
+    }
+
+    /**
+     * Returns the cluster agent.
+     *
+     * @return the cluster agent, or empty when the environment has none
+     */
+    public Optional<GitLabClusterAgent> clusterAgent() {
+        return Optional.ofNullable(response.clusterAgent());
     }
 
     /**

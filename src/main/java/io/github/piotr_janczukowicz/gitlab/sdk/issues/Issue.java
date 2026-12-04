@@ -9,6 +9,7 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateIssuesDiscussionsPayload;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateIssuesDiscussionsPayloadBuilder;
@@ -43,6 +44,7 @@ import io.github.piotr_janczukowicz.util.IoUtils;
 import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -463,6 +465,42 @@ public final class Issue {
      */
     public Issue refresh() throws IOException {
         return requirePresent(project.issue(iid()), "Issue " + iid());
+    }
+
+    /**
+     * Returns the assignees.
+     *
+     * @return the assignees, empty when there are none
+     */
+    public List<GitLabUserBasic> assignees() {
+        return ListUtils.orEmpty(response.assignees());
+    }
+
+    /**
+     * Tells whether the issue is confidential.
+     *
+     * @return {@code true} when the issue is confidential; a missing value counts as {@code false}
+     */
+    public boolean isConfidential() {
+        return Boolean.TRUE.equals(response.confidential());
+    }
+
+    /**
+     * Returns the milestone.
+     *
+     * @return the milestone, or empty when the issue has none
+     */
+    public Optional<GitLabMilestone> milestone() {
+        return Optional.ofNullable(response.milestone());
+    }
+
+    /**
+     * Returns the due date.
+     *
+     * @return the due date, or empty when the issue has none
+     */
+    public Optional<LocalDate> dueDate() {
+        return Optional.ofNullable(response.dueDate());
     }
 
     /**
