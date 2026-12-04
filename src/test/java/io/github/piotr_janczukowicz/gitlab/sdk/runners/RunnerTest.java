@@ -16,6 +16,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerManager;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRunnerType;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProject;
@@ -187,14 +188,14 @@ class RunnerTest {
     }
 
     @Test
-    void resetAuthenticationToken_shouldUseRunnerId_whenCalled() throws IOException {
+    void resetAuthenticationToken_shouldReturnTheClientRecordOfTheRunnerId_whenCalled() throws IOException {
         when(gitLab.runners().instance().resetAuthenticationTokenById(7L)).thenReturn(resetResult());
 
-        final RunnerToken result = wrap(runner(7)).resetAuthenticationToken();
+        final GitLabCiResetTokenResult result = wrap(runner(7)).resetAuthenticationToken();
 
         assertSoftly(softly -> {
             softly.assertThat(result.token()).isEqualTo(TOKEN);
-            softly.assertThat(result.toString()).doesNotContain(TOKEN);
+            softly.assertThat(result.tokenExpiresAt()).isEqualTo(Instant.parse("2027-01-01T00:00:00Z"));
         });
     }
 

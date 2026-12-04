@@ -13,6 +13,7 @@ import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTok
 import io.github.piotr_janczukowicz.gitlab.api.accesstokens.GitLabGroupAccessTokensListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabDeployTokenScope;
 import io.github.piotr_janczukowicz.gitlab.api.deploytokens.GitLabGroupDeployTokensCreatePayload;
@@ -74,7 +75,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.protection.GroupProtectedBranch;
 import io.github.piotr_janczukowicz.gitlab.sdk.pushrules.GroupPushRules;
 import io.github.piotr_janczukowicz.gitlab.sdk.registry.RegistryRepository;
 import io.github.piotr_janczukowicz.gitlab.sdk.runners.Runner;
-import io.github.piotr_janczukowicz.gitlab.sdk.runners.RunnerToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.tokens.GroupAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.tokens.GroupCreatedAccessToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.variables.GroupVariable;
@@ -809,13 +809,13 @@ public final class Group {
 
     /**
      * Resets the runner registration token of the group ({@code POST /groups/{id}/runners/reset_registration_token}).
-     * The old token stops working, and the new one is secret, do not log it.
+     * The old token stops working. The new token is a secret, so do not log it.
      *
-     * @return the new token
+     * @return the token as GitLab returns it
      * @throws IOException if the transport fails
      */
-    public RunnerToken resetRunnerRegistrationToken() throws IOException {
-        return new RunnerToken(sdk.gitLab().groups().resetRegistrationTokenRunner(id));
+    public GitLabCiResetTokenResult resetRunnerRegistrationToken() throws IOException {
+        return sdk.gitLab().groups().resetRegistrationTokenRunner(id);
     }
 
     /**

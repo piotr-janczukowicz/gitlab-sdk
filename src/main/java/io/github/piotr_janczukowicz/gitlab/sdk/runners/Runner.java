@@ -4,6 +4,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiRunnerManager;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabRunnerType;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProject;
@@ -186,13 +187,13 @@ public final class Runner {
 
     /**
      * Resets the authentication token of the runner ({@code POST /runners/{id}/reset_authentication_token}). The old
-     * token stops working, and the new one is secret, do not log it.
+     * token stops working. The new token is a secret, so do not log it.
      *
-     * @return the new token
+     * @return the token as GitLab returns it
      * @throws IOException if the transport fails
      */
-    public RunnerToken resetAuthenticationToken() throws IOException {
-        return new RunnerToken(gitLab().runners().instance().resetAuthenticationTokenById(id()));
+    public GitLabCiResetTokenResult resetAuthenticationToken() throws IOException {
+        return gitLab().runners().instance().resetAuthenticationTokenById(id());
     }
 
     /**

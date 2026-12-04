@@ -15,6 +15,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilter;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupListRunnersType;
@@ -22,6 +23,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -100,14 +102,14 @@ class GroupRunnersTest {
     }
 
     @Test
-    void resetRunnerRegistrationToken_shouldReturnRedactedToken_whenCalled() throws IOException {
+    void resetRunnerRegistrationToken_shouldReturnTheClientRecord_whenCalled() throws IOException {
         when(gitLab.groups().resetRegistrationTokenRunner(ID)).thenReturn(resetResult());
 
-        final RunnerToken result = group.resetRunnerRegistrationToken();
+        final GitLabCiResetTokenResult result = group.resetRunnerRegistrationToken();
 
         assertSoftly(softly -> {
             softly.assertThat(result.token()).isEqualTo(TOKEN);
-            softly.assertThat(result.toString()).doesNotContain(TOKEN);
+            softly.assertThat(result.tokenExpiresAt()).isEqualTo(Instant.parse("2027-01-01T00:00:00Z"));
         });
     }
 }

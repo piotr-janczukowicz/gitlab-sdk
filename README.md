@@ -234,7 +234,7 @@ gone is skipped; each load is `GET /runners/{id}`, which GitLab answers for a to
 `project.disableRunner(id)` stops the project from using it (`enableRunner` then loads the runner by the id you passed);
 `runner.delete()` removes it everywhere. `tags()` returns the tags of the response and `update().tags(...)` takes a
 list, which it copies. The registration token of a project or group and the authentication token of a runner come back
-as a `RunnerToken`, whose `token()` is a secret and which prints nothing of it. `type()` is an `Optional<GitLabRunnerType>`.
+as the core's `GitLabCiResetTokenResult`, whose `token()` is a secret and which prints `<redacted>` for it. `type()` is an `Optional<GitLabRunnerType>`.
 
 ```java
 Runner runner = project.enableRunner(7);
@@ -582,7 +582,7 @@ All objects behave the same way, so you learn them once:
   `project_id`; neither makes a request, as for `Deployment`, `Milestone` and `MergeRequest`. A response without a
   project id makes `project()` and the calls that need the project (`files()`, `tags()`, `delete()`, and the
   `download` and `delete` of their files and tags) throw `IllegalStateException`.
-- A `Reaction`, a `Runner`, a `RunnerToken` and a `PersonalSnippet` are the objects **without parent navigation**. A
+- A `Reaction`, a `Runner` and a `PersonalSnippet` are the objects **without parent navigation**. A
   `Wiki`, a `ProjectSnippets`, a `PersonalSnippets`, a `Dependencies` and an `AuditEvents` are area handles (one
   accessor per owner: `project.wiki()`, `group.wiki()`, `project.snippets()`, `sdk.snippets()`,
   `project.dependencies()`, `project.auditEvents()`, `group.auditEvents()`; the accessor and the `forProject(...)`,
@@ -592,8 +592,7 @@ All objects behave the same way, so you learn them once:
   One class serves issues, issue notes, merge requests and merge request notes, so a `Reaction` has no `issue()` or
   `mergeRequest()`; `refresh()` and `delete()` use the owner it was made on. One class serves instance, group and
   project runners, and a runner can be enabled in several projects, so a `Runner` has no `project()` or `group()`;
-  `update()`, `delete()` and the other calls use the global runner id. A `RunnerToken` is a value: a token and
-  its expiry.
+  `update()`, `delete()` and the other calls use the global runner id.
 - **Same-key CI/CD variables** of different environment scopes: a project `Variable` names its own scope in
   `refresh()`, `update()` and `delete()`; a `GroupVariable` cannot, because the core does not offer the scope filter
   on the group operations (GitLab documents one), so same-key group variables of different scopes cannot be told apart
@@ -658,7 +657,7 @@ All objects behave the same way, so you learn them once:
   your instance; log what you need, not the whole record. These are credentials: the secret of a new deploy token
   (`token()`, and the `token()` of its `response()`), the token you set on a webhook (`update().token(...)`), the token
   of a pipeline trigger (`PipelineTrigger.token()`), the registration and authentication tokens of runners
-  (`RunnerToken.token()`, and the `runners_token` in the `response()` of a project or a group), and the value of a
+  (`GitLabCiResetTokenResult.token()`, and the `runners_token` in the `response()` of a project or a group), and the value of a
   CI/CD variable (`Variable.value()`, `GroupVariable.value()`, `ScheduleVariable.value()`, `update().value(...)`). The
   artifacts of a job, the files of a package and the images of the container registry can carry credentials too. Store
   secrets in a secret store and never log them. No SDK object overrides `toString()` to print a response (only `WikiPageChanges` and the snippet

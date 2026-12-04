@@ -18,6 +18,7 @@ import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsListF
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommit;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeployment;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
@@ -146,7 +147,6 @@ import io.github.piotr_janczukowicz.gitlab.sdk.repository.Comparison;
 import io.github.piotr_janczukowicz.gitlab.sdk.repository.Contributor;
 import io.github.piotr_janczukowicz.gitlab.sdk.repository.TreeEntry;
 import io.github.piotr_janczukowicz.gitlab.sdk.runners.Runner;
-import io.github.piotr_janczukowicz.gitlab.sdk.runners.RunnerToken;
 import io.github.piotr_janczukowicz.gitlab.sdk.schedules.PipelineSchedule;
 import io.github.piotr_janczukowicz.gitlab.sdk.schedules.PipelineTrigger;
 import io.github.piotr_janczukowicz.gitlab.sdk.snippets.ProjectSnippets;
@@ -2303,14 +2303,14 @@ public final class Project {
 
     /**
      * Resets the runner registration token of the project ({@code POST
-     * /projects/{id}/runners/reset_registration_token}). The old token stops working, and the new one is secret, do not
-     * log it.
+     * /projects/{id}/runners/reset_registration_token}). The old token stops working. The new token is a secret, so do
+     * not log it.
      *
-     * @return the new token
+     * @return the token as GitLab returns it
      * @throws IOException if the transport fails
      */
-    public RunnerToken resetRunnerRegistrationToken() throws IOException {
-        return new RunnerToken(sdk.gitLab().runners().project().resetRegistrationToken(id));
+    public GitLabCiResetTokenResult resetRunnerRegistrationToken() throws IOException {
+        return sdk.gitLab().runners().project().resetRegistrationToken(id);
     }
 
     /**
