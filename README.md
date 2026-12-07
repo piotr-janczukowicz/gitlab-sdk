@@ -7,7 +7,8 @@ carry methods which call the GitLab REST API, such as `project.createIssue(...)`
 ![Java 21](https://img.shields.io/badge/Java-21-orange.svg)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Build](https://github.com/piotr-janczukowicz/gitlab-sdk/actions/workflows/main.yml/badge.svg)](https://github.com/piotr-janczukowicz/gitlab-sdk/actions/workflows/main.yml)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/20c02ffca85c4dbf82bd9398749319c9)](https://app.codacy.com/gh/piotr-janczukowicz/gitlab-sdk/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
+[![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/2a8fe68deaa74a478f9f95c1f2d8c19c)](https://app.codacy.com/gh/piotr-janczukowicz/gitlab-sdk/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/2a8fe68deaa74a478f9f95c1f2d8c19c)](https://app.codacy.com/gh/piotr-janczukowicz/gitlab-sdk/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
 ## Why this library
 
