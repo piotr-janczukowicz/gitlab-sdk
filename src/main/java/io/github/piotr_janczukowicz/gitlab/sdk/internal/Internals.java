@@ -30,9 +30,9 @@ import org.jspecify.annotations.Nullable;
  * and {@link #newCommitDraft(Project, String, String)} initializes that class first, because no instance exists yet
  * when the factory is needed; {@link User}, {@link Commit}, {@link Job} and {@link Label} register their handle
  * factories in the same way. Only the first registration of each access or factory counts, so code that registers later
- * cannot redirect the objects. A handle to another project or group of the same SDK is made through {@code
- * sdk(owner).project(id)} or {@code sdk(owner).group(id)}. The package is hidden only when the module runs on the
- * module path; on the classpath the accessors are public, so the encapsulation is a convention and not a security
+ * cannot redirect the objects. A handle to another project or group of the same SDK is made through
+ * {@code sdk(owner).project(id)} or {@code sdk(owner).group(id)}. The package is hidden only when the module runs on
+ * the module path; on the classpath the accessors are public, so the encapsulation is a convention and not a security
  * boundary, and code in the same JVM is trusted.
  */
 public final class Internals {
