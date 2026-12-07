@@ -1,0 +1,59 @@
+package io.github.piotr_janczukowicz.gitlab.sdk.milestones;
+
+import static io.github.piotr_janczukowicz.gitlab.sdk.milestones.MilestonesFixtures.milestone;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
+
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneBuilder;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneState;
+import io.github.piotr_janczukowicz.gitlab.api.groupmilestones.GitLabGroupMilestonesUpdateStateEvent;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesListState;
+import io.github.piotr_janczukowicz.gitlab.api.projectmilestones.GitLabProjectMilestonesUpdateStateEvent;
+import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.lang.reflect.Constructor;
+import org.junit.jupiter.api.Test;
+
+@UnitTest
+class MilestoneValuesTest {
+
+    @Test
+    void constructor_shouldThrowUnsupportedOperationException_whenCalled() throws ReflectiveOperationException {
+        final Constructor<MilestoneValues> constructor = MilestoneValues.class.getDeclaredConstructor();
+        constructor.setAccessible(true);
+
+        final Throwable thrown = catchThrowable(constructor::newInstance);
+
+        assertThat(thrown).hasCauseInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void id_shouldThrowNullPointerException_whenAbsent() {
+        final var response = GitLabMilestoneBuilder.builder().build();
+
+        assertSoftly(softly -> {
+            softly.assertThatThrownBy(() -> MilestoneValues.id(response)).isInstanceOf(NullPointerException.class);
+            softly.assertThatThrownBy(() -> MilestoneValues.iid(response)).isInstanceOf(NullPointerException.class);
+        });
+    }
+
+    @Test
+    void state_shouldMapActive_whenResponseIsActive() {
+        assertThat(MilestoneValues.state(milestone(1, "a"))).isEqualTo(GitLabMilestoneState.ACTIVE);
+    }
+
+    @Test
+    void stateEvents_shouldMatchCoreWireValues_whenListedForBothOwners() {
+        assertSoftly(softly -> {
+            softly.assertThat(GitLabProjectMilestonesUpdateStateEvent.CLOSE.value())
+                    .isEqualTo("close");
+            softly.assertThat(GitLabProjectMilestonesUpdateStateEvent.ACTIVATE.value())
+                    .isEqualTo("activate");
+            softly.assertThat(GitLabGroupMilestonesUpdateStateEvent.CLOSE.value())
+                    .isEqualTo("close");
+            softly.assertThat(GitLabGroupMilestonesUpdateStateEvent.ACTIVATE.value())
+                    .isEqualTo("activate");
+            softly.assertThat(GitLabProjectMilestonesListState.ACTIVE.value()).isEqualTo("active");
+        });
+    }
+}
