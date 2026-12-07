@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   publish:
-    uses: piotr-janczukowicz/common-parent/.github/workflows/reusable-publish.yml@3d6301d04e0f494f8144e0f0523cf942c1ffce2d # v15
+    uses: piotr-janczukowicz/common-parent/.github/workflows/reusable-publish.yml@fed50ba5192dce79a5862e856be3d5463980a505 # v18
     with:
       tag: ${{ inputs.tag }}
     secrets: inherit
