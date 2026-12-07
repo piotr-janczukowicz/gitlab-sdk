@@ -168,7 +168,8 @@ public final class Issue {
 
     /**
      * Adds a note to the issue ({@code POST /projects/{id}/issues/{issue_iid}/notes}). The note path names the issue by
-     * its {@code iid}, not by its global id.
+     * its {@code iid}, not by its global id. Quick actions in the body run, but the messages GitLab returns for them
+     * are not kept.
      *
      * @param body the note text in Markdown
      * @return the created note

@@ -14,7 +14,13 @@ import io.github.piotr_janczukowicz.gitlab.api.notes.GitLabIssueNoteWithCommandS
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
-/** Converts the issue and note records that the create, read and update calls return to the records the SDK keeps. */
+/**
+ * Converts the issue and note records that the create, read and update calls return to the records the SDK keeps.
+ *
+ * <p>GitLab describes these answers with their own schemas, each the list record plus one field, and the conversion
+ * leaves that field out: an issue's {@code lock_version}, which no issue request accepts, and a created note's
+ * {@code summary}, the messages of its quick actions.
+ */
 public final class IssueResponses {
 
     private IssueResponses() {
@@ -22,10 +28,10 @@ public final class IssueResponses {
     }
 
     /**
-     * Converts the detailed issue record to the issue record.
+     * Converts the detailed issue record to the issue record, leaving out {@code lockVersion}.
      *
      * @param details the detailed record
-     * @return the issue record with the same values
+     * @return the issue record with the same values apart from {@code lockVersion}
      * @throws NullPointerException if {@code details} is {@code null}
      */
     public static GitLabIssue issue(final GitLabIssueDetails details) {
@@ -78,10 +84,10 @@ public final class IssueResponses {
     }
 
     /**
-     * Converts the record of a created issue note to the note record.
+     * Converts the record of a created issue note to the note record, leaving out the quick-action {@code summary}.
      *
      * @param created the created note, with the quick-action summary
-     * @return the note record with the same values
+     * @return the note record with the same values apart from {@code summary}
      * @throws NullPointerException if {@code created} is {@code null}
      */
     public static GitLabNote note(final GitLabIssueNoteWithCommandSummary created) {
