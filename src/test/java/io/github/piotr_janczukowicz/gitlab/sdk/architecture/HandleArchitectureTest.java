@@ -427,6 +427,7 @@ class HandleArchitectureTest {
                                         .status(GitLabJobStatus.SUCCESS)
                                         .build()),
                         Set.of("id", "name", "status", "stage", "createdAt")),
+                Arguments.of(Internals.labelHandle(project, "bug"), Set.of("name")),
                 Arguments.of(sdk.group("7"), Set.of("id")),
                 Arguments.of(project, Set.of("id")));
     }

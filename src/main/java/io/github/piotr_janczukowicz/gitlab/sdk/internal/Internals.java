@@ -12,6 +12,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.User;
 import io.github.piotr_janczukowicz.gitlab.sdk.ci.Job;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.CommitDraft;
+import io.github.piotr_janczukowicz.gitlab.sdk.issues.Label;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.GroupMember;
 import io.github.piotr_janczukowicz.gitlab.sdk.members.Member;
 import java.lang.invoke.MethodHandles;
@@ -27,12 +28,12 @@ import org.jspecify.annotations.Nullable;
  * {@link Project}, {@link Group}, {@link Member} and {@link GroupMember} each register their access when their class is
  * initialized, which always happens before an instance exists. {@link CommitDraft} registers its factory the same way,
  * and {@link #newCommitDraft(Project, String, String)} initializes that class first, because no instance exists yet
- * when the factory is needed; {@link User}, {@link Commit} and {@link Job} register their handle factories in the same
- * way. Only the first registration of each access or factory counts, so code that registers later cannot redirect the
- * objects. A handle to another project or group of the same SDK is made through {@code sdk(owner).project(id)} or
- * {@code sdk(owner).group(id)}. The package is hidden only when the module runs on the module path; on the classpath
- * the accessors are public, so the encapsulation is a convention and not a security boundary, and code in the same JVM
- * is trusted.
+ * when the factory is needed; {@link User}, {@link Commit}, {@link Job} and {@link Label} register their handle
+ * factories in the same way. Only the first registration of each access or factory counts, so code that registers later
+ * cannot redirect the objects. A handle to another project or group of the same SDK is made through {@code
+ * sdk(owner).project(id)} or {@code sdk(owner).group(id)}. The package is hidden only when the module runs on the
+ * module path; on the classpath the accessors are public, so the encapsulation is a convention and not a security
+ * boundary, and code in the same JVM is trusted.
  */
 public final class Internals {
 
@@ -47,6 +48,7 @@ public final class Internals {
     private static final AtomicReference<@Nullable UserFactory> USERS = new AtomicReference<>();
     private static final AtomicReference<@Nullable CommitFactory> COMMITS = new AtomicReference<>();
     private static final AtomicReference<@Nullable JobFactory> JOBS = new AtomicReference<>();
+    private static final AtomicReference<@Nullable LabelFactory> LABELS = new AtomicReference<>();
 
     private Internals() {
         throw new UnsupportedOperationException("Utility class");
@@ -286,6 +288,31 @@ public final class Internals {
         return requireNonNull(JOBS.get(), "jobFactory").create(project, summary);
     }
 
+    /**
+     * Registers how to create a label handle. Called by {@link Label} when it is initialized. Only the first
+     * registration counts.
+     *
+     * @param factory the factory of label handles
+     */
+    public static void registerLabelFactory(final LabelFactory factory) {
+        LABELS.compareAndSet(null, factory);
+    }
+
+    /**
+     * Creates a handle of a label: it holds the project and the name only, and loads nothing until one of its methods
+     * asks GitLab. No request is made.
+     *
+     * @param project the project the label belongs to
+     * @param name the name of the label
+     * @return the handle
+     * @throws NullPointerException if an argument is {@code null}
+     * @throws IllegalArgumentException if {@code name} is blank
+     */
+    public static Label labelHandle(final Project project, final String name) {
+        initialize(Label.class);
+        return requireNonNull(LABELS.get(), "labelFactory").create(project, name);
+    }
+
     static void initialize(final Class<?> type) {
         try {
             MethodHandles.lookup().ensureInitialized(type);
@@ -350,5 +377,19 @@ public final class Internals {
          * @return the handle
          */
         Job create(Project project, GitLabCiJobBasicWithProject summary);
+    }
+
+    /** Creates a {@link Label} handle. */
+    @FunctionalInterface
+    public interface LabelFactory {
+
+        /**
+         * Creates a label handle.
+         *
+         * @param project the project the label belongs to
+         * @param name the name of the label
+         * @return the handle
+         */
+        Label create(Project project, String name);
     }
 }
