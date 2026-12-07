@@ -150,8 +150,8 @@ public final class Pipeline {
      * Lists the variables the pipeline was started with ({@code GET /projects/{id}/pipelines/{pipeline_id}/variables}).
      * The request is sent when this method is called; GitLab answers with one list, not pages. The values can be
      * secret: do not log them. The client's records print the value as {@code <redacted>}. What the client does for an
-     * unauthorized call or an HTTP 404, and which permission GitLab requires, is not verified here.
-     * The stream is lazy and can be used once.
+     * unauthorized call or an HTTP 404, and which permission GitLab requires, is not verified here. The stream is lazy
+     * and can be used once.
      *
      * @return the variables, as the client's records
      * @throws IOException if the transport fails
