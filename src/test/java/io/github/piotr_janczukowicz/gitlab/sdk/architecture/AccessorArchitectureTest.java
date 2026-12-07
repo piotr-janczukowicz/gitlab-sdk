@@ -63,7 +63,7 @@ class AccessorArchitectureTest {
                         .filter(type -> !type.isNestedClass())
                         .map(JavaClass::reflect)
                         .filter(type -> Modifier.isPublic(type.getModifiers()))
-                        .collect(Collectors.toList());
+                        .toList();
     }
 
     @Test

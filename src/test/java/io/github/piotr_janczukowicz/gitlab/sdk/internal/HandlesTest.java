@@ -43,8 +43,8 @@ import org.junit.jupiter.api.Test;
 @UnitTest
 class HandlesTest {
 
-    private final GitLab gitLab = mock(GitLab.class);
-    private final GitLabSdk sdk = GitLabSdk.of(gitLab);
+    private final GitLab gitlab = mock(GitLab.class);
+    private final GitLabSdk sdk = GitLabSdk.of(gitlab);
 
     private static GitLabUserBasic summary(final Long id, final String username) {
         return GitLabUserBasicBuilder.builder().id(id).username(username).build();
@@ -70,7 +70,7 @@ class HandlesTest {
             softly.assertThat(user.map(User::id)).contains(5L);
             softly.assertThat(user.map(User::username)).contains("tanuki");
         });
-        verifyNoInteractions(gitLab);
+        verifyNoInteractions(gitlab);
     }
 
     @Test
@@ -137,7 +137,7 @@ class HandlesTest {
         final Optional<Group> group = Handles.group(sdk, 9L);
 
         assertThat(group.map(Group::id)).contains("9");
-        verifyNoInteractions(gitLab);
+        verifyNoInteractions(gitlab);
     }
 
     @Test
@@ -194,7 +194,7 @@ class HandlesTest {
                         .isInstanceOfSatisfying(
                                 GroupMilestone.class,
                                 loaded -> assertThat(loaded.group().id()).isEqualTo("4")));
-        verifyNoInteractions(gitLab);
+        verifyNoInteractions(gitlab);
     }
 
     @Test
@@ -270,7 +270,7 @@ class HandlesTest {
                     softly.assertThat(found.sha()).isEqualTo("c1");
                     softly.assertThat(found.project()).isSameAs(project);
                 }));
-        verifyNoInteractions(gitLab);
+        verifyNoInteractions(gitlab);
     }
 
     @Test
@@ -331,7 +331,7 @@ class HandlesTest {
                     softly.assertThat(found.id()).isEqualTo(4L);
                     softly.assertThat(found.project().id()).isEqualTo("3");
                 }));
-        verifyNoInteractions(gitLab);
+        verifyNoInteractions(gitlab);
     }
 
     @Test
