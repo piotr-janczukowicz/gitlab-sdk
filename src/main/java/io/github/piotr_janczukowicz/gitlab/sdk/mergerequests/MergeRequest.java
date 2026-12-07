@@ -157,9 +157,9 @@ public final class MergeRequest {
 
     /**
      * Returns the labels of the merge request. The labels are handles of the merge request's project; call
-     * {@link Label#find()} to load one. A name that is {@code null} or blank is left out. A label that the merge request
-     * inherits from an ancestor group is listed too, and {@link Label#find()} loads it because the project lookup
-     * includes the labels of ancestor groups.
+     * {@link Label#find()} to load one. A name that is {@code null} or blank is left out. A label that the merge
+     * request inherits from an ancestor group is listed too, and {@link Label#find()} loads it because the project
+     * lookup includes the labels of ancestor groups.
      *
      * @return the label handles as an unmodifiable list, empty when there are none
      */

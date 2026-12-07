@@ -84,8 +84,7 @@ class IssueTest {
     void labels_shouldReturnHandlesOfTheProject_whenTheResponseHasNames() {
         final List<String> names = new ArrayList<>(Arrays.asList("bug", null, " ", "scope::x"));
         final Issue labelled = new Issue(
-                project,
-                GitLabIssueBuilder.builder(response).labels(names).build());
+                project, GitLabIssueBuilder.builder(response).labels(names).build());
 
         final List<Label> labels = labelled.labels();
         names.add("later");
@@ -101,8 +100,7 @@ class IssueTest {
     @Test
     void labels_shouldBeEmpty_whenTheResponseHasNoLabelList() {
         final Issue unlabelled = new Issue(
-                project,
-                GitLabIssueBuilder.builder(response).labels(null).build());
+                project, GitLabIssueBuilder.builder(response).labels(null).build());
 
         assertThat(unlabelled.labels()).isEmpty();
     }
