@@ -551,8 +551,3 @@ These are not deprecated; the SDK leaves them out as out of scope, and the clien
 exports (the client's call only creates the export and discards the body), the instance audit events (an administrator
 API), snippet repository storage moves, user-agent details and the instance-wide and public snippet lists (administrator
 or instance-wide), wiki page notes, and snippet notes, discussions and reactions.
-
-## Parity with gitlab4j-api
-
-The comparison with gitlab4j-api, class by class, with the reason for each operation the SDK does not offer and the
-list of gaps in the client, is on its own page: [Parity with gitlab4j-api](gitlab4j-parity.md).

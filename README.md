@@ -23,8 +23,7 @@ carry methods which call the GitLab REST API, such as `project.createIssue(...)`
 ## Comparison with gitlab4j-api
 
 [gitlab4j-api](https://github.com/gitlab4j/gitlab4j-api) is the long-established Java library for GitLab and a fine
-choice. The gitlab4j column is taken from its README for version 6.3.0;
-[Parity with gitlab4j-api](docs/guide/gitlab4j-parity.md) compares the operations class by class.
+choice. The gitlab4j column is taken from its README for version 6.3.0.
 
 | | gitlab-sdk | gitlab4j-api |
 |---|---|---|
@@ -79,8 +78,7 @@ try (GitLabClient client = GitLabClients.create(
 The `try` block only keeps the example short and closes the client at its end. In an application, create the client once
 and close it once, when the application stops (see [Good practices](#good-practices)).
 
-[What the SDK covers](docs/guide/coverage.md) lists every object and method, and [the areas](docs/guide/areas.md)
-show them with examples.
+[What the SDK covers](docs/guide/coverage.md) lists every object and method, by area.
 
 ## Conventions
 
