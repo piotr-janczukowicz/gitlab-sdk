@@ -27,6 +27,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.User;
 import io.github.piotr_janczukowicz.gitlab.sdk.ci.Job;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
+import io.github.piotr_janczukowicz.gitlab.sdk.issues.Label;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.AnyMilestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.GroupMilestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.Milestone;
@@ -315,6 +316,26 @@ class HandlesTest {
         final List<Commit> commits = Handles.commits(sdk.project("1"), null);
 
         assertThat(commits).isEmpty();
+    }
+
+    @Test
+    void labels_shouldReturnHandlesInOrder_whenNamesGiven() {
+        final Project project = sdk.project("1");
+
+        final List<Label> labels = Handles.labels(project, Arrays.asList("bug", null, " ", "scope::x"));
+
+        assertSoftly(softly -> {
+            softly.assertThat(labels).extracting(Label::name).containsExactly("bug", "scope::x");
+            softly.assertThat(labels).extracting(Label::project).containsOnly(project);
+        });
+        verifyNoInteractions(gitlab);
+    }
+
+    @Test
+    void labels_shouldBeEmpty_whenNamesAreNull() {
+        final List<Label> labels = Handles.labels(sdk.project("1"), null);
+
+        assertThat(labels).isEmpty();
     }
 
     @Test
