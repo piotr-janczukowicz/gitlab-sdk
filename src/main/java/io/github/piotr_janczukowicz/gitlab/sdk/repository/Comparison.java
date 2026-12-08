@@ -69,7 +69,7 @@ public final class Comparison {
      */
     public List<GitLabDiff> diffs() {
         final List<GitLabDiff> diffs = response.diffs();
-        return ListUtils.copyNonNull(diffs);
+        return ListUtils.copyOrEmpty(diffs);
     }
 
     /**

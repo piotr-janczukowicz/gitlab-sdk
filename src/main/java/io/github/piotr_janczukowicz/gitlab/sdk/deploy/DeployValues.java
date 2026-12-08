@@ -13,7 +13,7 @@ final class DeployValues {
     }
 
     static List<String> scopeNames(final GitLabDeployToken response) {
-        return ListUtils.copyNonNull(response.scopes());
+        return ListUtils.copyOrEmpty(response.scopes());
     }
 
     static GitLabDeployToken withoutSecret(final GitLabDeployTokenWithToken created) {
