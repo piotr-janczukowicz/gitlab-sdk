@@ -19,7 +19,7 @@
 
   <properties>
     <gitlab-rest-client.version>19.7.0</gitlab-rest-client.version>
-    <common-core.version>10</common-core.version>
+    <common-core.version>11</common-core.version>
   </properties>
 
   <dependencies>
