@@ -79,7 +79,7 @@ public final class Dependency {
      */
     public List<GitLabDependencyEntityVulnerabilityEntity> vulnerabilities() {
         final List<GitLabDependencyEntityVulnerabilityEntity> value = response.vulnerabilities();
-        return ListUtils.copyNonNull(value);
+        return ListUtils.copyOrEmpty(value);
     }
 
     /**
@@ -89,7 +89,7 @@ public final class Dependency {
      */
     public List<GitLabDependencyEntityLicenseEntity> licenses() {
         final List<GitLabDependencyEntityLicenseEntity> value = response.licenses();
-        return ListUtils.copyNonNull(value);
+        return ListUtils.copyOrEmpty(value);
     }
 
     /**

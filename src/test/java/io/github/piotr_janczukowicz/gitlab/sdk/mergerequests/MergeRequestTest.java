@@ -12,6 +12,7 @@ import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -36,6 +37,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.ci.Pipeline;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
+import io.github.piotr_janczukowicz.gitlab.sdk.issues.Label;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -74,19 +76,30 @@ class MergeRequestTest {
     }
 
     @Test
-    void labels_shouldReturnAnUnmodifiableCopy_whenTheResponseListIsMutable() {
-        final List<String> names = new ArrayList<>(List.of("bug"));
+    void labels_shouldReturnHandlesOfTheProject_whenTheResponseHasNames() {
+        final List<String> names = new ArrayList<>(Arrays.asList("bug", null, " ", "scope::x"));
         final MergeRequest labelled = new MergeRequest(
                 project,
                 GitLabMergeRequestBuilder.builder(response).labels(names).build());
 
-        final List<String> labels = labelled.labels();
+        final List<Label> labels = labelled.labels();
         names.add("later");
 
         assertSoftly(softly -> {
-            softly.assertThat(labels).containsExactly("bug");
-            softly.assertThatThrownBy(() -> labels.add("x")).isInstanceOf(UnsupportedOperationException.class);
+            softly.assertThat(labels).extracting(Label::name).containsExactly("bug", "scope::x");
+            softly.assertThat(labels).extracting(Label::project).containsOnly(project);
+            softly.assertThatThrownBy(labels::clear).isInstanceOf(UnsupportedOperationException.class);
         });
+        verifyNoInteractions(gitLab);
+    }
+
+    @Test
+    void labels_shouldBeEmpty_whenTheResponseHasNoLabelList() {
+        final MergeRequest unlabelled = new MergeRequest(
+                project,
+                GitLabMergeRequestBuilder.builder(response).labels(null).build());
+
+        assertThat(unlabelled.labels()).isEmpty();
     }
 
     @Test

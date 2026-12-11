@@ -51,12 +51,12 @@ import io.github.piotr_janczukowicz.gitlab.sdk.discussions.MergeRequestDiscussio
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Handles;
 import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.gitlab.sdk.issues.Issue;
+import io.github.piotr_janczukowicz.gitlab.sdk.issues.Label;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.AnyMilestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.GroupMilestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.Milestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.reactions.Reaction;
 import io.github.piotr_janczukowicz.util.IoUtils;
-import io.github.piotr_janczukowicz.util.ListUtils;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
@@ -156,13 +156,15 @@ public final class MergeRequest {
     }
 
     /**
-     * Returns the names of the labels of the merge request.
+     * Returns the labels of the merge request. The labels are handles of the merge request's project; call
+     * {@link Label#find()} to load one. A name that is {@code null} or blank is left out. A label that the merge
+     * request inherits from an ancestor group is listed too, and {@link Label#find()} loads it because the project
+     * lookup includes the labels of ancestor groups.
      *
-     * @return the label names as an unmodifiable list, empty when there are none
+     * @return the label handles as an unmodifiable list, empty when there are none
      */
-    public List<String> labels() {
-        final List<String> labels = response.labels();
-        return ListUtils.copyNonNull(labels);
+    public List<Label> labels() {
+        return Handles.labels(project, response.labels());
     }
 
     /**

@@ -203,6 +203,16 @@ class InternalsTest {
     }
 
     @Test
+    void registerLabelFactory_shouldKeepTheFirstFactory_whenAnotherOneIsRegisteredLater() {
+        final Project project = GitLabSdk.of(mock(GitLab.class)).project("42");
+        Internals.labelHandle(project, "bug");
+
+        Internals.registerLabelFactory((owner, name) -> null);
+
+        assertThat(Internals.labelHandle(project, "bug")).isNotNull();
+    }
+
+    @Test
     void initialize_shouldThrowIllegalStateException_whenTheClassIsNotAccessible() throws ClassNotFoundException {
         final Class<?> hidden = Class.forName("io.github.piotr_janczukowicz.gitlab.sdk.reactions.ReactionTarget");
 

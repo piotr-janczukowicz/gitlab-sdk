@@ -24,6 +24,7 @@ import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProje
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProjectBuilder;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Group;
+import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.User;
 import io.github.piotr_janczukowicz.gitlab.sdk.ci.Job;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
@@ -55,6 +56,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class HandleArchitectureTest {
@@ -123,11 +127,43 @@ class HandleArchitectureTest {
                     CLIENT + ".common.GitLabNamespaceBasic",
                     new Unmodelled(
                             Set.of(
+                                    "deleteApiV4NamespacesIdDashWorkItemsWorkItemIid",
+                                    "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+                                    "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+                                    "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
                                     "deleteApiV4NamespacesIdStorageLimitExclusion",
                                     "getApiV4NamespacesId",
+                                    "getApiV4NamespacesIdDashWorkItems",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIid",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidChildren",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests",
                                     "getApiV4NamespacesIdExists",
                                     "getApiV4NamespacesIdGitlabSubscription",
-                                    "postApiV4NamespacesIdStorageLimitExclusion"),
+                                    "patchApiV4NamespacesIdDashWorkItemsWorkItemIid",
+                                    "postApiV4NamespacesIdDashWorkItems",
+                                    "postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+                                    "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+                                    "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+                                    "postApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+                                    "postApiV4NamespacesIdStorageLimitExclusion",
+                                    "putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+                                    "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+                                    "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+                                    "putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId"),
                             null)),
             Map.entry(
                     CLIENT + ".common.GitLabClusterAgent",
@@ -174,8 +210,6 @@ class HandleArchitectureTest {
 
     private static final Pattern KIND = Pattern.compile("(value|lookup only|relation|singleton|deprecated): .+");
 
-    private static final GitLabSdk HANDLE_SDK = GitLabSdk.of(mock(GitLab.class));
-
     private static List<Class<?>> sdkClasses;
     private static Map<Class<?>, Class<?>> entities;
     private static Map<String, Set<String>> indexOperations;
@@ -206,13 +240,13 @@ class HandleArchitectureTest {
     }
 
     @Test
-    void publicMethods_shouldNotReturnEntityRecords_whenNotExcepted() {
+    void publicMethods_shouldNotReturnEntityRecords_whenNotAnException() {
         final List<String> leaks = new ArrayList<>();
-        returnedRecords((method, record) -> {
-            final Class<?> handle = entities.get(record);
-            final String key = key(method);
-            if (handle != null && !EXCEPTIONS.containsKey(key)) {
-                leaks.add(key + "() returns " + record.getSimpleName() + "; return " + handle.getSimpleName());
+        returnedRecords((method, recordType) -> {
+            final Class<?> handle = entities.get(recordType);
+            if (handle != null && !EXCEPTIONS.containsKey(key(method))) {
+                leaks.add(key(method) + "() returns " + recordType.getSimpleName() + "; return "
+                        + handle.getSimpleName());
             }
         });
 
@@ -222,11 +256,11 @@ class HandleArchitectureTest {
     @Test
     void publicMethods_shouldReturnOnlyClassifiedRecords() {
         final Set<String> unclassified = new TreeSet<>();
-        returnedRecords((method, record) -> {
-            if (!entities.containsKey(record)
-                    && !VALUES.containsKey(record.getName())
-                    && !UNMODELLED.containsKey(record.getName())) {
-                unclassified.add("classify " + record.getName() + " as an entity, a value or UNMODELLED");
+        returnedRecords((method, recordType) -> {
+            if (!entities.containsKey(recordType)
+                    && !VALUES.containsKey(recordType.getName())
+                    && !UNMODELLED.containsKey(recordType.getName())) {
+                unclassified.add("classify " + recordType.getName() + " as an entity, a value or UNMODELLED");
             }
         });
 
@@ -243,7 +277,7 @@ class HandleArchitectureTest {
     @Test
     void values_shouldListOnlyReturnedRecords() {
         final Set<String> returned = new TreeSet<>();
-        returnedRecords((method, record) -> returned.add(record.getName()));
+        returnedRecords((method, recordType) -> returned.add(recordType.getName()));
 
         assertThat(VALUES.keySet()).allSatisfy(value -> assertThat(returned).contains(value));
     }
@@ -346,7 +380,7 @@ class HandleArchitectureTest {
         final List<String> stale = UNMODELLED.keySet().stream()
                 .filter(modelled::contains)
                 .sorted()
-                .map(record -> "remove " + record + " from UNMODELLED")
+                .map(recordType -> "remove " + recordType + " from UNMODELLED")
                 .toList();
 
         assertThat(stale).isEmpty();
@@ -355,7 +389,7 @@ class HandleArchitectureTest {
     @Test
     void unmodelled_shouldListOnlyReturnedRecords() {
         final Set<String> returned = new TreeSet<>();
-        returnedRecords((method, record) -> returned.add(record.getName()));
+        returnedRecords((method, recordType) -> returned.add(recordType.getName()));
 
         assertThat(UNMODELLED.keySet()).allSatisfy(value -> assertThat(returned).contains(value));
     }
@@ -378,7 +412,7 @@ class HandleArchitectureTest {
         final String listed = guide.substring(start + COVERAGE_START.length(), end);
 
         final List<String> records = listed.lines()
-                .map(row -> COVERAGE_RECORD.matcher(row))
+                .map(COVERAGE_RECORD::matcher)
                 .filter(Matcher::find)
                 .map(matcher -> matcher.group(1))
                 .toList();
@@ -389,67 +423,68 @@ class HandleArchitectureTest {
         assertThat(records).containsExactlyInAnyOrderElementsOf(expected);
     }
 
-    @Test
-    void handles_shouldThrowIllegalStateException_whenNotLoaded() {
-        final List<Handle> handles = List.of(
-                new Handle(HANDLE_SDK.group("7"), Set.of("id")),
-                new Handle(HANDLE_SDK.project("7"), Set.of("id")),
-                new Handle(Internals.userHandle(HANDLE_SDK, 5L, "tanuki"), Set.of("id", "username")),
-                new Handle(
+    @ParameterizedTest
+    @MethodSource("handles")
+    void handles_shouldThrowIllegalStateException_whenNotLoaded(final Object handle, final Set<String> identity) {
+        final List<Method> accessors = loadedOnlyAccessors(handle.getClass(), identity);
+
+        final List<String> notThrowing = accessors.stream()
+                .filter(method -> !(invoke(method, handle) instanceof IllegalStateException))
+                .map(Method::getName)
+                .toList();
+
+        assertSoftly(softly -> {
+            softly.assertThat(accessors).isNotEmpty();
+            softly.assertThat(Arrays.stream(handle.getClass().getMethods()).map(Method::getName))
+                    .contains("find");
+            softly.assertThat(notThrowing).isEmpty();
+        });
+    }
+
+    static Stream<Arguments> handles() {
+        final GitLabSdk sdk = GitLabSdk.of(mock(GitLab.class));
+        final Project project = sdk.project("7");
+        return Stream.of(
+                Arguments.of(Internals.userHandle(sdk, 5L, "tanuki"), Set.of("id", "username")),
+                Arguments.of(
                         Internals.commitHandle(
-                                HANDLE_SDK.project("7"),
-                                GitLabCommitBuilder.builder().id("c1").build()),
+                                project, GitLabCommitBuilder.builder().id("c1").build()),
                         Set.of("sha", "title", "message", "createdAt")),
-                new Handle(
+                Arguments.of(
                         Internals.jobHandle(
-                                HANDLE_SDK.project("7"),
+                                project,
                                 GitLabCiJobBasicWithProjectBuilder.builder()
                                         .id(4L)
                                         .name("build")
                                         .status(GitLabJobStatus.SUCCESS)
                                         .build()),
-                        Set.of("id", "name", "status", "stage", "createdAt")));
-        final List<String> notThrowing = new ArrayList<>();
-        final List<String> withoutFind = new ArrayList<>();
-
-        for (final Handle handle : handles) {
-            final Class<?> type = handle.object().getClass();
-            if (Arrays.stream(type.getMethods()).noneMatch(method -> "find".equals(method.getName()))) {
-                withoutFind.add(type.getSimpleName());
-            }
-            for (final Method method : loadedOnlyAccessors(type, handle.identity())) {
-                if (!(invoke(method, handle.object()) instanceof IllegalStateException)) {
-                    notThrowing.add(type.getSimpleName() + "." + method.getName());
-                }
-            }
-        }
-
-        assertSoftly(softly -> {
-            softly.assertThat(withoutFind).isEmpty();
-            softly.assertThat(notThrowing).isEmpty();
-        });
+                        Set.of("id", "name", "status", "stage", "createdAt")),
+                Arguments.of(Internals.labelHandle(project, "bug"), Set.of("name")),
+                Arguments.of(sdk.group("7"), Set.of("id")),
+                Arguments.of(project, Set.of("id")));
     }
 
-    private static Set<String> operationsBeyondKind(final String record, final String kind) {
+    private static Set<String> operationsBeyondKind(final String recordName, final String kind) {
         if (kind.startsWith("relation: ")) {
             return Set.of();
         }
         final Map<String, Set<String>> source = kind.startsWith("lookup only: ") ? nonGetOperations : indexOperations;
-        return source.getOrDefault(record, Set.of());
+        return source.getOrDefault(recordName, Set.of());
     }
 
     private static Map<String, Set<String>> readIndex(final boolean nonGetOnly) throws IOException {
         final Map<String, Set<String>> operations = new HashMap<>();
         try (InputStream stream = HandleArchitectureTest.class.getResourceAsStream(INDEX)) {
             final JsonNode records = new ObjectMapper().readTree(stream).get("records");
-            records.fields().forEachRemaining(record -> {
+            records.fields().forEachRemaining(entry -> {
                 final Set<String> ids = new TreeSet<>();
-                record.getValue().get("operations").forEach(operation -> {
+                final JsonNode listed = entry.getValue().get("operations");
+                listed.forEach(operation -> {
                     if (!nonGetOnly || !"GET".equals(operation.get("method").asText())) {
                         ids.add(operation.get("id").asText());
                     }
                 });
-                operations.put(record.getKey(), ids);
+                operations.put(entry.getKey(), ids);
             });
         }
         return operations;
@@ -457,8 +492,8 @@ class HandleArchitectureTest {
 
     private static Set<String> leakingMethods() {
         final Set<String> leaking = new TreeSet<>();
-        returnedRecords((method, record) -> {
-            if (entities.containsKey(record)) {
+        returnedRecords((method, recordType) -> {
+            if (entities.containsKey(recordType)) {
                 leaking.add(key(method));
             }
         });
@@ -469,7 +504,8 @@ class HandleArchitectureTest {
         for (final Class<?> type : sdkClasses) {
             for (final Method method : type.getDeclaredMethods()) {
                 if (isScanned(method)) {
-                    clientRecords(method.getGenericReturnType()).forEach(record -> visitor.visit(method, record));
+                    clientRecords(method.getGenericReturnType())
+                            .forEach(recordType -> visitor.visit(method, recordType));
                 }
             }
         }
@@ -541,11 +577,9 @@ class HandleArchitectureTest {
 
     private record Unmodelled(Set<String> operations, String summaryOf) {}
 
-    private record Handle(Object object, Set<String> identity) {}
-
     @FunctionalInterface
     private interface RecordVisitor {
 
-        void visit(Method method, Class<?> record);
+        void visit(Method method, Class<?> recordType);
     }
 }

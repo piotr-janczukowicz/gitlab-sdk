@@ -1,7 +1,7 @@
 {
   "spec": {
     "file": "openapi/gitlab/openapi.json",
-    "sha256": "f98b16c0713bb850ece07e2b46fbab15e93acfd1a6725febf7356516d33e1bd8"
+    "sha256": "9476f4031ff31fd92335d8cab0e9f4bdeaded20c57f51239daba95dac42a131b"
   },
   "records": {
     "io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabAccessRequester": {
@@ -1697,10 +1697,28 @@
       "schema": "components/schemas/APIEntitiesDiscussion",
       "operations": [
         {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a group."
+        },
+        {
           "id": "deleteApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteId",
           "method": "DELETE",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}",
           "summary": "Delete a comment from an epic discussion"
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a project."
         },
         {
           "id": "deleteApiV4ProjectsIdIssuesNoteableIdDiscussionsDiscussionIdNotesNoteId",
@@ -1727,6 +1745,24 @@
           "summary": "Delete a comment from a snippet discussion"
         },
         {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a group."
+        },
+        {
           "id": "getApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionId",
           "method": "GET",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}",
@@ -1743,6 +1779,42 @@
           "method": "GET",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}",
           "summary": "Retrieve a comment from an epic discussion"
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a project."
         },
         {
           "id": "getApiV4ProjectsIdIssuesNoteableIdDiscussionsDiscussionId",
@@ -1817,10 +1889,28 @@
           "summary": "Retrieve a comment from a snippet discussion"
         },
         {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item in a group."
+        },
+        {
           "id": "postApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotes",
           "method": "POST",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes",
           "summary": "Add a comment to an epic discussion"
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item in a project."
         },
         {
           "id": "postApiV4ProjectsIdIssuesNoteableIdDiscussionsDiscussionIdNotes",
@@ -1847,6 +1937,18 @@
           "summary": "Add a comment to a snippet discussion"
         },
         {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a group."
+        },
+        {
           "id": "putApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionId",
           "method": "PUT",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}",
@@ -1857,6 +1959,30 @@
           "method": "PUT",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}",
           "summary": "Update a comment in an epic discussion"
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a project."
         },
         {
           "id": "putApiV4ProjectsIdIssuesNoteableIdDiscussionsDiscussionId",
@@ -2270,6 +2396,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabIteration": {
       "schema": "components/schemas/APIEntitiesIteration",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabIterationState": {
+      "schema": "components/schemas/APIEntitiesIteration/properties/state",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus": {
@@ -2900,6 +3030,30 @@
       "schema": "components/schemas/APIEntitiesNamespaceBasic",
       "operations": [
         {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Delete a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Detach a child work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
           "id": "deleteApiV4NamespacesIdStorageLimitExclusion",
           "method": "DELETE",
           "path": "/api/v4/namespaces/{id}/storage/limit_exclusion",
@@ -2910,6 +3064,114 @@
           "method": "GET",
           "path": "/api/v4/namespaces/{id}",
           "summary": "Retrieve namespace details"
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItems",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items",
+          "summary": "List work items."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Get a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji",
+          "summary": "List emoji reactions on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidChildren",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children",
+          "summary": "List child work items of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests",
+          "summary": "List closing merge requests of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos",
+          "summary": "List current user to-do items on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "List discussions on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants",
+          "summary": "List email participants of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags",
+          "summary": "List feature flags of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items",
+          "summary": "List linked items of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources",
+          "summary": "List linked resources of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "List notes on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches",
+          "summary": "List related branches of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests",
+          "summary": "List related merge requests of a work item."
         },
         {
           "id": "getApiV4NamespacesIdExists",
@@ -2924,10 +3186,70 @@
           "summary": "Retrieve namespace subscription"
         },
         {
+          "id": "patchApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "PATCH",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Update a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItems",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items",
+          "summary": "Create a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Attach a child work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "Create a discussion on a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "Create a note on a work item."
+        },
+        {
           "id": "postApiV4NamespacesIdStorageLimitExclusion",
           "method": "POST",
           "path": "/api/v4/namespaces/{id}/storage/limit_exclusion",
           "summary": "Creates a storage limit exclusion for a Namespace"
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Reorder a child work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
         }
       ]
     },
@@ -2938,6 +3260,18 @@
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabNote": {
       "schema": "components/schemas/APIEntitiesNote",
       "operations": [
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a group."
+        },
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
         {
           "id": "deleteApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteId",
           "method": "DELETE",
@@ -2955,6 +3289,30 @@
           "method": "DELETE",
           "path": "/api/v4/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}",
           "summary": "Delete a wiki page meta note"
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a project."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
         },
         {
           "id": "deleteApiV4ProjectsIdIssuesNoteableIdDiscussionsDiscussionIdNotesNoteId",
@@ -3011,6 +3369,18 @@
           "summary": "Delete a wiki page meta note"
         },
         {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
           "id": "getApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteId",
           "method": "GET",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}",
@@ -3027,6 +3397,30 @@
           "method": "GET",
           "path": "/api/v4/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}",
           "summary": "Retrieve a wiki page meta note"
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
         },
         {
           "id": "getApiV4ProjectsIdIssuesNoteableIdDiscussionsDiscussionIdNotesNoteId",
@@ -3083,6 +3477,18 @@
           "summary": "Retrieve a wiki page meta note"
         },
         {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
+        },
+        {
           "id": "putApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionIdNotesNoteId",
           "method": "PUT",
           "path": "/api/v4/groups/{id}/epics/{noteable_id}/discussions/{discussion_id}/notes/{note_id}",
@@ -3099,6 +3505,30 @@
           "method": "PUT",
           "path": "/api/v4/groups/{id}/wiki_pages/{noteable_id}/notes/{note_id}",
           "summary": "Update a wiki page meta note"
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
         },
         {
           "id": "putApiV4ProjectsIdIssuesNoteableIdDiscussionsDiscussionIdNotesNoteId",
@@ -4424,6 +4854,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.datamanagement.GitLabAdminModelChecksumInformation": {
       "schema": "components/schemas/APIEntitiesAdminModel/properties/checksum_information",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.datamanagement.GitLabAdminModelLink": {
+      "schema": "components/schemas/APIEntitiesAdminModelLink",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.datamanagement.GitLabAdminModelRecordIdentifier": {
@@ -6579,6 +7013,30 @@
           "summary": "Deletes the given tag"
         },
         {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIid",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}",
+          "summary": "Delete a work item in a group."
+        },
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Detach a child work item from a work item in a group."
+        },
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a group."
+        },
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
           "id": "deleteApiV4GroupsIdDependencyProxyCache",
           "method": "DELETE",
           "path": "/api/v4/groups/{id}/dependency_proxy/cache",
@@ -7135,6 +7593,114 @@
           "method": "GET",
           "path": "/api/v4/groups/{id}/(-/)search",
           "summary": "Search on GitLab within a group"
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItems",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items",
+          "summary": "List work items in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIid",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}",
+          "summary": "Get a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmoji",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji",
+          "summary": "List emoji reactions on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidChildren",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children",
+          "summary": "List child work items of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests",
+          "summary": "List closing merge requests of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodos",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos",
+          "summary": "List current user to-do items on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "List discussions on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipants",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants",
+          "summary": "List email participants of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlags",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags",
+          "summary": "List feature flags of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItems",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items",
+          "summary": "List linked items of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResources",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources",
+          "summary": "List linked resources of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidNotes",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "List notes on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranches",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches",
+          "summary": "List related branches of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests",
+          "summary": "List related merge requests of a work item in a group."
         },
         {
           "id": "getApiV4GroupsIdDeployTokens",
@@ -7737,6 +8303,12 @@
           "summary": "Retrieve a wiki page for a group"
         },
         {
+          "id": "patchApiV4GroupsIdDashWorkItemsWorkItemIid",
+          "method": "PATCH",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}",
+          "summary": "Update a work item in a group."
+        },
+        {
           "id": "patchApiV4GroupsIdEnterpriseUsersUserId",
           "method": "PATCH",
           "path": "/api/v4/groups/{id}/enterprise_users/{user_id}",
@@ -7879,6 +8451,36 @@
           "method": "POST",
           "path": "/api/v4/groups/{id}/-/packages/npm/-/npm/v1/security/audits/quick",
           "summary": "NPM registry quick audit endpoint"
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItems",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items",
+          "summary": "Create a work item in a group."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Attach a child work item to a work item in a group."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "Create a discussion on a work item in a group."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidNotes",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "Create a note on a work item in a group."
         },
         {
           "id": "postApiV4GroupsIdDependencyListExports",
@@ -8263,6 +8865,30 @@
           "method": "PUT",
           "path": "/api/v4/groups/{id}/-/packages/npm/-/package/{package_name}/dist-tags/{tag}",
           "summary": "Create or Update the given tag for the given NPM package and version"
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Reorder a child work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
         },
         {
           "id": "putApiV4GroupsIdEpicsNoteableIdDiscussionsDiscussionId",
@@ -11237,6 +11863,30 @@
       "schema": "components/schemas/APIEntitiesNamespace",
       "operations": [
         {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Delete a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Detach a child work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
           "id": "deleteApiV4NamespacesIdStorageLimitExclusion",
           "method": "DELETE",
           "path": "/api/v4/namespaces/{id}/storage/limit_exclusion",
@@ -11247,6 +11897,114 @@
           "method": "GET",
           "path": "/api/v4/namespaces/{id}",
           "summary": "Retrieve namespace details"
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItems",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items",
+          "summary": "List work items."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Get a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji",
+          "summary": "List emoji reactions on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidChildren",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children",
+          "summary": "List child work items of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests",
+          "summary": "List closing merge requests of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos",
+          "summary": "List current user to-do items on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "List discussions on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants",
+          "summary": "List email participants of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags",
+          "summary": "List feature flags of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items",
+          "summary": "List linked items of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources",
+          "summary": "List linked resources of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "List notes on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches",
+          "summary": "List related branches of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests",
+          "summary": "List related merge requests of a work item."
         },
         {
           "id": "getApiV4NamespacesIdExists",
@@ -11261,10 +12019,70 @@
           "summary": "Retrieve namespace subscription"
         },
         {
+          "id": "patchApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "PATCH",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Update a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItems",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items",
+          "summary": "Create a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Attach a child work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "Create a discussion on a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "Create a note on a work item."
+        },
+        {
           "id": "postApiV4NamespacesIdStorageLimitExclusion",
           "method": "POST",
           "path": "/api/v4/namespaces/{id}/storage/limit_exclusion",
           "summary": "Creates a storage limit exclusion for a Namespace"
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Reorder a child work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
         }
       ]
     },
@@ -13216,6 +14034,30 @@
           "summary": "Delete a custom attribute for a project"
         },
         {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIid",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
+          "summary": "Delete a work item in a project."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Detach a child work item from a work item in a project."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a project."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
           "id": "deleteApiV4ProjectsIdDebianDistributionsCodename",
           "method": "DELETE",
           "path": "/api/v4/projects/{id}/debian_distributions/{codename}",
@@ -13982,6 +14824,114 @@
           "method": "GET",
           "path": "/api/v4/projects/{id}/(-/)search/semantic",
           "summary": "Search project code using natural language"
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItems",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items",
+          "summary": "List work items in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIid",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
+          "summary": "Get a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmoji",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji",
+          "summary": "List emoji reactions on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidChildren",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children",
+          "summary": "List child work items of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests",
+          "summary": "List closing merge requests of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodos",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos",
+          "summary": "List current user to-do items on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "List discussions on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipants",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants",
+          "summary": "List email participants of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlags",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags",
+          "summary": "List feature flags of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItems",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items",
+          "summary": "List linked items of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResources",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources",
+          "summary": "List linked resources of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidNotes",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "List notes on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranches",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches",
+          "summary": "List related branches of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests",
+          "summary": "List related merge requests of a work item in a project."
         },
         {
           "id": "getApiV4ProjectsIdDebianDistributions",
@@ -16228,6 +17178,12 @@
           "summary": "Set status of an external control"
         },
         {
+          "id": "patchApiV4ProjectsIdDashWorkItemsWorkItemIid",
+          "method": "PATCH",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
+          "summary": "Update a work item in a project."
+        },
+        {
           "id": "patchApiV4ProjectsIdErrorTrackingSettings",
           "method": "PATCH",
           "path": "/api/v4/projects/{id}/error_tracking/settings",
@@ -16418,6 +17374,36 @@
           "method": "POST",
           "path": "/api/v4/projects/{id}/create_ci_config",
           "summary": "Create a CI configuration merge request"
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItems",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items",
+          "summary": "Create a work item in a project."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Attach a child work item to a work item in a project."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "Create a discussion on a work item in a project."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidNotes",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "Create a note on a work item in a project."
         },
         {
           "id": "postApiV4ProjectsIdDebianDistributions",
@@ -17570,6 +18556,30 @@
           "method": "PUT",
           "path": "/api/v4/projects/{id}/custom_attributes/{key}",
           "summary": "Creates or updates a custom attribute for a project"
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Reorder a child work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
         },
         {
           "id": "putApiV4ProjectsIdDebianDistributionsCodename",
@@ -20868,8 +21878,24 @@
       "schema": "operations/postApiV4FeatureFlagsUnleashProjectIdClientRegister/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.userapplications.GitLabUserApplicationsCreateGranularScope": {
+      "schema": "components/schemas/postApiV4UserApplicationsRequest/properties/granular_scopes/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.userapplications.GitLabUserApplicationsCreateGranularScopeAccess": {
+      "schema": "components/schemas/postApiV4UserApplicationsRequest/properties/granular_scopes/items/properties/access",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.userapplications.GitLabUserApplicationsCreatePayload": {
       "schema": "operations/postApiV4UserApplications/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.userapplications.GitLabUserApplicationsUpdateGranularScope": {
+      "schema": "components/schemas/putApiV4UserApplicationsIdRequest/properties/granular_scopes/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.userapplications.GitLabUserApplicationsUpdateGranularScopeAccess": {
+      "schema": "components/schemas/putApiV4UserApplicationsIdRequest/properties/granular_scopes/items/properties/access",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.userapplications.GitLabUserApplicationsUpdatePayload": {
@@ -21750,7 +22776,7 @@
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabGroupWorkItemsListWorkItemsHealthStatusFilter": {
-      "schema": "operations/getApiV4GroupsIdDashWorkItems/parameters/health_status_filter/schema/items",
+      "schema": "operations/getApiV4GroupsIdDashWorkItems/parameters/health_status_filter/schema",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabGroupWorkItemsListWorkItemsIn": {
@@ -22170,7 +23196,7 @@
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabInstanceWorkItemsListNamespacesWorkItemsHealthStatusFilter": {
-      "schema": "operations/getApiV4NamespacesIdDashWorkItems/parameters/health_status_filter/schema/items",
+      "schema": "operations/getApiV4NamespacesIdDashWorkItems/parameters/health_status_filter/schema",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabInstanceWorkItemsListNamespacesWorkItemsIn": {
@@ -22562,7 +23588,7 @@
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabProjectWorkItemsListWorkItemsHealthStatusFilter": {
-      "schema": "operations/getApiV4ProjectsIdDashWorkItems/parameters/health_status_filter/schema/items",
+      "schema": "operations/getApiV4ProjectsIdDashWorkItems/parameters/health_status_filter/schema",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabProjectWorkItemsListWorkItemsIn": {
@@ -22835,7 +23861,548 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabWorkItemBasic": {
       "schema": "components/schemas/APIEntitiesWorkItemBasic",
-      "operations": []
+      "operations": [
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIid",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}",
+          "summary": "Delete a work item in a group."
+        },
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Detach a child work item from a work item in a group."
+        },
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a group."
+        },
+        {
+          "id": "deleteApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Delete a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Detach a child work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item."
+        },
+        {
+          "id": "deleteApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIid",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
+          "summary": "Delete a work item in a project."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Detach a child work item from a work item in a project."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Delete a note from a discussion on a work item in a project."
+        },
+        {
+          "id": "deleteApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Delete a note on a work item."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIid",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}",
+          "summary": "Get a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidAwardEmoji",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/award_emoji",
+          "summary": "List emoji reactions on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidChildren",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children",
+          "summary": "List child work items of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidClosingMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/closing_merge_requests",
+          "summary": "List closing merge requests of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidCurrentUserTodos",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/current_user_todos",
+          "summary": "List current user to-do items on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "List discussions on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidEmailParticipants",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/email_participants",
+          "summary": "List email participants of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidFeatureFlags",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/feature_flags",
+          "summary": "List feature flags of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedItems",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_items",
+          "summary": "List linked items of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidLinkedResources",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/linked_resources",
+          "summary": "List linked resources of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidNotes",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "List notes on a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedBranches",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_branches",
+          "summary": "List related branches of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/related_merge_requests",
+          "summary": "List related merge requests of a work item in a group."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Get a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidAwardEmoji",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/award_emoji",
+          "summary": "List emoji reactions on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidChildren",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children",
+          "summary": "List child work items of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidClosingMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/closing_merge_requests",
+          "summary": "List closing merge requests of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidCurrentUserTodos",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/current_user_todos",
+          "summary": "List current user to-do items on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "List discussions on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidEmailParticipants",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/email_participants",
+          "summary": "List email participants of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidFeatureFlags",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/feature_flags",
+          "summary": "List feature flags of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedItems",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_items",
+          "summary": "List linked items of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidLinkedResources",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/linked_resources",
+          "summary": "List linked resources of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "List notes on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_branches",
+          "summary": "List related branches of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests",
+          "summary": "List related merge requests of a work item."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIid",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
+          "summary": "Get a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidAwardEmoji",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/award_emoji",
+          "summary": "List emoji reactions on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidChildren",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children",
+          "summary": "List child work items of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidClosingMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/closing_merge_requests",
+          "summary": "List closing merge requests of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidCurrentUserTodos",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/current_user_todos",
+          "summary": "List current user to-do items on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "List discussions on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Get a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "List notes in a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Get a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidEmailParticipants",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/email_participants",
+          "summary": "List email participants of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidFeatureFlags",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/feature_flags",
+          "summary": "List feature flags of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedItems",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_items",
+          "summary": "List linked items of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidLinkedResources",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/linked_resources",
+          "summary": "List linked resources of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidNotes",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "List notes on a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Get a note on a work item."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedBranches",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_branches",
+          "summary": "List related branches of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests",
+          "summary": "List related merge requests of a work item in a project."
+        },
+        {
+          "id": "patchApiV4GroupsIdDashWorkItemsWorkItemIid",
+          "method": "PATCH",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}",
+          "summary": "Update a work item in a group."
+        },
+        {
+          "id": "patchApiV4NamespacesIdDashWorkItemsWorkItemIid",
+          "method": "PATCH",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
+          "summary": "Update a work item."
+        },
+        {
+          "id": "patchApiV4ProjectsIdDashWorkItemsWorkItemIid",
+          "method": "PATCH",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
+          "summary": "Update a work item in a project."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Attach a child work item to a work item in a group."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "Create a discussion on a work item in a group."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "postApiV4GroupsIdDashWorkItemsWorkItemIidNotes",
+          "method": "POST",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "Create a note on a work item in a group."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Attach a child work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "Create a discussion on a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item."
+        },
+        {
+          "id": "postApiV4NamespacesIdDashWorkItemsWorkItemIidNotes",
+          "method": "POST",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "Create a note on a work item."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Attach a child work item to a work item in a project."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions",
+          "summary": "Create a discussion on a work item in a project."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotes",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes",
+          "summary": "Create a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "postApiV4ProjectsIdDashWorkItemsWorkItemIidNotes",
+          "method": "POST",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes",
+          "summary": "Create a note on a work item in a project."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Reorder a child work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a group."
+        },
+        {
+          "id": "putApiV4GroupsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Reorder a child work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item."
+        },
+        {
+          "id": "putApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidChildrenChildId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/children/{child_id}",
+          "summary": "Reorder a child work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}",
+          "summary": "Resolve or unresolve a discussion on a work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussionsDiscussionIdNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/discussions/{discussion_id}/notes/{note_id}",
+          "summary": "Update a note in a discussion on a work item in a project."
+        },
+        {
+          "id": "putApiV4ProjectsIdDashWorkItemsWorkItemIidNotesNoteId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/notes/{note_id}",
+          "summary": "Update a note on a work item."
+        }
+      ]
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabWorkItemsAuthor": {
       "schema": "components/schemas/APIEntitiesWorkItemsAuthor",

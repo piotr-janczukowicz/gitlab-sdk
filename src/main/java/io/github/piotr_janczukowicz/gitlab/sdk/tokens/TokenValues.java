@@ -14,7 +14,7 @@ final class TokenValues {
     }
 
     static List<String> scopeNames(final GitLabResourceAccessToken response) {
-        return ListUtils.copyNonNull(response.scopes());
+        return ListUtils.copyOrEmpty(response.scopes());
     }
 
     static GitLabResourceAccessToken withoutSecret(final GitLabResourceAccessTokenWithToken created) {

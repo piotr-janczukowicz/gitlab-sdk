@@ -56,7 +56,7 @@ public final class ApprovalState {
      */
     public List<GitLabMergeRequestApprovalStateRule> rules() {
         final List<GitLabMergeRequestApprovalStateRule> rules = response.rules();
-        return ListUtils.copyNonNull(rules);
+        return ListUtils.copyOrEmpty(rules);
     }
 
     /**

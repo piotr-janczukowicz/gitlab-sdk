@@ -14,6 +14,7 @@ import io.github.piotr_janczukowicz.gitlab.sdk.Project;
 import io.github.piotr_janczukowicz.gitlab.sdk.User;
 import io.github.piotr_janczukowicz.gitlab.sdk.ci.Job;
 import io.github.piotr_janczukowicz.gitlab.sdk.code.Commit;
+import io.github.piotr_janczukowicz.gitlab.sdk.issues.Label;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.AnyMilestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.GroupMilestone;
 import io.github.piotr_janczukowicz.gitlab.sdk.milestones.Milestone;
@@ -24,10 +25,10 @@ import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Turns the user, group, commit, job and milestone records that GitLab embeds in its responses into objects of the SDK.
- * No request is made. A summary becomes a handle that holds the identity fields its class reads and loads the rest when
- * asked; a milestone carries all its fields and becomes a loaded milestone. A record that lacks what the object needs
- * is left out.
+ * Turns the user, group, commit, job and milestone records, and the label names, that GitLab embeds in its responses
+ * into objects of the SDK. No request is made. A summary becomes a handle that holds the identity fields its class
+ * reads and loads the rest when asked; a milestone carries all its fields and becomes a loaded milestone. A record that
+ * lacks what the object needs is left out.
  */
 public final class Handles {
 
@@ -127,6 +128,22 @@ public final class Handles {
                 ? List.of()
                 : summaries.stream()
                         .flatMap(summary -> commit(project, summary).stream())
+                        .toList();
+    }
+
+    /**
+     * Returns handles of the labels a list of names gives, in order, in {@code project}.
+     *
+     * @param project the project the labels are looked up in
+     * @param names the label names, or {@code null} when GitLab sent none
+     * @return an unmodifiable list without the names that are {@code null} or blank
+     */
+    public static List<Label> labels(final Project project, final @Nullable List<String> names) {
+        return names == null
+                ? List.of()
+                : names.stream()
+                        .filter(name -> name != null && !name.isBlank())
+                        .map(name -> Internals.labelHandle(project, name))
                         .toList();
     }
 

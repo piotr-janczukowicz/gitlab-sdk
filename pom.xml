@@ -5,7 +5,7 @@
   <parent>
     <groupId>io.github.piotr-janczukowicz</groupId>
     <artifactId>common-parent</artifactId>
-    <version>19</version>
+    <version>20</version>
     <relativePath/>
   </parent>
 
@@ -18,8 +18,8 @@
   <url>https://github.com/piotr-janczukowicz/gitlab-sdk</url>
 
   <properties>
-    <gitlab-rest-client.version>19.7.0</gitlab-rest-client.version>
-    <common-core.version>10</common-core.version>
+    <gitlab-rest-client.version>19.7.1</gitlab-rest-client.version>
+    <common-core.version>11</common-core.version>
   </properties>
 
   <dependencies>

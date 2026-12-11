@@ -48,6 +48,7 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -80,18 +81,28 @@ class IssueTest {
     }
 
     @Test
-    void labels_shouldReturnAnUnmodifiableCopy_whenTheResponseListIsMutable() {
-        final List<String> names = new ArrayList<>(List.of("bug"));
+    void labels_shouldReturnHandlesOfTheProject_whenTheResponseHasNames() {
+        final List<String> names = new ArrayList<>(Arrays.asList("bug", null, " ", "scope::x"));
         final Issue labelled = new Issue(
                 project, GitLabIssueBuilder.builder(response).labels(names).build());
 
-        final List<String> labels = labelled.labels();
+        final List<Label> labels = labelled.labels();
         names.add("later");
 
         assertSoftly(softly -> {
-            softly.assertThat(labels).containsExactly("bug");
-            softly.assertThatThrownBy(() -> labels.add("x")).isInstanceOf(UnsupportedOperationException.class);
+            softly.assertThat(labels).extracting(Label::name).containsExactly("bug", "scope::x");
+            softly.assertThat(labels).extracting(Label::project).containsOnly(project);
+            softly.assertThatThrownBy(labels::clear).isInstanceOf(UnsupportedOperationException.class);
         });
+        verifyNoInteractions(gitLab);
+    }
+
+    @Test
+    void labels_shouldBeEmpty_whenTheResponseHasNoLabelList() {
+        final Issue unlabelled = new Issue(
+                project, GitLabIssueBuilder.builder(response).labels(null).build());
+
+        assertThat(unlabelled.labels()).isEmpty();
     }
 
     @Test

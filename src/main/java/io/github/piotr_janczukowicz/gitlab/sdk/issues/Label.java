@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.gitlab.sdk.issues;
 
 import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.requirePresent;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupLabel;
@@ -16,13 +17,21 @@ import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A label of a {@link Project}, as GitLab returned it. A label is addressed by its name. The object is immutable, and
- * {@link #response()} gives the complete response for every field the accessors here do not cover.
+ * A label of a {@link Project}, addressed by its name. The object is immutable and is either loaded or a handle. A
+ * loaded label holds GitLab's response, and {@link #response()} gives it complete for every field the accessors here do
+ * not cover. A handle holds only the project and the name: {@link #project()}, {@link #name()}, {@link #update()},
+ * {@link #promote()}, {@link #delete()}, {@link #find()} and {@link #refresh()} work on it, and the other accessors and
+ * {@link #response()} throw {@link IllegalStateException} until {@link #find()} loads the label.
  */
 public final class Label {
 
+    static {
+        Internals.registerLabelFactory((project, name) -> new Label(project, requireNotBlank(name, "name"), null));
+    }
+
     private final Project project;
-    private final GitLabProjectLabel response;
+    private final String name;
+    private final @Nullable GitLabProjectLabel response;
 
     /**
      * Wraps a response. Applications normally get this object from the object that owns it; call the constructor only
@@ -33,8 +42,13 @@ public final class Label {
      * @throws NullPointerException if an argument is {@code null}
      */
     public Label(final Project project, final GitLabProjectLabel response) {
+        this(project, requireNonNull(requireNonNull(response, "response").name(), "name"), response);
+    }
+
+    private Label(final Project project, final String name, final @Nullable GitLabProjectLabel response) {
         this.project = requireNonNull(project, "project");
-        this.response = requireNonNull(response, "response");
+        this.name = name;
+        this.response = response;
     }
 
     /**
@@ -52,25 +66,37 @@ public final class Label {
      * @return the name
      */
     public String name() {
-        return requireNonNull(response.name(), "name");
+        return name;
+    }
+
+    /**
+     * Loads the label ({@code GET /projects/{id}/labels/{name}}). This object is not changed.
+     *
+     * @return the loaded label, or empty when GitLab answers HTTP 404
+     * @throws IOException if the transport fails
+     */
+    public Optional<Label> find() throws IOException {
+        return project.label(name);
     }
 
     /**
      * Returns the label color.
      *
      * @return the color, for example {@code #FF0000}
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
      */
     public String color() {
-        return requireNonNull(response.color(), "color");
+        return requireNonNull(loaded().color(), "color");
     }
 
     /**
      * Returns the label description.
      *
      * @return the description, or empty when GitLab does not return one
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
      */
     public Optional<String> description() {
-        return Optional.ofNullable(response.description());
+        return Optional.ofNullable(loaded().description());
     }
 
     /**
@@ -119,25 +145,25 @@ public final class Label {
     }
 
     /**
-     * Loads the label again ({@code GET /projects/{id}/labels/{name}}). This object is not changed.
+     * Loads the label again ({@code GET /projects/{id}/labels/{name}}), or for the first time when this is a handle.
+     * This object is not changed.
      *
      * @return the label as GitLab holds it now
      * @throws IllegalStateException if GitLab no longer has the label
      * @throws IOException if the transport fails
      */
     public Label refresh() throws IOException {
-        return requirePresent(
-                gitLab().labels().get(project.id(), name()).map(reloaded -> new Label(project, reloaded)),
-                "Label " + name());
+        return requirePresent(find(), "Label " + name);
     }
 
     /**
      * Returns the complete response this object was built from.
      *
      * @return the response record
+     * @throws IllegalStateException if this is a handle that was not loaded with {@link #find()}
      */
     public GitLabProjectLabel response() {
-        return response;
+        return loaded();
     }
 
     Label apply(final GitLabProjectLabelsUpdateByNamePayload payload) throws IOException {
@@ -153,6 +179,13 @@ public final class Label {
         }
         final @Nullable String path = namespace.fullPath();
         return StringUtils.isBlank(path) ? null : path;
+    }
+
+    private GitLabProjectLabel loaded() {
+        if (response == null) {
+            throw new IllegalStateException("Label " + name + " is not loaded; call find()");
+        }
+        return response;
     }
 
     private GitLab gitLab() {

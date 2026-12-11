@@ -13,6 +13,7 @@ import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
@@ -20,8 +21,10 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupLabel;
 import io.github.piotr_janczukowicz.gitlab.api.labels.GitLabProjectLabel;
 import io.github.piotr_janczukowicz.gitlab.sdk.GitLabSdk;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;
+import io.github.piotr_janczukowicz.gitlab.sdk.internal.Internals;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.mockito.InOrder;
@@ -35,6 +38,7 @@ class LabelTest {
     private final Project project = GitLabSdk.of(gitLab).project(ID);
     private final GitLabProjectLabel response = label("bug", "#FF0000");
     private final Label sut = new Label(project, response);
+    private final Label handle = Internals.labelHandle(project, "bug");
 
     @Test
     void accessors_shouldReturnResponseValues_whenLabelIsLoaded() {
@@ -71,6 +75,96 @@ class LabelTest {
         final Throwable thrown = catchThrowable(sut::refresh);
 
         assertThat(thrown).isInstanceOf(IllegalStateException.class).hasMessageContaining("Label bug is gone");
+    }
+
+    @Test
+    void name_shouldReturnName_whenLabelIsAHandle() {
+        final String name = handle.name();
+
+        assertThat(name).isEqualTo("bug");
+    }
+
+    @Test
+    void accessors_shouldThrowIllegalStateException_whenLabelIsAHandle() {
+        final List<Throwable> thrown = List.of(
+                catchThrowable(handle::color), catchThrowable(handle::description), catchThrowable(handle::response));
+
+        assertThat(thrown)
+                .isNotEmpty()
+                .allSatisfy(each -> assertThat(each)
+                        .isInstanceOf(IllegalStateException.class)
+                        .hasMessage("Label bug is not loaded; call find()"));
+    }
+
+    @Test
+    void delete_shouldDeleteByName_whenLabelIsAHandle() throws IOException {
+        handle.delete();
+
+        verify(gitLab.labels()).deleteByName(ID, "bug");
+    }
+
+    @Test
+    void find_shouldReturnLoadedLabel_whenGitLabAnswers() throws IOException {
+        when(gitLab.labels().get(ID, "bug")).thenReturn(Optional.of(response));
+
+        final Optional<Label> found = handle.find();
+
+        assertThat(found.map(Label::color)).hasValue("#FF0000");
+    }
+
+    @Test
+    void find_shouldReturnEmpty_whenGitLabAnswers404() throws IOException {
+        when(gitLab.labels().get(ID, "bug")).thenReturn(Optional.empty());
+
+        final Optional<Label> found = handle.find();
+
+        assertThat(found).isEmpty();
+    }
+
+    @Test
+    void refresh_shouldLoad_whenLabelIsAHandle() throws IOException {
+        when(gitLab.labels().get(ID, "bug")).thenReturn(Optional.of(response));
+
+        final Label refreshed = handle.refresh();
+
+        assertThat(refreshed.response()).isSameAs(response);
+    }
+
+    @Test
+    void labelHandle_shouldMakeNoRequest_whenBuilt() {
+        final GitLab client = mock(GitLab.class);
+        final Project quiet = GitLabSdk.of(client).project(ID);
+
+        final Label built = Internals.labelHandle(quiet, "bug");
+
+        assertThat(built.name()).isEqualTo("bug");
+        verifyNoInteractions(client);
+    }
+
+    @Test
+    void labelHandle_shouldThrowIllegalArgumentException_whenNameIsBlank() {
+        final Throwable thrown = catchThrowable(() -> Internals.labelHandle(project, " "));
+
+        assertThat(thrown).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void constructor_shouldThrowNullPointerException_whenResponseHasNoName() {
+        final GitLabProjectLabel nameless = label(null, "#FF0000");
+
+        final Throwable thrown = catchThrowable(() -> new Label(project, nameless));
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class);
+    }
+
+    @Test
+    void promote_shouldPromoteByName_whenLabelIsAHandle() throws IOException {
+        when(gitLab.projects().project().get(ID)).thenReturn(Optional.of(projectIn("group", 77L, "my-group")));
+        when(gitLab.labels().promoteByName(ID, "bug")).thenReturn(groupLabel("bug", "#FF0000"));
+
+        final GroupLabel result = handle.promote();
+
+        assertThat(result.group().id()).isEqualTo("77");
     }
 
     @Test
