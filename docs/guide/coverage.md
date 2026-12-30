@@ -513,13 +513,13 @@ These come back as the client's records; GitLab lets you act on each, and `gitla
 | Returned by | Record | What GitLab allows | Client |
 |---|---|---|---|
 | `Commit.refs()` | `GitLabBasicRef` | summary of `Branch` and `Tag`; the SDK returns the record | - |
-| `Environment.clusterAgent()` | `GitLabClusterAgent` | Delete an agent; Revoke an agent token; Delete an agent URL configuration; Retrieve details on an agent; List all agent tokens; Retrieve an agent token; List all agent URL configurations; Retrieve an agent URL configuration; Create an agent token; Create an agent URL configuration | `agents()` |
-| `MergeRequest.diffVersions()` | `GitLabMergeRequestDiff` | Retrieve a merge request diff version | `mergeRequests()` |
-| `MergeRequest.diffVersion(id)` | `GitLabMergeRequestDiffFull` | Retrieve a merge request diff version | `mergeRequests()` |
+| `Environment.clusterAgent()` | `GitLabClusterAgent` | read and delete an agent, and manage its tokens and URL configurations | `agents()` |
+| `MergeRequest.diffVersions()` | `GitLabMergeRequestDiff` | read one diff version | `mergeRequests()` |
+| `MergeRequest.diffVersion(id)` | `GitLabMergeRequestDiffFull` | read one diff version | `mergeRequests()` |
 | `ApprovalState.rules()` | `GitLabMergeRequestApprovalStateRule` | summary of `MergeRequestApprovalRule`; the SDK returns the record | - |
-| `Project.namespace()` | `GitLabNamespaceBasic` | Removes a storage limit exclusion for a Namespace; Retrieve namespace details; Verify namespace availability; Retrieve namespace subscription; Creates a storage limit exclusion for a Namespace | `namespaces()` |
-| `Project.template(type, name)` | `GitLabProjectTemplatesGetVariants` | Retrieve a template of a particular type | `projectTemplates()` |
-| `Project.templates(type)` | `GitLabTemplateList` | Retrieve a template of a particular type; Retrieve a Dockerfile template; Retrieve a .gitignore template; Retrieve a GitLab CI/CD YAML template | `projectTemplates()`, `gitignoreTemplates()`, `ciCdYamlTemplates()`, `dockerfileTemplates()` |
+| `Project.namespace()` | `GitLabNamespaceBasic` | read a namespace, its subscription and its work items, check that a path is free, and manage the exclusion from the storage limit | `namespaces()` |
+| `Project.template(type, name)` | `GitLabProjectTemplatesGetVariants` | read one template of the project | `projectTemplates()` |
+| `Project.templates(type)` | `GitLabTemplateList` | read one template: of the project, or one of the Dockerfile, .gitignore and CI/CD templates of the instance | `projectTemplates()`, `gitignoreTemplates()`, `ciCdYamlTemplates()`, `dockerfileTemplates()` |
 | `Project.tree(...)` | `GitLabTreeObject` | summary of `RepositoryFile`; the SDK returns the record | - |
 <!-- unmodelled:end -->
 

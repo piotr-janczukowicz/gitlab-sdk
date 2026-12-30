@@ -177,3 +177,7 @@ new and not yet proven in production.**
 
 This is an independent project. It is not made, endorsed or sponsored by GitLab Inc.; "GitLab" is a trademark of GitLab
 Inc., used here only to say what the library talks to.
+
+## License
+
+[MIT](LICENSE)
