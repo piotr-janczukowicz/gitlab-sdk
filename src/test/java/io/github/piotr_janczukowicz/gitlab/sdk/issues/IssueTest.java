@@ -8,6 +8,7 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.issues.IssuesFixtures.merg
 import static io.github.piotr_janczukowicz.gitlab.sdk.issues.IssuesFixtures.note;
 import static io.github.piotr_janczukowicz.gitlab.sdk.issues.IssuesFixtures.noteWithSummary;
 import static io.github.piotr_janczukowicz.gitlab.sdk.issues.IssuesFixtures.relatedIssue;
+import static io.github.piotr_janczukowicz.gitlab.sdk.issues.IssuesFixtures.relatedMergeRequest;
 import static io.github.piotr_janczukowicz.gitlab.sdk.issues.IssuesFixtures.timeStats;
 import static io.github.piotr_janczukowicz.gitlab.sdk.issues.IssuesFixtures.user;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -515,7 +516,7 @@ class IssueTest {
         final Project numeric = GitLabSdk.of(gitLab).project("42");
         final Issue inNumeric = new Issue(numeric, response);
         when(gitLab.issues().project().listRelatedMergeRequests("42", IID))
-                .thenReturn(List.of(mergeRequestBasic(5L, 42L)));
+                .thenReturn(List.of(relatedMergeRequest(5L, 42L)));
         when(gitLab.mergeRequests().project().get(eq("42"), eq(5L), any())).thenReturn(Optional.of(mergeRequest(5L)));
 
         final List<MergeRequest> result = inNumeric.relatedMergeRequests().toList();

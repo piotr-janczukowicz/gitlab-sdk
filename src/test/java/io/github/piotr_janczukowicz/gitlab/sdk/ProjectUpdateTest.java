@@ -33,7 +33,7 @@ class ProjectUpdateTest {
     private final Project sut = GitLabSdk.of(gitLab).project(ID);
 
     private void coreAnswers() throws IOException {
-        when(gitLab.projects().project().update(eq(ID), any()))
+        when(gitLab.projects().project().update(eq(ID), any(MultipartFormData.class)))
                 .thenReturn(GitLabProjectWithCatalogBuilder.builder().id(42L).build());
         when(gitLab.projects().project().get("42")).thenReturn(Optional.of(loadedProject(42L, "demo")));
     }

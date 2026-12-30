@@ -167,7 +167,7 @@ public final class PersonalSnippet {
     }
 
     /**
-     * Deletes the snippet ({@code DELETE /snippets/{id}}). The client may return a body; it is discarded.
+     * Deletes the snippet ({@code DELETE /snippets/{id}}).
      *
      * @throws IOException if the transport fails
      */

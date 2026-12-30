@@ -1,8 +1,8 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.ci;
 
-import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.basicPipeline;
 import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.createdPipeline;
 import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.job;
+import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.listedPipeline;
 import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.pipeline;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
@@ -82,7 +82,7 @@ class ProjectCiTest {
 
     @Test
     void pipelines_shouldLoadEachItem_whenListReturnsBasicRecords() throws IOException {
-        when(gitLab.pipelines().listProject(ID).stream()).thenReturn(Stream.of(basicPipeline(1L), basicPipeline(2L)));
+        when(gitLab.pipelines().listProject(ID).stream()).thenReturn(Stream.of(listedPipeline(1L), listedPipeline(2L)));
         when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, GitLabPipelineStatus.SUCCESS)));
         when(gitLab.pipelines().get(ID, 2L)).thenReturn(Optional.of(pipeline(2L, GitLabPipelineStatus.FAILED)));
 
@@ -99,7 +99,7 @@ class ProjectCiTest {
     @Test
     void pipelines_shouldSkipItem_whenGoneBeforeLoaded() throws IOException {
         when(gitLab.pipelines().listProject(ID).stream())
-                .thenReturn(Stream.of(basicPipeline(1L), basicPipeline(2L), basicPipeline(3L)));
+                .thenReturn(Stream.of(listedPipeline(1L), listedPipeline(2L), listedPipeline(3L)));
         when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, GitLabPipelineStatus.SUCCESS)));
         when(gitLab.pipelines().get(ID, 2L)).thenReturn(Optional.empty());
         when(gitLab.pipelines().get(ID, 3L)).thenReturn(Optional.of(pipeline(3L, GitLabPipelineStatus.SUCCESS)));
@@ -124,7 +124,7 @@ class ProjectCiTest {
         final GitLabProjectPipelinesListProjectFilter filter = GitLabProjectPipelinesListProjectFilterBuilder.builder()
                 .ref("main")
                 .build();
-        when(gitLab.pipelines().listProject(ID, filter).stream()).thenReturn(Stream.of(basicPipeline(1L)));
+        when(gitLab.pipelines().listProject(ID, filter).stream()).thenReturn(Stream.of(listedPipeline(1L)));
         when(gitLab.pipelines().get(ID, 1L)).thenReturn(Optional.of(pipeline(1L, GitLabPipelineStatus.SUCCESS)));
 
         final List<Pipeline> result = sut.pipelines(filter).toList();

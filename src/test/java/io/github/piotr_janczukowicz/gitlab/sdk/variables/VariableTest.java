@@ -17,7 +17,6 @@ import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVariableType;
-import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesDeleteFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesDeleteFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesGetFilter;
 import io.github.piotr_janczukowicz.gitlab.api.projectlevelvariables.GitLabProjectLevelVariablesGetFilterBuilder;
@@ -110,13 +109,6 @@ class VariableTest {
 
     @Test
     void delete_shouldFilterByOwnScope_whenScopeIsSet() throws IOException {
-        when(gitLab.projectLevelVariables()
-                        .delete(
-                                any(String.class),
-                                any(String.class),
-                                any(GitLabProjectLevelVariablesDeleteFilter.class)))
-                .thenReturn(Optional.of(scoped("K", "v", "prod")));
-
         sut(scoped("K", "v", "prod")).delete();
 
         verify(gitLab.projectLevelVariables())

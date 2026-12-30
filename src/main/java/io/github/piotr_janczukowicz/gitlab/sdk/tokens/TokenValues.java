@@ -33,6 +33,7 @@ final class TokenValues {
                 created.granular(),
                 created.expiresAt(),
                 created.accessLevel(),
+                created.role(),
                 created.resourceType() == null
                         ? null
                         : GitLabResourceAccessTokenResourceType.valueOf(

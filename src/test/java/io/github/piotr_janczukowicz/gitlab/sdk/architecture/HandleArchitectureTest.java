@@ -11,6 +11,7 @@ import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiBridge;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommit;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommitBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroup;
@@ -18,7 +19,6 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestone;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMilestoneWithStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabUserBasic;
-import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridge;
 import io.github.piotr_janczukowicz.gitlab.api.projects.GitLabPublicGroupDetails;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProject;
 import io.github.piotr_janczukowicz.gitlab.api.runners.GitLabCiJobBasicWithProjectBuilder;
@@ -151,6 +151,8 @@ class HandleArchitectureTest {
                                     "getApiV4NamespacesIdDashWorkItemsWorkItemIidNotesNoteId",
                                     "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedBranches",
                                     "getApiV4NamespacesIdDashWorkItemsWorkItemIidRelatedMergeRequests",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents",
+                                    "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
                                     "getApiV4NamespacesIdExists",
                                     "getApiV4NamespacesIdGitlabSubscription",
                                     "patchApiV4NamespacesIdDashWorkItemsWorkItemIid",
@@ -190,14 +192,8 @@ class HandleArchitectureTest {
                                     "getApiV4TemplatesGitlabCiYmlsName"),
                             null)),
             Map.entry(
-                    CLIENT + ".common.GitLabTemplate",
-                    new Unmodelled(
-                            Set.of(
-                                    "getApiV4ProjectsIdTemplatesTypeName",
-                                    "getApiV4TemplatesDockerfilesName",
-                                    "getApiV4TemplatesGitignoresName",
-                                    "getApiV4TemplatesGitlabCiYmlsName"),
-                            null)),
+                    CLIENT + ".common.GitLabProjectTemplatesGetVariants",
+                    new Unmodelled(Set.of("getApiV4ProjectsIdTemplatesTypeName"), null)),
             Map.entry(CLIENT + ".commits.GitLabBasicRef", new Unmodelled(Set.of(), "Branch, Tag")),
             Map.entry(CLIENT + ".repositories.GitLabTreeObject", new Unmodelled(Set.of(), "RepositoryFile")),
             Map.entry(

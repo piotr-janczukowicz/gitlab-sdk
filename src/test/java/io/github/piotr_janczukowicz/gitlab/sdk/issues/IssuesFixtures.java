@@ -94,6 +94,10 @@ final class IssuesFixtures {
                 .build();
     }
 
+    static GitLabMergeRequest relatedMergeRequest(final long iid, final @Nullable Long projectId) {
+        return GitLabMergeRequestBuilder.builder().iid(iid).projectId(projectId).build();
+    }
+
     static GitLabMergeRequest mergeRequest(final long iid) {
         return GitLabMergeRequestBuilder.builder()
                 .iid(iid)

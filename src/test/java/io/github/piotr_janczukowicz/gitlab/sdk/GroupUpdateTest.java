@@ -32,7 +32,7 @@ class GroupUpdateTest {
     private final Group sut = GitLabSdk.of(gitLab).group(ID);
 
     private void coreAnswers() throws IOException {
-        when(gitLab.groups().update(eq(ID), any())).thenReturn(loadedGroup(9L, "team"));
+        when(gitLab.groups().update(eq(ID), any(MultipartFormData.class))).thenReturn(loadedGroup(9L, "team"));
         when(gitLab.groups().get("9")).thenReturn(Optional.of(loadedGroup(9L, "team")));
     }
 
