@@ -18,7 +18,7 @@
   <url>https://github.com/piotr-janczukowicz/gitlab-sdk</url>
 
   <properties>
-    <gitlab-rest-client.version>19.8.0-SNAPSHOT</gitlab-rest-client.version>
+    <gitlab-rest-client.version>19.8.0</gitlab-rest-client.version>
     <common-modules.version>12</common-modules.version>
   </properties>
 
