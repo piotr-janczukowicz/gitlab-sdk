@@ -17,13 +17,12 @@ import io.github.piotr_janczukowicz.gitlab.api.branches.GitLabProjectBranchesCre
 import io.github.piotr_janczukowicz.gitlab.api.commits.GitLabProjectCommitsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabAccessLevel;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabBasicBadgeDetails;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiResetTokenResult;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommit;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeployment;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceBasic;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProjectTemplatesGetVariants;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedRefAccessLevel;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplate;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateList;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.containerregistry.GitLabProjectContainerRegistryListFilterBuilder;
@@ -56,6 +55,7 @@ import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeR
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsGetFilterBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.mergerequests.GitLabProjectMergeRequestsListFilter;
 import io.github.piotr_janczukowicz.gitlab.api.packages.GitLabProjectPackagesListFilter;
+import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineBasicWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesCreatePayload;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesCreatePayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesListProjectFilter;
@@ -601,7 +601,8 @@ public final class Project {
     }
 
     /**
-     * Loads one template ({@code GET /projects/{id}/templates/{type}/{name}}): its name and content, for every kind.
+     * Loads one template ({@code GET /projects/{id}/templates/{type}/{name}}): a license with its terms, and the name
+     * and content for every other kind.
      *
      * @param type the kind of template
      * @param name the name (key) of the template, as {@link #templates(GitLabTemplateType)} lists it
@@ -610,7 +611,8 @@ public final class Project {
      * @throws IllegalArgumentException if {@code name} is blank; no request is made
      * @throws IOException if the transport fails
      */
-    public Optional<GitLabTemplate> template(final GitLabTemplateType type, final String name) throws IOException {
+    public Optional<GitLabProjectTemplatesGetVariants> template(final GitLabTemplateType type, final String name)
+            throws IOException {
         return sdk.gitLab().projectTemplates().get(id, requireNonNull(type, "type"), requireNotBlank(name, "name"));
     }
 
@@ -2955,7 +2957,7 @@ public final class Project {
         return requirePresent(sdk.project(loadId).find(), "Project " + loadId);
     }
 
-    private Stream<Pipeline> loadPipelines(final Stream<GitLabCiPipelineBasic> listed) {
+    private Stream<Pipeline> loadPipelines(final Stream<GitLabCiPipelineBasicWithMetadata> listed) {
         return listed.map(item -> IoUtils.uncheckedIo(() -> pipeline(requireNonNull(item.id(), "id"))))
                 .flatMap(Optional::stream);
     }

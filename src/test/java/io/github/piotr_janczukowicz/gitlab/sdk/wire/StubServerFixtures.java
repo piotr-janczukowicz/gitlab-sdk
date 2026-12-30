@@ -16,8 +16,7 @@ public final class StubServerFixtures {
 
     public static GitLabClient client(final StubHttpServer server) {
         final GitLabClientConfiguration configuration = GitLabClientConfiguration.builder()
-                .baseUri(server.baseUri())
-                .allowInsecureHttp(true)
+                .settings(settings -> settings.baseUri(server.baseUri()).allowInsecureHttp(true))
                 .build();
         return GitLabClients.create(
                 GitLabAuthenticationProviders.personalToken("token-for-a-test"), "gitlab-sdk-test/1.0", configuration);

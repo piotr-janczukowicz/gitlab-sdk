@@ -12,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabProjectTemplatesGetVariants;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplate;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabTemplateList;
@@ -270,7 +271,7 @@ class ProjectListsTest {
         when(gitLab.projectTemplates().get(ID, GitLabTemplateType.GITIGNORES, "Java"))
                 .thenReturn(Optional.of(template));
 
-        final Optional<GitLabTemplate> found = sut.template(GitLabTemplateType.GITIGNORES, "Java");
+        final Optional<GitLabProjectTemplatesGetVariants> found = sut.template(GitLabTemplateType.GITIGNORES, "Java");
 
         assertThat(found).containsSame(template);
     }

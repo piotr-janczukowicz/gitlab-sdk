@@ -110,15 +110,6 @@ class GroupVariableTest {
     }
 
     @Test
-    void delete_shouldReturnVoid_whenCoreReturnsOptional() throws IOException {
-        when(gitLab.groupLevelVariables().delete(ID, "K")).thenReturn(Optional.of(variable("K", "v")));
-
-        sut(variable("K", "v")).delete();
-
-        verify(gitLab.groupLevelVariables()).delete(ID, "K");
-    }
-
-    @Test
     void refresh_shouldLoadByKey_whenScopeIsSet() throws IOException {
         when(gitLab.groupLevelVariables().get(ID, "K")).thenReturn(Optional.of(scoped("K", "new", "prod")));
 

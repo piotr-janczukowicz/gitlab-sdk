@@ -80,8 +80,8 @@ public final class SshKey {
     }
 
     /**
-     * Deletes the key ({@code DELETE /user/keys/{key_id}}). A key that is already gone is not an error: the client maps
-     * HTTP 404 to an empty result, which is ignored.
+     * Deletes the key ({@code DELETE /user/keys/{key_id}}). The client does not map HTTP 404, so a key that is already
+     * gone fails with the client's exception.
      *
      * @throws IOException if the transport fails
      */

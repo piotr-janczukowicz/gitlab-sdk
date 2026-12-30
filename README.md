@@ -53,7 +53,7 @@ class path. It depends on `gitlab-rest-client`, which Maven brings in.
 
 Replace `LATEST_VERSION` with the newest entry on the
 [releases page](https://github.com/piotr-janczukowicz/gitlab-sdk/releases). The versions follow `gitlab-rest-client`:
-SDK `19.7.N` pairs with `gitlab-rest-client` `19.7.N`. The library is new and not yet proven in production; see the
+SDK `19.8.N` pairs with `gitlab-rest-client` `19.8.N`. The library is new and not yet proven in production; see the
 [Disclaimer](#disclaimer).
 
 ## Quick start
@@ -136,7 +136,7 @@ configuration, and a call made through an object behaves exactly like the same c
 
 ```java
 GitLabClientConfiguration configuration = GitLabClientConfiguration.builder()
-        .baseUri(URI.create("https://gitlab.example.com"))
+        .settings(settings -> settings.baseUri(URI.create("https://gitlab.example.com")))
         .tier(GitLabTier.PREMIUM)
         .build();
 

@@ -155,8 +155,7 @@ class PersonalSnippetTest {
     }
 
     @Test
-    void delete_shouldReturnVoid_whenCoreReturnsOptional() throws IOException {
-        when(gitLab.codeSnippets().delete(42L)).thenReturn(Optional.of(personalSnippet(42L)));
+    void delete_shouldDeleteTheSnippetById_whenCalled() throws IOException {
         final PersonalSnippet sut = new PersonalSnippet(snippets, personalSnippet(42L));
 
         sut.delete();

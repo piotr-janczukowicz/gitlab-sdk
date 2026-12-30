@@ -1,7 +1,7 @@
 {
   "spec": {
     "file": "openapi/gitlab/openapi.json",
-    "sha256": "9476f4031ff31fd92335d8cab0e9f4bdeaded20c57f51239daba95dac42a131b"
+    "sha256": "f477efb11a6721d504a7693f019fc8e5cd4a9f41eedc20252f04362558741fe7"
   },
   "records": {
     "io.github.piotr_janczukowicz.gitlab.api.accessrequests.GitLabAccessRequester": {
@@ -224,6 +224,18 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.applications.GitLabApplicationsCreatePayload": {
       "schema": "operations/postApiV4Applications/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.applications.GitLabApplicationsUpdateGranularScope": {
+      "schema": "components/schemas/putApiV4ApplicationsIdRequest/properties/granular_scopes/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.applications.GitLabApplicationsUpdateGranularScopeAccess": {
+      "schema": "components/schemas/putApiV4ApplicationsIdRequest/properties/granular_scopes/items/properties/access",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.applications.GitLabApplicationsUpdatePayload": {
+      "schema": "operations/putApiV4ApplicationsId/requestBody",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.attestations.GitLabSupplyChainAttestation": {
@@ -1183,6 +1195,14 @@
       "schema": "components/schemas/APIEntitiesBurndownEvent",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiBridge": {
+      "schema": "components/schemas/APIEntitiesCiBridge",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiBridgeProject": {
+      "schema": "components/schemas/APIEntitiesCiBridge/properties/project",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJob": {
       "schema": "components/schemas/APIEntitiesCiJob",
       "operations": [
@@ -1268,14 +1288,6 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobArtifactFileType": {
       "schema": "components/schemas/APIEntitiesCiJobArtifact/properties/file_type",
-      "operations": []
-    },
-    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobBasic": {
-      "schema": "components/schemas/APIEntitiesCiJobBasic",
-      "operations": []
-    },
-    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobBasicProject": {
-      "schema": "components/schemas/APIEntitiesCiJobBasic/properties/project",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobProject": {
@@ -1491,6 +1503,29 @@
         }
       ]
     },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabClusterProject": {
+      "schema": "components/schemas/APIEntitiesClusterProject",
+      "operations": [
+        {
+          "id": "deleteApiV4ProjectsIdClustersClusterId",
+          "method": "DELETE",
+          "path": "/api/v4/projects/{id}/clusters/{cluster_id}",
+          "summary": "Delete cluster from a project"
+        },
+        {
+          "id": "getApiV4ProjectsIdClustersClusterId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/clusters/{cluster_id}",
+          "summary": "Retrieve a cluster from a project"
+        },
+        {
+          "id": "putApiV4ProjectsIdClustersClusterId",
+          "method": "PUT",
+          "path": "/api/v4/projects/{id}/clusters/{cluster_id}",
+          "summary": "Update a cluster in a project"
+        }
+      ]
+    },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabCommit": {
       "schema": "components/schemas/APIEntitiesCommit",
       "operations": []
@@ -1667,6 +1702,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeployKey": {
       "schema": "components/schemas/APIEntitiesDeployKey",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeployKeyWithUser": {
+      "schema": "components/schemas/APIEntitiesDeployKeyWithUser",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabDeployment": {
@@ -2406,6 +2445,10 @@
       "schema": "components/schemas/APIEntitiesCiJob/properties/status",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabKeysGetVariants": {
+      "schema": "operations/getApiV4Keys/200",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabLabelBasic": {
       "schema": "components/schemas/APIEntitiesLabelBasic",
       "operations": []
@@ -2413,6 +2456,23 @@
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabLdapGroupLink": {
       "schema": "components/schemas/APIEntitiesLdapGroupLink",
       "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabLicense": {
+      "schema": "components/schemas/APIEntitiesLicense",
+      "operations": [
+        {
+          "id": "getApiV4ProjectsIdTemplatesTypeName",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/templates/{type}/{name}",
+          "summary": "Retrieve a template of a particular type"
+        },
+        {
+          "id": "getApiV4TemplatesLicensesName",
+          "method": "GET",
+          "path": "/api/v4/templates/licenses/{name}",
+          "summary": "Retrieve a license template"
+        }
+      ]
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabLicenseBasic": {
       "schema": "components/schemas/APIEntitiesLicenseBasic",
@@ -3174,6 +3234,18 @@
           "summary": "List related merge requests of a work item."
         },
         {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events",
+          "summary": "List label events of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item."
+        },
+        {
           "id": "getApiV4NamespacesIdExists",
           "method": "GET",
           "path": "/api/v4/namespaces/{id}/exists",
@@ -3255,6 +3327,14 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceRootStorageStatistics": {
       "schema": "components/schemas/APIEntitiesNamespaceRootStorageStatistics",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceTransferStatus": {
+      "schema": "components/schemas/APIEntitiesNamespaceTransferStatus",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabNamespaceTransferStatusStatus": {
+      "schema": "components/schemas/APIEntitiesNamespaceTransferStatus/properties/status",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabNote": {
@@ -3820,6 +3900,10 @@
       "schema": "components/schemas/APIEntitiesProjectImportStatus",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabProjectJobsPlayVariants": {
+      "schema": "operations/postApiV4ProjectsIdJobsJobIdPlay/200",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabProjectLinks": {
       "schema": "components/schemas/APIEntitiesProject/properties/_links",
       "operations": []
@@ -3860,6 +3944,17 @@
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabProjectStatistics": {
       "schema": "components/schemas/APIEntitiesProjectStatistics",
       "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabProjectTemplatesGetVariants": {
+      "schema": "operations/getApiV4ProjectsIdTemplatesTypeName/200",
+      "operations": [
+        {
+          "id": "getApiV4ProjectsIdTemplatesTypeName",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/templates/{type}/{name}",
+          "summary": "Retrieve a template of a particular type"
+        }
+      ]
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabProtectedBranch": {
       "schema": "components/schemas/APIEntitiesProtectedBranch",
@@ -3945,12 +4040,8 @@
       "schema": "components/schemas/APIEntitiesProviderGcp",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelatedEpic": {
-      "schema": "components/schemas/APIEntitiesRelatedEpic",
-      "operations": []
-    },
-    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelatedEpicLinks": {
-      "schema": "components/schemas/APIEntitiesRelatedEpic/properties/_links",
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelatedEpicLink": {
+      "schema": "components/schemas/APIEntitiesRelatedEpicLink",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabRelease": {
@@ -4106,6 +4197,47 @@
       "schema": "components/schemas/APIEntitiesResourceAccessToken/properties/resource_type",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabResourceLabelEvent": {
+      "schema": "components/schemas/APIEntitiesResourceLabelEvent",
+      "operations": [
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdEpicsEventableIdResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/epics/{eventable_id}/resource_label_events/{event_id}",
+          "summary": "Retrieve an epic label event"
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdIssuesEventableIdResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/issues/{eventable_id}/resource_label_events/{event_id}",
+          "summary": "Retrieve an issue label event"
+        },
+        {
+          "id": "getApiV4ProjectsIdMergeRequestsEventableIdResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/merge_requests/{eventable_id}/resource_label_events/{event_id}",
+          "summary": "Retrieve a merge request label event"
+        }
+      ]
+    },
     "io.github.piotr_janczukowicz.gitlab.api.common.GitLabRunnerType": {
       "schema": "components/schemas/APIEntitiesCiRunner/properties/runner_type",
       "operations": []
@@ -4178,6 +4310,17 @@
           "method": "GET",
           "path": "/api/v4/users/{id}/keys/{key_id}",
           "summary": "Retrieve an SSH key for a user"
+        }
+      ]
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.common.GitLabSshKeyWithUser": {
+      "schema": "components/schemas/APIEntitiesSSHKeyWithUser",
+      "operations": [
+        {
+          "id": "getApiV4KeysId",
+          "method": "GET",
+          "path": "/api/v4/keys/{id}",
+          "summary": "Retrieve user by SSH key ID"
         }
       ]
     },
@@ -4840,12 +4983,20 @@
         }
       ]
     },
-    "io.github.piotr_janczukowicz.gitlab.api.databasemigrations.GitLabDatabaseMigrationsCreateDatabase": {
+    "io.github.piotr_janczukowicz.gitlab.api.databasemigrations.GitLabDatabaseMigrationsCreateAdminMigrationsMarkDatabase": {
       "schema": "components/schemas/postApiV4AdminMigrationsTimestampMarkRequest/properties/database",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.databasemigrations.GitLabDatabaseMigrationsCreatePayload": {
+    "io.github.piotr_janczukowicz.gitlab.api.databasemigrations.GitLabDatabaseMigrationsCreateAdminMigrationsMarkPayload": {
       "schema": "operations/postApiV4AdminMigrationsTimestampMark/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.databasemigrations.GitLabDatabaseMigrationsCreateClickhouseMigrationsMarkDatabase": {
+      "schema": "components/schemas/postApiV4AdminClickhouseMigrationsTimestampMarkRequest/properties/database",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.databasemigrations.GitLabDatabaseMigrationsCreateClickhouseMigrationsMarkPayload": {
+      "schema": "operations/postApiV4AdminClickhouseMigrationsTimestampMark/requestBody",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.datamanagement.GitLabAdminModel": {
@@ -5366,6 +5517,26 @@
       "schema": "operations/postApiV4ProjectsIdSnippetsSnippetIdNotesNoteIdAwardEmoji/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.encryptionkeyrotations.GitLabCellEncryptionKeyRotation": {
+      "schema": "components/schemas/APIEntitiesCellsEncryptionKeyRotation",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.encryptionkeyrotations.GitLabCellEncryptionKeyRotationKeyFamily": {
+      "schema": "components/schemas/APIEntitiesCellsEncryptionKeyRotation/properties/key_family",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.encryptionkeyrotations.GitLabCellEncryptionKeyRotationStatus": {
+      "schema": "components/schemas/APIEntitiesCellsEncryptionKeyRotation/properties/status",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.encryptionkeyrotations.GitLabCellEncryptionKeyRotationTable": {
+      "schema": "components/schemas/APIEntitiesCellsEncryptionKeyRotationTable",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.encryptionkeyrotations.GitLabCellEncryptionKeyRotationTableStatus": {
+      "schema": "components/schemas/APIEntitiesCellsEncryptionKeyRotationTable/properties/status",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.environments.GitLabEnvironment": {
       "schema": "components/schemas/APIEntitiesEnvironment",
       "operations": [
@@ -5453,6 +5624,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.epiclinks.GitLabGroupEpicLinksUpdatePayload": {
       "schema": "operations/putApiV4GroupsIdDashEpicsEpicIidEpicsChildEpicId/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.epiclinks.GitLabLinkedEpic": {
+      "schema": "components/schemas/APIEntitiesLinkedEpic",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.epics.GitLabGroupEpicsCreateAwardEmojiPayload": {
@@ -6307,8 +6482,24 @@
       "schema": "operations/getApiV4BulkImports/parameters/status/schema",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.groupapplications.GitLabGroupApplicationsCreateGranularScope": {
+      "schema": "components/schemas/postApiV4GroupsIdApplicationsRequest/properties/granular_scopes/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groupapplications.GitLabGroupApplicationsCreateGranularScopeAccess": {
+      "schema": "components/schemas/postApiV4GroupsIdApplicationsRequest/properties/granular_scopes/items/properties/access",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.groupapplications.GitLabGroupApplicationsCreatePayload": {
       "schema": "operations/postApiV4GroupsIdApplications/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groupapplications.GitLabGroupApplicationsUpdateGranularScope": {
+      "schema": "components/schemas/putApiV4GroupsIdApplicationsApplicationIdRequest/properties/granular_scopes/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groupapplications.GitLabGroupApplicationsUpdateGranularScopeAccess": {
+      "schema": "components/schemas/putApiV4GroupsIdApplicationsApplicationIdRequest/properties/granular_scopes/items/properties/access",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.groupapplications.GitLabGroupApplicationsUpdatePayload": {
@@ -6368,6 +6559,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.groupepicboards.GitLabEpicBoardsList": {
       "schema": "components/schemas/APIEntitiesEpicBoardsList",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groupepicboards.GitLabEpicBoardsListDetails": {
+      "schema": "components/schemas/APIEntitiesEpicBoardsListDetails",
       "operations": [
         {
           "id": "getApiV4GroupsIdEpicBoardsBoardIdListsListId",
@@ -6852,6 +7047,10 @@
       "schema": "components/schemas/APIEntitiesAiSettings/properties/prompt_injection_protection_level",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabBillableMember": {
+      "schema": "components/schemas/APIEntitiesBillableMember",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabClusterGroup": {
       "schema": "components/schemas/APIEntitiesClusterGroup",
       "operations": [
@@ -6891,12 +7090,60 @@
       "schema": "components/schemas/postApiV4GroupsIdClustersUserRequest/properties/platform_kubernetes_attributes/properties/authorization_type",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateAiSettingsAttributes": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/ai_settings_attributes",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateAiSettingsAttributesMinimumAccessLevelEnableOnProjects": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_enable_on_projects",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateAiSettingsAttributesMinimumAccessLevelExecute": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_execute",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateAiSettingsAttributesMinimumAccessLevelExecuteAsync": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_execute_async",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateAiSettingsAttributesMinimumAccessLevelManage": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_manage",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateAiSettingsAttributesPromptInjectionProtectionLevel": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/ai_settings_attributes/properties/prompt_injection_protection_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateApprovalRulePayload": {
       "schema": "operations/postApiV4GroupsIdApprovalRules/requestBody",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDebianDistributionPayload": {
       "schema": "operations/postApiV4GroupsIdDashDebianDistributions/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDefaultBranchProtection": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/default_branch_protection",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDefaultBranchProtectionDefaults": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/default_branch_protection_defaults",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDefaultBranchProtectionDefaultsAllowedToMerge": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_merge/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDefaultBranchProtectionDefaultsAllowedToMergeAccessLevel": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_merge/items/properties/access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDefaultBranchProtectionDefaultsAllowedToPush": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_push/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDefaultBranchProtectionDefaultsAllowedToPushAccessLevel": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_push/items/properties/access_level",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDependencyListExportPayload": {
@@ -6907,8 +7154,48 @@
       "schema": "components/schemas/postApiV4GroupsIdDependencyListExportsRequest/properties/export_type",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDuoAutoModeAvailability": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/duo_auto_mode_availability",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateDuoAvailability": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/duo_availability",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateEnabledGitAccessProtocol": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/enabled_git_access_protocol",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateFoundationalAgentsStatuse": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/foundational_agents_statuses/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreatePayload": {
+      "schema": "operations/postApiV4Groups/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateProjectCreationLevel": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/project_creation_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateRepositoryStorageMovePayload": {
       "schema": "operations/postApiV4GroupsIdRepositoryStorageMoves/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateSubgroupCreationLevel": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/subgroup_creation_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateToolApprovalForSessionAvailability": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/tool_approval_for_session_availability",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateVisibility": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/visibility",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupCreateWikiAccessLevel": {
+      "schema": "components/schemas/postApiV4GroupsJsonRequest/properties/wiki_access_level",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDeleteDebianDistributionFilter": {
@@ -7703,6 +7990,18 @@
           "summary": "List related merge requests of a work item in a group."
         },
         {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events",
+          "summary": "List label events of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item in a group."
+        },
+        {
           "id": "getApiV4GroupsIdDeployTokens",
           "method": "GET",
           "path": "/api/v4/groups/{id}/deploy_tokens",
@@ -8241,6 +8540,12 @@
           "method": "GET",
           "path": "/api/v4/groups/{id}/subgroups",
           "summary": "List all subgroups"
+        },
+        {
+          "id": "getApiV4GroupsIdTransfer",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/transfer",
+          "summary": "Retrieve the transfer status of a group"
         },
         {
           "id": "getApiV4GroupsIdTransferLocations",
@@ -9552,6 +9857,30 @@
       "schema": "operations/postApiV4GroupsIdTransferToOrganization/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateAiSettingsAttributes": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/ai_settings_attributes",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateAiSettingsAttributesMinimumAccessLevelEnableOnProjects": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_enable_on_projects",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateAiSettingsAttributesMinimumAccessLevelExecute": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_execute",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateAiSettingsAttributesMinimumAccessLevelExecuteAsync": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_execute_async",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateAiSettingsAttributesMinimumAccessLevelManage": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/ai_settings_attributes/properties/minimum_access_level_manage",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateAiSettingsAttributesPromptInjectionProtectionLevel": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/ai_settings_attributes/properties/prompt_injection_protection_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateApprovalRulePayload": {
       "schema": "operations/putApiV4GroupsIdApprovalRulesApprovalRuleId/requestBody",
       "operations": []
@@ -9568,12 +9897,92 @@
       "schema": "operations/putApiV4GroupsIdDashDebianDistributionsCodename/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDefaultBranchProtection": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/default_branch_protection",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDefaultBranchProtectionDefaults": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/default_branch_protection_defaults",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDefaultBranchProtectionDefaultsAllowedToMerge": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_merge/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDefaultBranchProtectionDefaultsAllowedToMergeAccessLevel": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_merge/items/properties/access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDefaultBranchProtectionDefaultsAllowedToPush": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_push/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDefaultBranchProtectionDefaultsAllowedToPushAccessLevel": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/default_branch_protection_defaults/properties/allowed_to_push/items/properties/access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDuoAutoModeAvailability": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/duo_auto_mode_availability",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDuoAvailability": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/duo_availability",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDuoCodeReviewDefaultLevel": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/duo_code_review_default_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDuoNamespaceAccessRule": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/duo_namespace_access_rules/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateDuoNamespaceAccessRuleThroughNamespace": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/duo_namespace_access_rules/items/properties/through_namespace",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateEnabledGitAccessProtocol": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/enabled_git_access_protocol",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateFoundationalAgentsStatuse": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/foundational_agents_statuses/items",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdatePayload": {
+      "schema": "operations/putApiV4GroupsId/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateProjectCreationLevel": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/project_creation_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateSamlPayload": {
       "schema": "operations/patchApiV4GroupsIdSamlUid/requestBody",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateScimPayload": {
       "schema": "operations/patchApiV4GroupsIdScimUid/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateSharedRunnersSetting": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/shared_runners_setting",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateSubgroupCreationLevel": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/subgroup_creation_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateToolApprovalForSessionAvailability": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/tool_approval_for_session_availability",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateVisibility": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/visibility",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupUpdateWikiAccessLevel": {
+      "schema": "components/schemas/putApiV4GroupsIdJsonRequest/properties/wiki_access_level",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.groups.GitLabSshKeyWithUserId": {
@@ -10916,6 +11325,10 @@
       "schema": "components/schemas/APIEntitiesCiJobRequestResponse",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabCiJobRequestRetry": {
+      "schema": "components/schemas/APIEntitiesCiJobRequestRetry",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.jobs.GitLabCiJobRequestRunnerInfo": {
       "schema": "components/schemas/APIEntitiesCiJobRequestRunnerInfo",
       "operations": []
@@ -11113,17 +11526,6 @@
       "schema": "operations/getApiV4Keys/parameters",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.keys.GitLabSshKeyWithUser": {
-      "schema": "components/schemas/APIEntitiesSSHKeyWithUser",
-      "operations": [
-        {
-          "id": "getApiV4KeysId",
-          "method": "GET",
-          "path": "/api/v4/keys/{id}",
-          "summary": "Retrieve user by SSH key ID"
-        }
-      ]
-    },
     "io.github.piotr_janczukowicz.gitlab.api.knowledgegraph.GitLabAnalyticsKnowledgeGraphEnabledNamespace": {
       "schema": "components/schemas/APIEntitiesAnalyticsKnowledgeGraphEnabledNamespace",
       "operations": []
@@ -11244,8 +11646,12 @@
       "schema": "operations/postApiV4GroupsIdEpicsEpicIidRelatedEpics/requestBody",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.linkedepics.GitLabRelatedEpicLink": {
-      "schema": "components/schemas/APIEntitiesRelatedEpicLink",
+    "io.github.piotr_janczukowicz.gitlab.api.linkedepics.GitLabRelatedEpic": {
+      "schema": "components/schemas/APIEntitiesRelatedEpic",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.linkedepics.GitLabRelatedEpicLinks": {
+      "schema": "components/schemas/APIEntitiesRelatedEpic/properties/_links",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.markdown.GitLabMarkdown": {
@@ -11787,12 +12193,28 @@
       "schema": "components/schemas/APIEntitiesMetadata/properties/kas",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.migrations.GitLabClickHouseMigrationSupportApiEntitiesMigration": {
+      "schema": "components/schemas/ClickHouseMigrationSupportAPIEntitiesMigration",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.migrations.GitLabClickHouseMigrationSupportApiEntitiesPendingMigrations": {
+      "schema": "components/schemas/ClickHouseMigrationSupportAPIEntitiesPendingMigrations",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.migrations.GitLabMigrationsCallPendingDatabase": {
       "schema": "operations/getApiV4AdminMigrationsPending/parameters/database/schema",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.migrations.GitLabMigrationsCallPendingFilter": {
       "schema": "operations/getApiV4AdminMigrationsPending/parameters",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.migrations.GitLabMigrationsGetAdminClickhouseMigrationsPendingDatabase": {
+      "schema": "operations/getApiV4AdminClickhouseMigrationsPending/parameters/database/schema",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.migrations.GitLabMigrationsGetAdminClickhouseMigrationsPendingFilter": {
+      "schema": "operations/getApiV4AdminClickhouseMigrationsPending/parameters",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.mobilepushsubscriptions.GitLabMobilePushSubscription": {
@@ -11805,6 +12227,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.mobilepushsubscriptions.GitLabMobilePushSubscriptionsCreateApnsEnvironment": {
       "schema": "components/schemas/postApiV4UserPushSubscriptionsRequest/properties/apns_environment",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.mobilepushsubscriptions.GitLabMobilePushSubscriptionsCreateKind": {
+      "schema": "components/schemas/postApiV4UserPushSubscriptionsRequest/properties/kind",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.mobilepushsubscriptions.GitLabMobilePushSubscriptionsCreatePayload": {
@@ -12005,6 +12431,18 @@
           "method": "GET",
           "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/related_merge_requests",
           "summary": "List related merge requests of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events",
+          "summary": "List label events of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item."
         },
         {
           "id": "getApiV4NamespacesIdExists",
@@ -12508,17 +12946,6 @@
       "schema": "operations/getApiV4OfflineImports/parameters/status/schema",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.opensourcelicensetemplates.GitLabLicense": {
-      "schema": "components/schemas/APIEntitiesLicense",
-      "operations": [
-        {
-          "id": "getApiV4TemplatesLicensesName",
-          "method": "GET",
-          "path": "/api/v4/templates/licenses/{name}",
-          "summary": "Retrieve a license template"
-        }
-      ]
-    },
     "io.github.piotr_janczukowicz.gitlab.api.opensourcelicensetemplates.GitLabOpenSourceLicenseTemplatesGetFilter": {
       "schema": "operations/getApiV4TemplatesLicensesName/parameters",
       "operations": []
@@ -12604,6 +13031,10 @@
       "schema": "components/schemas/APIEntitiesOrganizationsOrganizationUser",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.organizations.GitLabOrganizationsCreatePayload": {
+      "schema": "operations/postApiV4Organizations/requestBody",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.organizations.GitLabOrganizationsCreateTransferUserPayload": {
       "schema": "operations/postApiV4OrganizationsIdTransferUsers/requestBody",
       "operations": []
@@ -12614,6 +13045,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.organizations.GitLabOrganizationsCreateUserPayload": {
       "schema": "operations/postApiV4OrganizationsIdUsers/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.organizations.GitLabOrganizationsCreateVisibility": {
+      "schema": "components/schemas/postApiV4OrganizationsJsonRequest/properties/visibility",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.organizations.GitLabOrganizationsListUsersFilter": {
@@ -12833,12 +13268,8 @@
       "schema": "components/schemas/APIEntitiesProjectAssociationDetails/properties/access_levels",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridge": {
-      "schema": "components/schemas/APIEntitiesCiBridge",
-      "operations": []
-    },
-    "io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridgeProject": {
-      "schema": "components/schemas/APIEntitiesCiBridge/properties/project",
+    "io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineBasicWithMetadata": {
+      "schema": "components/schemas/APIEntitiesCiPipelineBasicWithMetadata",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineMergeRequest": {
@@ -13158,12 +13589,20 @@
       "schema": "components/schemas/APIEntitiesPlanLimit",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.planlimits.GitLabPlanLimitGitEgressLimitMode": {
+      "schema": "components/schemas/APIEntitiesPlanLimit/properties/git_egress_limit_mode",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.planlimits.GitLabPlanLimitsGetFilter": {
       "schema": "operations/getApiV4ApplicationPlanLimits/parameters",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.planlimits.GitLabPlanLimitsGetPlanName": {
       "schema": "operations/getApiV4ApplicationPlanLimits/parameters/plan_name/schema",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.planlimits.GitLabPlanLimitsUpdateGitEgressLimitMode": {
+      "schema": "components/schemas/putApiV4ApplicationPlanLimitsRequest/properties/git_egress_limit_mode",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.planlimits.GitLabPlanLimitsUpdatePayload": {
@@ -13234,29 +13673,6 @@
     "io.github.piotr_janczukowicz.gitlab.api.projectcicdjobtokenscope.GitLabProjectScopeLink": {
       "schema": "components/schemas/APIEntitiesProjectScopeLink",
       "operations": []
-    },
-    "io.github.piotr_janczukowicz.gitlab.api.projectclusters.GitLabClusterProject": {
-      "schema": "components/schemas/APIEntitiesClusterProject",
-      "operations": [
-        {
-          "id": "deleteApiV4ProjectsIdClustersClusterId",
-          "method": "DELETE",
-          "path": "/api/v4/projects/{id}/clusters/{cluster_id}",
-          "summary": "Delete cluster from a project"
-        },
-        {
-          "id": "getApiV4ProjectsIdClustersClusterId",
-          "method": "GET",
-          "path": "/api/v4/projects/{id}/clusters/{cluster_id}",
-          "summary": "Retrieve a cluster from a project"
-        },
-        {
-          "id": "putApiV4ProjectsIdClustersClusterId",
-          "method": "PUT",
-          "path": "/api/v4/projects/{id}/clusters/{cluster_id}",
-          "summary": "Update a cluster in a project"
-        }
-      ]
     },
     "io.github.piotr_janczukowicz.gitlab.api.projectclusters.GitLabProjectClusterUserCreatePayload": {
       "schema": "operations/postApiV4ProjectsIdClustersUser/requestBody",
@@ -13489,6 +13905,10 @@
       "schema": "components/schemas/APIEntitiesMlMlflowGetRegisteredModel",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabMlMlflowGetRun": {
+      "schema": "components/schemas/APIEntitiesMlMlflowGetRun",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabMlMlflowKeyValue": {
       "schema": "components/schemas/APIEntitiesMlMlflowKeyValue",
       "operations": []
@@ -13527,6 +13947,14 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabMlMlflowRunInfo": {
       "schema": "components/schemas/APIEntitiesMlMlflowRunInfo",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabMlMlflowSearchExperiments": {
+      "schema": "components/schemas/APIEntitiesMlMlflowSearchExperiments",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabMlMlflowSearchRuns": {
+      "schema": "components/schemas/APIEntitiesMlMlflowSearchRuns",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabMlMlflowUpdateRun": {
@@ -13596,6 +14024,10 @@
       "schema": "components/schemas/postApiV4ProjectsIdAiAgentSessionsRequest/properties/sync_type",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateAnalyticsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/analytics_access_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateApprovalRulePayload": {
       "schema": "operations/postApiV4ProjectsIdApprovalRules/requestBody",
       "operations": []
@@ -13612,6 +14044,30 @@
       "schema": "components/schemas/postApiV4ProjectsIdApprovalSettingsRulesRequest/properties/report_type",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateAutoCancelPendingPipelines": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/auto_cancel_pending_pipelines",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateAutoDevopsDeployStrategy": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/auto_devops_deploy_strategy",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateBuildGitStrategy": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/build_git_strategy",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateBuildsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/builds_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateContainerExpirationPolicyAttributes": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/container_expiration_policy_attributes",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateContainerRegistryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/container_registry_access_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateDependencyListExportPayload": {
       "schema": "operations/postApiV4ProjectsIdDependencyListExports/requestBody",
       "operations": []
@@ -13620,12 +14076,44 @@
       "schema": "components/schemas/postApiV4ProjectsIdDependencyListExportsRequest/properties/export_type",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateDuoCodeReviewDefaultLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/duo_code_review_default_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateEnvironmentsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/environments_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateFeatureFlagsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/feature_flags_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateForkingAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/forking_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateInfrastructureAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/infrastructure_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateIssuesAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/issues_access_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateManagedLicenseApprovalStatus": {
       "schema": "components/schemas/postApiV4ProjectsIdManagedLicensesRequest/properties/approval_status",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateManagedLicensePayload": {
       "schema": "operations/postApiV4ProjectsIdManagedLicenses/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateMergeMethod": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/merge_method",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateMergeRequestsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/merge_requests_access_level",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateMlMlflowApiMlflowExperimentPayload": {
@@ -13660,12 +14148,200 @@
       "schema": "components/schemas/postApiV4ProjectsIdMlMlflowApi20MlflowRunsCreateRequest/properties/tags/items",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateModelExperimentsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/model_experiments_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateModelRegistryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/model_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateMonitorAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/monitor_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreatePackageRegistryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/package_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreatePagesAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/pages_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreatePayload": {
+      "schema": "operations/postApiV4Projects/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateReleasesAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/releases_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateRepositoryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/repository_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateRepositoryObjectFormat": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/repository_object_format",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateRepositoryStorageMovePayload": {
       "schema": "operations/postApiV4ProjectsIdRepositoryStorageMoves/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateRequirementsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/requirements_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateResourceGroupDefaultProcessMode": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/resource_group_default_process_mode",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateSecurityAndComplianceAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/security_and_compliance_access_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateSecurityScansSastPayload": {
       "schema": "operations/postApiV4ProjectsIdSecurityScansSastSastEndpoint/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateSnippetsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/snippets_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateSquashOption": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/squash_option",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserAnalyticsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/analytics_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserAutoCancelPendingPipelines": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/auto_cancel_pending_pipelines",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserAutoDevopsDeployStrategy": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/auto_devops_deploy_strategy",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserBuildGitStrategy": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/build_git_strategy",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserBuildsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/builds_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserContainerExpirationPolicyAttributes": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/container_expiration_policy_attributes",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserContainerRegistryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/container_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserDuoCodeReviewDefaultLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/duo_code_review_default_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserEnvironmentsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/environments_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserFeatureFlagsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/feature_flags_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserForkingAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/forking_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserInfrastructureAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/infrastructure_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserIssuesAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/issues_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserMergeMethod": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/merge_method",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserMergeRequestsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/merge_requests_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserModelExperimentsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/model_experiments_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserModelRegistryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/model_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserMonitorAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/monitor_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserPackageRegistryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/package_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserPagesAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/pages_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserPayload": {
+      "schema": "operations/postApiV4ProjectsUserUserId/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserReleasesAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/releases_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserRepositoryAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/repository_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserRepositoryObjectFormat": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/repository_object_format",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserRequirementsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/requirements_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserResourceGroupDefaultProcessMode": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/resource_group_default_process_mode",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserSecurityAndComplianceAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/security_and_compliance_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserSnippetsAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/snippets_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserSquashOption": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/squash_option",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserVisibility": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/visibility",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateUserWikiAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsUserUserIdJsonRequest/properties/wiki_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateVisibility": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/visibility",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectCreateWikiAccessLevel": {
+      "schema": "components/schemas/postApiV4ProjectsJsonRequest/properties/wiki_access_level",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectDeleteMlMlflowApiMlflowExperimentPayload": {
@@ -13746,6 +14422,14 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectHousekeepingTask": {
       "schema": "components/schemas/postApiV4ProjectsIdHousekeepingRequest/properties/task",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListAiAgentIdentitiesFilter": {
+      "schema": "operations/getApiV4ProjectsIdAiAgentIdentities/parameters",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListAiAgentIdentitiesStatus": {
+      "schema": "operations/getApiV4ProjectsIdAiAgentIdentities/parameters/status/schema",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectListAiAgentSessionsAgentType": {
@@ -13904,6 +14588,10 @@
       "schema": "components/schemas/patchApiV4ProjectsIdAiAgentSessionsSessionIdRequest/properties/status",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateAnalyticsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/analytics_access_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateApprovalRulePayload": {
       "schema": "operations/putApiV4ProjectsIdApprovalRulesApprovalRuleId/requestBody",
       "operations": []
@@ -13912,12 +14600,80 @@
       "schema": "operations/putApiV4ProjectsIdApprovalSettingsRulesApprovalRuleId/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateAutoCancelPendingPipelines": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/auto_cancel_pending_pipelines",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateAutoDevopsDeployStrategy": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/auto_devops_deploy_strategy",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateBuildGitStrategy": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/build_git_strategy",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateBuildsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/builds_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateCiPipelineVariablesMinimumOverrideRole": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/ci_pipeline_variables_minimum_override_role",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateContainerExpirationPolicyAttributes": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/container_expiration_policy_attributes",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateContainerRegistryAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/container_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateDuoCodeReviewDefaultLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/duo_code_review_default_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateEnvironmentsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/environments_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateFeatureFlagsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/feature_flags_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateFeatureFlagsMinimumRole": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/feature_flags_minimum_role",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateForkingAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/forking_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateInfrastructureAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/infrastructure_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateIssuesAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/issues_access_level",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateManagedLicenseApprovalStatus": {
       "schema": "components/schemas/patchApiV4ProjectsIdManagedLicensesManagedLicenseIdRequest/properties/approval_status",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateManagedLicensePayload": {
       "schema": "operations/patchApiV4ProjectsIdManagedLicensesManagedLicenseId/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateMergeMethod": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/merge_method",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateMergeRequestsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/merge_requests_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateMergeTrainEnforcement": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/merge_train_enforcement",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateMlMlflowApiMlflowModelVersionPayload": {
@@ -13934,6 +14690,70 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateMlMlflowApiMlflowRunStatus": {
       "schema": "components/schemas/postApiV4ProjectsIdMlMlflowApi20MlflowRunsUpdateRequest/properties/status",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateModelExperimentsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/model_experiments_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateModelRegistryAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/model_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateMonitorAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/monitor_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdatePackageRegistryAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/package_registry_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdatePagesAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/pages_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdatePayload": {
+      "schema": "operations/putApiV4ProjectsId/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateReleasesAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/releases_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateRepositoryAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/repository_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateRequirementsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/requirements_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateResourceGroupDefaultProcessMode": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/resource_group_default_process_mode",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateReviewerAssignmentStrategy": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/reviewer_assignment_strategy",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateSecurityAndComplianceAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/security_and_compliance_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateSnippetsAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/snippets_access_level",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateSquashOption": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/squash_option",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateVisibility": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/visibility",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectUpdateWikiAccessLevel": {
+      "schema": "components/schemas/putApiV4ProjectsIdJsonRequest/properties/wiki_access_level",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.projects.GitLabProjectWithAccess": {
@@ -14932,6 +15752,18 @@
           "method": "GET",
           "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests",
           "summary": "List related merge requests of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events",
+          "summary": "List label events of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item in a project."
         },
         {
           "id": "getApiV4ProjectsIdDebianDistributions",
@@ -17050,6 +17882,12 @@
           "method": "GET",
           "path": "/api/v4/projects/{id}/terraform/state_protection_rules",
           "summary": "List all Terraform state protection rules for a project"
+        },
+        {
+          "id": "getApiV4ProjectsIdTransfer",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/transfer",
+          "summary": "Retrieve the transfer status of a project"
         },
         {
           "id": "getApiV4ProjectsIdTransferLocations",
@@ -19958,6 +20796,10 @@
       "schema": "operations/getApiV4ProjectsIdStarrers/parameters",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.projectstarring.GitLabUserStarsProject": {
+      "schema": "components/schemas/APIEntitiesUserStarsProject",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.projectstatistics.GitLabProjectDailyFetches": {
       "schema": "components/schemas/APIEntitiesProjectDailyFetches",
       "operations": []
@@ -20660,6 +21502,14 @@
       "schema": "operations/putApiV4ProjectsIdRepositorySubmodulesSubmodule/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.resourcegroup.GitLabCiJobBasic": {
+      "schema": "components/schemas/APIEntitiesCiJobBasic",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.resourcegroup.GitLabCiJobBasicProject": {
+      "schema": "components/schemas/APIEntitiesCiJobBasic/properties/project",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.resourcegroup.GitLabCiResourceGroup": {
       "schema": "components/schemas/APIEntitiesCiResourceGroup",
       "operations": [
@@ -20705,29 +21555,6 @@
           "method": "GET",
           "path": "/api/v4/projects/{id}/issues/{eventable_id}/resource_iteration_events/{event_id}",
           "summary": "Retrieve an issue iteration event"
-        }
-      ]
-    },
-    "io.github.piotr_janczukowicz.gitlab.api.resourcelabelevents.GitLabResourceLabelEvent": {
-      "schema": "components/schemas/APIEntitiesResourceLabelEvent",
-      "operations": [
-        {
-          "id": "getApiV4GroupsIdEpicsEventableIdResourceLabelEventsEventId",
-          "method": "GET",
-          "path": "/api/v4/groups/{id}/epics/{eventable_id}/resource_label_events/{event_id}",
-          "summary": "Retrieve an epic label event"
-        },
-        {
-          "id": "getApiV4ProjectsIdIssuesEventableIdResourceLabelEventsEventId",
-          "method": "GET",
-          "path": "/api/v4/projects/{id}/issues/{eventable_id}/resource_label_events/{event_id}",
-          "summary": "Retrieve an issue label event"
-        },
-        {
-          "id": "getApiV4ProjectsIdMergeRequestsEventableIdResourceLabelEventsEventId",
-          "method": "GET",
-          "path": "/api/v4/projects/{id}/merge_requests/{eventable_id}/resource_label_events/{event_id}",
-          "summary": "Retrieve a merge request label event"
         }
       ]
     },
@@ -20990,6 +21817,14 @@
       "schema": "operations/getApiV4Runners/parameters/type/schema",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersResetAuthenticationTokenInfo": {
+      "schema": "components/schemas/postApiV4RunnersResetAuthenticationTokenRequest/properties/info",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersResetAuthenticationTokenInfoConfig": {
+      "schema": "components/schemas/postApiV4RunnersResetAuthenticationTokenRequest/properties/info/properties/config",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersResetAuthenticationTokenPayload": {
       "schema": "operations/postApiV4RunnersResetAuthenticationToken/requestBody",
       "operations": []
@@ -21000,6 +21835,14 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersUpdatePayload": {
       "schema": "operations/putApiV4RunnersId/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersVerifyInfo": {
+      "schema": "components/schemas/postApiV4RunnersVerifyRequest/properties/info",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersVerifyInfoConfig": {
+      "schema": "components/schemas/postApiV4RunnersVerifyRequest/properties/info/properties/config",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.runners.GitLabInstanceRunnersVerifyPayload": {
@@ -21426,6 +22269,14 @@
       "schema": "components/schemas/putApiV4ApplicationSettingsRequest/properties/ed25519_sk_key_restriction",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.settings.GitLabSettingsUpdateElasticsearchReplicas": {
+      "schema": "components/schemas/putApiV4ApplicationSettingsRequest/properties/elasticsearch_replicas",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.settings.GitLabSettingsUpdateElasticsearchShards": {
+      "schema": "components/schemas/putApiV4ApplicationSettingsRequest/properties/elasticsearch_shards",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.settings.GitLabSettingsUpdateEmailConfirmationSetting": {
       "schema": "components/schemas/putApiV4ApplicationSettingsRequest/properties/email_confirmation_setting",
       "operations": []
@@ -21444,6 +22295,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.settings.GitLabSettingsUpdateLoggingFieldSchemaVersion": {
       "schema": "components/schemas/putApiV4ApplicationSettingsRequest/properties/logging_field_schema_version",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.settings.GitLabSettingsUpdateMldsa44Ed25519KeyRestriction": {
+      "schema": "components/schemas/putApiV4ApplicationSettingsRequest/properties/mldsa44_ed25519_key_restriction",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.settings.GitLabSettingsUpdatePayload": {
@@ -21842,12 +22697,20 @@
         }
       ]
     },
+    "io.github.piotr_janczukowicz.gitlab.api.topics.GitLabTopicsCreatePayload": {
+      "schema": "operations/postApiV4Topics/requestBody",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.topics.GitLabTopicsListFilter": {
       "schema": "operations/getApiV4Topics/parameters",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.topics.GitLabTopicsMergePayload": {
       "schema": "operations/postApiV4TopicsMerge/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.topics.GitLabTopicsUpdatePayload": {
+      "schema": "operations/putApiV4TopicsId/requestBody",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.unleash.GitLabUnleashCallFilter": {
@@ -22204,6 +23067,10 @@
       "schema": "operations/postApiV4UsersUserIdImpersonationTokens/requestBody",
       "operations": []
     },
+    "io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersCreatePayload": {
+      "schema": "operations/postApiV4Users/requestBody",
+      "operations": []
+    },
     "io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersCreateRunnerAccessLevel": {
       "schema": "components/schemas/postApiV4UserRunnersRequest/properties/access_level",
       "operations": []
@@ -22254,6 +23121,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersPatchStatusPayload": {
       "schema": "operations/patchApiV4UserStatus/requestBody",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersUpdatePayload": {
+      "schema": "operations/putApiV4UsersId/requestBody",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.users.GitLabUsersUpdatePreferenceEmojiSkinTone": {
@@ -22699,10 +23570,6 @@
       "schema": "operations/postApiV4GroupsIdDashWorkItems/requestBody",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabGroupWorkItemsCreateWorkItemTypeName": {
-      "schema": "components/schemas/postApiV4GroupsIdDashWorkItemsRequest/properties/work_item_type_name",
-      "operations": []
-    },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabGroupWorkItemsCreateWorkItemsDiscussionPayload": {
       "schema": "operations/postApiV4GroupsIdDashWorkItemsWorkItemIidDiscussions/requestBody",
       "operations": []
@@ -22885,6 +23752,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabGroupWorkItemsListWorkItemsReleaseTagWildcardId": {
       "schema": "operations/getApiV4GroupsIdDashWorkItems/parameters/release_tag_wildcard_id/schema",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabGroupWorkItemsListWorkItemsResourceLabelEventsFilter": {
+      "schema": "operations/getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents/parameters",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabGroupWorkItemsListWorkItemsSort": {
@@ -23119,10 +23990,6 @@
       "schema": "operations/postApiV4NamespacesIdDashWorkItems/requestBody",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabInstanceWorkItemsCreateNamespacesWorkItemTypeName": {
-      "schema": "components/schemas/postApiV4NamespacesIdDashWorkItemsRequest/properties/work_item_type_name",
-      "operations": []
-    },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabInstanceWorkItemsCreateNamespacesWorkItemsDiscussionPayload": {
       "schema": "operations/postApiV4NamespacesIdDashWorkItemsWorkItemIidDiscussions/requestBody",
       "operations": []
@@ -23285,6 +24152,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabInstanceWorkItemsListNamespacesWorkItemsReleaseTagWildcardId": {
       "schema": "operations/getApiV4NamespacesIdDashWorkItems/parameters/release_tag_wildcard_id/schema",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabInstanceWorkItemsListNamespacesWorkItemsResourceLabelEventsFilter": {
+      "schema": "operations/getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents/parameters",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabInstanceWorkItemsListNamespacesWorkItemsSort": {
@@ -23511,10 +24382,6 @@
       "schema": "operations/postApiV4ProjectsIdDashWorkItems/requestBody",
       "operations": []
     },
-    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabProjectWorkItemsCreateWorkItemTypeName": {
-      "schema": "components/schemas/postApiV4ProjectsIdDashWorkItemsRequest/properties/work_item_type_name",
-      "operations": []
-    },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabProjectWorkItemsCreateWorkItemsDiscussionPayload": {
       "schema": "operations/postApiV4ProjectsIdDashWorkItemsWorkItemIidDiscussions/requestBody",
       "operations": []
@@ -23697,6 +24564,10 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabProjectWorkItemsListWorkItemsReleaseTagWildcardId": {
       "schema": "operations/getApiV4ProjectsIdDashWorkItems/parameters/release_tag_wildcard_id/schema",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabProjectWorkItemsListWorkItemsResourceLabelEventsFilter": {
+      "schema": "operations/getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents/parameters",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabProjectWorkItemsListWorkItemsSort": {
@@ -24037,6 +24908,18 @@
           "summary": "List related merge requests of a work item in a group."
         },
         {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events",
+          "summary": "List label events of a work item in a group."
+        },
+        {
+          "id": "getApiV4GroupsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/groups/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item in a group."
+        },
+        {
           "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIid",
           "method": "GET",
           "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}",
@@ -24139,6 +25022,18 @@
           "summary": "List related merge requests of a work item."
         },
         {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEvents",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events",
+          "summary": "List label events of a work item."
+        },
+        {
+          "id": "getApiV4NamespacesIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/namespaces/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item."
+        },
+        {
           "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIid",
           "method": "GET",
           "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}",
@@ -24239,6 +25134,18 @@
           "method": "GET",
           "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/related_merge_requests",
           "summary": "List related merge requests of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEvents",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events",
+          "summary": "List label events of a work item in a project."
+        },
+        {
+          "id": "getApiV4ProjectsIdDashWorkItemsWorkItemIidResourceLabelEventsEventId",
+          "method": "GET",
+          "path": "/api/v4/projects/{id}/-/work_items/{work_item_iid}/resource_label_events/{event_id}",
+          "summary": "Get a label event of a work item in a project."
         },
         {
           "id": "patchApiV4GroupsIdDashWorkItemsWorkItemIid",
@@ -24414,6 +25321,18 @@
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabWorkItemsFeaturesAgentPlan": {
       "schema": "components/schemas/APIEntitiesWorkItemsFeaturesAgentPlan",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabWorkItemsFeaturesAgentPresence": {
+      "schema": "components/schemas/APIEntitiesWorkItemsFeaturesAgentPresence",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabWorkItemsFeaturesAgentPresenceTriggerSource": {
+      "schema": "components/schemas/APIEntitiesWorkItemsFeaturesAgentPresence/properties/trigger_source",
+      "operations": []
+    },
+    "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabWorkItemsFeaturesAgentPresenceUserPermissions": {
+      "schema": "components/schemas/APIEntitiesWorkItemsFeaturesAgentPresenceUserPermissions",
       "operations": []
     },
     "io.github.piotr_janczukowicz.gitlab.api.workitems.GitLabWorkItemsFeaturesAwardEmoji": {
