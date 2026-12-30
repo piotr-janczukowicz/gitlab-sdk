@@ -8,7 +8,6 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNotBlank;
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssuableTimeStats;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabIssueState;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabMergeRequestBasic;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateIssuesDiscussionsPayload;
 import io.github.piotr_janczukowicz.gitlab.api.discussions.GitLabProjectDiscussionsCreateIssuesDiscussionsPayloadBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.emojireactions.GitLabProjectEmojiReactionsCreateIssuesAwardEmojiPayload;
@@ -420,7 +419,8 @@ public final class Issue {
      * @throws IOException if the list cannot be loaded
      */
     public Stream<MergeRequest> closedByMergeRequests() throws IOException {
-        return mergeRequests(gitLab().issues().project().listClosedBy(project.id(), iid()));
+        return gitLab().issues().project().listClosedBy(project.id(), iid()).stream()
+                .flatMap(summary -> mergeRequest(summary.projectId(), summary.iid()));
     }
 
     /**
@@ -433,7 +433,8 @@ public final class Issue {
      * @throws IOException if the list cannot be loaded
      */
     public Stream<MergeRequest> relatedMergeRequests() throws IOException {
-        return mergeRequests(gitLab().issues().project().listRelatedMergeRequests(project.id(), iid()));
+        return gitLab().issues().project().listRelatedMergeRequests(project.id(), iid()).stream()
+                .flatMap(summary -> mergeRequest(summary.projectId(), summary.iid()));
     }
 
     /**
@@ -561,11 +562,8 @@ public final class Issue {
                 "GitLab created the link but its id was not found in the links of issue " + iid());
     }
 
-    private Stream<MergeRequest> mergeRequests(final List<GitLabMergeRequestBasic> listed) {
-        return listed.stream()
-                .map(summary -> IoUtils.uncheckedIo(
-                        () -> projectOf(summary.projectId()).mergeRequest(requireNonNull(summary.iid(), "iid"))))
-                .flatMap(Optional::stream);
+    private Stream<MergeRequest> mergeRequest(final @Nullable Long listedIn, final @Nullable Long iid) {
+        return IoUtils.uncheckedIo(() -> projectOf(listedIn).mergeRequest(requireNonNull(iid, "iid"))).stream();
     }
 
     private Project projectOf(final @Nullable Long listedIn) {

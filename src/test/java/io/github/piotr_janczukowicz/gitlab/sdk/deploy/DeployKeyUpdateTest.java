@@ -2,7 +2,6 @@ package io.github.piotr_janczukowicz.gitlab.sdk.deploy;
 
 import static io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployFixtures.key;
 import static io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployFixtures.keyWithPush;
-import static io.github.piotr_janczukowicz.gitlab.sdk.deploy.DeployFixtures.otherRecord;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
@@ -38,9 +37,9 @@ class DeployKeyUpdateTest {
     }
 
     @Test
-    void update_shouldReloadViaGet_whenCoreReturnsDifferentRecord() throws IOException {
+    void update_shouldReloadViaGet_whenSent() throws IOException {
         when(gitLab.deployKeys().project().update(eq(ID), eq(5L), any(GitLabProjectDeployKeysUpdatePayload.class)))
-                .thenReturn(otherRecord(5L, "new"));
+                .thenReturn(key(5L, "new"));
         when(gitLab.deployKeys().project().get(ID, 5L)).thenReturn(Optional.of(keyWithPush(5L, "new", true)));
 
         final DeployKey result =

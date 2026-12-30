@@ -11,11 +11,11 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiBridge;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiBridgeBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariableBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
-import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridge;
-import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridgeBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabProjectPipelinesApi;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabTestReportSummaryEntity;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabTestReportSummaryEntityBuilder;

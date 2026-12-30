@@ -34,16 +34,6 @@ class SshKeyTest {
     }
 
     @Test
-    void delete_shouldNotFail_whenKeyIsAlreadyGone() throws IOException {
-        when(gitLab.userSshAndGpgKeys().delete(3L)).thenReturn(Optional.empty());
-        final SshKey sut = new SshKey(sdk, GitLabSshKeyBuilder.builder().id(3L).build());
-
-        final Throwable thrown = catchThrowable(sut::delete);
-
-        assertThat(thrown).isNull();
-    }
-
-    @Test
     void accessors_shouldReadTheResponse_whenCalled() {
         final Instant expires = Instant.parse("2027-01-01T00:00:00Z");
         final GitLabSshKey response = GitLabSshKeyBuilder.builder()

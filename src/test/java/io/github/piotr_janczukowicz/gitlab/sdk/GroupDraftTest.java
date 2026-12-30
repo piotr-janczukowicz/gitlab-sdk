@@ -12,7 +12,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabGroupBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabVisibility;
 import io.github.piotr_janczukowicz.gitlab.api.groups.GitLabGroupDetail;
 import io.github.piotr_janczukowicz.http.MultipartFormData;
@@ -29,8 +28,7 @@ class GroupDraftTest {
     private final GitLabSdk sdk = GitLabSdk.of(gitLab);
 
     private void coreAnswers() throws IOException {
-        when(gitLab.groups().create(any()))
-                .thenReturn(GitLabGroupBuilder.builder().id(9L).build());
+        when(gitLab.groups().create(any(MultipartFormData.class))).thenReturn(loadedGroup(9L, "team"));
         when(gitLab.groups().get("9")).thenReturn(Optional.of(loadedGroup(9L, "team")));
     }
 

@@ -4,9 +4,9 @@ import static io.github.piotr_janczukowicz.gitlab.sdk.internal.Resources.require
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import io.github.piotr_janczukowicz.gitlab.api.GitLab;
+import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiBridge;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiVariable;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
-import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiBridge;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabTestReportSummaryEntity;
 import io.github.piotr_janczukowicz.gitlab.sdk.Project;

@@ -29,7 +29,7 @@ class ProjectDraftTest {
     private final GitLabSdk sdk = GitLabSdk.of(gitLab);
 
     private void coreAnswers() throws IOException {
-        when(gitLab.projects().project().create(any()))
+        when(gitLab.projects().project().create(any(MultipartFormData.class)))
                 .thenReturn(GitLabProjectBuilder.builder().id(42L).build());
         when(gitLab.projects().project().get("42")).thenReturn(Optional.of(loadedProject(42L, "demo")));
     }

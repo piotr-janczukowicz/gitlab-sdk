@@ -1,6 +1,5 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.ci;
 
-import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.basicJob;
 import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.job;
 import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.jobOfPipeline;
 import static io.github.piotr_janczukowicz.gitlab.sdk.ci.CiFixtures.pipeline;
@@ -9,6 +8,7 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -101,9 +101,10 @@ class JobTest {
     }
 
     @Test
-    void play_shouldLoadJobAfterPlay_whenGitLabReturnsBasicRecord() throws IOException {
-        when(gitLab.jobs().project().play(eqId(), eqJob(), any(GitLabProjectJobsPlayPayload.class)))
-                .thenReturn(basicJob(JOB_ID, GitLabJobStatus.PENDING));
+    void play_shouldLoadTheJobAgain_whenPlayed() throws IOException {
+        doReturn(job(JOB_ID, "played", GitLabJobStatus.PENDING))
+                .when(gitLab.jobs().project())
+                .play(eqId(), eqJob(), any(GitLabProjectJobsPlayPayload.class));
         final GitLabCiJob loaded = job(JOB_ID, "build", GitLabJobStatus.PENDING);
         when(gitLab.jobs().project().get(ID, JOB_ID)).thenReturn(Optional.of(loaded));
 
@@ -117,8 +118,9 @@ class JobTest {
 
     @Test
     void play_shouldThrowIllegalStateException_whenGoneAfterPlay() throws IOException {
-        when(gitLab.jobs().project().play(eqId(), eqJob(), any(GitLabProjectJobsPlayPayload.class)))
-                .thenReturn(basicJob(JOB_ID, GitLabJobStatus.PENDING));
+        doReturn(job(JOB_ID, "played", GitLabJobStatus.PENDING))
+                .when(gitLab.jobs().project())
+                .play(eqId(), eqJob(), any(GitLabProjectJobsPlayPayload.class));
         when(gitLab.jobs().project().get(ID, JOB_ID)).thenReturn(Optional.empty());
 
         final Throwable thrown = catchThrowable(sut::play);

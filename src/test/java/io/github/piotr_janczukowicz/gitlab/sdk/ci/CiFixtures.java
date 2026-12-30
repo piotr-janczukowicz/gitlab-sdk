@@ -1,8 +1,6 @@
 package io.github.piotr_janczukowicz.gitlab.sdk.ci;
 
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJob;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobBasic;
-import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobBasicBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiJobBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipeline;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasic;
@@ -10,6 +8,8 @@ import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBasicBuild
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabCiPipelineBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabJobStatus;
 import io.github.piotr_janczukowicz.gitlab.api.common.GitLabPipelineStatus;
+import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineBasicWithMetadata;
+import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineBasicWithMetadataBuilder;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadata;
 import io.github.piotr_janczukowicz.gitlab.api.pipelines.GitLabCiPipelineWithMetadataBuilder;
 
@@ -34,6 +34,10 @@ final class CiFixtures {
                 .build();
     }
 
+    static GitLabCiPipelineBasicWithMetadata listedPipeline(final long id) {
+        return GitLabCiPipelineBasicWithMetadataBuilder.builder().id(id).build();
+    }
+
     static GitLabCiPipeline createdPipeline(final long id) {
         return GitLabCiPipelineBuilder.builder()
                 .id(id)
@@ -51,14 +55,6 @@ final class CiFixtures {
                 .name("build")
                 .status(GitLabJobStatus.SUCCESS)
                 .pipeline(basicPipeline(pipelineId))
-                .build();
-    }
-
-    static GitLabCiJobBasic basicJob(final long id, final GitLabJobStatus status) {
-        return GitLabCiJobBasicBuilder.builder()
-                .id(id)
-                .name("build")
-                .status(status)
                 .build();
     }
 }
